@@ -1,0 +1,16 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+tsconfig.tsbuildinfo
+# المشروع يستخدم bun؛ ملف lock ثانٍ يسبب اختلاف الاعتمادات بين البيئات.
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+# حالة Supabase المحلية
+supabase/.branches/
+supabase/.temp/
+.vercel/
