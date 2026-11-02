@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "bun run lint && bun run typecheck && bun run test"
+    "verify": "bun run lint && bun run typecheck && bun run test",
+    "db:test": "bash supabase/tests/run.sh"
   },
   "dependencies": {
     "next": "^16.4.4",

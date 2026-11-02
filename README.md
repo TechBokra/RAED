@@ -10,7 +10,7 @@
 
 ## الحالة
 
-المرحلة 0 (التجهيز): هيكل تطبيق Next.js (TypeScript صارم + Tailwind + Vitest + CI) وصفحة رئيسية مؤقتة صادقة ("قيد التجهيز") ومسار `/api/health`. لا قاعدة بيانات بعد (مشروع Supabase مؤجَّل). خطة النقل من مشروع «بداية الرحلة» في [`docs/reuse-map.md`](docs/reuse-map.md).
+المرحلة 0 (التجهيز): هيكل تطبيق Next.js (TypeScript صارم + Tailwind + Vitest + CI) وصفحة رئيسية مؤقتة صادقة ("قيد التجهيز") ومسار `/api/health`. قاعدة البيانات: migration الهوية جاهزة في `supabase/migrations/` ومُختبرة على Postgres محلي (`bun run db:test`)؛ مشروع Supabase نفسه لم يُنشأ بعد. خطة النقل من مشروع «بداية الرحلة» في [`docs/reuse-map.md`](docs/reuse-map.md).
 
 ## قبل أي تعديل
 
@@ -29,3 +29,11 @@ bun run dev                   # http://localhost:3000
 ```
 
 قبل أي رفعة: `bun run lint && bun run typecheck && bun run test`.
+
+## اختبار قاعدة البيانات
+
+```bash
+# يحتاج Postgres 16 محلي (الافتراضي: socket في /tmp، المنفذ 54329، المستخدم postgres)
+bun run db:test
+```
+يطبّق `00_supabase_shim.sql` (محاكاة بسيطة لـSupabase، للاختبار فقط) ثم كل الـmigrations ثم اختبارات RLS، ويفشل عند أول انتهاك.
