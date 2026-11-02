@@ -14,7 +14,7 @@
 
 ## قبل أي تعديل
 
-اقرأ [`AI-BRIEF.md`](AI-BRIEF.md). هو قواعد العمل لأي مطوّر أو أداة ذكاء اصطناعي في هذا المستودع.
+اقرأ [`AI-BRIEF.md`](AI-BRIEF.md) (قواعد الصدق وحماية الأطفال) و[`docs/engineering-standards.md`](docs/engineering-standards.md) (المعايير الهندسية الملزمة)، وراجع [`docs/adr/`](docs/adr/) (سجل القرارات المعمارية).
 
 ## المراجع (خارج المستودع)
 
@@ -28,7 +28,7 @@ cp .env.example .env.local   # أسماء المتغيرات فقط؛ املأ �
 bun run dev                   # http://localhost:3000
 ```
 
-قبل أي رفعة: `bun run lint && bun run typecheck && bun run test`.
+قبل أي رفعة: `bun run verify` (تنسيق + lint + أنواع + اختبارات معمارية ووحدات)، و`bun run db:test` إن لُمست قاعدة البيانات.
 
 ## اختبار قاعدة البيانات
 

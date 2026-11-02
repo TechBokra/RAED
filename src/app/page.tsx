@@ -10,7 +10,10 @@ export default function HomePage() {
       <p className="text-base opacity-80">الموقع قيد التجهيز. سيُعلن عن الإطلاق قريبًا.</p>
       {supportEmail ? (
         <p className="text-base">
-          للتواصل: <a className="underline" href={`mailto:${supportEmail}`}>{supportEmail}</a>
+          للتواصل:{' '}
+          <a className="underline" href={`mailto:${supportEmail}`}>
+            {supportEmail}
+          </a>
         </p>
       ) : null}
     </main>
