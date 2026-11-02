@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+:root {
+  --raed-green: #0f3d2e;
+  --raed-orange: #e8892b;
+}
+
+body {
+  color: var(--raed-green);
+}
