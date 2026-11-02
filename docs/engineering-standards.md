@@ -234,6 +234,6 @@ app ──► components ──► lib
 | RBAC في كل action | مراجعة + اختبارات action | مراجعة |
 | ADR للقرارات الكبرى | مراجعة | مراجعة |
 | إتاحة WCAG وRTL | مراجعة + أدوات فحص عند الواجهة | مراجعة |
-| تشغيل `db:test` في CI | يحتاج Postgres في CI | **مخطَّط** |
+| تشغيل `db:test` في CI | job `db` في GitHub Actions (Postgres 16) | أُضيف؛ **ينتظر تأكيد أول تشغيل ناجح** |
 | فحص الاعتماديات (audit) | `bun audit` في CI | **مخطَّط** |
 | E2E للرحلات الحرجة | Playwright | **مخطَّط** قبل الإطلاق |
