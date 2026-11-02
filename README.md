@@ -10,7 +10,7 @@
 
 ## الحالة
 
-المرحلة 0 (التجهيز): هيكل تطبيق Next.js (TypeScript صارم + Tailwind + Vitest + CI) وصفحة رئيسية مؤقتة صادقة ("قيد التجهيز") ومسار `/api/health`. قاعدة البيانات: migration الهوية جاهزة في `supabase/migrations/` ومُختبرة على Postgres محلي (`bun run db:test`)؛ مشروع Supabase نفسه لم يُنشأ بعد. خطة النقل من مشروع «بداية الرحلة» في [`docs/reuse-map.md`](docs/reuse-map.md).
+المرحلة 0 (التجهيز): هيكل تطبيق Next.js (TypeScript صارم + Tailwind + Vitest + CI) وصفحة رئيسية مؤقتة صادقة ("قيد التجهيز") ومسار `/api/health`. قاعدة البيانات: migrations الهوية والبرامج/التسجيلات/الجلسات جاهزة في `supabase/migrations/` ومُختبرة على Postgres محلي (`bun run db:test`)؛ مشروع Supabase نفسه لم يُنشأ بعد. خطة النقل من مشروع «بداية الرحلة» في [`docs/reuse-map.md`](docs/reuse-map.md).
 
 ## قبل أي تعديل
 
@@ -33,7 +33,8 @@ bun run dev                   # http://localhost:3000
 ## اختبار قاعدة البيانات
 
 ```bash
-# يحتاج Postgres 16 محلي (الافتراضي: socket في /tmp، المنفذ 54329، المستخدم postgres)
+# يحتاج postgresql-16 مثبتًا. الأمر الأول يشغّل خادمًا مؤقتًا (socket في /tmp، المنفذ 54329)
+bash supabase/tests/start-local-pg.sh
 bun run db:test
 ```
-يطبّق `00_supabase_shim.sql` (محاكاة بسيطة لـSupabase، للاختبار فقط) ثم كل الـmigrations ثم اختبارات RLS، ويفشل عند أول انتهاك.
+لكل ملف اختبار قاعدة جديدة: يطبّق `00_supabase_shim.sql` (محاكاة بسيطة لـSupabase، للاختبار فقط) ثم كل الـmigrations ثم `helpers.sql` ثم الاختبار، ويفشل عند أول انتهاك.
