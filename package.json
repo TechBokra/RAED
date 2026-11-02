@@ -4,16 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "bun run verify && next build",
+    "build": "bun run check && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test",
+    "verify": "bun run format:check && bun run check",
     "db:test": "bash supabase/tests/run.sh",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check": "bun run lint && bun run typecheck && bun run test"
   },
   "dependencies": {
     "next": "^16.4.4",

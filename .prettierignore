@@ -5,3 +5,4 @@ bun.lock
 next-env.d.ts
 *.md
 *.sql
+.vercel

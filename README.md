@@ -28,7 +28,7 @@ cp .env.example .env.local   # أسماء المتغيرات فقط؛ املأ �
 bun run dev                   # http://localhost:3000
 ```
 
-قبل أي رفعة: `bun run verify` (تنسيق + lint + أنواع + اختبارات معمارية ووحدات)، و`bun run db:test` إن لُمست قاعدة البيانات.
+قبل أي رفعة: `bun run verify` (تنسيق + lint + أنواع + اختبارات معمارية ووحدات). بناء النشر (`bun run build`) يشغّل `check` (بلا فحص التنسيق، فهو في CI)، و`bun run db:test` إن لُمست قاعدة البيانات.
 
 ## اختبار قاعدة البيانات
 
