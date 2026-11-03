@@ -1,11 +1,11 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { SupportAdminState } from '@/actions/admin-support';
 import { INCIDENT_STATUS_LABELS } from '@/lib/support/schemas';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: SupportAdminState, formData: FormData) => Promise<SupportAdminState>;
+  action: FormAction;
   incidentId: string;
   currentStatus: keyof typeof INCIDENT_STATUS_LABELS;
   currentNote: string | null;

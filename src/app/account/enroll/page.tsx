@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
 import { getEnrollOptions } from '@/data/guardian-enrollment';
+import { isUuid } from '@/lib/ids';
 import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'اشتراك جديد | رائد' };
@@ -12,7 +13,7 @@ type Props = { searchParams: Promise<{ child?: string }> };
 
 export default async function EnrollPage({ searchParams }: Props) {
   const { child } = await searchParams;
-  if (!child || !/^[0-9a-f-]{36}$/i.test(child)) notFound();
+  if (!child || !isUuid(child)) notFound();
 
   const options = await getEnrollOptions(child);
   if (!options) notFound();

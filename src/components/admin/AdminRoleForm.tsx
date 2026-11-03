@@ -1,12 +1,12 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { AdminActionState } from '@/actions/admin-curriculum';
 import { ADMIN_PERMISSIONS } from '@/lib/auth/roles';
 import { PERMISSION_LABELS } from '@/lib/admin/user-schemas';
+import type { AdminPayload, FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: AdminActionState, formData: FormData) => Promise<AdminActionState>;
+  action: FormAction<AdminPayload>;
   initial?: { id: string; name: string; permissions: string[] };
 };
 

@@ -1,9 +1,9 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { EnrollFormState } from '@/actions/enrollment';
 import { WEEKDAYS } from '@/lib/enrollment/schemas';
 import { formatEgp } from '@/lib/format';
+import type { FormAction } from '@/lib/result';
 
 type Plan = {
   id: string;
@@ -14,7 +14,7 @@ type Plan = {
 };
 
 type Props = {
-  action: (prev: EnrollFormState, formData: FormData) => Promise<EnrollFormState>;
+  action: FormAction;
   childId: string;
   plans: Plan[];
 };

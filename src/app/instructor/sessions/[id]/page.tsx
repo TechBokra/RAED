@@ -5,6 +5,7 @@ import { reportIncidentAction, requestSessionChangeAction } from '@/actions/sess
 import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
 import { getSessionForReport } from '@/data/instructor-dashboard';
+import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'الجلسة | رائد' };
@@ -15,7 +16,7 @@ const card = 'space-y-3 rounded-2xl border border-raed-green/10 bg-white p-6';
 
 export default async function InstructorSessionPage({ params }: Props) {
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const s = await getSessionForReport(id);
   if (!s) notFound();
 

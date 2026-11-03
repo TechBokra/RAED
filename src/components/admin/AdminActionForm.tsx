@@ -1,10 +1,10 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { AdminActionState } from '@/actions/admin-curriculum';
+import type { AdminPayload, FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: AdminActionState, formData: FormData) => Promise<AdminActionState>;
+  action: FormAction<AdminPayload>;
   hidden: Record<string, string>;
   label: string;
   tone?: 'primary' | 'neutral';

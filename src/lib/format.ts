@@ -16,3 +16,8 @@ export function formatCairoDateTime(iso: string): string {
 export function formatEgp(amount: number): string {
   return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2 }).format(amount)} جنيه`;
 }
+
+/** الاسم الأول فقط (نقلل بيانات الطفل المعروضة لمن لا يحتاج اسمه الكامل). */
+export function firstName(fullName: string | null | undefined): string {
+  return (fullName ?? '').trim().split(/\s+/)[0] ?? '';
+}

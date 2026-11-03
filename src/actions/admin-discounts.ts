@@ -4,30 +4,24 @@ import { revalidatePath } from 'next/cache';
 import { createDiscountSchema, setDiscountActiveSchema } from '@/lib/admin/discount-schemas';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { formOptional } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { cairoLocalToIso } from '@/lib/support/schemas';
-
-export type DiscountState = Result<{ message: string }> | null;
-
-function str(formData: FormData, key: string): string | undefined {
-  const v = formData.get(key);
-  return typeof v === 'string' && v.trim() !== '' ? v : undefined;
-}
+import { cairoLocalToIso } from '@/lib/cairo-time';
 
 /** إنشاء كود خصم. القيمة والنوع لا يُعدَّلان لاحقًا (تحرسهما القاعدة)؛ يُوقَف الكود ويُنشأ غيره. */
 export async function createDiscountAction(
-  _prev: DiscountState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<DiscountState> {
+): Promise<ActionState> {
   const profile = await requirePermission('canManageSettings');
   const parsed = createDiscountSchema.safeParse({
-    code: str(formData, 'code'),
-    kind: str(formData, 'kind'),
-    value: str(formData, 'value'),
-    maxUses: str(formData, 'maxUses'),
-    validUntil: str(formData, 'validUntil'),
-    note: str(formData, 'note'),
+    code: formOptional(formData, 'code'),
+    kind: formOptional(formData, 'kind'),
+    value: formOptional(formData, 'value'),
+    maxUses: formOptional(formData, 'maxUses'),
+    validUntil: formOptional(formData, 'validUntil'),
+    note: formOptional(formData, 'note'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -43,7 +37,7 @@ export async function createDiscountAction(
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.from('discount_codes').insert({
     code: d.code,
@@ -68,18 +62,18 @@ export async function createDiscountAction(
 }
 
 export async function setDiscountActiveAction(
-  _prev: DiscountState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<DiscountState> {
+): Promise<ActionState> {
   await requirePermission('canManageSettings');
   const parsed = setDiscountActiveSchema.safeParse({
-    id: str(formData, 'id'),
-    active: str(formData, 'active'),
+    id: formOptional(formData, 'id'),
+    active: formOptional(formData, 'active'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { data, error } = await supabase
     .from('discount_codes')

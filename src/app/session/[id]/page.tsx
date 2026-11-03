@@ -5,6 +5,7 @@ import { joinSessionAction } from '@/actions/session-join';
 import { getSessionJoinView, isDailyConfigured } from '@/data/session-join';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
+import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'الجلسة | رائد' };
@@ -19,7 +20,7 @@ type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ e?: stri
 export default async function SessionPage({ params, searchParams }: Props) {
   const profile = await requireUser();
   const [{ id }, { e }] = await Promise.all([params, searchParams]);
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const view = await getSessionJoinView(id);
   if (!view) notFound();
 

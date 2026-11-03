@@ -1,4 +1,5 @@
 import 'server-only';
+import { firstName } from '@/lib/format';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
 
@@ -40,7 +41,7 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
         title: s.program_sessions?.title ?? '',
         scheduledAt: s.scheduled_at,
         status: s.status,
-        childFirstName: fullName.split(' ')[0] ?? '',
+        childFirstName: firstName(fullName),
         hasReport: Array.isArray(s.session_reports)
           ? s.session_reports.length > 0
           : Boolean(s.session_reports),

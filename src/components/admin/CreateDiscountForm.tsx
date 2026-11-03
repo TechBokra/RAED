@@ -1,9 +1,9 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { DiscountState } from '@/actions/admin-discounts';
+import type { FormAction } from '@/lib/result';
 
-type Props = { action: (prev: DiscountState, formData: FormData) => Promise<DiscountState> };
+type Props = { action: FormAction };
 
 const input =
   'w-full rounded-lg border border-raed-green/20 bg-white px-3 py-2 text-sm outline-none focus:border-raed-orange focus:ring-2 focus:ring-raed-orange/30';

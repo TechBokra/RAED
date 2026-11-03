@@ -1,14 +1,15 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { StudentAccountState } from '@/actions/student-accounts';
+import type { StudentCredentials } from '@/actions/student-accounts';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
   childId: string;
   childName: string;
   hasAccount: boolean;
-  createAction: (prev: StudentAccountState, formData: FormData) => Promise<StudentAccountState>;
-  resetAction: (prev: StudentAccountState, formData: FormData) => Promise<StudentAccountState>;
+  createAction: FormAction<StudentCredentials>;
+  resetAction: FormAction<StudentCredentials>;
 };
 
 /** إنشاء حساب الطفل أو إعادة تعيين سره. بيانات الدخول تُعرض مرة واحدة ولا تُحفَظ في أي مكان. */

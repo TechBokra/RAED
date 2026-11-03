@@ -1,7 +1,6 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import type { AdminActionState } from '@/actions/admin-curriculum';
 import { provisionStudentAccount } from '@/lib/admin/provision';
 import {
   PRIVILEGED_ROLES,
@@ -12,21 +11,26 @@ import {
   suspendSchema,
   userIdSchema,
 } from '@/lib/admin/user-schemas';
-import { ageBandFor, ageInYears, cairoToday } from '@/lib/age';
+import { ageBandFor, ageInYears } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 import { firstIssue } from '@/lib/auth/schemas';
 import { hasPermission, isSuperAdminUser, requirePermission } from '@/lib/auth/session';
 import { generatePassword } from '@/lib/children/credentials';
-import { UNEXPECTED_ERROR, fail, ok } from '@/lib/result';
+import { dbUserMessage } from '@/lib/db-errors';
+import { formString } from '@/lib/forms';
+import {
+  SERVICE_UNAVAILABLE,
+  UNEXPECTED_ERROR,
+  fail,
+  ok,
+  type ActionState,
+  type AdminPayload,
+} from '@/lib/result';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 const NO_SERVICE = 'إنشاء الحسابات من الإدارة يحتاج مفتاح الخادم (service role) في إعدادات Vercel.';
 const SUPER_ONLY = 'المدير العام وحده يمنح أو يعدّل الأدوار الإدارية.';
-
-function str(formData: FormData, key: string): string {
-  const v = formData.get(key);
-  return typeof v === 'string' ? v : '';
-}
 
 function isPrivileged(role: string): boolean {
   return (PRIVILEGED_ROLES as readonly string[]).includes(role);
@@ -37,15 +41,15 @@ function isPrivileged(role: string): boolean {
  * الخادم يتجاوز RLS هنا، فنفرض القواعد في الكود: الأدوار الإدارية للمدير العام فقط، والمدرب يحتاج صلاحية المدربين.
  */
 export async function createUserAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
   const parsed = createUserSchema.safeParse({
-    fullName: str(formData, 'fullName'),
-    email: str(formData, 'email'),
-    role: str(formData, 'role'),
-    adminRoleId: str(formData, 'adminRoleId') || undefined,
+    fullName: formString(formData, 'fullName'),
+    email: formString(formData, 'email'),
+    role: formString(formData, 'role'),
+    adminRoleId: formString(formData, 'adminRoleId') || undefined,
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -129,19 +133,19 @@ async function loadTargetRole(
 
 /** إيقاف/تفعيل حساب. لا يوقف الإداري نفسه، ولا يوقف مديرًا عامًا إلا مدير عام. */
 export async function setUserSuspendedAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
   const parsed = suspendSchema.safeParse({
-    userId: str(formData, 'userId'),
-    suspend: str(formData, 'suspend'),
+    userId: formString(formData, 'userId'),
+    suspend: formString(formData, 'suspend'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
   if (parsed.data.userId === actor.id) return fail('لا يمكنك إيقاف حسابك.');
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { data: target } = await supabase
     .from('user_profiles')
     .select('role')
@@ -170,11 +174,11 @@ export async function setUserSuspendedAction(
 
 /** سر جديد لأي حساب (ينسى صاحبه سره). يظهر مرة واحدة. الأدوار الإدارية للمدير العام فقط. */
 export async function resetUserPasswordAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
-  const parsed = userIdSchema.safeParse({ userId: str(formData, 'userId') });
+  const parsed = userIdSchema.safeParse({ userId: formString(formData, 'userId') });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const admin = createAdminSupabase();
@@ -208,15 +212,15 @@ export async function resetUserPasswordAction(
 
 /** إضافة طفل لولي أمر قائم (من الإدارة). العمر 6–18 كما في إضافة ولي الأمر. */
 export async function createChildForGuardianAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
   const parsed = createChildSchema.safeParse({
-    guardianId: str(formData, 'guardianId'),
-    fullName: str(formData, 'fullName'),
-    birthDate: str(formData, 'birthDate'),
-    gender: str(formData, 'gender'),
+    guardianId: formString(formData, 'guardianId'),
+    fullName: formString(formData, 'fullName'),
+    birthDate: formString(formData, 'birthDate'),
+    gender: formString(formData, 'gender'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -238,7 +242,7 @@ export async function createChildForGuardianAction(
   });
   if (error) {
     console.error('admin createChild failed', { code: error.code });
-    return fail(error.code === '23514' ? error.message : UNEXPECTED_ERROR);
+    return fail(dbUserMessage(error));
   }
   await admin.from('audit_logs').insert({
     actor_id: actor.id,
@@ -253,11 +257,11 @@ export async function createChildForGuardianAction(
 
 /** إنشاء حساب دخول لطفل (من الإدارة). يظهر اسم الدخول والسر مرة واحدة. */
 export async function createStudentAccountForChildAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
-  const parsed = childIdSchema.safeParse({ childId: str(formData, 'childId') });
+  const parsed = childIdSchema.safeParse({ childId: formString(formData, 'childId') });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const admin = createAdminSupabase();
@@ -297,15 +301,15 @@ export async function createStudentAccountForChildAction(
 
 /** إنشاء/تعديل دور إداري (مجموعة صلاحيات). المدير العام فقط (والقاعدة تفرضه أيضًا). */
 export async function saveAdminRoleAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageUsers');
   if (!(await isSuperAdminUser())) return fail(SUPER_ONLY);
 
   const parsed = adminRoleSchema.safeParse({
-    roleId: str(formData, 'roleId') || undefined,
-    name: str(formData, 'name'),
+    roleId: formString(formData, 'roleId') || undefined,
+    name: formString(formData, 'name'),
     permissions: formData.getAll('permissions').filter((v): v is string => typeof v === 'string'),
   });
   if (!parsed.success) {
@@ -313,7 +317,7 @@ export async function saveAdminRoleAction(
     return fail(message, field);
   }
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { roleId, name, permissions } = parsed.data;
   const { error } = roleId
@@ -329,16 +333,16 @@ export async function saveAdminRoleAction(
 
 /** تعيين الدور الإداري لمشرف قائم. */
 export async function assignAdminRoleAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageUsers');
   if (!(await isSuperAdminUser())) return fail(SUPER_ONLY);
-  const parsed = userIdSchema.safeParse({ userId: str(formData, 'userId') });
+  const parsed = userIdSchema.safeParse({ userId: formString(formData, 'userId') });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
-  const roleId = str(formData, 'adminRoleId');
+  const roleId = formString(formData, 'adminRoleId');
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { data, error } = await supabase
     .from('user_profiles')
     .update({ admin_role_id: roleId || null })

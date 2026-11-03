@@ -1,10 +1,10 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { QaState } from '@/actions/admin-quality';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: QaState, formData: FormData) => Promise<QaState>;
+  action: FormAction;
   sessionId: string;
 };
 

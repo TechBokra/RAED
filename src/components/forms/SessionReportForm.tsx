@@ -1,11 +1,11 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import type { ReportFormState } from '@/actions/instructor';
 import { OBJECTIVES_LABELS, PARTICIPATION_LABELS } from '@/lib/instructor/schemas';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: ReportFormState, formData: FormData) => Promise<ReportFormState>;
+  action: FormAction;
   sessionId: string;
 };
 

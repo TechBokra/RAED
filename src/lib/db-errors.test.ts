@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { dbUserMessage } from './db-errors';
+import { UNEXPECTED_ERROR } from './result';
+
+describe('dbUserMessage', () => {
+  it('يعرض رسائل قيود الأعمال العربية (23514 و42501)', () => {
+    expect(dbUserMessage({ code: '23514', message: 'كود الخصم غير صالح أو منتهي' })).toBe(
+      'كود الخصم غير صالح أو منتهي',
+    );
+    expect(dbUserMessage({ code: '42501', message: 'ليس لديك صلاحية' })).toBe('ليس لديك صلاحية');
+  });
+
+  it('يخفي رسالة RLS الإنجليزية الافتراضية', () => {
+    expect(
+      dbUserMessage({ code: '42501', message: 'new row violates row-level security policy' }),
+    ).toBe(UNEXPECTED_ERROR);
+  });
+
+  it('يخفي قيد check الإنجليزي وأي رمز آخر', () => {
+    expect(dbUserMessage({ code: '23514', message: 'violates check constraint "x"' })).toBe(
+      UNEXPECTED_ERROR,
+    );
+    expect(dbUserMessage({ code: '23505', message: 'مكرر' })).toBe(UNEXPECTED_ERROR);
+    expect(dbUserMessage({ message: 'مشكلة' })).toBe(UNEXPECTED_ERROR);
+  });
+});

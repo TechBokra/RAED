@@ -5,10 +5,10 @@ import { z } from 'zod';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { PAYMENT_SETTING_KEYS, paymentSettingsSchema } from '@/lib/enrollment/schemas';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { dbUserMessage } from '@/lib/db-errors';
+import { formString } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-
-export type PaymentAdminState = Result<{ message: string }> | null;
 
 const decisionSchema = z.object({
   enrollmentId: z.uuid('اشتراك غير صالح'),
@@ -16,21 +16,16 @@ const decisionSchema = z.object({
   note: z.string().trim().max(500, 'الملاحظة طويلة جدًا').optional(),
 });
 
-function str(formData: FormData, key: string): string {
-  const v = formData.get(key);
-  return typeof v === 'string' ? v : '';
-}
-
 /** تأكيد الدفع أو رفضه. الدالة في القاعدة تتحقق من الصلاحية والحالة وتُشعر ولي الأمر. */
 export async function decidePaymentAction(
-  _prev: PaymentAdminState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<PaymentAdminState> {
+): Promise<ActionState> {
   await requirePermission('canConfirmPayments');
   const parsed = decisionSchema.safeParse({
-    enrollmentId: str(formData, 'enrollmentId'),
-    decision: str(formData, 'decision'),
-    note: str(formData, 'note'),
+    enrollmentId: formString(formData, 'enrollmentId'),
+    decision: formString(formData, 'decision'),
+    note: formString(formData, 'note'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
@@ -38,7 +33,7 @@ export async function decidePaymentAction(
   if (!approve && !parsed.data.note) return fail('اكتب سبب الرفض ليصل لولي الأمر.', 'note');
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.rpc('admin_decide_payment', {
     p_enrollment: parsed.data.enrollmentId,
@@ -47,7 +42,7 @@ export async function decidePaymentAction(
   });
   if (error) {
     console.error('decidePayment failed', { code: error.code });
-    return fail(error.code === '23514' ? error.message : UNEXPECTED_ERROR);
+    return fail(dbUserMessage(error));
   }
 
   revalidatePath('/admin/enrollments');
@@ -59,13 +54,13 @@ export async function decidePaymentAction(
 
 /** بيانات التحويل التي تُعرض لأولياء الأمور. قيم تجارية تُدار من هنا لا من الكود. */
 export async function updatePaymentSettingsAction(
-  _prev: PaymentAdminState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<PaymentAdminState> {
+): Promise<ActionState> {
   const profile = await requirePermission('canManageSettings');
   const parsed = paymentSettingsSchema.safeParse({
-    instapay: str(formData, 'instapay'),
-    vodafoneCash: str(formData, 'vodafoneCash'),
+    instapay: formString(formData, 'instapay'),
+    vodafoneCash: formString(formData, 'vodafoneCash'),
   });
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
@@ -73,7 +68,7 @@ export async function updatePaymentSettingsAction(
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const rows = [
     { key: PAYMENT_SETTING_KEYS.instapay, value: parsed.data.instapay ?? '' },

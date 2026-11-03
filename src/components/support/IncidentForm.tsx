@@ -1,16 +1,16 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import type { SupportFormState } from '@/actions/session-support';
 import {
   ALWAYS_URGENT,
   INCIDENT_CATEGORIES,
   INCIDENT_CATEGORY_LABELS,
 } from '@/lib/support/schemas';
 import { FormStatus, inputClass, primaryButton } from './FormStatus';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: SupportFormState, formData: FormData) => Promise<SupportFormState>;
+  action: FormAction;
   sessionId: string;
 };
 

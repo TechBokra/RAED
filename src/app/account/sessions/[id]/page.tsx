@@ -12,6 +12,7 @@ import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { FeedbackForm } from '@/components/support/FeedbackForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
 import { getGuardianSession } from '@/data/guardian-sessions';
+import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
 import { SESSION_STATUS_LABELS } from '@/lib/labels';
 
@@ -23,7 +24,7 @@ const card = 'space-y-3 rounded-2xl border border-raed-green/10 bg-white p-6';
 
 export default async function GuardianSessionPage({ params }: Props) {
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const s = await getGuardianSession(id);
   if (!s) notFound();
 

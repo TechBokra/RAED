@@ -4,36 +4,31 @@ import { revalidatePath } from 'next/cache';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
 import { sessionReportSchema } from '@/lib/instructor/schemas';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { dbUserMessage } from '@/lib/db-errors';
+import { formOptional } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-
-export type ReportFormState = Result<{ message: string }> | null;
-
-function str(formData: FormData, key: string): string | undefined {
-  const v = formData.get(key);
-  return typeof v === 'string' && v.trim() !== '' ? v : undefined;
-}
 
 /** تقرير الجلسة. دالة القاعدة تتحقق أن الجلسة له وأن موعدها مضى، وتمنح نقاط الحضور للطفل. */
 export async function submitSessionReportAction(
-  _prev: ReportFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<ReportFormState> {
+): Promise<ActionState> {
   await requireRole(['instructor']);
   const parsed = sessionReportSchema.safeParse({
-    sessionId: str(formData, 'sessionId'),
-    attendance: str(formData, 'attendance'),
-    participation: str(formData, 'participation'),
-    objectivesMet: str(formData, 'objectivesMet'),
-    summary: str(formData, 'summary'),
-    homeRecommendation: str(formData, 'homeRecommendation'),
+    sessionId: formOptional(formData, 'sessionId'),
+    attendance: formOptional(formData, 'attendance'),
+    participation: formOptional(formData, 'participation'),
+    objectivesMet: formOptional(formData, 'objectivesMet'),
+    summary: formOptional(formData, 'summary'),
+    homeRecommendation: formOptional(formData, 'homeRecommendation'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
     return fail(message, field);
   }
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const d = parsed.data;
   const { error } = await supabase.rpc('submit_session_report', {
@@ -46,9 +41,7 @@ export async function submitSessionReportAction(
   });
   if (error) {
     console.error('submitSessionReport failed', { code: error.code });
-    return fail(
-      error.code === '23514' || error.code === '42501' ? error.message : UNEXPECTED_ERROR,
-    );
+    return fail(dbUserMessage(error));
   }
 
   revalidatePath('/instructor');

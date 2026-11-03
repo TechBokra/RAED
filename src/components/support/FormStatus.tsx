@@ -1,7 +1,7 @@
-import type { SupportFormState } from '@/actions/session-support';
+import type { ActionState } from '@/lib/result';
 
 /** رسالة نتيجة النموذج: خطأ بدور alert ونجاح بدور status. */
-export function FormStatus({ state }: { state: SupportFormState }) {
+export function FormStatus({ state }: { state: ActionState }) {
   if (!state) return null;
   return state.success ? (
     <p role="status" className="rounded-xl bg-raed-sand/60 px-4 py-3 text-sm">

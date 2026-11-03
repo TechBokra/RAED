@@ -1,10 +1,10 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { ChildFormState } from '@/actions/children';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: ChildFormState, formData: FormData) => Promise<ChildFormState>;
+  action: FormAction;
 };
 
 const inputClass =

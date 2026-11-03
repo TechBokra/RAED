@@ -6,7 +6,8 @@ import {
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { CreateChildAdminForm } from '@/components/admin/CreateChildAdminForm';
 import { getAdminChildren } from '@/data/admin-users';
-import { ageBandFor, ageBandLabel, cairoToday } from '@/lib/age';
+import { ageBandFor, ageBandLabel } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 import { requirePermission } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'الطلاب | إدارة رائد' };

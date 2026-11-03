@@ -5,6 +5,7 @@ import { setSessionStatusAction } from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { getCurriculumSession } from '@/data/admin-curriculum';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
+import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
 import { DOMAIN_LABELS } from '@/lib/labels';
 
@@ -15,7 +16,7 @@ type Props = { params: Promise<{ id: string }> };
 export default async function CurriculumSessionPage({ params }: Props) {
   await requirePermission('canManageContent');
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  if (!isUuid(id)) notFound();
 
   const [s, canWrite] = await Promise.all([
     getCurriculumSession(id),

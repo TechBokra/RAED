@@ -3,31 +3,28 @@
 import { revalidatePath } from 'next/cache';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { formOptional } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { qaReviewSchema } from '@/lib/support/qa-schema';
-
-export type QaState = Result<{ message: string }> | null;
-
-function str(formData: FormData, key: string): string | undefined {
-  const v = formData.get(key);
-  return typeof v === 'string' && v.trim() !== '' ? v : undefined;
-}
+import { qaReviewSchema } from '@/lib/support/schemas';
 
 /** مراجعة جودة لجلسة مكتملة. المراجع هو المستخدم الحالي (تفرضه سياسة القاعدة أيضًا). */
-export async function addQaReviewAction(_prev: QaState, formData: FormData): Promise<QaState> {
+export async function addQaReviewAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
   const profile = await requirePermission('canReviewQuality');
   const parsed = qaReviewSchema.safeParse({
-    sessionId: str(formData, 'sessionId'),
-    score: str(formData, 'score'),
-    notes: str(formData, 'notes'),
+    sessionId: formOptional(formData, 'sessionId'),
+    score: formOptional(formData, 'score'),
+    notes: formOptional(formData, 'notes'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
     return fail(message, field);
   }
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.from('session_qa_reviews').insert({
     session_id: parsed.data.sessionId,

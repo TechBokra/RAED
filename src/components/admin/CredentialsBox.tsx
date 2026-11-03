@@ -1,7 +1,7 @@
-import type { AdminCredentials } from '@/actions/admin-curriculum';
+import type { OneTimeCredentials } from '@/lib/result';
 
 /** بيانات دخول تُعرض مرة واحدة بعد الإنشاء/إعادة التعيين. */
-export function CredentialsBox({ credentials }: { credentials: AdminCredentials }) {
+export function CredentialsBox({ credentials }: { credentials: OneTimeCredentials }) {
   return (
     <div
       role="status"

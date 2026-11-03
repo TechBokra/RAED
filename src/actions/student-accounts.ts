@@ -1,31 +1,27 @@
 'use server';
 
 import { z } from 'zod';
-import { ageBandFor, cairoToday } from '@/lib/age';
+import { ageBandFor } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
 import { provisionStudentAccount } from '@/lib/admin/provision';
 import { generatePassword } from '@/lib/children/credentials';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { formString } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type StudentCredentials = { username: string; password: string };
-export type StudentAccountState = Result<StudentCredentials> | null;
 
 const childIdSchema = z.object({ childId: z.uuid('ملف الابن غير صالح') });
 
 /** حسابات الأطفال تتبع ولي الأمر حتى 12 سنة (قرار MVP رقم 4). بعدها سياسة مستقلة قيد القرار. */
 const MAX_DEPENDENT_BANDS = ['6-9', '10-12'];
 
-function str(formData: FormData, key: string): string {
-  const v = formData.get(key);
-  return typeof v === 'string' ? v : '';
-}
-
 async function loadOwnChild(childId: string) {
   const supabase = await createServerSupabase();
-  if (!supabase) return { error: 'الخدمة غير مهيأة بعد.' as const };
+  if (!supabase) return { error: SERVICE_UNAVAILABLE };
   const { data: child, error } = await supabase
     .from('child_profiles')
     .select('id, full_name, birth_date, account_profile_id, archived_at')
@@ -41,11 +37,11 @@ async function loadOwnChild(childId: string) {
  * الدور يُرقّى إلى student من الخادم (لا من المتصفح)، ويُربط بملف الطفل بعد التحقق من الملكية.
  */
 export async function createStudentAccountAction(
-  _prev: StudentAccountState,
+  _prev: ActionState<StudentCredentials>,
   formData: FormData,
-): Promise<StudentAccountState> {
+): Promise<ActionState<StudentCredentials>> {
   const profile = await requireRole(['guardian']);
-  const parsed = childIdSchema.safeParse({ childId: str(formData, 'childId') });
+  const parsed = childIdSchema.safeParse({ childId: formString(formData, 'childId') });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const loaded = await loadOwnChild(parsed.data.childId);
@@ -82,11 +78,11 @@ export async function createStudentAccountAction(
 
 /** إعادة تعيين سر الطفل: سر جديد يظهر مرة واحدة. */
 export async function resetStudentPasswordAction(
-  _prev: StudentAccountState,
+  _prev: ActionState<StudentCredentials>,
   formData: FormData,
-): Promise<StudentAccountState> {
+): Promise<ActionState<StudentCredentials>> {
   const profile = await requireRole(['guardian']);
-  const parsed = childIdSchema.safeParse({ childId: str(formData, 'childId') });
+  const parsed = childIdSchema.safeParse({ childId: formString(formData, 'childId') });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const loaded = await loadOwnChild(parsed.data.childId);

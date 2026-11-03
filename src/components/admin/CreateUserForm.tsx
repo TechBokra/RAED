@@ -1,11 +1,11 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import type { AdminActionState } from '@/actions/admin-curriculum';
 import { CredentialsBox } from '@/components/admin/CredentialsBox';
+import type { AdminPayload, FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: AdminActionState, formData: FormData) => Promise<AdminActionState>;
+  action: FormAction<AdminPayload>;
   adminRoles: Array<{ id: string; name: string }>;
   canGrantAdmin: boolean;
 };

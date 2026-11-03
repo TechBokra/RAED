@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCairoDateTime, formatEgp } from './format';
+import { firstName, formatCairoDateTime, formatEgp } from './format';
 
 describe('formatCairoDateTime', () => {
   it('يعرض بتوقيت القاهرة (UTC+2 شتاءً)', () => {
@@ -14,5 +14,15 @@ describe('formatCairoDateTime', () => {
 describe('formatEgp', () => {
   it('يضيف الوحدة', () => {
     expect(formatEgp(7200)).toContain('جنيه');
+  });
+});
+
+describe('firstName', () => {
+  it('يرجع الاسم الأول ويتحمل الفراغات والقيم الفارغة', () => {
+    expect(firstName('سلمى أحمد علي')).toBe('سلمى');
+    expect(firstName('  سلمى  ')).toBe('سلمى');
+    expect(firstName('')).toBe('');
+    expect(firstName(null)).toBe('');
+    expect(firstName(undefined)).toBe('');
   });
 });

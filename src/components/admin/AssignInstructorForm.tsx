@@ -1,10 +1,10 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { InstructorAdminState } from '@/actions/admin-instructors';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: InstructorAdminState, formData: FormData) => Promise<InstructorAdminState>;
+  action: FormAction;
   enrollmentId: string;
   instructors: Array<{ id: string; displayName: string }>;
 };

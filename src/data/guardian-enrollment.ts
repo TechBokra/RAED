@@ -1,5 +1,6 @@
 import 'server-only';
-import { ageBandFor, cairoToday } from '@/lib/age';
+import { ageBandFor } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 import { PAYMENT_SETTING_KEYS } from '@/lib/enrollment/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';

@@ -9,36 +9,25 @@ import {
 } from '@/lib/admin/schemas';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { dbUserMessage } from '@/lib/db-errors';
+import { formString } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, fail, ok, type ActionState, type AdminPayload } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-
-export type AdminCredentials = { identifier: string; password: string };
-export type AdminActionState = Result<{ message: string; credentials?: AdminCredentials }> | null;
-
-function str(formData: FormData, key: string): string {
-  const v = formData.get(key);
-  return typeof v === 'string' ? v : '';
-}
-
-/** رسائل مُشغِّلات القاعدة (كود 23514) عربية مكتوبة لهذا الغرض، فنعرضها. غيرها لا نعرضه. */
-function dbMessage(error: { code?: string; message: string }): string {
-  return error.code === '23514' ? error.message : UNEXPECTED_ERROR;
-}
 
 /** اعتماد جلسة منهج أو إرجاعها مسودة. صلاحية canManageContent (تفرضها القاعدة أيضًا). */
 export async function setSessionStatusAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   const profile = await requirePermission('canManageContent');
   const parsed = sessionStatusSchema.safeParse({
-    sessionId: str(formData, 'sessionId'),
-    status: str(formData, 'status'),
+    sessionId: formString(formData, 'sessionId'),
+    status: formString(formData, 'status'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const approving = parsed.data.status === 'approved';
   const { data, error } = await supabase
@@ -52,7 +41,7 @@ export async function setSessionStatusAction(
     .select('id');
   if (error) {
     console.error('setSessionStatus failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الجلسة.');
 
@@ -64,18 +53,18 @@ export async function setSessionStatusAction(
 
 /** تفعيل/إيقاف خطة. القاعدة ترفض التفعيل إن لم يكتمل اعتماد جلسات الخطة (ADR 0006). */
 export async function setPlanActiveAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageContent');
   const parsed = planActiveSchema.safeParse({
-    planId: str(formData, 'planId'),
-    active: str(formData, 'active'),
+    planId: formString(formData, 'planId'),
+    active: formString(formData, 'active'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { data, error } = await supabase
     .from('program_plans')
@@ -84,7 +73,7 @@ export async function setPlanActiveAction(
     .select('id');
   if (error) {
     console.error('setPlanActive failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الخطة.');
 
@@ -94,18 +83,18 @@ export async function setPlanActiveAction(
 }
 
 export async function updatePlanPriceAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageContent');
   const parsed = planPriceSchema.safeParse({
-    planId: str(formData, 'planId'),
-    price: str(formData, 'price'),
+    planId: formString(formData, 'planId'),
+    price: formString(formData, 'price'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message, 'price');
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { data, error } = await supabase
     .from('program_plans')
@@ -114,7 +103,7 @@ export async function updatePlanPriceAction(
     .select('id');
   if (error) {
     console.error('updatePlanPrice failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الخطة.');
 
@@ -124,19 +113,19 @@ export async function updatePlanPriceAction(
 
 /** نشر تحدٍّ (أو كل مسودات جلسة) أو إرجاعه لمسودة. النشر يعني: راجعته وصار يظهر للأطفال. */
 export async function setChallengeStatusAction(
-  _prev: AdminActionState,
+  _prev: ActionState<AdminPayload>,
   formData: FormData,
-): Promise<AdminActionState> {
+): Promise<ActionState<AdminPayload>> {
   const profile = await requirePermission('canManageContent');
   const parsed = challengeStatusSchema.safeParse({
-    itemId: str(formData, 'itemId') || undefined,
-    sessionId: str(formData, 'sessionId') || undefined,
-    status: str(formData, 'status'),
+    itemId: formString(formData, 'itemId') || undefined,
+    sessionId: formString(formData, 'sessionId') || undefined,
+    status: formString(formData, 'status'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const publishing = parsed.data.status === 'published';
   const patch = publishing
@@ -157,7 +146,7 @@ export async function setChallengeStatusAction(
 
   if (error) {
     console.error('setChallengeStatus failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
   if (data.length === 0) return fail('لا شيء لتحديثه، أو لا تملك الصلاحية.');
 

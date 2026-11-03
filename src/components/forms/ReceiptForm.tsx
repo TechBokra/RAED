@@ -1,11 +1,11 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { EnrollFormState } from '@/actions/enrollment';
 import { PAYMENT_METHOD_LABELS, PAYMENT_METHODS } from '@/lib/enrollment/schemas';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
-  action: (prev: EnrollFormState, formData: FormData) => Promise<EnrollFormState>;
+  action: FormAction;
   enrollmentId: string;
 };
 

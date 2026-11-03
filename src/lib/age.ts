@@ -2,16 +2,6 @@ import type { Database } from '@/types/supabase';
 
 export type AgeBand = Database['public']['Enums']['age_band'];
 
-/** تاريخ اليوم بتوقيت القاهرة بصيغة YYYY-MM-DD (المواعيد كلها بتوقيت القاهرة). */
-export function cairoToday(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Africa/Cairo',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now);
-}
-
 /** العمر بالسنوات الكاملة. يرجع null لتاريخ غير صالح أو في المستقبل. */
 export function ageInYears(birthDate: string, today: string): number | null {
   const re = /^(\d{4})-(\d{2})-(\d{2})$/;

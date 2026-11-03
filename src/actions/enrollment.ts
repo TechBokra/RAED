@@ -10,33 +10,23 @@ import {
   createEnrollmentSchema,
   receiptMethodSchema,
 } from '@/lib/enrollment/schemas';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { dbUserMessage } from '@/lib/db-errors';
+import { formString } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-
-export type EnrollFormState = Result<{ message: string }> | null;
-
-function str(formData: FormData, key: string): string {
-  const v = formData.get(key);
-  return typeof v === 'string' ? v : '';
-}
-
-/** رسائل مُشغِّلات القاعدة (23514) عربية ومقصودة للمستخدم؛ غيرها لا نعرضه. */
-function dbMessage(error: { code?: string; message: string }): string {
-  return error.code === '23514' ? error.message : UNEXPECTED_ERROR;
-}
 
 /** إنشاء اشتراك. المبلغ والحالة تفرضهما القاعدة؛ لا نرسل أيًّا منهما. */
 export async function createEnrollmentAction(
-  _prev: EnrollFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<EnrollFormState> {
+): Promise<ActionState> {
   const profile = await requireRole(['guardian']);
   const parsed = createEnrollmentSchema.safeParse({
-    childId: str(formData, 'childId'),
-    planId: str(formData, 'planId'),
-    day: str(formData, 'day'),
-    time: str(formData, 'time'),
-    discountCode: str(formData, 'discountCode').trim() || undefined,
+    childId: formString(formData, 'childId'),
+    planId: formString(formData, 'planId'),
+    day: formString(formData, 'day'),
+    time: formString(formData, 'time'),
+    discountCode: formString(formData, 'discountCode').trim() || undefined,
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -44,7 +34,7 @@ export async function createEnrollmentAction(
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { data, error } = await supabase
     .from('enrollments')
@@ -62,7 +52,7 @@ export async function createEnrollmentAction(
     // 23505: لدى الطفل اشتراك مفتوح في هذه الخطة (فهرس فريد جزئي).
     if (error.code === '23505') return fail('لدى هذا الابن اشتراك مفتوح في هذه الخطة بالفعل.');
     console.error('createEnrollment failed', { code: error.code });
-    const message = dbMessage(error);
+    const message = dbUserMessage(error);
     return fail(message, message.includes('كود الخصم') ? 'discountCode' : undefined);
   }
 
@@ -72,13 +62,13 @@ export async function createEnrollmentAction(
 
 /** رفع إيصال الدفع: الملف في مجلد الولي (سياسة التخزين تفرض ذلك) ثم تسليمه عبر دالة القاعدة. */
 export async function submitReceiptAction(
-  _prev: EnrollFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<EnrollFormState> {
+): Promise<ActionState> {
   const profile = await requireRole(['guardian']);
   const parsed = receiptMethodSchema.safeParse({
-    enrollmentId: str(formData, 'enrollmentId'),
-    method: str(formData, 'method'),
+    enrollmentId: formString(formData, 'enrollmentId'),
+    method: formString(formData, 'method'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -92,7 +82,7 @@ export async function submitReceiptAction(
     return fail(checked.ok ? 'اختر صورة الإيصال' : checked.error, 'receipt');
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const path = `${profile.id}/${parsed.data.enrollmentId}/${randomUUID()}.${checked.ok ? checked.ext : 'bin'}`;
   const upload = await supabase.storage
@@ -110,7 +100,7 @@ export async function submitReceiptAction(
   });
   if (error) {
     console.error('submitReceipt failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
 
   revalidatePath(`/account/enrollments/${parsed.data.enrollmentId}`);

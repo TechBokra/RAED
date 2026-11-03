@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { submitReceiptAction } from '@/actions/enrollment';
 import { ReceiptForm } from '@/components/forms/ReceiptForm';
 import { getEnrollmentView } from '@/data/guardian-enrollment';
+import { isUuid } from '@/lib/ids';
 import { formatEgp } from '@/lib/format';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
 
@@ -13,7 +14,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export default async function EnrollmentPage({ params }: Props) {
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const e = await getEnrollmentView(id);
   if (!e) notFound();
 

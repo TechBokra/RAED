@@ -82,44 +82,12 @@ export const incidentUpdateSchema = z.object({
   note: z.string().trim().max(2000, 'الملاحظة طويلة جدًا (2000 حرف كحد أقصى)').optional(),
 });
 
-/**
- * يحوّل قيمة `datetime-local` (بلا منطقة زمنية، وتُدخَل بتوقيت القاهرة) إلى لحظة ISO بتوقيت UTC.
- * يراعي التوقيت الصيفي في مصر بحساب فرق التوقيت الفعلي عند تلك اللحظة، لا بقيمة ثابتة.
- * يرجع null لقيمة غير صالحة.
- */
-export function cairoLocalToIso(local: string): string | null {
-  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(local);
-  if (!m) return null;
-  const [y, mo, d, h, mi] = m.slice(1).map(Number) as [number, number, number, number, number];
-  const asUtc = Date.UTC(y, mo - 1, d, h, mi);
-  const probe = new Date(asUtc);
-  if (
-    probe.getUTCFullYear() !== y ||
-    probe.getUTCMonth() !== mo - 1 ||
-    probe.getUTCDate() !== d ||
-    probe.getUTCHours() !== h ||
-    probe.getUTCMinutes() !== mi
-  ) {
-    return null;
-  }
-
-  const offsetAt = (instant: number): number => {
-    const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Africa/Cairo',
-      hourCycle: 'h23',
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).formatToParts(new Date(instant));
-    const get = (t: string) => Number(parts.find((p) => p.type === t)?.value);
-    const shown = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'));
-    return shown - Math.floor(instant / 60000) * 60000;
-  };
-
-  // أولًا نفترض أن الإدخال UTC فنحسب الفرق، ثم نعيد الحساب عند اللحظة المصحّحة (يغطي حدود التحويل الصيفي).
-  const first = asUtc - offsetAt(asUtc);
-  const second = asUtc - offsetAt(first);
-  return new Date(second).toISOString();
-}
+export const qaReviewSchema = z.object({
+  sessionId: z.uuid('جلسة غير صالحة'),
+  score: z.coerce
+    .number('اختر تقييم الجودة')
+    .int('اختر تقييم الجودة')
+    .min(1, 'اختر تقييم الجودة')
+    .max(5, 'اختر تقييم الجودة'),
+  notes: z.string().trim().max(4000, 'الملاحظات طويلة جدًا (4000 حرف كحد أقصى)').optional(),
+});

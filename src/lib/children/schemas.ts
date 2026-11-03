@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { ageInYears, cairoToday } from '@/lib/age';
+import { ageInYears } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 
 /** نموذج إضافة ابن. الحد الأدنى من البيانات فقط: اسم وتاريخ ميلاد وجنس اختياري (AI-BRIEF 3.1). */
 export const addChildSchema = z

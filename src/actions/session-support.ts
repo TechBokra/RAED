@@ -4,26 +4,12 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireUser } from '@/lib/auth/session';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { cairoLocalToIso } from '@/lib/cairo-time';
+import { dbUserMessage } from '@/lib/db-errors';
+import { formOptional } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-import {
-  cairoLocalToIso,
-  changeRequestSchema,
-  feedbackSchema,
-  incidentSchema,
-} from '@/lib/support/schemas';
-
-export type SupportFormState = Result<{ message: string }> | null;
-
-function str(formData: FormData, key: string): string | undefined {
-  const v = formData.get(key);
-  return typeof v === 'string' && v.trim() !== '' ? v : undefined;
-}
-
-/** رسائل القاعدة المقصودة للمستخدم (قيود الأعمال 23514 والصلاحية 42501) تُعرض؛ غيرها يُستبدل. */
-function userFacing(code: string | undefined, message: string): string {
-  return code === '23514' || code === '42501' ? message : UNEXPECTED_ERROR;
-}
+import { changeRequestSchema, feedbackSchema, incidentSchema } from '@/lib/support/schemas';
 
 function refresh(sessionId: string) {
   revalidatePath('/account/sessions');
@@ -36,14 +22,14 @@ function refresh(sessionId: string) {
 
 /** طلب تغيير موعد جلسة. القاعدة تفرض 24 ساعة ومرتين ولا تعارض مع جلسات المدرب (عند القرار). */
 export async function requestSessionChangeAction(
-  _prev: SupportFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<SupportFormState> {
+): Promise<ActionState> {
   await requireUser();
   const parsed = changeRequestSchema.safeParse({
-    sessionId: str(formData, 'sessionId'),
-    proposedLocal: str(formData, 'proposedLocal'),
-    reason: str(formData, 'reason'),
+    sessionId: formOptional(formData, 'sessionId'),
+    proposedLocal: formOptional(formData, 'proposedLocal'),
+    reason: formOptional(formData, 'reason'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -53,7 +39,7 @@ export async function requestSessionChangeAction(
   if (!proposedAt) return fail('الموعد المقترح غير صالح.', 'proposedLocal');
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.rpc('request_session_change', {
     p_session: parsed.data.sessionId,
@@ -62,7 +48,7 @@ export async function requestSessionChangeAction(
   });
   if (error) {
     console.error('requestSessionChange failed', { code: error.code });
-    return fail(userFacing(error.code, error.message));
+    return fail(dbUserMessage(error));
   }
   refresh(parsed.data.sessionId);
   return ok({ message: 'أُرسل طلب تغيير الموعد. ستصلك نتيجة القرار.' });
@@ -71,25 +57,25 @@ export async function requestSessionChangeAction(
 const cancelSchema = z.object({ requestId: z.uuid('طلب غير صالح'), sessionId: z.uuid() });
 
 export async function cancelSessionChangeAction(
-  _prev: SupportFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<SupportFormState> {
+): Promise<ActionState> {
   await requireUser();
   const parsed = cancelSchema.safeParse({
-    requestId: str(formData, 'requestId'),
-    sessionId: str(formData, 'sessionId'),
+    requestId: formOptional(formData, 'requestId'),
+    sessionId: formOptional(formData, 'sessionId'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.rpc('cancel_session_change', {
     p_request: parsed.data.requestId,
   });
   if (error) {
     console.error('cancelSessionChange failed', { code: error.code });
-    return fail(userFacing(error.code, error.message));
+    return fail(dbUserMessage(error));
   }
   refresh(parsed.data.sessionId);
   return ok({ message: 'أُلغي الطلب.' });
@@ -100,15 +86,15 @@ export async function cancelSessionChangeAction(
  * وتصل الإدارة إشعارًا فوريًا. لا نكتب نص البلاغ في السجلات (بيانات طفل).
  */
 export async function reportIncidentAction(
-  _prev: SupportFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<SupportFormState> {
+): Promise<ActionState> {
   await requireUser();
   const parsed = incidentSchema.safeParse({
-    sessionId: str(formData, 'sessionId'),
-    category: str(formData, 'category'),
-    severity: str(formData, 'severity') ?? 'normal',
-    description: str(formData, 'description'),
+    sessionId: formOptional(formData, 'sessionId'),
+    category: formOptional(formData, 'category'),
+    severity: formOptional(formData, 'severity') ?? 'normal',
+    description: formOptional(formData, 'description'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -116,7 +102,7 @@ export async function reportIncidentAction(
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const d = parsed.data;
   const { error } = await supabase.rpc('report_incident', {
@@ -127,7 +113,7 @@ export async function reportIncidentAction(
   });
   if (error) {
     console.error('reportIncident failed', { code: error.code });
-    return fail(userFacing(error.code, error.message));
+    return fail(dbUserMessage(error));
   }
   refresh(d.sessionId);
   const urgent = d.category === 'child_safety' || d.category === 'wellbeing_concern';
@@ -140,16 +126,16 @@ export async function reportIncidentAction(
 
 /** تقييم ولي الأمر للجلسة بعد اكتمالها (مرة واحدة). */
 export async function submitFeedbackAction(
-  _prev: SupportFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<SupportFormState> {
+): Promise<ActionState> {
   await requireUser();
   const parsed = feedbackSchema.safeParse({
-    sessionId: str(formData, 'sessionId'),
-    understanding: str(formData, 'understanding'),
-    comfort: str(formData, 'comfort'),
-    wantsToContinue: str(formData, 'wantsToContinue'),
-    comment: str(formData, 'comment'),
+    sessionId: formOptional(formData, 'sessionId'),
+    understanding: formOptional(formData, 'understanding'),
+    comfort: formOptional(formData, 'comfort'),
+    wantsToContinue: formOptional(formData, 'wantsToContinue'),
+    comment: formOptional(formData, 'comment'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -157,7 +143,7 @@ export async function submitFeedbackAction(
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const d = parsed.data;
   const { error } = await supabase.rpc('submit_session_feedback', {
@@ -169,7 +155,7 @@ export async function submitFeedbackAction(
   });
   if (error) {
     console.error('submitFeedback failed', { code: error.code });
-    return fail(userFacing(error.code, error.message));
+    return fail(dbUserMessage(error));
   }
   refresh(d.sessionId);
   return ok({ message: 'شكرًا لتقييمك. يساعدنا على تحسين الجلسات.' });

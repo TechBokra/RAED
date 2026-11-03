@@ -10,16 +10,9 @@ import {
   signInSchema,
   signUpSchema,
 } from '@/lib/auth/schemas';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { formString } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-
-/** حالة النموذج: لا شيء بعد، أو نتيجة العملية الأخيرة. */
-export type AuthFormState = Result<{ message: string }> | null;
-
-function formValue(formData: FormData, key: string): string {
-  const v = formData.get(key);
-  return typeof v === 'string' ? v : '';
-}
 
 function siteUrl(): string | null {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '');
@@ -27,14 +20,11 @@ function siteUrl(): string | null {
 }
 
 /** تسجيل ولي أمر. الدور guardian يفرضه مُشغِّل القاعدة دائمًا، لا يُرسَل من هنا. */
-export async function signUpAction(
-  _prev: AuthFormState,
-  formData: FormData,
-): Promise<AuthFormState> {
+export async function signUpAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const parsed = signUpSchema.safeParse({
-    fullName: formValue(formData, 'fullName'),
-    email: formValue(formData, 'email'),
-    password: formValue(formData, 'password'),
+    fullName: formString(formData, 'fullName'),
+    email: formString(formData, 'email'),
+    password: formString(formData, 'password'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -42,7 +32,7 @@ export async function signUpAction(
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد. حاول لاحقًا.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const base = siteUrl();
   const { data, error } = await supabase.auth.signUp({
@@ -60,13 +50,10 @@ export async function signUpAction(
   return ok({ message: 'أرسلنا لك رسالة لتأكيد البريد. افتحها لإكمال التسجيل.' });
 }
 
-export async function signInAction(
-  _prev: AuthFormState,
-  formData: FormData,
-): Promise<AuthFormState> {
+export async function signInAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const parsed = signInSchema.safeParse({
-    email: formValue(formData, 'email'),
-    password: formValue(formData, 'password'),
+    email: formString(formData, 'email'),
+    password: formString(formData, 'password'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -74,7 +61,7 @@ export async function signInAction(
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد. حاول لاحقًا.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error || !data.user) return fail(authErrorMessage(error?.code));
@@ -93,7 +80,7 @@ export async function signInAction(
     return fail('هذا الحساب موقوف. تواصل مع الدعم.');
   }
 
-  redirect(safeNextPath(formValue(formData, 'next'), homePathForRole(profile.role)));
+  redirect(safeNextPath(formString(formData, 'next'), homePathForRole(profile.role)));
 }
 
 export async function signOutAction(): Promise<void> {
@@ -107,16 +94,16 @@ export async function signOutAction(): Promise<void> {
  * الرابط يمر عبر /auth/callback ثم /reset-password (جلسة استرداد قصيرة).
  */
 export async function requestPasswordResetAction(
-  _prev: AuthFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<AuthFormState> {
-  const parsed = forgotPasswordSchema.safeParse({ email: formValue(formData, 'email') });
+): Promise<ActionState> {
+  const parsed = forgotPasswordSchema.safeParse({ email: formString(formData, 'email') });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
     return fail(message, field);
   }
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد. حاول لاحقًا.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const base = siteUrl();
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
@@ -137,19 +124,19 @@ export async function requestPasswordResetAction(
 
 /** تعيين كلمة مرور جديدة لمستخدم لديه جلسة (استرداد أو دخول عادي). */
 export async function updatePasswordAction(
-  _prev: AuthFormState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<AuthFormState> {
+): Promise<ActionState> {
   const parsed = resetPasswordSchema.safeParse({
-    password: formValue(formData, 'password'),
-    confirm: formValue(formData, 'confirm'),
+    password: formString(formData, 'password'),
+    confirm: formString(formData, 'confirm'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
     return fail(message, field);
   }
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد. حاول لاحقًا.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return fail('انتهت صلاحية الرابط. اطلب رابطًا جديدًا.');

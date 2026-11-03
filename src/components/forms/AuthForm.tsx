@@ -1,13 +1,13 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { AuthFormState } from '@/actions/auth';
+import type { FormAction } from '@/lib/result';
 
 type Mode = 'login' | 'signup';
 
 type Props = {
   mode: Mode;
-  action: (prev: AuthFormState, formData: FormData) => Promise<AuthFormState>;
+  action: FormAction;
   next?: string;
 };
 

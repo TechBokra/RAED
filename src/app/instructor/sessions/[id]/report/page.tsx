@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { submitSessionReportAction } from '@/actions/instructor';
 import { SessionReportForm } from '@/components/forms/SessionReportForm';
 import { getSessionForReport } from '@/data/instructor-dashboard';
+import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'تقرير الجلسة | رائد' };
@@ -12,7 +13,7 @@ type Props = { params: Promise<{ id: string }> };
 
 export default async function ReportPage({ params }: Props) {
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const session = await getSessionForReport(id);
   if (!session) notFound();
 

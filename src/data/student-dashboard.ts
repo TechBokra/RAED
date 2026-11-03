@@ -1,5 +1,5 @@
 import 'server-only';
-import { cairoToday } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type StudentBadge = {

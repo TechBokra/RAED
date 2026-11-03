@@ -1,11 +1,11 @@
 'use client';
 
 import { useActionState } from 'react';
-import type { AuthFormState } from '@/actions/auth';
+import type { FormAction } from '@/lib/result';
 
 type Props = {
   mode: 'request' | 'update';
-  action: (prev: AuthFormState, formData: FormData) => Promise<AuthFormState>;
+  action: FormAction;
 };
 
 const inputClass =

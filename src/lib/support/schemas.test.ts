@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALWAYS_URGENT,
-  cairoLocalToIso,
   changeDecisionSchema,
   changeRequestSchema,
   feedbackSchema,
@@ -9,23 +8,6 @@ import {
 } from './schemas';
 
 const UUID = '3f2b8c1e-5d4a-4e7b-9a6c-1b2d3e4f5a6b';
-
-describe('cairoLocalToIso', () => {
-  it('يحوّل توقيت القاهرة الشتوي (UTC+2)', () => {
-    expect(cairoLocalToIso('2027-01-15T18:00')).toBe('2027-01-15T16:00:00.000Z');
-  });
-
-  it('يحوّل توقيت القاهرة الصيفي (UTC+3)', () => {
-    expect(cairoLocalToIso('2027-07-15T18:00')).toBe('2027-07-15T15:00:00.000Z');
-  });
-
-  it('يرفض صيغة أو تاريخًا غير صالح', () => {
-    expect(cairoLocalToIso('')).toBeNull();
-    expect(cairoLocalToIso('2027-02-30T10:00')).toBeNull();
-    expect(cairoLocalToIso('2027-01-15 18:00')).toBeNull();
-    expect(cairoLocalToIso('2027-13-01T10:00')).toBeNull();
-  });
-});
 
 describe('incidentSchema', () => {
   it('يقبل بلاغًا صحيحًا ويضع الخطورة العادية افتراضيًا', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ageBandFor, ageBandLabel, ageInYears, cairoToday } from './age';
+import { ageBandFor, ageBandLabel, ageInYears } from './age';
 
 describe('ageInYears', () => {
   it('يحسب السنوات الكاملة عند حدود يوم الميلاد', () => {
@@ -27,13 +27,9 @@ describe('ageBandFor', () => {
   });
 });
 
-describe('ageBandLabel / cairoToday', () => {
+describe('ageBandLabel', () => {
   it('تسمية عربية وحالة صادقة خارج الفئات', () => {
     expect(ageBandLabel('6-9')).toBe('٦–٩ سنوات');
     expect(ageBandLabel(null)).toMatch(/خارج/);
-  });
-  it('اليوم بتوقيت القاهرة يتخطى منتصف الليل UTC', () => {
-    // 22:30 UTC = 00:30 بتوقيت القاهرة (UTC+2) في اليوم التالي
-    expect(cairoToday(new Date('2026-11-03T22:30:00Z'))).toBe('2026-11-04');
   });
 });

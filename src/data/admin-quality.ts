@@ -1,4 +1,5 @@
 import 'server-only';
+import { firstName } from '@/lib/format';
 import { createServerSupabase } from '@/lib/supabase/server';
 import { percent, summarizeFeedback, type FeedbackSummary } from '@/lib/support/stats';
 
@@ -44,8 +45,6 @@ export type QualityOverview = {
   samples: SampleSession[];
   reviews: QaReviewItem[];
 };
-
-const firstName = (full: string | undefined | null) => (full ?? '').split(' ')[0] ?? '';
 
 /** أرقام الجودة والتشغيل الحقيقية. null عند فشل أي استعلام (لا أرقام ناقصة تبدو كاملة). */
 export async function getQualityOverview(): Promise<QualityOverview | null> {

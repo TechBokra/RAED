@@ -9,35 +9,26 @@ import {
 } from '@/lib/admin/schemas';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { dbUserMessage } from '@/lib/db-errors';
+import { formString } from '@/lib/forms';
+import { SERVICE_UNAVAILABLE, fail, ok, type ActionState } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
-export type InstructorAdminState = Result<{ message: string }> | null;
-
-function str(formData: FormData, key: string): string {
-  const v = formData.get(key);
-  return typeof v === 'string' ? v : '';
-}
-
-function dbMessage(error: { code?: string; message: string }): string {
-  return error.code === '23514' ? error.message : UNEXPECTED_ERROR;
-}
-
 export async function promoteInstructorAction(
-  _prev: InstructorAdminState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<InstructorAdminState> {
+): Promise<ActionState> {
   await requirePermission('canManageInstructors');
   const parsed = promoteInstructorSchema.safeParse({
-    userId: str(formData, 'userId'),
-    displayName: str(formData, 'displayName'),
+    userId: formString(formData, 'userId'),
+    displayName: formString(formData, 'displayName'),
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
     return fail(message, field);
   }
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.rpc('promote_to_instructor', {
     p_user: parsed.data.userId,
@@ -46,7 +37,9 @@ export async function promoteInstructorAction(
   if (error) {
     console.error('promoteInstructor failed', { code: error.code });
     return fail(
-      error.code === '42501' ? 'تحتاج صلاحيتي إدارة المستخدمين والمدربين معًا.' : dbMessage(error),
+      error.code === '42501'
+        ? 'تحتاج صلاحيتي إدارة المستخدمين والمدربين معًا.'
+        : dbUserMessage(error),
     );
   }
   revalidatePath('/admin/instructors');
@@ -55,17 +48,17 @@ export async function promoteInstructorAction(
 }
 
 export async function setInstructorStatusAction(
-  _prev: InstructorAdminState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<InstructorAdminState> {
+): Promise<ActionState> {
   await requirePermission('canManageInstructors');
   const parsed = instructorStatusSchema.safeParse({
-    instructorId: str(formData, 'instructorId'),
-    status: str(formData, 'status'),
+    instructorId: formString(formData, 'instructorId'),
+    status: formString(formData, 'status'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { data, error } = await supabase
     .from('instructors')
@@ -74,7 +67,7 @@ export async function setInstructorStatusAction(
     .select('id');
   if (error) {
     console.error('setInstructorStatus failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذا المدرب.');
   revalidatePath('/admin/instructors');
@@ -83,19 +76,19 @@ export async function setInstructorStatusAction(
 
 /** اعتماد/سحب اعتماد مدرب لمجال × فئة عمرية. الشرط الذي تفرضه القاعدة عند تعيين المدرب لاشتراك. */
 export async function setAccreditationAction(
-  _prev: InstructorAdminState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<InstructorAdminState> {
+): Promise<ActionState> {
   const profile = await requirePermission('canManageInstructors');
   const parsed = accreditationSchema.safeParse({
-    instructorId: str(formData, 'instructorId'),
-    domain: str(formData, 'domain'),
-    ageBand: str(formData, 'ageBand'),
-    approve: str(formData, 'approve'),
+    instructorId: formString(formData, 'instructorId'),
+    domain: formString(formData, 'domain'),
+    ageBand: formString(formData, 'ageBand'),
+    approve: formString(formData, 'approve'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.from('trainer_accreditations').upsert(
     {
@@ -110,24 +103,24 @@ export async function setAccreditationAction(
   );
   if (error) {
     console.error('setAccreditation failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
   revalidatePath('/admin/instructors');
   return ok({ message: parsed.data.approve ? 'تم الاعتماد.' : 'سُحب الاعتماد.' });
 }
 
 export async function assignInstructorAction(
-  _prev: InstructorAdminState,
+  _prev: ActionState,
   formData: FormData,
-): Promise<InstructorAdminState> {
+): Promise<ActionState> {
   await requirePermission('canManageEnrollments');
   const parsed = assignInstructorSchema.safeParse({
-    enrollmentId: str(formData, 'enrollmentId'),
-    instructorId: str(formData, 'instructorId'),
+    enrollmentId: formString(formData, 'enrollmentId'),
+    instructorId: formString(formData, 'instructorId'),
   });
   if (!parsed.success) return fail(firstIssue(parsed.error).message);
   const supabase = await createServerSupabase();
-  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
   const { error } = await supabase.rpc('assign_instructor', {
     p_enrollment: parsed.data.enrollmentId,
@@ -135,7 +128,7 @@ export async function assignInstructorAction(
   });
   if (error) {
     console.error('assignInstructor failed', { code: error.code });
-    return fail(dbMessage(error));
+    return fail(dbUserMessage(error));
   }
   revalidatePath('/admin/enrollments');
   return ok({ message: 'عُيّن المدرب وأُشعر هو وولي الأمر.' });
