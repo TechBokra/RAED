@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Compass, Shield, Mail } from 'lucide-react';
 
 interface FooterProps {
@@ -6,69 +7,65 @@ interface FooterProps {
 
 export function Footer({ supportEmail }: FooterProps) {
   return (
-    <footer id="footer" className="bg-[#0f3d2e] text-white pt-14 pb-12 border-t border-white/10">
+    <footer id="footer" className="bg-raed-green text-white pt-14 pb-12 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10">
           {/* Brand Col */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#e8892b]">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-raed-orange">
                 <Compass className="h-5 w-5" />
               </div>
               <span className="text-2xl font-bold tracking-tight">رائد</span>
-            </div>
+            </Link>
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-sm">
               منهجية رائد للتدريب والتنمية — منظومة تربوية متكاملة لبناء شخصية متوازنة وقوية وملهمة
               للأطفال والمراهقين في العالم العربي.
             </p>
-            <div className="flex items-center gap-2 text-xs text-[#e8892b] font-medium pt-1">
+            <div className="flex items-center gap-2 text-xs text-raed-orange font-medium pt-1">
               <Shield className="h-4 w-4" />
               <span>حماية خصوصية وبيانات الأطفال والمراهقين التزام مطلق</span>
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Platform Pages */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-[#e8892b]">أقسام المنهجية</h4>
+            <h4 className="text-sm font-bold text-raed-orange">روابط المنصة</h4>
             <ul className="space-y-2 text-xs text-white/75">
               <li>
-                <a href="#foundations" className="hover:text-white transition-colors">
-                  الأسس والرؤية والرسالة
-                </a>
+                <Link href="/" className="hover:text-white transition-colors">
+                  الصفحة الرئيسية
+                </Link>
               </li>
               <li>
-                <a href="#pillars" className="hover:text-white transition-colors">
-                  المحاور الأساسية للتنمية (الركائز الخمس)
-                </a>
+                <Link href="/how-it-works" className="hover:text-white transition-colors">
+                  كيف تعمل الجلسات
+                </Link>
               </li>
               <li>
-                <a href="#assessment" className="hover:text-white transition-colors">
-                  رحلة التقييم المبدئي
-                </a>
+                <Link href="/faq" className="hover:text-white transition-colors">
+                  الأسئلة الشائعة
+                </Link>
               </li>
               <li>
-                <a href="#dual-interaction" className="hover:text-white transition-colors">
-                  منهجية التفاعل المزدوج (المدرب + البوت)
-                </a>
+                <Link href="/become-a-trainer" className="hover:text-white transition-colors">
+                  انضم كمدرب
+                </Link>
               </li>
               <li>
-                <a href="#coaches" className="hover:text-white transition-colors">
-                  معايير اختيار وتدريب المدربين
-                </a>
-              </li>
-              <li>
-                <a href="#expansion" className="hover:text-white transition-colors">
-                  الشراكات والتوسع المؤسسي
-                </a>
+                <Link href="/#pillars" className="hover:text-white transition-colors">
+                  المحاور الخمسة للتنمية
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact & Support */}
           <div className="md:col-span-4 space-y-3">
-            <h4 className="text-sm font-bold text-[#e8892b]">التواصل والشراكات</h4>
+            <h4 className="text-sm font-bold text-raed-orange">التواصل والدعم</h4>
             <p className="text-xs text-white/75 leading-relaxed">
-              نرحب بالاستفسارات والشراكات المؤسسية مع المدارس والأندية والمراكز التعليمية.
+              يسعدنا الإجابة عن استفسارات أولياء الأمور والمدربين، وبحث الشراكات المؤسسية مع المدارس
+              والمراكز التربوية.
             </p>
 
             {supportEmail ? (
@@ -77,7 +74,7 @@ export function Footer({ supportEmail }: FooterProps) {
                   href={`mailto:${supportEmail}`}
                   className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-all border border-white/15"
                 >
-                  <Mail className="h-4 w-4 text-[#e8892b]" />
+                  <Mail className="h-4 w-4 text-raed-orange" />
                   <span>تواصل عبر البريد: {supportEmail}</span>
                 </a>
               </div>
