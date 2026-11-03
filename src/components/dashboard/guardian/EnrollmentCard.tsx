@@ -3,7 +3,7 @@ import type { EnrollmentData, EnrollmentStatus } from './types';
 
 const STATUS_LABELS: Record<EnrollmentStatus, string> = {
   pending_payment: 'في انتظار الدفع',
-  pending_receipt: 'بانتظار تأكيد الإيصال',
+  awaiting_verification: 'بانتظار تأكيد الإيصال',
   active: 'نشط',
   paused: 'موقوف',
   completed: 'مكتمل',

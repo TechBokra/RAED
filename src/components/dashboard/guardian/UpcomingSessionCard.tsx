@@ -5,7 +5,6 @@ import type { UpcomingSessionData } from './types';
 export interface UpcomingSessionCardProps {
   session?: UpcomingSessionData | null;
   rescheduleHref?: string;
-  onReschedule?: () => void;
 }
 
 function formatCairoDateTime(isoString: string): string {
@@ -28,11 +27,7 @@ function formatCairoDateTime(isoString: string): string {
   }
 }
 
-export function UpcomingSessionCard({
-  session,
-  rescheduleHref,
-  onReschedule,
-}: UpcomingSessionCardProps) {
+export function UpcomingSessionCard({ session, rescheduleHref }: UpcomingSessionCardProps) {
   if (!session) {
     return (
       <section
@@ -86,15 +81,7 @@ export function UpcomingSessionCard({
           >
             طلب تأجيل
           </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={onReschedule}
-            className="inline-flex items-center justify-center rounded-xl border border-raed-green/20 bg-white px-4 py-2.5 text-sm font-semibold text-raed-green transition hover:bg-raed-sand/40 focus:outline-none focus:ring-2 focus:ring-raed-green/30"
-          >
-            طلب تأجيل
-          </button>
-        )}
+        ) : null}
 
         {/* زر الانضمام معطّل دائمًا مع نص صريح ومفهوم */}
         <button

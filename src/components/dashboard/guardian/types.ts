@@ -10,7 +10,7 @@ export interface ChildItem {
 }
 
 export type EnrollmentStatus =
-  'pending_payment' | 'pending_receipt' | 'active' | 'paused' | 'completed' | 'cancelled';
+  'pending_payment' | 'awaiting_verification' | 'active' | 'paused' | 'completed' | 'cancelled';
 
 export interface EnrollmentData {
   id: string;
