@@ -88,6 +88,15 @@ describe('الأسرار وعميل service_role (§7)', () => {
   });
 });
 
+describe('لا مسارات دخول تجريبية (§1، §7)', () => {
+  it('لا مبدّل أدوار ولا جلسة تجريبية في الكود', () => {
+    const offenders = nonTestSrc.filter((f) =>
+      /demo\s*switcher|demo\s*session|DemoSession|demoSession|switchRole|impersonat/i.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+});
+
 describe('TypeScript (§3)', () => {
   it('لا `as any` ولا `@ts-ignore` في الكود', () => {
     const offenders = srcFiles.filter((f) => /\bas\s+any\b|@ts-ignore/.test(read(f)));
