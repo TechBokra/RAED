@@ -1,0 +1,1559 @@
+// ملف مولَّد تلقائيًا من مخطط Supabase الحقيقي — لا يُعدَّل يدويًا.
+// لإعادة التوليد: أعد طلب الأنواع من المشروع بعد أي migration.
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: '14.18';
+  };
+  public: {
+    Tables: {
+      admin_roles: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_default: boolean;
+          name: string;
+          permissions: string[];
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_default?: boolean;
+          name: string;
+          permissions?: string[];
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_default?: boolean;
+          name?: string;
+          permissions?: string[];
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [];
+      };
+      audit_logs: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          created_at: string;
+          details: Json;
+          entity: string;
+          entity_id: string | null;
+          id: string;
+        };
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          created_at?: string;
+          details?: Json;
+          entity: string;
+          entity_id?: string | null;
+          id?: string;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          created_at?: string;
+          details?: Json;
+          entity?: string;
+          entity_id?: string | null;
+          id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'audit_logs_actor_id_fkey';
+            columns: ['actor_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      badges: {
+        Row: {
+          code: string;
+          created_at: string;
+          description: string | null;
+          id: string;
+          is_active: boolean;
+          name: string;
+          rule: Json;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          rule: Json;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          rule?: Json;
+        };
+        Relationships: [];
+      };
+      challenge_answer_keys: {
+        Row: {
+          correct: Json;
+          explanation: string | null;
+          item_id: string;
+        };
+        Insert: {
+          correct: Json;
+          explanation?: string | null;
+          item_id: string;
+        };
+        Update: {
+          correct?: Json;
+          explanation?: string | null;
+          item_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'challenge_answer_keys_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: true;
+            referencedRelation: 'challenge_items';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      challenge_assignments: {
+        Row: {
+          answered_at: string | null;
+          assigned_for: string;
+          child_id: string;
+          created_at: string;
+          enrollment_id: string;
+          id: string;
+          is_correct: boolean | null;
+          item_id: string;
+          points_awarded: number;
+          response: Json | null;
+          status: Database['public']['Enums']['assignment_status'];
+          time_ms: number | null;
+        };
+        Insert: {
+          answered_at?: string | null;
+          assigned_for: string;
+          child_id: string;
+          created_at?: string;
+          enrollment_id: string;
+          id?: string;
+          is_correct?: boolean | null;
+          item_id: string;
+          points_awarded?: number;
+          response?: Json | null;
+          status?: Database['public']['Enums']['assignment_status'];
+          time_ms?: number | null;
+        };
+        Update: {
+          answered_at?: string | null;
+          assigned_for?: string;
+          child_id?: string;
+          created_at?: string;
+          enrollment_id?: string;
+          id?: string;
+          is_correct?: boolean | null;
+          item_id?: string;
+          points_awarded?: number;
+          response?: Json | null;
+          status?: Database['public']['Enums']['assignment_status'];
+          time_ms?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'challenge_assignments_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'challenge_assignments_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'challenge_assignments_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: false;
+            referencedRelation: 'challenge_items';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      challenge_items: {
+        Row: {
+          age_band: Database['public']['Enums']['age_band'];
+          created_at: string;
+          created_by: string | null;
+          difficulty: number;
+          domain: Database['public']['Enums']['content_domain'];
+          id: string;
+          options: Json;
+          program_session_id: string | null;
+          prompt: string;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          status: Database['public']['Enums']['challenge_status'];
+          type: Database['public']['Enums']['challenge_type'];
+          updated_at: string;
+        };
+        Insert: {
+          age_band: Database['public']['Enums']['age_band'];
+          created_at?: string;
+          created_by?: string | null;
+          difficulty?: number;
+          domain: Database['public']['Enums']['content_domain'];
+          id?: string;
+          options?: Json;
+          program_session_id?: string | null;
+          prompt: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: Database['public']['Enums']['challenge_status'];
+          type: Database['public']['Enums']['challenge_type'];
+          updated_at?: string;
+        };
+        Update: {
+          age_band?: Database['public']['Enums']['age_band'];
+          created_at?: string;
+          created_by?: string | null;
+          difficulty?: number;
+          domain?: Database['public']['Enums']['content_domain'];
+          id?: string;
+          options?: Json;
+          program_session_id?: string | null;
+          prompt?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          status?: Database['public']['Enums']['challenge_status'];
+          type?: Database['public']['Enums']['challenge_type'];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'challenge_items_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'challenge_items_program_session_id_fkey';
+            columns: ['program_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'program_sessions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'challenge_items_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      child_badges: {
+        Row: {
+          awarded_at: string;
+          badge_id: string;
+          child_id: string;
+          id: string;
+        };
+        Insert: {
+          awarded_at?: string;
+          badge_id: string;
+          child_id: string;
+          id?: string;
+        };
+        Update: {
+          awarded_at?: string;
+          badge_id?: string;
+          child_id?: string;
+          id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'child_badges_badge_id_fkey';
+            columns: ['badge_id'];
+            isOneToOne: false;
+            referencedRelation: 'badges';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'child_badges_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      child_profiles: {
+        Row: {
+          account_profile_id: string | null;
+          archived_at: string | null;
+          avatar_url: string | null;
+          birth_date: string;
+          created_at: string;
+          full_name: string;
+          gender: string | null;
+          guardian_id: string;
+          id: string;
+          updated_at: string;
+        };
+        Insert: {
+          account_profile_id?: string | null;
+          archived_at?: string | null;
+          avatar_url?: string | null;
+          birth_date: string;
+          created_at?: string;
+          full_name: string;
+          gender?: string | null;
+          guardian_id: string;
+          id?: string;
+          updated_at?: string;
+        };
+        Update: {
+          account_profile_id?: string | null;
+          archived_at?: string | null;
+          avatar_url?: string | null;
+          birth_date?: string;
+          created_at?: string;
+          full_name?: string;
+          gender?: string | null;
+          guardian_id?: string;
+          id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'child_profiles_account_profile_id_fkey';
+            columns: ['account_profile_id'];
+            isOneToOne: true;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'child_profiles_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      enrollments: {
+        Row: {
+          amount: number;
+          child_id: string;
+          created_at: string;
+          discount_amount: number;
+          guardian_id: string;
+          id: string;
+          instructor_id: string | null;
+          payment_method: string | null;
+          payment_reference: string;
+          plan_id: string;
+          preferred_instructor_id: string | null;
+          preferred_slot: Json | null;
+          receipt_path: string | null;
+          recording_consent_at: string | null;
+          started_at: string | null;
+          status: Database['public']['Enums']['enrollment_status'];
+          updated_at: string;
+        };
+        Insert: {
+          amount?: number;
+          child_id: string;
+          created_at?: string;
+          discount_amount?: number;
+          guardian_id: string;
+          id?: string;
+          instructor_id?: string | null;
+          payment_method?: string | null;
+          payment_reference?: string;
+          plan_id: string;
+          preferred_instructor_id?: string | null;
+          preferred_slot?: Json | null;
+          receipt_path?: string | null;
+          recording_consent_at?: string | null;
+          started_at?: string | null;
+          status?: Database['public']['Enums']['enrollment_status'];
+          updated_at?: string;
+        };
+        Update: {
+          amount?: number;
+          child_id?: string;
+          created_at?: string;
+          discount_amount?: number;
+          guardian_id?: string;
+          id?: string;
+          instructor_id?: string | null;
+          payment_method?: string | null;
+          payment_reference?: string;
+          plan_id?: string;
+          preferred_instructor_id?: string | null;
+          preferred_slot?: Json | null;
+          receipt_path?: string | null;
+          recording_consent_at?: string | null;
+          started_at?: string | null;
+          status?: Database['public']['Enums']['enrollment_status'];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'enrollments_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enrollments_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enrollments_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enrollments_plan_id_fkey';
+            columns: ['plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'program_plans';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enrollments_preferred_instructor_id_fkey';
+            columns: ['preferred_instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      instructors: {
+        Row: {
+          bio: string | null;
+          created_at: string;
+          display_name: string;
+          id: string;
+          specialties: string[];
+          status: Database['public']['Enums']['instructor_status'];
+          updated_at: string;
+          user_id: string;
+          weekly_schedule: Json;
+          years_experience: number | null;
+        };
+        Insert: {
+          bio?: string | null;
+          created_at?: string;
+          display_name: string;
+          id?: string;
+          specialties?: string[];
+          status?: Database['public']['Enums']['instructor_status'];
+          updated_at?: string;
+          user_id: string;
+          weekly_schedule?: Json;
+          years_experience?: number | null;
+        };
+        Update: {
+          bio?: string | null;
+          created_at?: string;
+          display_name?: string;
+          id?: string;
+          specialties?: string[];
+          status?: Database['public']['Enums']['instructor_status'];
+          updated_at?: string;
+          user_id?: string;
+          weekly_schedule?: Json;
+          years_experience?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'instructors_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      notifications: {
+        Row: {
+          created_at: string;
+          id: string;
+          link: string | null;
+          message: string;
+          read_at: string | null;
+          recipient_id: string;
+          title: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          link?: string | null;
+          message: string;
+          read_at?: string | null;
+          recipient_id: string;
+          title: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          link?: string | null;
+          message?: string;
+          read_at?: string | null;
+          recipient_id?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notifications_recipient_id_fkey';
+            columns: ['recipient_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      points_ledger: {
+        Row: {
+          child_id: string;
+          created_at: string;
+          id: string;
+          points: number;
+          reason: string | null;
+          source_id: string;
+          source_type: string;
+        };
+        Insert: {
+          child_id: string;
+          created_at?: string;
+          id?: string;
+          points: number;
+          reason?: string | null;
+          source_id: string;
+          source_type: string;
+        };
+        Update: {
+          child_id?: string;
+          created_at?: string;
+          id?: string;
+          points?: number;
+          reason?: string | null;
+          source_id?: string;
+          source_type?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'points_ledger_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      points_rules: {
+        Row: {
+          description: string | null;
+          is_active: boolean;
+          key: string;
+          points: number;
+          updated_at: string;
+        };
+        Insert: {
+          description?: string | null;
+          is_active?: boolean;
+          key: string;
+          points: number;
+          updated_at?: string;
+        };
+        Update: {
+          description?: string | null;
+          is_active?: boolean;
+          key?: string;
+          points?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      program_plans: {
+        Row: {
+          created_at: string;
+          duration_months: number;
+          id: string;
+          is_active: boolean;
+          name: string;
+          price_total: number;
+          program_id: string;
+          sessions_count: number;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          duration_months: number;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          price_total: number;
+          program_id: string;
+          sessions_count: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          duration_months?: number;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          price_total?: number;
+          program_id?: string;
+          sessions_count?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'program_plans_program_id_fkey';
+            columns: ['program_id'];
+            isOneToOne: false;
+            referencedRelation: 'programs';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      program_sessions: {
+        Row: {
+          applied_challenge: string | null;
+          approved_at: string | null;
+          approved_by: string | null;
+          core_activity: string | null;
+          created_at: string;
+          domain: Database['public']['Enums']['content_domain'];
+          id: string;
+          main_goal: string;
+          position: number;
+          program_id: string;
+          status: string;
+          sub_goals: Json;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          applied_challenge?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          core_activity?: string | null;
+          created_at?: string;
+          domain: Database['public']['Enums']['content_domain'];
+          id?: string;
+          main_goal: string;
+          position: number;
+          program_id: string;
+          status?: string;
+          sub_goals?: Json;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          applied_challenge?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          core_activity?: string | null;
+          created_at?: string;
+          domain?: Database['public']['Enums']['content_domain'];
+          id?: string;
+          main_goal?: string;
+          position?: number;
+          program_id?: string;
+          status?: string;
+          sub_goals?: Json;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'program_sessions_approved_by_fkey';
+            columns: ['approved_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'program_sessions_program_id_fkey';
+            columns: ['program_id'];
+            isOneToOne: false;
+            referencedRelation: 'programs';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      programs: {
+        Row: {
+          age_band: Database['public']['Enums']['age_band'];
+          created_at: string;
+          description: string | null;
+          domains: Database['public']['Enums']['content_domain'][];
+          id: string;
+          is_active: boolean;
+          name: string;
+          slug: string;
+          updated_at: string;
+        };
+        Insert: {
+          age_band: Database['public']['Enums']['age_band'];
+          created_at?: string;
+          description?: string | null;
+          domains: Database['public']['Enums']['content_domain'][];
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          slug: string;
+          updated_at?: string;
+        };
+        Update: {
+          age_band?: Database['public']['Enums']['age_band'];
+          created_at?: string;
+          description?: string | null;
+          domains?: Database['public']['Enums']['content_domain'][];
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          slug?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      session_change_requests: {
+        Row: {
+          admin_note: string | null;
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          id: string;
+          proposed_at: string;
+          reason: string;
+          requester_id: string;
+          requester_role: string;
+          session_id: string;
+          status: Database['public']['Enums']['change_request_status'];
+        };
+        Insert: {
+          admin_note?: string | null;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          id?: string;
+          proposed_at: string;
+          reason: string;
+          requester_id: string;
+          requester_role: string;
+          session_id: string;
+          status?: Database['public']['Enums']['change_request_status'];
+        };
+        Update: {
+          admin_note?: string | null;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          id?: string;
+          proposed_at?: string;
+          reason?: string;
+          requester_id?: string;
+          requester_role?: string;
+          session_id?: string;
+          status?: Database['public']['Enums']['change_request_status'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'session_change_requests_decided_by_fkey';
+            columns: ['decided_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_change_requests_requester_id_fkey';
+            columns: ['requester_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_change_requests_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      session_feedback: {
+        Row: {
+          comfort: number;
+          comment: string | null;
+          created_at: string;
+          from_role: string;
+          id: string;
+          reviewer_id: string;
+          session_id: string;
+          understanding: number;
+          wants_to_continue: boolean;
+        };
+        Insert: {
+          comfort: number;
+          comment?: string | null;
+          created_at?: string;
+          from_role: string;
+          id?: string;
+          reviewer_id: string;
+          session_id: string;
+          understanding: number;
+          wants_to_continue: boolean;
+        };
+        Update: {
+          comfort?: number;
+          comment?: string | null;
+          created_at?: string;
+          from_role?: string;
+          id?: string;
+          reviewer_id?: string;
+          session_id?: string;
+          understanding?: number;
+          wants_to_continue?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'session_feedback_reviewer_id_fkey';
+            columns: ['reviewer_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_feedback_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      session_incidents: {
+        Row: {
+          category: Database['public']['Enums']['incident_category'];
+          child_id: string;
+          created_at: string;
+          description: string;
+          enrollment_id: string;
+          id: string;
+          reporter_id: string;
+          reporter_role: string;
+          resolution_note: string | null;
+          resolved_at: string | null;
+          resolved_by: string | null;
+          session_id: string;
+          severity: Database['public']['Enums']['incident_severity'];
+          status: Database['public']['Enums']['incident_status'];
+          updated_at: string;
+        };
+        Insert: {
+          category: Database['public']['Enums']['incident_category'];
+          child_id: string;
+          created_at?: string;
+          description: string;
+          enrollment_id: string;
+          id?: string;
+          reporter_id: string;
+          reporter_role: string;
+          resolution_note?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          session_id: string;
+          severity?: Database['public']['Enums']['incident_severity'];
+          status?: Database['public']['Enums']['incident_status'];
+          updated_at?: string;
+        };
+        Update: {
+          category?: Database['public']['Enums']['incident_category'];
+          child_id?: string;
+          created_at?: string;
+          description?: string;
+          enrollment_id?: string;
+          id?: string;
+          reporter_id?: string;
+          reporter_role?: string;
+          resolution_note?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
+          session_id?: string;
+          severity?: Database['public']['Enums']['incident_severity'];
+          status?: Database['public']['Enums']['incident_status'];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'session_incidents_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_incidents_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_incidents_reporter_id_fkey';
+            columns: ['reporter_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_incidents_resolved_by_fkey';
+            columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_incidents_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      session_qa_reviews: {
+        Row: {
+          created_at: string;
+          id: string;
+          notes: string | null;
+          reviewer_id: string;
+          score: number;
+          session_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          notes?: string | null;
+          reviewer_id: string;
+          score: number;
+          session_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          notes?: string | null;
+          reviewer_id?: string;
+          score?: number;
+          session_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'session_qa_reviews_reviewer_id_fkey';
+            columns: ['reviewer_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_qa_reviews_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      session_reports: {
+        Row: {
+          attendance: string;
+          created_at: string;
+          home_recommendation: string | null;
+          id: string;
+          instructor_id: string;
+          objectives_met: string | null;
+          participation: number | null;
+          session_id: string;
+          summary: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          attendance: string;
+          created_at?: string;
+          home_recommendation?: string | null;
+          id?: string;
+          instructor_id: string;
+          objectives_met?: string | null;
+          participation?: number | null;
+          session_id: string;
+          summary?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          attendance?: string;
+          created_at?: string;
+          home_recommendation?: string | null;
+          id?: string;
+          instructor_id?: string;
+          objectives_met?: string | null;
+          participation?: number | null;
+          session_id?: string;
+          summary?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'session_reports_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_reports_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: true;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      sessions: {
+        Row: {
+          created_at: string;
+          enrollment_id: string;
+          id: string;
+          instructor_id: string | null;
+          meeting_url: string | null;
+          position: number;
+          program_session_id: string | null;
+          room_name: string | null;
+          room_url: string | null;
+          scheduled_at: string | null;
+          status: Database['public']['Enums']['session_status'];
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          enrollment_id: string;
+          id?: string;
+          instructor_id?: string | null;
+          meeting_url?: string | null;
+          position: number;
+          program_session_id?: string | null;
+          room_name?: string | null;
+          room_url?: string | null;
+          scheduled_at?: string | null;
+          status?: Database['public']['Enums']['session_status'];
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          enrollment_id?: string;
+          id?: string;
+          instructor_id?: string | null;
+          meeting_url?: string | null;
+          position?: number;
+          program_session_id?: string | null;
+          room_name?: string | null;
+          room_url?: string | null;
+          scheduled_at?: string | null;
+          status?: Database['public']['Enums']['session_status'];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'sessions_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sessions_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'sessions_program_session_id_fkey';
+            columns: ['program_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'program_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      site_settings: {
+        Row: {
+          is_public: boolean;
+          key: string;
+          updated_at: string;
+          updated_by: string | null;
+          value: Json;
+        };
+        Insert: {
+          is_public?: boolean;
+          key: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          value: Json;
+        };
+        Update: {
+          is_public?: boolean;
+          key?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          value?: Json;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'site_settings_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      trainer_accreditations: {
+        Row: {
+          age_band: Database['public']['Enums']['age_band'];
+          certified_at: string | null;
+          certified_by: string | null;
+          created_at: string;
+          domain: Database['public']['Enums']['content_domain'];
+          id: string;
+          instructor_id: string;
+          status: string;
+        };
+        Insert: {
+          age_band: Database['public']['Enums']['age_band'];
+          certified_at?: string | null;
+          certified_by?: string | null;
+          created_at?: string;
+          domain: Database['public']['Enums']['content_domain'];
+          id?: string;
+          instructor_id: string;
+          status?: string;
+        };
+        Update: {
+          age_band?: Database['public']['Enums']['age_band'];
+          certified_at?: string | null;
+          certified_by?: string | null;
+          created_at?: string;
+          domain?: Database['public']['Enums']['content_domain'];
+          id?: string;
+          instructor_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'trainer_accreditations_certified_by_fkey';
+            columns: ['certified_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'trainer_accreditations_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      user_profiles: {
+        Row: {
+          admin_role_id: string | null;
+          archived_at: string | null;
+          avatar_url: string | null;
+          created_at: string;
+          full_name: string;
+          id: string;
+          phone: string | null;
+          role: Database['public']['Enums']['user_role'];
+          suspended_at: string | null;
+          suspension_reason: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          admin_role_id?: string | null;
+          archived_at?: string | null;
+          avatar_url?: string | null;
+          created_at?: string;
+          full_name: string;
+          id: string;
+          phone?: string | null;
+          role?: Database['public']['Enums']['user_role'];
+          suspended_at?: string | null;
+          suspension_reason?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          admin_role_id?: string | null;
+          archived_at?: string | null;
+          avatar_url?: string | null;
+          created_at?: string;
+          full_name?: string;
+          id?: string;
+          phone?: string | null;
+          role?: Database['public']['Enums']['user_role'];
+          suspended_at?: string | null;
+          suspension_reason?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_profiles_admin_role_id_fkey';
+            columns: ['admin_role_id'];
+            isOneToOne: false;
+            referencedRelation: 'admin_roles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      age_band_for: {
+        Args: { birth: string; on_date?: string };
+        Returns: Database['public']['Enums']['age_band'];
+      };
+      assign_daily_challenge: {
+        Args: { p_date: string; p_enrollment: string };
+        Returns: string;
+      };
+      assign_daily_challenges: { Args: { p_date?: string }; Returns: number };
+      cairo_today: { Args: never; Returns: string };
+      can_answer_for_child: { Args: { p_child: string }; Returns: boolean };
+      cancel_session_change: { Args: { p_request: string }; Returns: undefined };
+      child_points: { Args: { p_child: string }; Returns: number };
+      decide_session_change: {
+        Args: { p_approve: boolean; p_note?: string; p_request: string };
+        Returns: undefined;
+      };
+      evaluate_badges: { Args: { p_child: string }; Returns: number };
+      generate_enrollment_sessions: {
+        Args: { p_enrollment: string };
+        Returns: number;
+      };
+      grant_points: {
+        Args: {
+          p_child: string;
+          p_reason?: string;
+          p_rule: string;
+          p_source_id: string;
+          p_source_type: string;
+        };
+        Returns: number;
+      };
+      has_permission: { Args: { perm: string }; Returns: boolean };
+      instructor_accredited_for_plan: {
+        Args: { p_instructor: string; p_plan: string };
+        Returns: boolean;
+      };
+      instructor_can_see_child: { Args: { p_child: string }; Returns: boolean };
+      instructor_can_see_enrollment: {
+        Args: { p_enrollment: string };
+        Returns: boolean;
+      };
+      is_admin: { Args: never; Returns: boolean };
+      is_super_admin: { Args: never; Returns: boolean };
+      my_child_ids: { Args: never; Returns: string[] };
+      my_enrollment_ids: { Args: never; Returns: string[] };
+      my_instructor_id: { Args: never; Returns: string };
+      notify_staff: {
+        Args: {
+          p_link?: string;
+          p_message: string;
+          p_permission: string;
+          p_title: string;
+        };
+        Returns: number;
+      };
+      notify_user: {
+        Args: {
+          p_link?: string;
+          p_message: string;
+          p_title: string;
+          p_user: string;
+        };
+        Returns: undefined;
+      };
+      report_incident: {
+        Args: {
+          p_category: Database['public']['Enums']['incident_category'];
+          p_description: string;
+          p_session: string;
+          p_severity: Database['public']['Enums']['incident_severity'];
+        };
+        Returns: string;
+      };
+      request_session_change: {
+        Args: { p_proposed_at: string; p_reason: string; p_session: string };
+        Returns: string;
+      };
+      session_party_role: { Args: { p_session: string }; Returns: string };
+      submit_challenge_answer: {
+        Args: { p_assignment: string; p_response: Json; p_time_ms?: number };
+        Returns: Json;
+      };
+      submit_session_feedback: {
+        Args: {
+          p_comfort: number;
+          p_comment?: string;
+          p_session: string;
+          p_understanding: number;
+          p_wants_to_continue: boolean;
+        };
+        Returns: string;
+      };
+      submit_session_report: {
+        Args: {
+          p_attendance: string;
+          p_home_recommendation?: string;
+          p_objectives_met?: string;
+          p_participation?: number;
+          p_session: string;
+          p_summary?: string;
+        };
+        Returns: string;
+      };
+    };
+    Enums: {
+      age_band: '6-9' | '10-12' | '13-15' | '16-18';
+      assignment_status: 'pending' | 'answered' | 'expired';
+      challenge_status: 'draft' | 'reviewed' | 'published';
+      challenge_type:
+        'mcq' | 'true_false' | 'situation' | 'sequence' | 'fill_blank' | 'emotion_image';
+      change_request_status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+      content_domain: 'psychological' | 'social' | 'religious' | 'health' | 'personal';
+      enrollment_status:
+        | 'pending_payment'
+        | 'awaiting_verification'
+        | 'active'
+        | 'paused'
+        | 'completed'
+        | 'cancelled';
+      incident_category:
+        | 'child_safety'
+        | 'wellbeing_concern'
+        | 'conduct'
+        | 'session_control'
+        | 'technical'
+        | 'other';
+      incident_severity: 'normal' | 'urgent';
+      incident_status: 'open' | 'in_progress' | 'resolved';
+      instructor_status: 'pending_training' | 'pending_approval' | 'active' | 'suspended';
+      session_status:
+        | 'unscheduled'
+        | 'pending'
+        | 'scheduled'
+        | 'confirmed'
+        | 'completed'
+        | 'missed_student'
+        | 'missed_instructor'
+        | 'cancelled';
+      user_role: 'guardian' | 'student' | 'instructor' | 'general_supervisor' | 'super_admin';
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema['Enums'] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
+    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema['CompositeTypes'] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
+    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  public: {
+    Enums: {
+      age_band: ['6-9', '10-12', '13-15', '16-18'],
+      assignment_status: ['pending', 'answered', 'expired'],
+      challenge_status: ['draft', 'reviewed', 'published'],
+      challenge_type: ['mcq', 'true_false', 'situation', 'sequence', 'fill_blank', 'emotion_image'],
+      change_request_status: ['pending', 'approved', 'rejected', 'cancelled'],
+      content_domain: ['psychological', 'social', 'religious', 'health', 'personal'],
+      enrollment_status: [
+        'pending_payment',
+        'awaiting_verification',
+        'active',
+        'paused',
+        'completed',
+        'cancelled',
+      ],
+      incident_category: [
+        'child_safety',
+        'wellbeing_concern',
+        'conduct',
+        'session_control',
+        'technical',
+        'other',
+      ],
+      incident_severity: ['normal', 'urgent'],
+      incident_status: ['open', 'in_progress', 'resolved'],
+      instructor_status: ['pending_training', 'pending_approval', 'active', 'suspended'],
+      session_status: [
+        'unscheduled',
+        'pending',
+        'scheduled',
+        'confirmed',
+        'completed',
+        'missed_student',
+        'missed_instructor',
+        'cancelled',
+      ],
+      user_role: ['guardian', 'student', 'instructor', 'general_supervisor', 'super_admin'],
+    },
+  },
+} as const;
