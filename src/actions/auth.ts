@@ -3,7 +3,13 @@
 import { redirect } from 'next/navigation';
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
-import { firstIssue, signInSchema, signUpSchema } from '@/lib/auth/schemas';
+import {
+  firstIssue,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+  signInSchema,
+  signUpSchema,
+} from '@/lib/auth/schemas';
 import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -94,4 +100,67 @@ export async function signOutAction(): Promise<void> {
   const supabase = await createServerSupabase();
   if (supabase) await supabase.auth.signOut();
   redirect('/');
+}
+
+/**
+ * طلب رابط إعادة تعيين كلمة المرور. الرد واحد دائمًا (موجود أو لا) كي لا نكشف أي بريد مسجّل.
+ * الرابط يمر عبر /auth/callback ثم /reset-password (جلسة استرداد قصيرة).
+ */
+export async function requestPasswordResetAction(
+  _prev: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const parsed = forgotPasswordSchema.safeParse({ email: formValue(formData, 'email') });
+  if (!parsed.success) {
+    const { message, field } = firstIssue(parsed.error);
+    return fail(message, field);
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail('الخدمة غير مهيأة بعد. حاول لاحقًا.');
+
+  const base = siteUrl();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    ...(base ? { redirectTo: `${base}/auth/callback?next=/reset-password` } : {}),
+  });
+  // نُظهر فقط أخطاء التحديد/الخدمة؛ أي خطأ آخر لا يغيّر الرد حتى لا نكشف وجود الحساب.
+  if (
+    error &&
+    (error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit')
+  ) {
+    return fail(authErrorMessage(error.code));
+  }
+  if (error) console.error('requestPasswordReset failed', { code: error.code });
+  return ok({
+    message: 'إن كان البريد مسجّلًا لدينا فقد أرسلنا إليه رابط إعادة تعيين كلمة المرور.',
+  });
+}
+
+/** تعيين كلمة مرور جديدة لمستخدم لديه جلسة (استرداد أو دخول عادي). */
+export async function updatePasswordAction(
+  _prev: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const parsed = resetPasswordSchema.safeParse({
+    password: formValue(formData, 'password'),
+    confirm: formValue(formData, 'confirm'),
+  });
+  if (!parsed.success) {
+    const { message, field } = firstIssue(parsed.error);
+    return fail(message, field);
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail('الخدمة غير مهيأة بعد. حاول لاحقًا.');
+
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return fail('انتهت صلاحية الرابط. اطلب رابطًا جديدًا.');
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return fail(authErrorMessage(error.code));
+
+  const { data: profile } = await supabase
+    .from('user_profiles')
+    .select('role')
+    .eq('id', auth.user.id)
+    .maybeSingle();
+  redirect(profile ? homePathForRole(profile.role) : '/login');
 }

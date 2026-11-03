@@ -86,6 +86,23 @@ export function EnrollForm({ action, childId, plans }: Props) {
           ) : null}
         </div>
       </div>
+      <div>
+        <label htmlFor="discountCode" className="mb-1.5 block text-sm font-semibold">
+          كود الخصم (اختياري)
+        </label>
+        <input
+          id="discountCode"
+          name="discountCode"
+          type="text"
+          dir="ltr"
+          autoComplete="off"
+          maxLength={32}
+          className={`${inputClass} text-start uppercase`}
+        />
+        {error?.field === 'discountCode' ? (
+          <p className="mt-1 text-sm text-red-600">{error.error}</p>
+        ) : null}
+      </div>
       <p className="text-xs text-raed-green/70">
         هذا موعد مفضّل. نؤكد الموعد النهائي مع المدرب بعد تأكيد الدفع.
       </p>

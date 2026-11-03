@@ -1,6 +1,3 @@
-// ملف مولَّد تلقائيًا من مخطط Supabase الحقيقي — لا يُعدَّل يدويًا.
-// لإعادة التوليد: أعد طلب الأنواع من المشروع بعد أي migration.
-
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
@@ -365,12 +362,70 @@ export type Database = {
           },
         ];
       };
+      discount_codes: {
+        Row: {
+          code: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          is_active: boolean;
+          kind: string;
+          max_uses: number | null;
+          note: string | null;
+          updated_at: string;
+          uses_count: number;
+          valid_from: string | null;
+          valid_until: string | null;
+          value: number;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          is_active?: boolean;
+          kind: string;
+          max_uses?: number | null;
+          note?: string | null;
+          updated_at?: string;
+          uses_count?: number;
+          valid_from?: string | null;
+          valid_until?: string | null;
+          value: number;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          is_active?: boolean;
+          kind?: string;
+          max_uses?: number | null;
+          note?: string | null;
+          updated_at?: string;
+          uses_count?: number;
+          valid_from?: string | null;
+          valid_until?: string | null;
+          value?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'discount_codes_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       enrollments: {
         Row: {
           amount: number;
           child_id: string;
           created_at: string;
           discount_amount: number;
+          discount_code: string | null;
+          discount_code_id: string | null;
           guardian_id: string;
           id: string;
           instructor_id: string | null;
@@ -390,6 +445,8 @@ export type Database = {
           child_id: string;
           created_at?: string;
           discount_amount?: number;
+          discount_code?: string | null;
+          discount_code_id?: string | null;
           guardian_id: string;
           id?: string;
           instructor_id?: string | null;
@@ -409,6 +466,8 @@ export type Database = {
           child_id?: string;
           created_at?: string;
           discount_amount?: number;
+          discount_code?: string | null;
+          discount_code_id?: string | null;
           guardian_id?: string;
           id?: string;
           instructor_id?: string | null;
@@ -429,6 +488,13 @@ export type Database = {
             columns: ['child_id'];
             isOneToOne: false;
             referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enrollments_discount_code_id_fkey';
+            columns: ['discount_code_id'];
+            isOneToOne: false;
+            referencedRelation: 'discount_codes';
             referencedColumns: ['id'];
           },
           {

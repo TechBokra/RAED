@@ -37,6 +37,15 @@ export const signInSchema = z.object({
   password: z.string().min(1, 'اكتب كلمة المرور').max(72),
 });
 
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z
+  .object({ password, confirm: z.string() })
+  .refine((v) => v.password === v.confirm, {
+    path: ['confirm'],
+    message: 'كلمتا المرور غير متطابقتين',
+  });
+
 export type SignUpInput = z.infer<typeof signUpSchema>;
 export type SignInInput = z.infer<typeof signInSchema>;
 

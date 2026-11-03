@@ -32,6 +32,11 @@ export default async function LoginPage({ searchParams }: Props) {
         ) : null}
         <AuthForm mode="login" action={signInAction} {...(next ? { next } : {})} />
         <p className="mt-6 text-sm">
+          <Link href="/forgot-password" className="font-bold text-raed-orange hover:underline">
+            نسيت كلمة المرور؟
+          </Link>
+        </p>
+        <p className="mt-3 text-sm">
           ليس لديك حساب؟{' '}
           <Link href="/signup" className="font-bold text-raed-orange hover:underline">
             أنشئ حساب ولي أمر

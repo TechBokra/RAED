@@ -55,8 +55,11 @@ export default async function AdminEnrollmentsPage() {
                 </p>
                 <p className="text-sm text-raed-green/70">
                   ولي الأمر: {e.guardianName} ·{' '}
-                  <span className="tabular-nums">{formatEgp(e.amount)}</span> ·{' '}
-                  {ENROLLMENT_STATUS_LABELS[e.status] ?? e.status}
+                  <span className="tabular-nums">{formatEgp(e.amount)}</span>
+                  {e.discountAmount > 0
+                    ? ` (بعد خصم ${formatEgp(e.discountAmount)}${e.discountCode ? ` بالكود ${e.discountCode}` : ''})`
+                    : ''}{' '}
+                  · {ENROLLMENT_STATUS_LABELS[e.status] ?? e.status}
                 </p>
                 <p className="text-sm text-raed-green/70">
                   المرجع:{' '}

@@ -35,6 +35,12 @@ export default async function EnrollmentPage({ params }: Props) {
         <>
           <section className="space-y-3 rounded-2xl border border-raed-green/10 bg-white p-6">
             <h2 className="font-bold">بيانات التحويل</h2>
+            {e.discountAmount > 0 ? (
+              <p className="text-sm text-raed-green/80">
+                سعر الخطة <span className="tabular-nums">{formatEgp(e.priceTotal)}</span> − خصم{' '}
+                <span className="tabular-nums">{formatEgp(e.discountAmount)}</span>
+              </p>
+            ) : null}
             <p>
               المبلغ المطلوب: <span className="font-bold tabular-nums">{formatEgp(e.amount)}</span>
             </p>

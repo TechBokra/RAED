@@ -95,6 +95,9 @@ export type EnrollmentView = {
   planName: string;
   sessionsCount: number;
   amount: number;
+  /** السعر قبل الخصم وقيمة الخصم (0 إن لم يوجد) لعرض تفصيل المبلغ بصدق. */
+  priceTotal: number;
+  discountAmount: number;
   reference: string;
   paymentMethod: string | null;
   instructions: PaymentInstructions;
@@ -113,7 +116,7 @@ export async function getEnrollmentView(id: string): Promise<EnrollmentView | nu
   const { data: e, error } = await supabase
     .from('enrollments')
     .select(
-      'id, status, amount, payment_reference, payment_method, child_profiles(full_name), program_plans(name, sessions_count)',
+      'id, status, amount, discount_amount, payment_reference, payment_method, child_profiles(full_name), program_plans(name, sessions_count, price_total)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -132,6 +135,8 @@ export async function getEnrollmentView(id: string): Promise<EnrollmentView | nu
     planName: e.program_plans?.name ?? '',
     sessionsCount: e.program_plans?.sessions_count ?? 0,
     amount: Number(e.amount),
+    priceTotal: Number(e.program_plans?.price_total ?? e.amount),
+    discountAmount: Number(e.discount_amount),
     reference: e.payment_reference,
     paymentMethod: e.payment_method,
     instructions: {

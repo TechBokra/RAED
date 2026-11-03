@@ -36,6 +36,7 @@ export async function createEnrollmentAction(
     planId: str(formData, 'planId'),
     day: str(formData, 'day'),
     time: str(formData, 'time'),
+    discountCode: str(formData, 'discountCode').trim() || undefined,
   });
   if (!parsed.success) {
     const { message, field } = firstIssue(parsed.error);
@@ -52,6 +53,7 @@ export async function createEnrollmentAction(
       child_id: parsed.data.childId,
       plan_id: parsed.data.planId,
       preferred_slot: { day: parsed.data.day, time: parsed.data.time },
+      ...(parsed.data.discountCode ? { discount_code: parsed.data.discountCode } : {}),
     })
     .select('id')
     .single();
@@ -60,7 +62,8 @@ export async function createEnrollmentAction(
     // 23505: لدى الطفل اشتراك مفتوح في هذه الخطة (فهرس فريد جزئي).
     if (error.code === '23505') return fail('لدى هذا الابن اشتراك مفتوح في هذه الخطة بالفعل.');
     console.error('createEnrollment failed', { code: error.code });
-    return fail(dbMessage(error));
+    const message = dbMessage(error);
+    return fail(message, message.includes('كود الخصم') ? 'discountCode' : undefined);
   }
 
   revalidatePath('/account');

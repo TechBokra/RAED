@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { signOutAction } from '@/actions/auth';
+import { NotificationBell } from '@/components/NotificationBell';
 import { requireRole } from '@/lib/auth/session';
 
 export default async function InstructorLayout({ children }: { children: ReactNode }) {
@@ -14,6 +15,7 @@ export default async function InstructorLayout({ children }: { children: ReactNo
           </Link>
           <div className="flex items-center gap-4 text-sm">
             <span>{profile.fullName}</span>
+            <NotificationBell />
             <form action={signOutAction}>
               <button type="submit" className="font-semibold text-raed-orange hover:underline">
                 تسجيل الخروج

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { signOutAction } from '@/actions/auth';
+import { NotificationBell } from '@/components/NotificationBell';
 import { requireRole } from '@/lib/auth/session';
 import { ROLE_LABELS } from '@/lib/labels';
 
@@ -13,14 +14,16 @@ const NAV = [
   { href: '/admin/instructors', label: 'المدربون' },
   { href: '/admin/incidents', label: 'البلاغات' },
   { href: '/admin/session-changes', label: 'طلبات تغيير المواعيد' },
+  { href: '/admin/quality', label: 'الجودة والتقييمات' },
   { href: '/admin/activity', label: 'سجل القرارات' },
   { href: '/admin/users', label: 'المستخدمون' },
   { href: '/admin/students', label: 'الطلاب' },
   { href: '/admin/roles', label: 'الأدوار الإدارية' },
+  { href: '/admin/discounts', label: 'أكواد الخصم' },
   { href: '/admin/settings', label: 'الإعدادات' },
 ] as const;
 
-const COMING_SOON = ['مراجعة جودة الجلسات', 'التقارير الأسبوعية'] as const;
+const COMING_SOON = ['التقارير الأسبوعية', 'الاستبيان التعريفي'] as const;
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const profile = await requireRole(['general_supervisor', 'super_admin']);
@@ -36,6 +39,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
             <span>
               {profile.fullName} · {ROLE_LABELS[profile.role]}
             </span>
+            <NotificationBell />
             <form action={signOutAction}>
               <button type="submit" className="font-semibold text-raed-orange hover:underline">
                 تسجيل الخروج

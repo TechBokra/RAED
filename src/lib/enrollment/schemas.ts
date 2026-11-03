@@ -16,6 +16,13 @@ export const createEnrollmentSchema = z.object({
   planId: z.uuid('اختر الخطة'),
   day: z.coerce.number().int().min(1, 'اختر اليوم').max(7, 'اختر اليوم'),
   time: z.string().regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/, 'اختر الوقت المناسب'),
+  // اختياري. الصيغة فقط هنا؛ صلاحية الكود وحسابه من القاعدة (لا نكشف سببًا محددًا للرفض).
+  discountCode: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z0-9_-]{3,32}$/, 'كود الخصم غير صالح أو منتهي')
+    .optional(),
 });
 
 export const PAYMENT_METHODS = ['instapay', 'vodafone_cash'] as const;
