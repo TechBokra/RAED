@@ -12,6 +12,10 @@
 
 المرحلة 0 (التجهيز): هيكل تطبيق Next.js (TypeScript صارم + Tailwind + Vitest + CI) وصفحة رئيسية مؤقتة صادقة ("قيد التجهيز") ومسار `/api/health`. قاعدة البيانات: migrations الهوية والبرامج/التسجيلات/الجلسات جاهزة في `supabase/migrations/` ومُختبرة على Postgres محلي (`bun run db:test`)؛ مشروع Supabase نفسه لم يُنشأ بعد. خطة النقل من مشروع «بداية الرحلة» في [`docs/reuse-map.md`](docs/reuse-map.md).
 
+## الخطة والتقدم
+
+خطة العمل الكاملة مع حالة كل بند: [`docs/roadmap.md`](docs/roadmap.md).
+
 ## قبل أي تعديل
 
 اقرأ [`AI-BRIEF.md`](AI-BRIEF.md) (قواعد الصدق وحماية الأطفال) و[`docs/engineering-standards.md`](docs/engineering-standards.md) (المعايير الهندسية الملزمة)، وراجع [`docs/adr/`](docs/adr/) (سجل القرارات المعمارية).
