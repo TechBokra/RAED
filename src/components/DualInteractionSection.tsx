@@ -120,7 +120,7 @@ export function DualInteractionSection() {
             </div>
 
             <div className="mt-8 pt-4 border-t border-[#0f3d2e]/10 text-xs text-[#0f3d2e]/70 flex items-center justify-between">
-              <span>غرفة فيديو مشفرة وخاصة</span>
+              <span>غرفة فيديو خاصة</span>
               <span className="font-bold text-[#0f3d2e]">الأمان أولاً</span>
             </div>
           </div>

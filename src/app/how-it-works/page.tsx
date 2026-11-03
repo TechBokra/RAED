@@ -33,7 +33,7 @@ export default function HowItWorksPage() {
       subtitle: 'نقطة الانطلاق الشاملة',
       description:
         'نبدأ برؤية متكاملة عبر ٣ زوايا متوازنة: استبيان ولي الأمر لرصد السلوك والبيئة المنزلية، ونشاط استكشافي تفاعلي للطفل، والملاحظة الأولية للمدرب في الجلسة الأولى.',
-      tag: 'تشخيص ثلاثي متوازن',
+      tag: 'تقييم ثلاثي متوازن',
     },
     {
       num: '٠٢',
@@ -298,7 +298,7 @@ export default function HowItWorksPage() {
                 <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
                   <Lock className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="text-sm font-bold text-white mb-1">غرف فيديو مشفرة وخاصة</h4>
+                    <h4 className="text-sm font-bold text-white mb-1">غرف فيديو خاصة</h4>
                     <p className="text-xs text-white/80 leading-relaxed">
                       روابط الغرف تصدر بتذكرة دخول خاصة باسم الطفل وتوقيت محدد، ولا توجد روابط عامة
                       تتداول.
