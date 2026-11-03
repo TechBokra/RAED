@@ -18,9 +18,19 @@ export type GuardianEnrollment = {
   nextSessionAt: string | null;
 };
 
+export type GuardianReport = {
+  id: string;
+  sessionDate: string;
+  attended: boolean;
+  skill: string;
+  summary: string;
+  homeRecommendation: string;
+};
+
 export type GuardianDashboard = {
   children: GuardianChild[];
   enrollments: GuardianEnrollment[];
+  reports: GuardianReport[];
 };
 
 const UPCOMING = new Set(['pending', 'scheduled', 'confirmed']);
@@ -85,5 +95,50 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
     };
   });
 
-  return { children, enrollments };
+  // آخر التقارير (RLS تحصرها في أسرتي). عنوان الجلسة من العرض المختصر المعتمد لا من جدول المنهج.
+  const reportsRes = await supabase
+    .from('session_reports')
+    .select(
+      'id, attendance, summary, home_recommendation, sessions(position, scheduled_at, enrollment_id)',
+    )
+    .order('created_at', { ascending: false })
+    .limit(3);
+  if (reportsRes.error) return null;
+
+  const programByEnrollment = new Map<string, string>();
+  const planIds = new Set<string>();
+  for (const e of enrollmentsRes.data) planIds.add(e.id);
+  const outlineCache = new Map<string, Map<number, string>>();
+  if (reportsRes.data.length > 0) {
+    const { data: plans } = await supabase
+      .from('enrollments')
+      .select('id, program_plans(program_id)')
+      .in('id', [...planIds]);
+    plans?.forEach((p) => {
+      if (p.program_plans?.program_id) programByEnrollment.set(p.id, p.program_plans.program_id);
+    });
+    for (const programId of new Set(programByEnrollment.values())) {
+      const { data: rows } = await supabase.rpc('program_outline', { p_program: programId });
+      outlineCache.set(programId, new Map((rows ?? []).map((r) => [r.session_position, r.title])));
+    }
+  }
+
+  const reports: GuardianReport[] = reportsRes.data.flatMap((r) => {
+    const s = r.sessions;
+    if (!s?.scheduled_at) return [];
+    const programId = programByEnrollment.get(s.enrollment_id);
+    const title = programId ? outlineCache.get(programId)?.get(s.position) : undefined;
+    return [
+      {
+        id: r.id,
+        sessionDate: s.scheduled_at,
+        attended: r.attendance === 'present',
+        skill: title ?? `الجلسة ${s.position}`,
+        summary: r.summary ?? '',
+        homeRecommendation: r.home_recommendation ?? '',
+      },
+    ];
+  });
+
+  return { children, enrollments, reports };
 }

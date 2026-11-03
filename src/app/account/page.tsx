@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChildrenList, EnrollmentCard, UpcomingSessionCard } from '@/components/dashboard/guardian';
+import {
+  ChildrenList,
+  EnrollmentCard,
+  UpcomingSessionCard,
+  WeeklyReportCard,
+} from '@/components/dashboard/guardian';
 import { createStudentAccountAction, resetStudentPasswordAction } from '@/actions/student-accounts';
 import { StudentAccountPanel } from '@/components/forms/StudentAccountPanel';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
@@ -30,6 +35,25 @@ export default async function AccountPage() {
       <h1 className="text-2xl font-bold">أهلًا بك</h1>
 
       <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
+
+      {data.reports.length > 0 ? (
+        <section aria-label="تقارير الجلسات" className="space-y-4">
+          <h2 className="text-lg font-bold">آخر تقارير الجلسات</h2>
+          {data.reports.map((r) => (
+            <WeeklyReportCard
+              key={r.id}
+              report={{
+                id: r.id,
+                sessionDate: r.sessionDate,
+                attended: r.attended,
+                skillLearned: r.skill,
+                summary: r.summary,
+                homeRecommendation: r.homeRecommendation,
+              }}
+            />
+          ))}
+        </section>
+      ) : null}
 
       {data.children.length > 0 ? (
         <section

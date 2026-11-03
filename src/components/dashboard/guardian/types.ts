@@ -31,5 +31,7 @@ export interface WeeklyReportData {
   sessionDate: string; // ISO 8601
   attended: boolean;
   skillLearned: string;
+  /** ملخص المدرب للأسرة (اختياري). */
+  summary?: string;
   homeRecommendation: string;
 }

@@ -85,14 +85,27 @@ export function WeeklyReportCard({ report }: WeeklyReportCardProps) {
           <p className="mt-1 text-base font-medium text-raed-green">{report.skillLearned}</p>
         </div>
 
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-raed-green/70">
-            توصية للمنزل
-          </h3>
-          <p className="mt-1 text-sm leading-relaxed text-raed-green/85">
-            {report.homeRecommendation}
-          </p>
-        </div>
+        {report.summary ? (
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-raed-green/70">
+              ملخص المدرب
+            </h3>
+            <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-raed-green/85">
+              {report.summary}
+            </p>
+          </div>
+        ) : null}
+
+        {report.homeRecommendation ? (
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-raed-green/70">
+              توصية للمنزل
+            </h3>
+            <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-raed-green/85">
+              {report.homeRecommendation}
+            </p>
+          </div>
+        ) : null}
       </div>
     </section>
   );
