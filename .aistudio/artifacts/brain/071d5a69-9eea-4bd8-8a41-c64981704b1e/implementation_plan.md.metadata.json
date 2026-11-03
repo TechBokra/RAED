@@ -1,0 +1,6 @@
+{
+  "summary": "خطة عمل منقحة ومتوافقة بنسبة 100% مع AI-BRIEF.md و docs/ai-studio-brief.md لبناء مكوّنات العرض الصرفة الخاصة بلوحة ولي الأمر (props فقط، بلا Supabase، بلا بيانات وهمية، مع حالات فارغة مكتملة).",
+  "updatedAt": "2026-11-03T12:16:57.797172819Z",
+  "requestFeedback": true,
+  "userFacing": true
+}
