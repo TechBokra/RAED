@@ -62,7 +62,10 @@ export function HeroSection() {
           </Link>
         </div>
         <p className="mt-4 text-xs text-raed-green/65">
-          <Link href="/how-it-works" className="font-semibold underline-offset-2 hover:underline">
+          <Link
+            href="/how-it-works"
+            className="inline-block py-2 font-semibold underline-offset-2 hover:underline"
+          >
             كيف تعمل الجلسات؟
           </Link>
         </p>

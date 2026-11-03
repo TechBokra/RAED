@@ -1,6 +1,8 @@
 import { Compass, Mail, Shield } from 'lucide-react';
 import Link from 'next/link';
 
+import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
+
 interface FooterProps {
   supportEmail: string | null;
 }
@@ -33,42 +35,60 @@ export function Footer({ supportEmail }: FooterProps) {
             <h4 className="text-sm font-bold text-raed-orange">روابط المنصة</h4>
             <ul className="space-y-2 text-xs text-white/75">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="inline-block py-2 hover:text-white transition-colors">
                   الصفحة الرئيسية
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link
+                  href="/about"
+                  className="inline-block py-2 hover:text-white transition-colors"
+                >
                   عن رائد
                 </Link>
               </li>
               <li>
-                <Link href="/pillars" className="hover:text-white transition-colors">
+                <Link
+                  href="/pillars"
+                  className="inline-block py-2 hover:text-white transition-colors"
+                >
                   المحاور الخمسة للتنمية
                 </Link>
               </li>
               <li>
-                <Link href="/how-it-works" className="hover:text-white transition-colors">
+                <Link
+                  href="/how-it-works"
+                  className="inline-block py-2 hover:text-white transition-colors"
+                >
                   كيف تعمل الجلسات
                 </Link>
               </li>
               <li>
-                <Link href="/assessment" className="hover:text-white transition-colors">
+                <Link
+                  href="/assessment"
+                  className="inline-block py-2 hover:text-white transition-colors"
+                >
                   رحلة التقييم المبدئي
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-white transition-colors">
+                <Link
+                  href="/pricing"
+                  className="inline-block py-2 hover:text-white transition-colors"
+                >
                   الباقات والأسعار
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-white transition-colors">
+                <Link href="/faq" className="inline-block py-2 hover:text-white transition-colors">
                   الأسئلة الشائعة
                 </Link>
               </li>
               <li>
-                <Link href="/become-a-trainer" className="hover:text-white transition-colors">
+                <Link
+                  href="/become-a-trainer"
+                  className="inline-block py-2 hover:text-white transition-colors"
+                >
                   انضم كمدرب
                 </Link>
               </li>
@@ -106,6 +126,22 @@ export function Footer({ supportEmail }: FooterProps) {
             </div>
           </div>
         </div>
+
+        {/* Legal */}
+        <nav
+          aria-label="السياسات"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 text-xs text-white/75"
+        >
+          {LEGAL_ORDER.map((slug) => (
+            <Link
+              key={slug}
+              href={`/${slug}`}
+              className="inline-block py-2 transition-colors hover:text-white"
+            >
+              {LEGAL_DOCS[slug].title}
+            </Link>
+          ))}
+        </nav>
 
         {/* Bottom Bar */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">

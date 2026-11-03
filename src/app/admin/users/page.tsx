@@ -51,7 +51,7 @@ export default async function UsersPage() {
       </section>
 
       <div className="overflow-x-auto rounded-2xl border border-raed-green/10 bg-white">
-        <table className="w-full text-start text-sm">
+        <table className="w-full min-w-[40rem] text-start text-sm">
           <thead className="border-b border-raed-green/10 bg-raed-sand/40">
             <tr>
               <th className="px-4 py-3 text-start font-bold">الاسم</th>

@@ -1,8 +1,6 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { signOutAction } from '@/actions/auth';
-import { NotificationBell } from '@/components/NotificationBell';
+import { AppHeader } from '@/components/ui/AppHeader';
 import { requireRole } from '@/lib/auth/session';
 
 export default async function AccountLayout({ children }: { children: ReactNode }) {
@@ -10,22 +8,7 @@ export default async function AccountLayout({ children }: { children: ReactNode 
 
   return (
     <div className="min-h-screen bg-raed-cream text-raed-green">
-      <header className="border-b border-raed-green/10 bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <Link href="/account" className="text-xl font-bold">
-            رائد
-          </Link>
-          <div className="flex items-center gap-4 text-sm">
-            <span>{profile.fullName}</span>
-            <NotificationBell />
-            <form action={signOutAction}>
-              <button type="submit" className="font-semibold text-raed-orange hover:underline">
-                تسجيل الخروج
-              </button>
-            </form>
-          </div>
-        </div>
-      </header>
+      <AppHeader brand="رائد" brandHref="/account" userLabel={profile.fullName} width="max-w-5xl" />
       <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
     </div>
   );

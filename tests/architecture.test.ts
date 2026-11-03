@@ -222,3 +222,32 @@ describe('الصفحات العامة (التسويق)', () => {
     expect(offenders.map(rel)).toEqual([]);
   });
 });
+
+describe('الموبايل (RWD)', () => {
+  const appFiles = walk(join(ROOT, 'src'), ['.tsx']).filter((f) => !/\.test\.tsx$/.test(f));
+
+  it('كل جدول داخل حاوية overflow-x-auto وله عرض أدنى (يُمرَّر أفقيًا بدل أن يُعصَر)', () => {
+    const offenders = appFiles.filter((f) => {
+      const src = read(f);
+      return (
+        /<table/.test(src) && !(/overflow-x-auto/.test(src) && /<table[^>]*min-w-\[/.test(src))
+      );
+    });
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('ترويسة اللوحات من AppHeader الموحّدة لا نسخًا مكررة في الـlayouts', () => {
+    const layouts = ['account', 'admin', 'instructor', 'student'].map((d) =>
+      join(ROOT, 'src/app', d, 'layout.tsx'),
+    );
+    const offenders = layouts.filter((f) => !/<AppHeader/.test(read(f)) || /<header/.test(read(f)));
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('لا عروض ثابتة كبيرة بالبكسل تكسر الهاتف (w-[NNNpx] ≥ 360 أو min-w-[NNNpx] ≥ 360)', () => {
+    const offenders = appFiles.filter((f) =>
+      /(?<![\w-])(?:min-)?w-\[(3[6-9]\d|[4-9]\d\d|\d{4,})px\]/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+});

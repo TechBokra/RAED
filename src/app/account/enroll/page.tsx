@@ -49,6 +49,13 @@ export default async function EnrollPage({ searchParams }: Props) {
               </ol>
             </details>
           ) : null}
+          <p className="mb-4 text-xs text-raed-green/70">
+            قبل الدفع، راجع{' '}
+            <Link href="/refund" className="font-semibold underline">
+              سياسة الاسترداد والإلغاء
+            </Link>
+            .
+          </p>
           <EnrollForm
             action={createEnrollmentAction}
             childId={options.child.id}

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { signOutAction } from '@/actions/auth';
-import { NotificationBell } from '@/components/NotificationBell';
+import { AppHeader } from '@/components/ui/AppHeader';
+import { CollapsibleNav } from '@/components/ui/CollapsibleNav';
 import { requireRole } from '@/lib/auth/session';
 import { ROLE_LABELS } from '@/lib/labels';
 
@@ -31,47 +31,37 @@ export default async function AdminLayout({ children }: { children: ReactNode })
 
   return (
     <div className="min-h-screen bg-raed-cream text-raed-green">
-      <header className="border-b border-raed-green/10 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <Link href="/admin" className="text-xl font-bold">
-            رائد · الإدارة
-          </Link>
-          <div className="flex items-center gap-4 text-sm">
-            <span>
-              {profile.fullName} · {ROLE_LABELS[profile.role]}
-            </span>
-            <NotificationBell />
-            <form action={signOutAction}>
-              <button type="submit" className="font-semibold text-raed-orange hover:underline">
-                تسجيل الخروج
-              </button>
-            </form>
-          </div>
-        </div>
-      </header>
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-[14rem_1fr]">
-        <aside className="space-y-6 text-sm">
-          <nav aria-label="أقسام الإدارة" className="flex flex-col gap-1">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-lg px-3 py-2 font-semibold hover:bg-raed-sand/60"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div>
-            <p className="mb-2 px-3 text-xs font-bold text-raed-green/60">قريبًا</p>
-            <ul className="space-y-1.5 px-3 text-xs text-raed-green/60">
-              {COMING_SOON.map((t) => (
-                <li key={t}>{t}</li>
+      <AppHeader
+        brand="رائد · الإدارة"
+        brandHref="/admin"
+        userLabel={`${profile.fullName} · ${ROLE_LABELS[profile.role]}`}
+        width="max-w-6xl"
+      />
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-6 md:grid-cols-[14rem_1fr] md:gap-8 md:py-8">
+        <aside className="text-sm">
+          <CollapsibleNav label="أقسام الإدارة" from="md">
+            <nav aria-label="أقسام الإدارة" className="flex flex-col gap-1">
+              {NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-lg px-3 py-2.5 font-semibold hover:bg-raed-sand/60"
+                >
+                  {item.label}
+                </Link>
               ))}
-            </ul>
-          </div>
+            </nav>
+            <div className="mt-6">
+              <p className="mb-2 px-3 text-xs font-bold text-raed-green/60">قريبًا</p>
+              <ul className="space-y-1.5 px-3 text-xs text-raed-green/60">
+                {COMING_SOON.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </CollapsibleNav>
         </aside>
-        <main>{children}</main>
+        <main className="min-w-0">{children}</main>
       </div>
     </div>
   );

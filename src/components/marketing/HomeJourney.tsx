@@ -27,7 +27,7 @@ export function HomeJourney() {
         <div className="mt-8 text-center">
           <Link
             href="/how-it-works"
-            className="inline-flex items-center gap-2 text-sm font-bold text-raed-orange hover:underline"
+            className="inline-flex items-center gap-2 py-2 text-sm font-bold text-raed-orange hover:underline"
           >
             <span>التفاصيل الكاملة للرحلة</span>
             <ArrowLeft className="h-4 w-4" />
