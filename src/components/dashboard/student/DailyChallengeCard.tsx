@@ -1,4 +1,5 @@
-import { CheckCircle2, Sparkles, Send } from 'lucide-react';
+import { CheckCircle2, Send, Sparkles } from 'lucide-react';
+
 import type { ChallengeOption } from './types';
 
 export interface DailyChallengeCardProps {

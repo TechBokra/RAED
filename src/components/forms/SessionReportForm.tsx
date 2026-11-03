@@ -1,8 +1,9 @@
 'use client';
 
 import { useActionState, useState } from 'react';
-import { OBJECTIVES_LABELS, PARTICIPATION_LABELS } from '@/lib/instructor/schemas';
+
 import { inputClass } from '@/components/ui/styles';
+import { OBJECTIVES_LABELS, PARTICIPATION_LABELS } from '@/lib/instructor/schemas';
 import type { FormAction } from '@/lib/result';
 
 type Props = {

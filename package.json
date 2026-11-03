@@ -7,14 +7,15 @@
     "build": "eslint . && tsc --noEmit && vitest run && next build",
     "start": "next start",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "prettier --check . && eslint . && tsc --noEmit && vitest run",
-    "db:test": "bash supabase/tests/run.sh",
+    "knip": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "eslint . && tsc --noEmit && vitest run"
+    "verify": "prettier --check . && eslint . && tsc --noEmit && vitest run && knip",
+    "db:test": "bash supabase/tests/run.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -33,11 +34,16 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.14.0",
     "eslint-config-next": "^16.4.4",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "knip": "^6.44.1",
     "postcss": "^8.5.32",
     "prettier": "^3.9.10",
     "tailwindcss": "^4.3.4",
     "typescript": "~5.9",
     "vitest": "^5.1.0"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
 }

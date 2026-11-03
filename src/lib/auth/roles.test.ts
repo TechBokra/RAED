@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { homePathForRole, isUserRole, protectedPrefixFor, safeNextPath } from './roles';
 
 describe('homePathForRole', () => {

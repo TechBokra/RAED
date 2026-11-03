@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+
 import { updatePasswordAction } from '@/actions/auth';
 import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
 import { PasswordForm } from '@/components/forms/PasswordForm';
+import { Navbar } from '@/components/Navbar';
 import { requireUser } from '@/lib/auth/session';
 import { getSupportEmail } from '@/lib/support';
 

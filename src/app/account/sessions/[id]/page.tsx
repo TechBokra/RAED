@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import {
   cancelSessionChangeAction,
   reportIncidentAction,
@@ -11,16 +12,17 @@ import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { FeedbackForm } from '@/components/support/FeedbackForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
+import { cardClass } from '@/components/ui/styles';
 import { getGuardianSession } from '@/data/guardian-sessions';
-import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
+import { isUuid } from '@/lib/ids';
 import { SESSION_STATUS_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'تفاصيل الجلسة | رائد' };
 
 type Props = { params: Promise<{ id: string }> };
 
-const card = 'space-y-3 rounded-2xl border border-raed-green/10 bg-white p-6';
+const card = `space-y-3 ${cardClass}`;
 
 export default async function GuardianSessionPage({ params }: Props) {
   const { id } = await params;

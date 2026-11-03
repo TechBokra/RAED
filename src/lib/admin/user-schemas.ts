@@ -1,12 +1,8 @@
 import { z } from 'zod';
+
 import { ADMIN_PERMISSIONS } from '@/lib/auth/roles';
 
-export const CREATABLE_ROLES = [
-  'guardian',
-  'instructor',
-  'general_supervisor',
-  'super_admin',
-] as const;
+const CREATABLE_ROLES = ['guardian', 'instructor', 'general_supervisor', 'super_admin'] as const;
 /** أدوار إدارية: لا يمنحها إلا المدير العام (تفرضه القاعدة للمتصفح، ونفرضه هنا للخادم لأنه يتجاوز القاعدة). */
 export const PRIVILEGED_ROLES = ['general_supervisor', 'super_admin'] as const;
 

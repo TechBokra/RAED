@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto';
+
 import { describe, expect, it } from 'vitest';
+
 import {
   CLOUDINARY_FOLDERS,
+  type CloudinaryConfig,
   getCloudinaryConfig,
   imageUrl,
   signUpload,
-  type CloudinaryConfig,
 } from './cloudinary';
 
 const cfg: CloudinaryConfig = {

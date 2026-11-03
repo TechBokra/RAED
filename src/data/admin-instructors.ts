@@ -1,4 +1,5 @@
 import 'server-only';
+
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
 

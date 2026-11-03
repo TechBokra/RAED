@@ -1,9 +1,10 @@
 'use client';
 
 import { useActionState } from 'react';
+
+import { inputClass } from '@/components/ui/styles';
 import { WEEKDAYS } from '@/lib/enrollment/schemas';
 import { formatEgp } from '@/lib/format';
-import { inputClass } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Plan = {

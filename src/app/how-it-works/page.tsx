@@ -1,21 +1,22 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
 import {
-  Video,
-  FileText,
-  ShieldCheck,
+  ArrowLeft,
   CheckCircle2,
   Clock,
-  Sparkles,
-  ArrowLeft,
-  HelpCircle,
   Compass,
+  FileText,
+  HelpCircle,
   Lock,
+  ShieldCheck,
+  Sparkles,
   Trophy,
+  Video,
 } from 'lucide-react';
-import { getSupportEmail } from '@/lib/support';
-import { Navbar } from '@/components/Navbar';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+
 import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
+import { getSupportEmail } from '@/lib/support';
 
 export const metadata: Metadata = {
   title: 'كيف تعمل الجلسات | رائد',

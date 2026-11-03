@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
 import {
@@ -11,7 +12,7 @@ import {
   signUpSchema,
 } from '@/lib/auth/schemas';
 import { formString } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
+import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 function siteUrl(): string | null {

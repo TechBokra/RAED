@@ -1,17 +1,18 @@
-import type { Metadata } from 'next';
 import {
+  Calendar,
+  FileCheck,
   GraduationCap,
-  ShieldCheck,
   Heart,
   Lock,
+  ShieldCheck,
   Sparkles,
-  FileCheck,
-  Calendar,
   Users,
 } from 'lucide-react';
-import { getSupportEmail } from '@/lib/support';
-import { Navbar } from '@/components/Navbar';
+import type { Metadata } from 'next';
+
 import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
+import { getSupportEmail } from '@/lib/support';
 
 export const metadata: Metadata = {
   title: 'انضم كمدرب | رائد',

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { isCronAuthorized } from './cron-auth';
 
 const secret = 'a-long-enough-secret-value';

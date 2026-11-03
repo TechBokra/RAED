@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
+
 import { isCronAuthorized } from '@/lib/cron-auth';
 import { assignDailyChallenges } from '@/lib/jobs/assign-challenges';
 

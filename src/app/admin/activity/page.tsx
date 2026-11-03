@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getRecentActivity } from '@/data/admin-activity';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';

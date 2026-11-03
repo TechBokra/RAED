@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { createDiscountSchema, setDiscountActiveSchema } from './discount-schemas';
 
 describe('createDiscountSchema', () => {

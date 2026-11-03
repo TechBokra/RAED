@@ -2,12 +2,13 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { PAYMENT_SETTING_KEYS, paymentSettingsSchema } from '@/lib/enrollment/schemas';
 import { dbUserMessage } from '@/lib/db-errors';
+import { PAYMENT_SETTING_KEYS, paymentSettingsSchema } from '@/lib/enrollment/schemas';
 import { formString } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
+import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 const decisionSchema = z.object({

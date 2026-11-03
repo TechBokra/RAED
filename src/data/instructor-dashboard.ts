@@ -1,4 +1,5 @@
 import 'server-only';
+
 import { firstName } from '@/lib/format';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
@@ -50,7 +51,7 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
   });
 }
 
-export function needsReport(s: InstructorSession, now: number = Date.now()): boolean {
+function needsReport(s: InstructorSession, now: number = Date.now()): boolean {
   return OPEN.includes(s.status) && !s.hasReport && new Date(s.scheduledAt).getTime() <= now;
 }
 

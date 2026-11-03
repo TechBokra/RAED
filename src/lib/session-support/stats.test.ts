@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { percent, summarizeFeedback } from './stats';
 
 describe('summarizeFeedback', () => {

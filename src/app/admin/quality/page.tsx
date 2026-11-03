@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+
 import { addQaReviewAction } from '@/actions/admin-quality';
 import { QaReviewForm } from '@/components/admin/QaReviewForm';
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getQualityOverview } from '@/data/admin-quality';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
-import { ROLE_BY_PARTY } from '@/lib/labels';
 import { OBJECTIVES_LABELS, PARTICIPATION_LABELS } from '@/lib/instructor/schemas';
+import { ROLE_BY_PARTY } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'الجودة والتقييمات | إدارة رائد' };
 

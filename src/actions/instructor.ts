@@ -1,12 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
-import { sessionReportSchema } from '@/lib/instructor/schemas';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formOptional } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, fail, ok, type ActionState } from '@/lib/result';
+import { sessionReportSchema } from '@/lib/instructor/schemas';
+import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /** تقرير الجلسة. دالة القاعدة تتحقق أن الجلسة له وأن موعدها مضى، وتمنح نقاط الحضور للطفل. */

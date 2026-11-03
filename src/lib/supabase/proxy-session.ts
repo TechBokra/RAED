@@ -1,7 +1,8 @@
 import { createServerClient } from '@supabase/ssr';
-import { NextResponse, type NextRequest } from 'next/server';
-import { readPublicEnv } from '@/lib/env';
+import { type NextRequest, NextResponse } from 'next/server';
+
 import { protectedPrefixFor } from '@/lib/auth/roles';
+import { readPublicEnv } from '@/lib/env';
 import type { Database } from '@/types/supabase';
 
 /**

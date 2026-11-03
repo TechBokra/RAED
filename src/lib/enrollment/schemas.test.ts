@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+
 import {
-  RECEIPT_MAX_BYTES,
   checkReceiptFile,
   createEnrollmentSchema,
   paymentSettingsSchema,
+  RECEIPT_MAX_BYTES,
   receiptMethodSchema,
 } from './schemas';
 

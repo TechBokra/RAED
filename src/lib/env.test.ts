@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { parsePublicEnv, parseServerEnv } from './env';
 
 const url = 'https://abcd.supabase.co';

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+
 import { signInAction } from '@/actions/auth';
-import { AuthForm } from '@/components/forms/AuthForm';
 import { Footer } from '@/components/Footer';
+import { AuthForm } from '@/components/forms/AuthForm';
 import { Navbar } from '@/components/Navbar';
 import { getSupportEmail } from '@/lib/support';
 

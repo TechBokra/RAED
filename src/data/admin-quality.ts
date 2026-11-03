@@ -1,7 +1,8 @@
 import 'server-only';
+
 import { firstName } from '@/lib/format';
+import { type FeedbackSummary, percent, summarizeFeedback } from '@/lib/session-support/stats';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { percent, summarizeFeedback, type FeedbackSummary } from '@/lib/support/stats';
 
 export type FeedbackItem = {
   id: string;

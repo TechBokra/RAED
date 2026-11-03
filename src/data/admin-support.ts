@@ -1,6 +1,7 @@
 import 'server-only';
+
+import { sortIncidents } from '@/lib/session-support/policy';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { sortIncidents } from '@/lib/support/policy';
 import type { Database } from '@/types/supabase';
 
 type ChangeStatus = Database['public']['Enums']['change_request_status'];

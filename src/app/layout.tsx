@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
 import './globals.css';
+
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'رائد | منهجية رائد للتدريب والتنمية — بناء جيل واعٍ، قوي، ومُلهم',

@@ -1,7 +1,9 @@
 import 'server-only';
+
 import type { SupabaseClient } from '@supabase/supabase-js';
+
 import { generatePassword, generateUsername, studentEmail } from '@/lib/children/credentials';
-import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
+import { fail, ok, type Result, UNEXPECTED_ERROR } from '@/lib/result';
 import type { Database } from '@/types/supabase';
 
 type Admin = SupabaseClient<Database>;

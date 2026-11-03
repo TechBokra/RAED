@@ -1,12 +1,12 @@
 import {
   Eye,
+  Gamepad2,
+  HeartHandshake,
+  Layers,
   Send,
   ShieldCheck,
-  HeartHandshake,
-  Sparkles,
   SlidersHorizontal,
-  Gamepad2,
-  Layers,
+  Sparkles,
 } from 'lucide-react';
 
 export function FoundationsSection() {

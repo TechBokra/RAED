@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { joinSessionAction } from '@/actions/session-join';
 import { getSessionJoinView, isDailyConfigured } from '@/data/session-join';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
-import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
+import { isUuid } from '@/lib/ids';
 
 export const metadata: Metadata = { title: 'الجلسة | رائد' };
 

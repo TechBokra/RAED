@@ -1,18 +1,20 @@
 'use server';
 
 import { randomUUID } from 'node:crypto';
+
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
+import { dbUserMessage } from '@/lib/db-errors';
 import {
   checkReceiptFile,
   createEnrollmentSchema,
   receiptMethodSchema,
 } from '@/lib/enrollment/schemas';
-import { dbUserMessage } from '@/lib/db-errors';
 import { formString } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, fail, ok, type ActionState } from '@/lib/result';
+import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /** إنشاء اشتراك. المبلغ والحالة تفرضهما القاعدة؛ لا نرسل أيًّا منهما. */

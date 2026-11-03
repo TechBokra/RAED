@@ -2,12 +2,13 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+
+import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
 import { addChildSchema } from '@/lib/children/schemas';
 import { formString } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, type ActionState } from '@/lib/result';
+import { type ActionState, fail, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { firstIssue } from '@/lib/auth/schemas';
 
 /** إضافة ابن لولي الأمر الحالي. الدور والملكية تُفرضان بـRLS ومُشغِّل القاعدة أيضًا. */
 export async function addChildAction(_prev: ActionState, formData: FormData): Promise<ActionState> {

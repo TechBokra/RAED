@@ -1,7 +1,10 @@
 import 'server-only';
+
 import { redirect } from 'next/navigation';
+
 import { createServerSupabase } from '@/lib/supabase/server';
-import { homePathForRole, type AdminPermission, type UserRole } from './roles';
+
+import { type AdminPermission, homePathForRole, type UserRole } from './roles';
 
 export type CurrentProfile = {
   id: string;
@@ -14,7 +17,7 @@ export type CurrentProfile = {
  * المستخدم الحالي مع ملفه. `getUser()` يتحقق من الجلسة لدى Supabase (لا يكتفي بقراءة الكوكي)،
  * فهو الذي يُعتمد عليه في القرارات الأمنية. يرجع null إن لم يوجد مستخدم صالح.
  */
-export async function getCurrentProfile(): Promise<CurrentProfile | null> {
+async function getCurrentProfile(): Promise<CurrentProfile | null> {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
   const { data: auth } = await supabase.auth.getUser();

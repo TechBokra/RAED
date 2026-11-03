@@ -7,7 +7,7 @@
  *  - عدد الحضور محدود (طفل + مدرب + ولي الأمر).
  */
 
-export const SESSION_MINUTES = 40;
+const SESSION_MINUTES = 40;
 const OPENS_BEFORE_MS = 10 * 60 * 1000;
 const CLOSES_AFTER_MS = (SESSION_MINUTES + 20) * 60 * 1000;
 

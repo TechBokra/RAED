@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
 import { getEnrollOptions } from '@/data/guardian-enrollment';

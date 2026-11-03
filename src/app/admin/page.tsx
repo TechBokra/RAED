@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+
 import { LoadError } from '@/components/ui/PageStates';
 import { getAdminOverview } from '@/data/admin-overview';
 import { getSupportCounts } from '@/data/admin-support';

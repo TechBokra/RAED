@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+
 import { updateIncidentAction } from '@/actions/admin-support';
 import { IncidentStatusForm } from '@/components/admin/IncidentStatusForm';
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getAdminIncidents } from '@/data/admin-support';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { ROLE_BY_PARTY } from '@/lib/labels';
-import { INCIDENT_CATEGORY_LABELS, INCIDENT_STATUS_LABELS } from '@/lib/support/schemas';
+import { INCIDENT_CATEGORY_LABELS, INCIDENT_STATUS_LABELS } from '@/lib/session-support/schemas';
 
 export const metadata: Metadata = { title: 'البلاغات | إدارة رائد' };
 

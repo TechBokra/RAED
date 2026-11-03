@@ -2,8 +2,9 @@
  * اختبارات معمارية: تفرض قواعد docs/engineering-standards.md آلياً.
  * تفشل عند أول مخالفة برسالة تدل على الملف والقاعدة.
  */
-import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
@@ -118,7 +119,7 @@ describe('قاعدة البيانات (§6)', () => {
       const text = read(f);
       const created = [
         ...text.matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?public\.([a-z_][a-z0-9_]*)/gi),
-      ].map((m) => m[1].toLowerCase());
+      ].map((m) => (m[1] ?? '').toLowerCase());
       for (const table of created) {
         const re = new RegExp(
           `alter\\s+table\\s+public\\.${table}\\s+enable\\s+row\\s+level\\s+security`,
@@ -135,5 +136,51 @@ describe('قاعدة البيانات (§6)', () => {
       (f) => !/^--[^\n]*\n--[^\n]*\n/.test(read(f)) || !/الغرض|الفكرة/.test(read(f).slice(0, 1500)),
     );
     expect(bad.map(rel)).toEqual([]);
+  });
+});
+
+describe('الاتساق وعدم التكرار (§16)', () => {
+  const actions = walk(join(ROOT, 'src/actions'), ['.ts']);
+
+  it('الـactions تقرأ FormData بمساعدات lib/forms لا بدوال محلية', () => {
+    const offenders = actions.filter((f) =>
+      /function\s+(str|formValue)\s*\(\s*formData\s*:/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('حالة النموذج من lib/result (ActionState/FormAction) لا أنواع مكررة في كل ملف', () => {
+    const offenders = [...actions, ...walk(join(ROOT, 'src/components'), ['.tsx'])].filter((f) =>
+      /export type \w+State = Result</.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('رسائل أخطاء القاعدة تمر بـdbUserMessage (لا تسريب رسائل Postgres الإنجليزية)', () => {
+    const offenders = actions.filter((f) =>
+      /error\.code\s*===\s*'(23514|42501)'\s*\?\s*error\.message/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('الصفحات تتحقق من معرّف المسار بـisUuid لا بتعبير نمطي محلي', () => {
+    const offenders = walk(join(ROOT, 'src/app'), ['.tsx']).filter((f) =>
+      /\[0-9a-f-\]\{36\}/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('لا أنماط حقول مكررة محليًا في النماذج: تُستورد من components/ui/styles', () => {
+    const offenders = walk(join(ROOT, 'src/components'), ['.tsx'])
+      .filter((f) => !f.includes(`${join('src', 'components', 'ui')}`))
+      .filter((f) => /^const (inputClass|areaClass)\s*=/m.test(read(f)));
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('رسالة تعذّر التحميل تأتي من <LoadError> لا نصًا مكررًا في الصفحات', () => {
+    const offenders = walk(join(ROOT, 'src/app'), ['.tsx']).filter((f) =>
+      /تعذّر تحميل[^<]*الآن/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
   });
 });

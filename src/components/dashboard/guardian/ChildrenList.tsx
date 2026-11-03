@@ -1,5 +1,6 @@
-import Link from 'next/link';
 import { UserPlus, Users } from 'lucide-react';
+import Link from 'next/link';
+
 import type { ChildItem } from './types';
 
 export interface ChildrenListProps {

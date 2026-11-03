@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+
 import { setChallengeStatusAction } from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getChallengeBank } from '@/data/admin-challenges';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 

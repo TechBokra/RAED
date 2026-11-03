@@ -1,13 +1,13 @@
-import { getSupportEmail } from '@/lib/support';
-import { Navbar } from '@/components/Navbar';
-import { HeroSection } from '@/components/HeroSection';
-import { FoundationsSection } from '@/components/FoundationsSection';
-import { PillarsSection } from '@/components/PillarsSection';
 import { AssessmentJourneySection } from '@/components/AssessmentJourneySection';
 import { DualInteractionSection } from '@/components/DualInteractionSection';
-import { QualityAndCoachesSection } from '@/components/QualityAndCoachesSection';
 import { ExpansionSection } from '@/components/ExpansionSection';
 import { Footer } from '@/components/Footer';
+import { FoundationsSection } from '@/components/FoundationsSection';
+import { HeroSection } from '@/components/HeroSection';
+import { Navbar } from '@/components/Navbar';
+import { PillarsSection } from '@/components/PillarsSection';
+import { QualityAndCoachesSection } from '@/components/QualityAndCoachesSection';
+import { getSupportEmail } from '@/lib/support';
 
 export default function HomePage() {
   const supportEmail = getSupportEmail();

@@ -1,5 +1,7 @@
 import 'server-only';
+
 import { createClient } from '@supabase/supabase-js';
+
 import { readPublicEnv, readServerEnv } from '@/lib/env';
 import type { Database } from '@/types/supabase';
 

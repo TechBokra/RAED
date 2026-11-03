@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { PointsSummary, BadgeGallery, DailyChallengeCard, NextSessionCard } from './index';
+import { describe, expect, it } from 'vitest';
+
+import { BadgeGallery, DailyChallengeCard, NextSessionCard, PointsSummary } from './index';
 
 describe('PointsSummary', () => {
   it('يعرض القيمة الافتراضية صفر عند عدم تمرير props', () => {
@@ -50,7 +51,7 @@ describe('BadgeGallery', () => {
     expect(html).toContain('بطل المبادرة');
     expect(html).toContain('المحاور الذكي');
     expect(html).toContain('لم تُكتسب بعد');
-    expect(html).toContain('بتوقيت القاهرة');
+    expect(html).toContain('توقيت القاهرة');
   });
 });
 
@@ -114,7 +115,7 @@ describe('NextSessionCard', () => {
       />,
     );
 
-    expect(html).toContain('بتوقيت القاهرة');
+    expect(html).toContain('توقيت القاهرة');
     expect(html).toContain('المدرب: أحمد');
     expect(html).toContain('الغرفة تُفتح قبل الموعد');
     expect(html).toContain('disabled=""');

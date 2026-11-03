@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { submitReceiptAction } from '@/actions/enrollment';
 import { ReceiptForm } from '@/components/forms/ReceiptForm';
+import { cardClass } from '@/components/ui/styles';
 import { getEnrollmentView } from '@/data/guardian-enrollment';
-import { isUuid } from '@/lib/ids';
 import { formatEgp } from '@/lib/format';
+import { isUuid } from '@/lib/ids';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'الاشتراك والدفع | رائد' };
@@ -34,7 +36,7 @@ export default async function EnrollmentPage({ params }: Props) {
 
       {e.status === 'pending_payment' ? (
         <>
-          <section className="space-y-3 rounded-2xl border border-raed-green/10 bg-white p-6">
+          <section className={`space-y-3 ${cardClass}`}>
             <h2 className="font-bold">بيانات التحويل</h2>
             {e.discountAmount > 0 ? (
               <p className="text-sm text-raed-green/80">

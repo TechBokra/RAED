@@ -1,5 +1,6 @@
-import Link from 'next/link';
 import { Calendar, Clock, Video } from 'lucide-react';
+import Link from 'next/link';
+
 import type { StudentSessionData } from './types';
 
 export interface NextSessionCardProps {

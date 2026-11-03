@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { changePolicy, sortIncidents } from './policy';
 
 const NOW = Date.parse('2027-01-10T10:00:00Z');

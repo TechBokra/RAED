@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+
 import {
   markAllNotificationsReadAction,
   markNotificationReadAction,
 } from '@/actions/notifications';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getNotifications } from '@/data/notifications';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';

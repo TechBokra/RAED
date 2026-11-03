@@ -1,18 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { reportIncidentAction, requestSessionChangeAction } from '@/actions/session-support';
 import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
+import { secondaryButton } from '@/components/ui/styles';
+import { cardClass } from '@/components/ui/styles';
 import { getSessionForReport } from '@/data/instructor-dashboard';
-import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
+import { isUuid } from '@/lib/ids';
 
 export const metadata: Metadata = { title: 'الجلسة | رائد' };
 
 type Props = { params: Promise<{ id: string }> };
 
-const card = 'space-y-3 rounded-2xl border border-raed-green/10 bg-white p-6';
+const card = `space-y-3 ${cardClass}`;
 
 export default async function InstructorSessionPage({ params }: Props) {
   const { id } = await params;
@@ -41,10 +44,7 @@ export default async function InstructorSessionPage({ params }: Props) {
           >
             صفحة دخول الجلسة
           </Link>
-          <Link
-            href={`/instructor/sessions/${s.id}/report`}
-            className="rounded-xl border border-raed-green/30 px-5 py-2.5 text-sm font-semibold hover:bg-raed-sand/50"
-          >
+          <Link href={`/instructor/sessions/${s.id}/report`} className={secondaryButton}>
             تقرير الجلسة
           </Link>
         </div>

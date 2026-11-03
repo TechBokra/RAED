@@ -1,6 +1,6 @@
 /** قواعد خالصة (بلا قاعدة بيانات) تعرضها الواجهة؛ القاعدة هي المرجع النهائي عند الإرسال. */
 
-export const MAX_FAMILY_CHANGES = 2;
+const MAX_FAMILY_CHANGES = 2;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const OPEN_STATUSES: ReadonlySet<string> = new Set(['pending', 'scheduled', 'confirmed']);
 

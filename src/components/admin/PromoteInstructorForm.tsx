@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+
 import { compactInputClass } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 

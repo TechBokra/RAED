@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+
 import { createDiscountAction, setDiscountActiveAction } from '@/actions/admin-discounts';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { CreateDiscountForm } from '@/components/admin/CreateDiscountForm';
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getDiscountCodes } from '@/data/admin-discounts';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';

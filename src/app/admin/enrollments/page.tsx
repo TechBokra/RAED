@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+
 import { assignInstructorAction } from '@/actions/admin-instructors';
 import { decidePaymentAction } from '@/actions/admin-payments';
 import { AssignInstructorForm } from '@/components/admin/AssignInstructorForm';
 import { DecisionForm } from '@/components/admin/DecisionForm';
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getAdminEnrollments } from '@/data/admin-enrollments';
 import { getActiveInstructors } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';

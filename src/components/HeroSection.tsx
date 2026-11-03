@@ -1,5 +1,5 @@
+import { ArrowLeft, Award, Compass, Sparkles, Target, Users } from 'lucide-react';
 import Link from 'next/link';
-import { Sparkles, Compass, Target, Award, Users, ArrowLeft } from 'lucide-react';
 
 export function HeroSection() {
   return (

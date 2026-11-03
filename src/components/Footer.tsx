@@ -1,5 +1,5 @@
+import { Compass, Mail, Shield } from 'lucide-react';
 import Link from 'next/link';
-import { Compass, Shield, Mail } from 'lucide-react';
 
 interface FooterProps {
   supportEmail: string | null;

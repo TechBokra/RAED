@@ -1,6 +1,7 @@
 import 'server-only';
+
+import { changePolicy } from '@/lib/session-support/policy';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { changePolicy } from '@/lib/support/policy';
 import type { Database } from '@/types/supabase';
 
 type SessionStatus = Database['public']['Enums']['session_status'];

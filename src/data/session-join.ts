@@ -1,5 +1,6 @@
 import 'server-only';
-import { joinWindow, type JoinWindow } from '@/lib/daily';
+
+import { type JoinWindow, joinWindow } from '@/lib/daily';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type SessionJoinView = {

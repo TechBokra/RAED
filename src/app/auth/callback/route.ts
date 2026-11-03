@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
+
 import { exchangeConfirmationCode } from '@/lib/auth/confirm';
 
 /** يستقبل رابط تأكيد البريد من Supabase (PKCE) ويحوّله لجلسة ثم لصفحة المستخدم. */

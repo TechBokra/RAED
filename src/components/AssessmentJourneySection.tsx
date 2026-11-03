@@ -1,17 +1,17 @@
 'use client';
 
-import { useState } from 'react';
 import {
-  Target,
-  FileText,
-  UserCheck,
-  Cpu,
   CheckCircle2,
-  Sparkles,
-  RefreshCw,
   Compass,
+  Cpu,
+  FileText,
   HelpCircle,
+  RefreshCw,
+  Sparkles,
+  Target,
+  UserCheck,
 } from 'lucide-react';
+import { useState } from 'react';
 
 interface DiagnosticQuestion {
   id: number;
@@ -156,6 +156,7 @@ export function AssessmentJourneySection() {
   };
 
   const currentQ = sampleQuestions[currentQIndex];
+  if (!currentQ) return null;
 
   return (
     <section id="assessment" className="py-16 sm:py-24 bg-[#faf8f5]">
@@ -340,6 +341,7 @@ export function AssessmentJourneySection() {
                 {sampleQuestions.map((q) => {
                   const chosenIdx = selectedAnswers[q.id] ?? 0;
                   const chosenOpt = q.options[chosenIdx];
+                  if (!chosenOpt) return null;
                   return (
                     <div
                       key={q.id}

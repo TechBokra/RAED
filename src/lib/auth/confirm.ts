@@ -1,5 +1,7 @@
 import 'server-only';
+
 import { createServerSupabase } from '@/lib/supabase/server';
+
 import { homePathForRole, safeNextPath } from './roles';
 
 /**

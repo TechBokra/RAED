@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+
 import {
   promoteInstructorAction,
   setAccreditationAction,
@@ -6,7 +7,7 @@ import {
 } from '@/actions/admin-instructors';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { PromoteInstructorForm } from '@/components/admin/PromoteInstructorForm';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getInstructorsAdmin } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { DOMAIN_LABELS } from '@/lib/labels';

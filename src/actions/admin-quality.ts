@@ -1,12 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { formOptional } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, UNEXPECTED_ERROR, fail, ok, type ActionState } from '@/lib/result';
+import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
+import { qaReviewSchema } from '@/lib/session-support/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { qaReviewSchema } from '@/lib/support/schemas';
 
 /** مراجعة جودة لجلسة مكتملة. المراجع هو المستخدم الحالي (تفرضه سياسة القاعدة أيضًا). */
 export async function addQaReviewAction(

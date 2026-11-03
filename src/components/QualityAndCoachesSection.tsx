@@ -1,10 +1,10 @@
 import {
-  GraduationCap,
-  CheckCircle2,
-  ShieldCheck,
-  BookOpen,
-  Sparkles,
   BarChart3,
+  BookOpen,
+  CheckCircle2,
+  GraduationCap,
+  ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 
 export function QualityAndCoachesSection() {

@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
+
 import {
+  assignAdminRoleAction,
   createUserAction,
   resetUserPasswordAction,
   setUserSuspendedAction,
 } from '@/actions/admin-users';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
+import { AssignAdminRoleForm } from '@/components/admin/AssignAdminRoleForm';
 import { CreateUserForm } from '@/components/admin/CreateUserForm';
 import { LoadError } from '@/components/ui/PageStates';
 import { getAdminUsers } from '@/data/admin-users';
@@ -86,6 +89,14 @@ export default async function UsersPage() {
                   ) : (
                     <span className="text-xs text-raed-green/60">حسابك</span>
                   )}
+                  {superAdmin && u.role === 'general_supervisor' ? (
+                    <AssignAdminRoleForm
+                      action={assignAdminRoleAction}
+                      userId={u.id}
+                      currentRoleId={u.adminRoleId}
+                      roles={data.adminRoles}
+                    />
+                  ) : null}
                   {data.emailsAvailable ? (
                     <AdminActionForm
                       action={resetUserPasswordAction}

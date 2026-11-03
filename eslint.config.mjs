@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
 
 // القواعد هنا مرجعها docs/engineering-standards.md (القسمان 3 و16).
 export default defineConfig([
@@ -8,7 +9,16 @@ export default defineConfig([
   ...nextTs,
   globalIgnores(['.next/**', 'node_modules/**', 'coverage/**', 'next-env.d.ts']),
   {
+    plugins: { 'simple-import-sort': simpleImportSort },
     rules: {
+      // ترتيب الاستيراد آلي وثابت (يمنع ضجيج الـdiff والخلاف على الترتيب)
+      'simple-import-sort/imports': 'error',
+      'simple-import-sort/exports': 'error',
+      // كود غير مستخدم = خطأ (لا تراكم تحذيرات). البادئة _ للمعاملات المقصود تجاهلها.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
+      ],
       // 3) لا any ولا إسكات للأنواع بلا سبب
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/ban-ts-comment': [

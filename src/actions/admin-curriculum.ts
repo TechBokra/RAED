@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+
 import {
   challengeStatusSchema,
   planActiveSchema,
@@ -11,7 +12,7 @@ import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formString } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, fail, ok, type ActionState, type AdminPayload } from '@/lib/result';
+import { type ActionState, type AdminPayload, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /** اعتماد جلسة منهج أو إرجاعها مسودة. صلاحية canManageContent (تفرضها القاعدة أيضًا). */

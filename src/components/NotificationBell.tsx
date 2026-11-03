@@ -1,4 +1,5 @@
 import Link from 'next/link';
+
 import { getUnreadCount } from '@/data/notifications';
 
 /** رابط الإشعارات مع عدّاد غير المقروء. مكوّن خادم: العدد من القاعدة لا من الذاكرة. */

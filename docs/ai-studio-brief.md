@@ -7,7 +7,7 @@
 - **Claude Code:** قاعدة البيانات والصلاحيات والأمان والـServer Actions والمعمارية والاختبارات والـCI. ما لا يخص الواجهة البسيطة يُترك له.
 
 ## ممنوع على AI Studio تعديله
-`supabase/**` · `docs/**` · `AI-BRIEF.md` · `.github/**` · `eslint.config.mjs` · `vitest.config.ts` · `tests/**` · `next.config.mjs` · `vercel.json` · `.env.example` (أسماء المتغيرات تُحدَّث يدوياً عند الحاجة) · `bun.lock` يدوياً · `src/types/supabase.ts` (مولَّد من قاعدة البيانات الحقيقية) · `src/lib/env.ts` وأي ملف يقرأ مفاتيح Supabase.
+`supabase/**` · `docs/**` · `AI-BRIEF.md` · `.github/**` · `eslint.config.mjs` · `vitest.config.ts` · `knip.json` · `tsconfig.json` · `tests/**` · `next.config.mjs` · `next.config.d.mts` · `vercel.json` · `.env.example` (أسماء المتغيرات تُحدَّث يدوياً عند الحاجة) · `bun.lock` يدوياً · `src/types/supabase.ts` (مولَّد من قاعدة البيانات الحقيقية) · `src/lib/env.ts` وأي ملف يقرأ مفاتيح Supabase.
 
 ## قواعد الكود
 1. **لا بيانات مخترعة:** لا أرقام مشتركين/مدرسين/دول، لا شهادات عملاء، لا «آلاف الأسر»، لا أسماء حقيقية. أي عرض تفاعلي توضيحي يُكتب عليه صراحةً **«محاكاة توضيحية»**.
@@ -21,8 +21,15 @@
 9. بريد الدعم والدومين وأي قيمة تجارية **من متغيرات البيئة/القاعدة** لا من الكود.
 10. **السكربتات (`package.json`) محايدة لمدير الحزم:** لا `bun run` ولا `npm run` داخلها.
 
+## أدوات الواجهة المشتركة (استعملها ولا تكرر الأنماط)
+- `src/components/ui/styles.ts`: أنماط الحقول والأزرار والبطاقة (`inputClass`، `primaryButton`، `secondaryButton`، `cardClass`…). لا تنسخ سلاسل `className` الطويلة.
+- `src/components/ui/PageStates.tsx`: `<LoadError what="…" />` و`<EmptyState>` للحالات الصادقة.
+- `src/components/ui/Field.tsx` و`FormMessage.tsx`: تسمية + حقل + خطأ، ورسالة نتيجة النموذج (للنماذج التي تبنيها Claude Code فقط؛ أنت لا تبني نماذج مرتبطة بـactions).
+- TypeScript يفحص فهرسة المصفوفات (`noUncheckedIndexedAccess`): `arr[i]` قد يكون `undefined`، فاستعمل `?.` أو تحقق قبل الاستعمال.
+- الاستيراد مرتّب آليًا: شغّل `npm run lint:fix` قبل الرفع.
+
 ## قبل أن تقول «انتهيت»
-`npm run verify` (تنسيق + lint + أنواع + اختبارات) ثم `npm run build` — كلاهما ناجح. ثم يراجع Claude Code الدفعة قبل أن تُعدّ منجزة.
+`npm run verify` (تنسيق + lint + أنواع + اختبارات + knip) ثم `npm run build` — كلاهما ناجح. ثم يراجع Claude Code الدفعة قبل أن تُعدّ منجزة.
 
 ## الدفع
 تغييرات صغيرة وواضحة، رسالة commit بصيغة Conventional Commits (`feat(ui): …`). لا تعيد كتابة التاريخ.

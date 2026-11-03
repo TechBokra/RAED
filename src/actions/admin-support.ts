@@ -1,13 +1,14 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formOptional } from '@/lib/forms';
-import { SERVICE_UNAVAILABLE, fail, ok, type ActionState } from '@/lib/result';
+import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
+import { changeDecisionSchema, incidentUpdateSchema } from '@/lib/session-support/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { changeDecisionSchema, incidentUpdateSchema } from '@/lib/support/schemas';
 
 /** قرار على طلب تغيير موعد. الدالة في القاعدة تتحقق من الصلاحية وتعارض مواعيد المدرب وتُشعر الأطراف. */
 export async function decideSessionChangeAction(

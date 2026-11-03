@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { LoadError } from '@/components/ui/PageStates';
+
 import { updatePaymentSettingsAction } from '@/actions/admin-payments';
 import { PaymentSettingsForm } from '@/components/admin/PaymentSettingsForm';
+import { LoadError } from '@/components/ui/PageStates';
 import { getPaymentSettings } from '@/data/admin-enrollments';
 import { requirePermission } from '@/lib/auth/session';
 

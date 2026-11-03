@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { authErrorMessage } from './errors';
 import { firstIssue, signInSchema, signUpSchema } from './schemas';
 

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { submitSessionReportAction } from '@/actions/instructor';
 import { SessionReportForm } from '@/components/forms/SessionReportForm';
 import { getSessionForReport } from '@/data/instructor-dashboard';
-import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
+import { isUuid } from '@/lib/ids';
 
 export const metadata: Metadata = { title: 'تقرير الجلسة | رائد' };
 

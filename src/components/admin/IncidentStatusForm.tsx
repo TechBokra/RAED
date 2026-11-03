@@ -1,10 +1,11 @@
 'use client';
 
 import { useActionState } from 'react';
-import { INCIDENT_STATUS_LABELS } from '@/lib/support/schemas';
+
 import { InlineMessage } from '@/components/ui/FormMessage';
 import { compactInputClass, smallPrimaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
+import { INCIDENT_STATUS_LABELS } from '@/lib/session-support/schemas';
 
 type Props = {
   action: FormAction;

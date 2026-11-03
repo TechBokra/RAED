@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { Compass, LogIn, Menu, UserPlus, X } from 'lucide-react';
 import Link from 'next/link';
-import { Compass, Menu, X, LogIn, UserPlus } from 'lucide-react';
+import { useState } from 'react';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);

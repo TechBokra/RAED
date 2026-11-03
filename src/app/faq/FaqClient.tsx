@@ -1,10 +1,11 @@
 'use client';
 
+import { ChevronDown, ChevronUp, HelpCircle, Mail } from 'lucide-react';
 import { useState } from 'react';
-import { HelpCircle, ChevronDown, ChevronUp, Mail } from 'lucide-react';
-import { getSupportEmail } from '@/lib/support';
-import { Navbar } from '@/components/Navbar';
+
 import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
+import { getSupportEmail } from '@/lib/support';
 
 interface FaqItem {
   id: string;

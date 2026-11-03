@@ -1,4 +1,5 @@
-import { FileText, CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, FileText, XCircle } from 'lucide-react';
+
 import type { WeeklyReportData } from './types';
 
 export interface WeeklyReportCardProps {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LoadError, EmptyState } from '@/components/ui/PageStates';
+
+import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getInstructorSessions, partitionSessions } from '@/data/instructor-dashboard';
 import { formatCairoDateTime } from '@/lib/format';
 

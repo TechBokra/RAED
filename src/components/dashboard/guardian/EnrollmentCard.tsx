@@ -1,4 +1,5 @@
 import { CreditCard } from 'lucide-react';
+
 import type { EnrollmentData, EnrollmentStatus } from './types';
 
 const STATUS_LABELS: Record<EnrollmentStatus, string> = {

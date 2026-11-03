@@ -14,6 +14,7 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run test
+      - run: bun run knip
       - run: bunx next build
   db:
     # اختبارات قاعدة البيانات (RLS والمُشغِّلات والدوال) على Postgres حقيقي.

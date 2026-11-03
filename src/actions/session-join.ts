@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+
 import { getSessionJoinView } from '@/data/session-join';
 import { requireUser } from '@/lib/auth/session';
 import { createMeetingToken, ensureRoom } from '@/lib/daily-client';

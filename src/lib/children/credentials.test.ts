@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+
 import {
-  STUDENT_EMAIL_DOMAIN,
   generatePassword,
   generateUsername,
   loginIdentifierToEmail,
+  STUDENT_EMAIL_DOMAIN,
   studentEmail,
 } from './credentials';
 

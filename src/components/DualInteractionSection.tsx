@@ -1,7 +1,7 @@
 'use client';
 
+import { CheckCircle2, Gamepad2, Sparkles, Trophy, Video } from 'lucide-react';
 import { useState } from 'react';
-import { Video, Gamepad2, CheckCircle2, Sparkles, Trophy } from 'lucide-react';
 
 export function DualInteractionSection() {
   // Interactive challenge simulation
@@ -267,7 +267,7 @@ export function DualInteractionSection() {
 
                 <div className="rounded-xl bg-white/10 p-4 text-xs sm:text-sm text-white/95 leading-relaxed">
                   <span className="font-bold text-[#e8892b]">إضاءة التحدي التربوية: </span>
-                  {scenario.options[selectedScenarioOption].feedback}
+                  {scenario.options[selectedScenarioOption]?.feedback}
                 </div>
 
                 <div className="pt-2 flex justify-end">

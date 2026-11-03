@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /** كود الخصم: أحرف إنجليزية كبيرة وأرقام و_- (3–32). نطبّع المدخل بالأحرف الكبيرة. */
-export const discountCodeText = z
+const discountCodeText = z
   .string()
   .trim()
   .toUpperCase()

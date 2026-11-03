@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+
 import { requestPasswordResetAction } from '@/actions/auth';
 import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
 import { PasswordForm } from '@/components/forms/PasswordForm';
+import { Navbar } from '@/components/Navbar';
 import { getSupportEmail } from '@/lib/support';
 
 export const metadata: Metadata = { title: 'نسيت كلمة المرور | رائد' };

@@ -1,4 +1,5 @@
 import 'server-only';
+
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type ChallengeOptionView = { id: string; label: string };

@@ -1,4 +1,4 @@
-import { Globe, Building2, Tent, ArrowUpRight, Sparkles, Handshake } from 'lucide-react';
+import { ArrowUpRight, Building2, Globe, Handshake, Sparkles, Tent } from 'lucide-react';
 
 export function ExpansionSection() {
   const expansionPillars = [

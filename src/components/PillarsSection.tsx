@@ -1,16 +1,16 @@
 'use client';
 
-import { useState } from 'react';
 import {
-  Brain,
-  Users,
   Activity,
-  UserCheck,
+  Brain,
   Check,
-  Sparkles,
-  ShieldCheck,
   Compass,
+  ShieldCheck,
+  Sparkles,
+  UserCheck,
+  Users,
 } from 'lucide-react';
+import { useState } from 'react';
 
 interface PillarData {
   id: string;
@@ -193,6 +193,7 @@ export function PillarsSection() {
 
   const [activePillarId, setActivePillarId] = useState<string>('psychological');
   const activePillar = pillars.find((p) => p.id === activePillarId) ?? pillars[0];
+  if (!activePillar) return null;
   const ActiveIcon = activePillar.icon;
 
   return (

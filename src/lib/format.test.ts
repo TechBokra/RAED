@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { firstName, formatCairoDateTime, formatEgp } from './format';
 
 describe('formatCairoDateTime', () => {

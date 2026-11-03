@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { planActiveSchema, planPriceSchema, sessionStatusSchema } from './schemas';
 
 const id = '11111111-1111-4111-8111-111111111111';

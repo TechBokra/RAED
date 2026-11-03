@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LoadError } from '@/components/ui/PageStates';
+
 import { submitChallengeAnswerAction } from '@/actions/student';
 import {
   BadgeGallery,
@@ -7,6 +7,7 @@ import {
   NextSessionCard,
   PointsSummary,
 } from '@/components/dashboard/student';
+import { LoadError } from '@/components/ui/PageStates';
 import { getStudentDashboard } from '@/data/student-dashboard';
 
 export const metadata: Metadata = { title: 'لوحتي | رائد' };

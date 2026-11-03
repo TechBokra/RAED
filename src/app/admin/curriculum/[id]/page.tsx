@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { setSessionStatusAction } from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { getCurriculumSession } from '@/data/admin-curriculum';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
-import { isUuid } from '@/lib/ids';
 import { formatCairoDateTime } from '@/lib/format';
+import { isUuid } from '@/lib/ids';
 import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'جلسة منهج | إدارة رائد' };

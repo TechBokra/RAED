@@ -23,7 +23,7 @@
 ```
 src/
   app/            الصفحات والمسارات (App Router). طبقة عرض فقط.
-  components/     مكوّنات واجهة. components/forms = النماذج الموحّدة.
+  components/     مكوّنات واجهة. components/ui = اللبنات المشتركة (حقول، رسائل، أنماط)؛ forms/support/admin = النماذج.
   actions/        الكتابة ('use server'). تتحقق وتفوّض وترجع Result.
   data/           القراءة من قاعدة البيانات (استعلامات). لا منطق عرض.
   lib/            منطق نقي وأدوات (حساب، تنسيق، تحقق) + عملاء الخدمات.
@@ -70,6 +70,7 @@ app ──► components ──► lib
   ```
 - **لماذا:** Next يمسح نص أي خطأ مرمي في الإنتاج، فيرى المستخدم رسالة إنجليزية عامة لا معنى لها.
 - `error` **رسالة عربية** يفهمها المستخدم، لا نص تقني ولا رسالة قاعدة بيانات خام. `field` يربط الخطأ بخانة النموذج.
+- حالة النموذج `ActionState` وتوقيع الـaction `FormAction` من `@/lib/result` (لا أنواع حالة مكررة)، وأخطاء القاعدة تمر بـ`dbUserMessage` من `@/lib/db-errors` (يعرض رسائل القيود العربية ويخفي الإنجليزية). **(مفروض آلياً)** انظر [`architecture.md`](architecture.md) §4.
 - الخطأ المتوقع (تحقق، صلاحية، تعارض) = `fail(...)`. الخطأ غير المتوقع (عطل) = يُسجَّل بتفاصيله على الخادم ويُرجَع للمستخدم `fail('حدث خطأ غير متوقع. حاول مرة أخرى.')` مع معرّف تتبع.
 - `throw` مسموح فقط في: `lib/` النقي للحالات المستحيلة (انتهاك افتراض برمجي)، ومساعدات الاختبار. **ممنوع `throw new Error` داخل `actions/`.** **(مفروض آلياً)**
 - لا `catch {}` فارغ. إما معالجة حقيقية أو إعادة تمرير. الاستثناء الوحيد «best-effort» (مثل الإشعارات): يُكتب سببه في تعليق ويُسجَّل الفشل.
@@ -222,6 +223,11 @@ app ──► components ──► lib
 |---|---|---|
 | لا `any` ولا `@ts-ignore` بلا سبب | ESLint (`no-explicit-any`، `ban-ts-comment`) | مفروضة |
 | تنسيق موحّد | Prettier + EditorConfig (`bun run format:check`) | مفروضة |
+| ترتيب الاستيراد موحّد؛ لا متغيرات/استيرادات غير مستخدمة | ESLint (`simple-import-sort`، `no-unused-vars` كخطأ؛ `bun run lint:fix`) | مفروضة |
+| لا كود/ملفات/تبعيات غير مستخدمة | `knip` (`bun run knip`، ضمن `verify` وCI) | مفروضة |
+| فهرسة الصفوف والخصائص الاختيارية بدقة | `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` | مفروضة |
+| رؤوس الأمان (nosniff، frame، referrer، permissions، HSTS) | `tests/security-headers.test.ts` | مفروضة (CSP مؤجَّل) |
+| لا تكرار: FormData، حالة النموذج، أخطاء القاعدة، معرّف المسار، أنماط الحقول، رسالة التحميل | اختبارات الاتساق في `tests/architecture.test.ts` | مفروضة |
 | `strict` وأنواع سليمة | `tsc --noEmit` | مفروضة |
 | `eqeqeq`، لا `console.log` | ESLint | مفروضة |
 | `app/` و`components/` لا يستوردان Supabase مباشرة | ESLint `no-restricted-imports` + اختبار معماري | مفروضة |
@@ -236,6 +242,6 @@ app ──► components ──► lib
 | RBAC في كل action | مراجعة + اختبارات action | مراجعة |
 | ADR للقرارات الكبرى | مراجعة | مراجعة |
 | إتاحة WCAG وRTL | مراجعة + أدوات فحص عند الواجهة | مراجعة |
-| تشغيل `db:test` في CI | job `db` في GitHub Actions (Postgres 16) | أُضيف؛ **ينتظر تأكيد أول تشغيل ناجح** |
+| تشغيل `db:test` في CI | job `db` في GitHub Actions (Postgres 16) | مفروضة (أخضر) |
 | فحص الاعتماديات (audit) | `bun audit` في CI | **مخطَّط** |
 | E2E للرحلات الحرجة | Playwright | **مخطَّط** قبل الإطلاق |

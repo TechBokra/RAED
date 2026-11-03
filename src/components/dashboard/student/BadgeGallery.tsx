@@ -1,4 +1,5 @@
 import { Award, Lock } from 'lucide-react';
+
 import type { BadgeItem } from './types';
 
 export interface BadgeGalleryProps {
