@@ -6,31 +6,29 @@ import { Video, Bot, Gamepad2, CheckCircle2, Sparkles, Trophy } from 'lucide-rea
 export function DualInteractionSection() {
   // Interactive bot simulation
   const [selectedScenarioOption, setSelectedScenarioOption] = useState<number | null>(null);
-  const [points, setPoints] = useState(120);
+  const [points, setPoints] = useState(0);
   const [awarded, setAwarded] = useState(false);
-  const currentLevel = 'مستكشف رائد (المستوى ٣)';
+  // قيمة العرض التوضيحي (نقاط إتمام التحدي اليومي كما في تصميم المنتج). الحقيقية من إعدادات النقاط في قاعدة البيانات.
+  const COMPLETION_POINTS = 10;
 
   const scenario = {
     title: 'سيناريو تفاعلي: ماذا تفعل لو...؟',
-    context: 'أثناء استراحة المدرسة، رأيت زميلاً جديداً يجلس بمفرده ويبدو عليه الخجل والتردد في مشاركة الآخرين اللعب.',
+    context:
+      'أثناء استراحة المدرسة، رأيت زميلاً جديداً يجلس بمفرده ويبدو عليه الخجل والتردد في مشاركة الآخرين اللعب.',
     options: [
       {
         text: 'أذهب إليه بابتسامة، أعرفه بنفسي وأدعوه للمشاركة في فريقنا.',
-        points: 25,
-        feedback: 'تصرف قيادي رائع! ينم عن ذكاء اجتماعي ومبادرة إنسانية عالية تعزز المحور الاجتماعي والقيمي.',
-        badgeEarned: 'شارة الصديق المبادر 🤝',
+        feedback: 'مبادرة لطيفة! الترحيب بالآخرين يبني الصداقة والثقة.',
       },
       {
         text: 'أراقب الموقف أولاً للتأكد إن كان يفضل الجلوس بمفرده أم يرغب في الحديث.',
-        points: 15,
-        feedback: 'ملاحظة حساسة ووعي بالآخرين، ولكن الخطوة الأفضل هي سؤاله بلطف دون إحراج.',
-        badgeEarned: 'شارة الملاحظ الذكي 🔍',
+        feedback:
+          'ملاحظة جيدة! الانتباه لمشاعر الآخرين خطوة مهمة، ويمكنك بعدها أن تسأله بلطف إن كان يرغب في المشاركة.',
       },
       {
         text: 'أخبر المدرب أو المعلم المسؤول ليتولى هو دمجه مع الطلاب.',
-        points: 10,
-        feedback: 'شعور طيب بالمسؤولية، والمنهجية تشجعك على اتخاذ الخطوة الأولى بنفسك لتنمية مهاراتك القيادية.',
-        badgeEarned: 'شارة الحريص المسؤول 🛡️',
+        feedback:
+          'اهتمامك بزميلك جميل! طلب المساعدة من شخص بالغ طريقة آمنة، ويمكنك أيضاً أن تلقي عليه التحية بنفسك.',
       },
     ],
   };
@@ -38,8 +36,7 @@ export function DualInteractionSection() {
   const handleChooseScenario = (idx: number) => {
     if (awarded) return;
     setSelectedScenarioOption(idx);
-    const earned = scenario.options[idx].points;
-    setPoints((prev) => prev + earned);
+    setPoints((prev) => prev + COMPLETION_POINTS);
     setAwarded(true);
   };
 
@@ -49,7 +46,10 @@ export function DualInteractionSection() {
   };
 
   return (
-    <section id="dual-interaction" className="py-16 sm:py-24 bg-white/70 border-y border-[#0f3d2e]/10">
+    <section
+      id="dual-interaction"
+      className="py-16 sm:py-24 bg-white/70 border-y border-[#0f3d2e]/10"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
@@ -61,7 +61,8 @@ export function DualInteractionSection() {
             منهجية التفاعل المزدوج
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            نموذج تعليمي مبتكر يتجاوز التعليم التقليدي: نجمع بين الدفء والتوجيه الإنساني في الجلسات الفردية الأسبوعية، وبين التعزيز والممارسة اليومية عبر البوت الذكي والتلعيب.
+            نموذج تعليمي مبتكر يتجاوز التعليم التقليدي: نجمع بين الدفء والتوجيه الإنساني في الجلسات
+            الفردية الأسبوعية، وبين التعزيز والممارسة اليومية عبر البوت الذكي والتلعيب.
           </p>
         </div>
 
@@ -95,19 +96,24 @@ export function DualInteractionSection() {
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#0f3d2e] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">محور الجلسة:</span> مناقشة المفاهيم الحياتية، ممارسة المهارات واقعياً، حل المشكلات المعقدة، وتقديم الدعم العاطفي والشخصي.
+                    <span className="font-bold text-[#0f3d2e]">محور الجلسة:</span> مناقشة المفاهيم
+                    الحياتية، ممارسة المهارات واقعياً، حل المشكلات المعقدة، وتقديم الدعم العاطفي
+                    والشخصي.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#0f3d2e] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">الأسلوب التربوي:</span> حوار موجه، أنشطة تفاعلية، لعب أدوار (Role Playing)، وأمثلة حية تتناسب مع اهتمامات الطفل وفئته العمرية.
+                    <span className="font-bold text-[#0f3d2e]">الأسلوب التربوي:</span> حوار موجه،
+                    أنشطة تفاعلية، لعب أدوار (Role Playing)، وأمثلة حية تتناسب مع اهتمامات الطفل
+                    وفئته العمرية.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#0f3d2e] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">المخرجات:</span> تسجيل تقرير أداء الجلسة لولي الأمر وتحديد مهام وتحديات الأسبوع التالي.
+                    <span className="font-bold text-[#0f3d2e]">المخرجات:</span> تسجيل تقرير أداء
+                    الجلسة لولي الأمر وتحديد مهام وتحديات الأسبوع التالي.
                   </p>
                 </div>
               </div>
@@ -147,19 +153,23 @@ export function DualInteractionSection() {
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">تعزيز التعلم:</span> إرسال تحديات يومية قصيرة وموجهة للطفل تعزز ما تدرب عليه في الجلسة وتطبق المفاهيم في حياته الواقعية.
+                    <span className="font-bold text-[#0f3d2e]">تعزيز التعلم:</span> إرسال تحديات
+                    يومية قصيرة وموجهة للطفل تعزز ما تدرب عليه في الجلسة وتطبق المفاهيم في حياته
+                    الواقعية.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">التلعيب (Gamification):</span> نقاط وشارات ومستويات تحفيزية تحافظ على حماس الطفل وشغفه بالاستمرار والممارسة.
+                    <span className="font-bold text-[#0f3d2e]">التلعيب (Gamification):</span> نقاط
+                    وشارات ومستويات تحفيزية تحافظ على حماس الطفل وشغفه بالاستمرار والممارسة.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">الأسئلة التفاعلية:</span> صح وخطأ، اختيار من متعدد، ومواقف «ماذا تفعل لو...؟» لقياس الاستيعاب الحقيقي.
+                    <span className="font-bold text-[#0f3d2e]">الأسئلة التفاعلية:</span> صح وخطأ،
+                    اختيار من متعدد، ومواقف «ماذا تفعل لو...؟» لقياس الاستيعاب الحقيقي.
                   </p>
                 </div>
               </div>
@@ -178,7 +188,7 @@ export function DualInteractionSection() {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-[#e8892b] mb-1">
                 <Gamepad2 className="h-4 w-4" />
-                <span>محاكاة تجربة الطفل اليومية في البوت</span>
+                <span>محاكاة توضيحية لتجربة الطفل اليومية (ليست بيانات حقيقية)</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
                 جرّب تحدي اليوم: سيناريو «ماذا تفعل لو...؟»
@@ -189,12 +199,13 @@ export function DualInteractionSection() {
             <div className="flex items-center gap-4 bg-white px-4 py-2.5 rounded-2xl border border-[#0f3d2e]/10 shadow-xs">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0f3d2e]">
                 <Trophy className="h-4 w-4 text-[#e8892b]" />
-                <span>رصيدك: <strong className="text-[#e8892b] font-black">{points}</strong> نقطة</span>
+                <span>
+                  نقاط المحاكاة: <strong className="text-[#e8892b] font-black">{points}</strong>{' '}
+                  نقطة
+                </span>
               </div>
               <div className="h-4 w-px bg-[#0f3d2e]/20" />
-              <div className="text-xs text-[#0f3d2e]/80 font-medium">
-                {currentLevel}
-              </div>
+              <div className="text-xs text-[#0f3d2e]/80 font-medium">مثال توضيحي</div>
             </div>
           </div>
 
@@ -230,10 +241,6 @@ export function DualInteractionSection() {
                       </span>
                       <span className="leading-relaxed">{opt.text}</span>
                     </div>
-
-                    <span className="shrink-0 rounded-full bg-[#0f3d2e]/10 px-2.5 py-0.5 text-xs font-bold text-[#0f3d2e]">
-                      +{opt.points} ن
-                    </span>
                   </button>
                 );
               })}
@@ -248,10 +255,11 @@ export function DualInteractionSection() {
                   </div>
                   <div>
                     <h4 className="text-base font-bold">
-                      تم تسجيل إجابتك وحصلت على +{scenario.options[selectedScenarioOption].points} نقطة بنجاح!
+                      في هذه المحاكاة: أُتمّ التحدي وحصلتَ على +{COMPLETION_POINTS} نقاط!
                     </h4>
                     <p className="text-xs text-white/80">
-                      شارة جديدة مضافة لحقيبة إنجازاتك: {scenario.options[selectedScenarioOption].badgeEarned}
+                      في «رائد» تُمنح النقاط على إتمام التحدي لا على نوع الإجابة، وتُمنح الشارات
+                      بحسب الإنجازات المتراكمة.
                     </p>
                   </div>
                 </div>

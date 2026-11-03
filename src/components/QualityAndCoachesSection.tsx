@@ -1,25 +1,36 @@
-import { GraduationCap, CheckCircle2, ShieldCheck, BookOpen, Sparkles, BarChart3 } from 'lucide-react';
+import {
+  GraduationCap,
+  CheckCircle2,
+  ShieldCheck,
+  BookOpen,
+  Sparkles,
+  BarChart3,
+} from 'lucide-react';
 
 export function QualityAndCoachesSection() {
   const contentPillars = [
     {
       title: 'فريق التخصص متعدد المجالات',
-      description: 'يطوّر المحتوى نخبة متكاملة من الخبراء في علم نفس الطفل، المناهج والتربية، علم الاجتماع، والعلوم الشرعية والصحية.',
+      description:
+        'يطوّر المحتوى نخبة متكاملة من الخبراء في علم نفس الطفل، المناهج والتربية، علم الاجتماع، والعلوم الشرعية والصحية.',
       icon: GraduationCap,
     },
     {
       title: 'الملاءمة الثقافية الأصيلة',
-      description: 'محتوى صُمم من الصفر ليلائم الهوية والواقع والقيم الثقافية والاجتماعية للعالم العربي دون استيراد غير منضبط.',
+      description:
+        'محتوى صُمم من الصفر ليلائم الهوية والواقع والقيم الثقافية والاجتماعية للعالم العربي دون استيراد غير منضبط.',
       icon: ShieldCheck,
     },
     {
       title: 'التدرج والعمق العمري',
-      description: 'مستويات مدرجة بدقة تتناسب مع كل مرحلة نمائية، تتطور تدريجياً في المفاهيم والتعقيد كلما نما الطفل ونضج.',
+      description:
+        'مستويات مدرجة بدقة تتناسب مع كل مرحلة نمائية، تتطور تدريجياً في المفاهيم والتعقيد كلما نما الطفل ونضج.',
       icon: BarChart3,
     },
     {
       title: 'تنوع الوسائل والأساليب',
-      description: 'مزيج حي من القصص الهادفة، دراسات الحالة، التحديات العملية، ولعب الأدوار لضمان تفاعل حقيقي وممتع.',
+      description:
+        'مزيج حي من القصص الهادفة، دراسات الحالة، التحديات العملية، ولعب الأدوار لضمان تفاعل حقيقي وممتع.',
       icon: BookOpen,
     },
   ];
@@ -27,22 +38,26 @@ export function QualityAndCoachesSection() {
   const monitoringItems = [
     {
       title: 'تقارير دورية لأولياء الأمور',
-      description: 'تقارير متابعة دورية وشفافة توضح إنجازات الطفل، المحاور التي أتقنها، التحديات التي واجهته، وتوصيات للمتابعة والتطبيق في المنزل.',
+      description:
+        'تقارير متابعة دورية وشفافة توضح إنجازات الطفل، المحاور التي أتقنها، التحديات التي واجهته، وتوصيات للمتابعة والتطبيق في المنزل.',
       tag: 'شراكة بيت ومنصة',
     },
     {
       title: 'ملاحظة المدرب بعد كل جلسة',
-      description: 'تسجيل مهني فوري لملاحظات المدرب وسلوك الطفل وتفاعله بعد نهاية كل جلسة أسبوعية، لبناء تراكم تاريخي دقيق.',
+      description:
+        'تسجيل مهني فوري لملاحظات المدرب وسلوك الطفل وتفاعله بعد نهاية كل جلسة أسبوعية، لبناء تراكم تاريخي دقيق.',
       tag: 'متابعة لحظية',
     },
     {
       title: 'جلسات تقييم دورية للطفل',
-      description: 'محطات تقييمية خفيفة غير ضاغطة وممتعة كل بضعة أسابيع لقياس التطبيق العملي للمهارات لا مجرد الحفظ النظري.',
+      description:
+        'محطات تقييمية خفيفة غير ضاغطة وممتعة كل بضعة أسابيع لقياس التطبيق العملي للمهارات لا مجرد الحفظ النظري.',
       tag: 'قياس الأثر الواقعي',
     },
     {
       title: 'دائرة التغذية الراجعة المستمرة',
-      description: 'استقبال الملاحظات والأفكار من الأطفال وأولياء الأمور والمدربين بانتظام للتطوير المستمر للمحتوى والمنصة.',
+      description:
+        'استقبال الملاحظات والأفكار من الأطفال وأولياء الأمور والمدربين بانتظام للتطوير المستمر للمحتوى والمنصة.',
       tag: 'تحسين مستمر',
     },
   ];
@@ -87,7 +102,8 @@ export function QualityAndCoachesSection() {
             جودة المحتوى والمتابعة ومعايير المدربين
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            المنهجية القوية تحتاج إلى محتوى أصيل ومدربين مؤهلين ونظام متابعة شفاف، لضمان أعلى معايير الأمان التربوي والتأثير المستدام.
+            المنهجية القوية تحتاج إلى محتوى أصيل ومدربين مؤهلين ونظام متابعة شفاف، لضمان أعلى معايير
+            الأمان التربوي والتأثير المستدام.
           </p>
         </div>
 
@@ -127,19 +143,26 @@ export function QualityAndCoachesSection() {
               منهجية اختيار وتدريب واعتماد المدربين
             </h3>
             <p className="mt-3 text-xs sm:text-sm text-white/80 leading-relaxed">
-              المدرب في «رائد» ليس مجرد ملقن، بل هو قدوة وموجه وداعم يبني جسور الثقة مع الطفل. لذلك نطبق معايير انتقاء صارمة لا تقبل التنازل:
+              المدرب في «رائد» ليس مجرد ملقن، بل هو قدوة وموجه وداعم يبني جسور الثقة مع الطفل. لذلك
+              نطبق معايير انتقاء صارمة لا تقبل التنازل:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {coachCriteria.map((col, idx) => (
-              <div key={col.title} className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs flex flex-col justify-between">
+              <div
+                key={col.title}
+                className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs flex flex-col justify-between"
+              >
                 <div>
                   <div className="text-xs font-bold text-[#e8892b] mb-1">المرحلة ٠{idx + 1}</div>
                   <h4 className="text-base font-bold mb-4">{col.title}</h4>
                   <ul className="space-y-3">
                     {col.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-xs text-white/85 leading-relaxed">
+                      <li
+                        key={pt}
+                        className="flex items-start gap-2.5 text-xs text-white/85 leading-relaxed"
+                      >
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e8892b] mt-0.5" />
                         <span>{pt}</span>
                       </li>

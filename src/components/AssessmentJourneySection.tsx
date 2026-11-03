@@ -1,7 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { Bot, FileText, UserCheck, Cpu, CheckCircle2, Sparkles, RefreshCw, Compass, HelpCircle } from 'lucide-react';
+import {
+  Bot,
+  FileText,
+  UserCheck,
+  Cpu,
+  CheckCircle2,
+  Sparkles,
+  RefreshCw,
+  Compass,
+  HelpCircle,
+} from 'lucide-react';
 
 interface DiagnosticQuestion {
   id: number;
@@ -21,7 +31,8 @@ export function AssessmentJourneySection() {
       title: 'الاختبار التقديمي التفاعلي',
       channel: 'عبر البوت الذكي',
       icon: Bot,
-      description: 'تقييم أولي مشوق لنقاط القوة والتحديات في المحاور الخمسة من خلال سيناريوهات تفاعلية، مع استكشاف الذكاءات المتعددة للطفل.',
+      description:
+        'تقييم أولي مشوق لنقاط القوة والتحديات في المحاور الخمسة من خلال سيناريوهات تفاعلية، مع استكشاف الذكاءات المتعددة للطفل.',
       badge: 'تفاعل ممتع للطفل',
     },
     {
@@ -29,7 +40,8 @@ export function AssessmentJourneySection() {
       title: 'استبيان تقييم ولي الأمر',
       channel: 'نموذج ولي الأمر',
       icon: FileText,
-      description: 'جمع رؤى تفصيلية وأصيلة من الأسرة حول سلوك الطفل، اهتماماته، بيئته المنزلية والمدرسية، والتحديات اليومية.',
+      description:
+        'جمع رؤى تفصيلية وأصيلة من الأسرة حول سلوك الطفل، اهتماماته، بيئته المنزلية والمدرسية، والتحديات اليومية.',
       badge: 'شراكة أسرية موثوقة',
     },
     {
@@ -37,7 +49,8 @@ export function AssessmentJourneySection() {
       title: 'الملاحظة الأولية للمدرب',
       channel: 'الجلسة التعريفية الحية',
       icon: UserCheck,
-      description: 'يقوم المدرب التربوي برصد سلوك الطفل وتفاعله العفوي ولغة جسده أثناء الجلسة الأولى لتسجيل ملاحظات مهنية دقيقة.',
+      description:
+        'يقوم المدرب التربوي برصد سلوك الطفل وتفاعله العفوي ولغة جسده أثناء الجلسة الأولى لتسجيل ملاحظات مهنية دقيقة.',
       badge: 'تقييم مهني بشري',
     },
     {
@@ -45,7 +58,8 @@ export function AssessmentJourneySection() {
       title: 'الدمج والتحليل وتصميم المسار',
       channel: 'الملف الفردي المخصص',
       icon: Cpu,
-      description: 'دمج المصادر الثلاثة لبناء بروفايل شامل للطفل، تحديد الأولويات التربوية، ورسم الخطة الأسبوعية المرنة المتكيفة.',
+      description:
+        'دمج المصادر الثلاثة لبناء بروفايل شامل للطفل، تحديد الأولويات التربوية، ورسم الخطة الأسبوعية المرنة المتكيفة.',
       badge: 'خطة مخصصة ١٠٠٪',
     },
   ];
@@ -153,10 +167,11 @@ export function AssessmentJourneySection() {
             <span>البندان الثالث والرابع</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
-            عملية التقييم والتشخيص وتصميم المسار
+            عملية التقييم وتصميم المسار
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            لا نؤمن بالحلول الجاهزة الموحدة. تبدأ رحلة كل طفل في «رائد» بتشخيص ثلاثي الأبعاد يُدمج فيه صوت الطفل، ورؤية الأسرة، وملاحظة المدرب المتخصص.
+            لا نؤمن بالحلول الجاهزة الموحدة. تبدأ رحلة كل طفل في «رائد» بتقييم ثلاثي الأبعاد يُدمج
+            فيه صوت الطفل، ورؤية الأسرة، وملاحظة المدرب المتخصص.
           </p>
         </div>
 
@@ -208,23 +223,30 @@ export function AssessmentJourneySection() {
               <div className="text-xs font-bold text-[#e8892b] mb-1">١. تحديد الأولويات</div>
               <h4 className="text-sm font-bold mb-2">استثمار القوة وعلاج الاحتياج</h4>
               <p className="text-xs text-white/80 leading-relaxed">
-                التركيز على الجوانب التي تتطلب تطويراً، مع الانطلاق من نقاط قوة الطفل وذكاءاته المتعددة لمنحه شعوراً دائماً بالإنجاز.
+                التركيز على الجوانب التي تتطلب تطويراً، مع الانطلاق من نقاط قوة الطفل وذكاءاته
+                المتعددة لمنحه شعوراً دائماً بالإنجاز.
               </p>
             </div>
 
             <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
-              <div className="text-xs font-bold text-[#e8892b] mb-1">٢. الخطة الأسبوعية المتزامنة</div>
+              <div className="text-xs font-bold text-[#e8892b] mb-1">
+                ٢. الخطة الأسبوعية المتزامنة
+              </div>
               <h4 className="text-sm font-bold mb-2">ربط الجلسة بالتطبيق اليومي</h4>
               <p className="text-xs text-white/80 leading-relaxed">
-                تحديد موضوع الجلسة الحية مع المدرب وتغذية البوت الداعم بتحديات يومية متوافقة مباشرة مع موضوع الأسبوع.
+                تحديد موضوع الجلسة الحية مع المدرب وتغذية البوت الداعم بتحديات يومية متوافقة مباشرة
+                مع موضوع الأسبوع.
               </p>
             </div>
 
             <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
-              <div className="text-xs font-bold text-[#e8892b] mb-1">٣. المرونة والتكيف المستمر</div>
+              <div className="text-xs font-bold text-[#e8892b] mb-1">
+                ٣. المرونة والتكيف المستمر
+              </div>
               <h4 className="text-sm font-bold mb-2">مسار حي غير جامد</h4>
               <p className="text-xs text-white/80 leading-relaxed">
-                المسار ليس قالباً جامداً؛ بل يتكيف أسبوعياً وفق سرعة استيعاب الطفل وملاحظات المدرب ومستجدات الأسرة.
+                المسار ليس قالباً جامداً؛ بل يتكيف أسبوعياً وفق سرعة استيعاب الطفل وملاحظات المدرب
+                ومستجدات الأسرة.
               </p>
             </div>
           </div>
@@ -243,6 +265,7 @@ export function AssessmentJourneySection() {
               </h3>
               <p className="text-xs sm:text-sm text-[#0f3d2e]/70">
                 جرب نموذجاً مصغراً لكيفية تحليل استجابات الطفل لتحديد المحور وتوصيات المسار الفردي.
+                هذه محاكاة توضيحية ولا تُعدّ تقييماً فعلياً ولا تشخيصاً.
               </p>
             </div>
 
@@ -260,7 +283,9 @@ export function AssessmentJourneySection() {
             <div className="mt-8 space-y-6">
               {/* Progress */}
               <div className="flex items-center justify-between text-xs font-bold text-[#0f3d2e]">
-                <span>الموقف {currentQIndex + 1} من {sampleQuestions.length}</span>
+                <span>
+                  الموقف {currentQIndex + 1} من {sampleQuestions.length}
+                </span>
                 <span className="text-[#e8892b]">{currentQ.context}</span>
               </div>
               <div className="h-2 w-full rounded-full bg-[#0f3d2e]/10 overflow-hidden">
@@ -305,7 +330,8 @@ export function AssessmentJourneySection() {
                     اكتملت المحاكاة المبدئية بنجاح!
                   </h4>
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/75">
-                    إليك نظرة على كيفية قيام خوارزمية التقييم والمدرب التربوي بتحليل هذه الإجابات لتخصيص الخطة:
+                    إليك نظرة على كيفية قيام خوارزمية التقييم والمدرب التربوي بتحليل هذه الإجابات
+                    لتخصيص الخطة:
                   </p>
                 </div>
               </div>
@@ -320,7 +346,9 @@ export function AssessmentJourneySection() {
                       className="rounded-2xl border border-[#0f3d2e]/10 bg-white p-4 sm:p-5 shadow-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="text-xs font-bold text-[#0f3d2e]/80">سؤال {q.id}: {q.context}</span>
+                        <span className="text-xs font-bold text-[#0f3d2e]/80">
+                          سؤال {q.id}: {q.context}
+                        </span>
                         <span className="rounded-full bg-[#e8892b]/15 px-2.5 py-0.5 text-xs font-bold text-[#e8892b]">
                           المحور: {chosenOpt.pillar}
                         </span>

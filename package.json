@@ -4,17 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
-    "build": "next build",
+    "build": "eslint . && tsc --noEmit && vitest run && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "npm run format:check && npm run check",
+    "verify": "prettier --check . && eslint . && tsc --noEmit && vitest run",
     "db:test": "bash supabase/tests/run.sh",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run typecheck && npm run test"
+    "check": "eslint . && tsc --noEmit && vitest run"
   },
   "dependencies": {
     "lucide-react": "^1.67.0",

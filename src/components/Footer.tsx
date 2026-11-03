@@ -18,7 +18,8 @@ export function Footer({ supportEmail }: FooterProps) {
               <span className="text-2xl font-bold tracking-tight">رائد</span>
             </div>
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-sm">
-              منهجية رائد للتدريب والتنمية — منظومة تربوية متكاملة لبناء شخصية متوازنة وقوية وملهمة للأطفال والمراهقين في العالم العربي.
+              منهجية رائد للتدريب والتنمية — منظومة تربوية متكاملة لبناء شخصية متوازنة وقوية وملهمة
+              للأطفال والمراهقين في العالم العربي.
             </p>
             <div className="flex items-center gap-2 text-xs text-[#e8892b] font-medium pt-1">
               <Shield className="h-4 w-4" />
@@ -42,7 +43,7 @@ export function Footer({ supportEmail }: FooterProps) {
               </li>
               <li>
                 <a href="#assessment" className="hover:text-white transition-colors">
-                  رحلة التقييم والتشخيص المبدئي
+                  رحلة التقييم المبدئي
                 </a>
               </li>
               <li>
@@ -97,7 +98,8 @@ export function Footer({ supportEmail }: FooterProps) {
         {/* Bottom Bar */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
-            © {new Date().getFullYear()} منصة رائد (تيك بكرة). جميع الحقوق محفوظة وفق منهجية رائد للتدريب والتنمية.
+            © {new Date().getFullYear()} منصة رائد (تيك بكرة). جميع الحقوق محفوظة وفق منهجية رائد
+            للتدريب والتنمية.
           </div>
           <div className="flex items-center gap-4 text-[11px]">
             <span>تدريب مهاري وتربوي متوازن</span>

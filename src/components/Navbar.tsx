@@ -30,7 +30,9 @@ export function Navbar() {
                 المنهجية التربوية
               </span>
             </div>
-            <p className="text-[11px] text-[#0f3d2e]/70 hidden sm:block">منظومة التدريب والتنمية المتكاملة</p>
+            <p className="text-[11px] text-[#0f3d2e]/70 hidden sm:block">
+              منظومة التدريب والتنمية المتكاملة
+            </p>
           </div>
         </a>
 

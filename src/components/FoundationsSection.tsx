@@ -1,4 +1,13 @@
-import { Eye, Send, ShieldCheck, HeartHandshake, Sparkles, SlidersHorizontal, Gamepad2, Layers } from 'lucide-react';
+import {
+  Eye,
+  Send,
+  ShieldCheck,
+  HeartHandshake,
+  Sparkles,
+  SlidersHorizontal,
+  Gamepad2,
+  Layers,
+} from 'lucide-react';
 
 export function FoundationsSection() {
   const coreValues = [
@@ -47,7 +56,8 @@ export function FoundationsSection() {
             الأسس والمرتكزات
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            تُبنى منهجية «رائد» على مجموعة من القيم والرؤى الراسخة التي توجه كل خطوة في عملية التنمية، وتضمن تجربة أصيلة ومؤثرة.
+            تُبنى منهجية «رائد» على مجموعة من القيم والرؤى الراسخة التي توجه كل خطوة في عملية
+            التنمية، وتضمن تجربة أصيلة ومؤثرة.
           </p>
         </div>
 
@@ -60,16 +70,21 @@ export function FoundationsSection() {
                 <Eye className="h-6 w-6" />
               </div>
               <div>
-                <span className="text-xs font-semibold tracking-wider text-[#e8892b] uppercase">الرؤية المستقبلية</span>
+                <span className="text-xs font-semibold tracking-wider text-[#e8892b] uppercase">
+                  الرؤية المستقبلية
+                </span>
                 <h3 className="text-xl sm:text-2xl font-bold">رؤيتنا</h3>
               </div>
             </div>
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/90">
-              تمكين جيل من القادة الواعين القادرين على التكيف والابتكار والنجاح في الحياة، من خلال التنمية الشاملة التي ترتكز على القيم والأصالة.
+              تمكين جيل من القادة الواعين القادرين على التكيف والابتكار والنجاح في الحياة، من خلال
+              التنمية الشاملة التي ترتكز على القيم والأصالة.
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs">
               <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">جيل قيادي واعٍ</span>
-              <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">المرونة والابتكار</span>
+              <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">
+                المرونة والابتكار
+              </span>
               <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">الأصالة والقيم</span>
             </div>
           </div>
@@ -81,17 +96,26 @@ export function FoundationsSection() {
                 <Send className="h-6 w-6" />
               </div>
               <div>
-                <span className="text-xs font-semibold tracking-wider text-[#e8892b] uppercase">غاية العمل</span>
+                <span className="text-xs font-semibold tracking-wider text-[#e8892b] uppercase">
+                  غاية العمل
+                </span>
                 <h3 className="text-xl sm:text-2xl font-bold">رسالتنا</h3>
               </div>
             </div>
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#0f3d2e]/90">
-              تقديم برامج تدريب رقمية فردية ومتكاملة للأطفال والمراهقين، تدمج بين التوجيه البشري والتقنيات الحديثة، لتعزيز مهاراتهم الحياتية والاجتماعية والنفسية والدينية والصحية.
+              تقديم برامج تدريب رقمية فردية ومتكاملة للأطفال والمراهقين، تدمج بين التوجيه البشري
+              والتقنيات الحديثة، لتعزيز مهاراتهم الحياتية والاجتماعية والنفسية والدينية والصحية.
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs">
-              <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">تدريب فردي مخصص</span>
-              <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">دمج التوجيه البشري والتقنية</span>
-              <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">تطوير المهارات الحياتية</span>
+              <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">
+                تدريب فردي مخصص
+              </span>
+              <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">
+                دمج التوجيه البشري والتقنية
+              </span>
+              <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">
+                تطوير المهارات الحياتية
+              </span>
             </div>
           </div>
         </div>
@@ -100,7 +124,9 @@ export function FoundationsSection() {
         <div className="mt-14">
           <div className="text-center mb-8">
             <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">القيم الجوهرية الحاكمة</h3>
-            <p className="text-xs sm:text-sm text-[#0f3d2e]/70 mt-1">المبادئ الخمسة التي تحكم كل تفاعل وجلسة وتحدٍّ داخل رائد</p>
+            <p className="text-xs sm:text-sm text-[#0f3d2e]/70 mt-1">
+              المبادئ الخمسة التي تحكم كل تفاعل وجلسة وتحدٍّ داخل رائد
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

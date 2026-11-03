@@ -3,7 +3,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'رائد | منهجية رائد للتدريب والتنمية — بناء جيل واعٍ، قوي، ومُلهم',
-  description: 'منظومة تربوية متكاملة للتنمية الشاملة والمتوازنة للأطفال والمراهقين في العالم العربي.',
+  description:
+    'منظومة تربوية متكاملة للتنمية الشاملة والمتوازنة للأطفال والمراهقين في العالم العربي.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

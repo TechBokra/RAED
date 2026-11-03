@@ -23,11 +23,14 @@ export function HeroSection() {
 
         {/* Lead Manifesto Paragraph */}
         <p className="mx-auto mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-[#0f3d2e]/85">
-          «رائد» ليست مجرد منصة تدريب رقمية، بل هي <span className="font-semibold text-[#0f3d2e]">منظومة تربوية متكاملة</span> مبنية على منهجية مدروسة تهدف إلى التنمية الشاملة والمتوازنة للأطفال والمراهقين في العالم العربي.
+          «رائد» ليست مجرد منصة تدريب رقمية، بل هي{' '}
+          <span className="font-semibold text-[#0f3d2e]">منظومة تربوية متكاملة</span> مبنية على
+          منهجية مدروسة تهدف إلى التنمية الشاملة والمتوازنة للأطفال والمراهقين في العالم العربي.
         </p>
 
         <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[#0f3d2e]/70">
-          نؤمن بأن بناء شخصية قوية وواعية يتطلب رعاية كل جوانب النمو الإنساني، وتقديم تجربة تعليمية مخصصة ومحفزة تدمج بين التوجيه البشري الدافئ والتقنيات التفاعلية الحديثة.
+          نؤمن بأن بناء شخصية قوية وواعية يتطلب رعاية كل جوانب النمو الإنساني، وتقديم تجربة تعليمية
+          مخصصة ومحفزة تدمج بين التوجيه البشري الدافئ والتقنيات التفاعلية الحديثة.
         </p>
 
         {/* CTAs */}
@@ -44,7 +47,7 @@ export function HeroSection() {
             className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#0f3d2e]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#0f3d2e] transition-all hover:bg-[#0f3d2e]/5 hover:border-[#0f3d2e]/40"
           >
             <Target className="h-4 w-4 text-[#e8892b]" />
-            <span>رحلة التقييم والتشخيص المبدئي</span>
+            <span>رحلة التقييم المبدئي</span>
           </a>
         </div>
 
@@ -69,7 +72,9 @@ export function HeroSection() {
               </div>
               <div>
                 <h2 className="text-base font-bold text-[#0f3d2e]">تفاعل مزدوج فريد</h2>
-                <p className="text-xs text-[#0f3d2e]/70">جلسة أسبوعية مع مدرب + تحديات يومية ذكية</p>
+                <p className="text-xs text-[#0f3d2e]/70">
+                  جلسة أسبوعية مع مدرب + تحديات يومية ذكية
+                </p>
               </div>
             </div>
           </div>
