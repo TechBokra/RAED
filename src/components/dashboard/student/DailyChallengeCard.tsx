@@ -75,7 +75,7 @@ export function DailyChallengeCard({
           <fieldset disabled={answered} className="space-y-3">
             <legend className="sr-only">اختر إجابة واحدة للتحدي اليومي</legend>
 
-            {options?.map((option, index) => {
+            {options?.map((option) => {
               const inputId = `challenge-opt-${option.id}`;
 
               return (
@@ -94,7 +94,6 @@ export function DailyChallengeCard({
                     name="choice"
                     value={option.id}
                     disabled={answered}
-                    defaultChecked={answered && index === 0}
                     className="mt-1 h-4 w-4 border-raed-green/30 text-raed-orange focus:ring-raed-orange disabled:opacity-50"
                   />
                   <span className="leading-relaxed">{option.label}</span>
