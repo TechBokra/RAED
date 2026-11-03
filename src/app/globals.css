@@ -1,5 +1,17 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-raed-green: #0f3d2e;
+  --color-raed-green-dark: #09261c;
+  --color-raed-green-light: #195e47;
+  --color-raed-green-muted: #2d7a5f;
+  --color-raed-orange: #e8892b;
+  --color-raed-orange-hover: #d3751a;
+  --color-raed-orange-light: #fef5ea;
+  --color-raed-cream: #faf8f5;
+  --color-raed-sand: #f4ede2;
+}
+
 :root {
   --raed-green: #0f3d2e;
   --raed-orange: #e8892b;
@@ -7,4 +19,12 @@
 
 body {
   color: var(--raed-green);
+  background-color: #faf8f5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Arabic', 'Tajawal', sans-serif;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #e8892b;
+  color: #ffffff;
 }

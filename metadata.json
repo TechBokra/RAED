@@ -1,0 +1,8 @@
+{
+  "name": "رائد - RAED",
+  "description": "منصة عربية للتدريب الشخصي للأطفال والمراهقين.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

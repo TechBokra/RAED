@@ -1,21 +1,30 @@
 import { getSupportEmail } from '@/lib/support';
+import { Navbar } from '@/components/Navbar';
+import { HeroSection } from '@/components/HeroSection';
+import { FoundationsSection } from '@/components/FoundationsSection';
+import { PillarsSection } from '@/components/PillarsSection';
+import { AssessmentJourneySection } from '@/components/AssessmentJourneySection';
+import { DualInteractionSection } from '@/components/DualInteractionSection';
+import { QualityAndCoachesSection } from '@/components/QualityAndCoachesSection';
+import { ExpansionSection } from '@/components/ExpansionSection';
+import { Footer } from '@/components/Footer';
 
 export default function HomePage() {
   const supportEmail = getSupportEmail();
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 px-6 text-center">
-      <h1 className="text-5xl font-bold">رائد</h1>
-      <p className="text-xl">منصة عربية للتدريب الشخصي للأطفال والمراهقين.</p>
-      <p className="text-base opacity-80">الموقع قيد التجهيز. سيُعلن عن الإطلاق قريبًا.</p>
-      {supportEmail ? (
-        <p className="text-base">
-          للتواصل:{' '}
-          <a className="underline" href={`mailto:${supportEmail}`}>
-            {supportEmail}
-          </a>
-        </p>
-      ) : null}
-    </main>
+    <div className="min-h-screen flex flex-col bg-[#faf8f5] text-[#0f3d2e]">
+      <Navbar />
+      <main className="flex-1">
+        <HeroSection />
+        <FoundationsSection />
+        <PillarsSection />
+        <AssessmentJourneySection />
+        <DualInteractionSection />
+        <QualityAndCoachesSection />
+        <ExpansionSection />
+      </main>
+      <Footer supportEmail={supportEmail} />
+    </div>
   );
 }
