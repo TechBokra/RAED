@@ -73,7 +73,7 @@ export function HeroSection() {
               <div>
                 <h2 className="text-base font-bold text-[#0f3d2e]">تفاعل مزدوج فريد</h2>
                 <p className="text-xs text-[#0f3d2e]/70">
-                  جلسة أسبوعية مع مدرب + تحديات يومية ذكية
+                  جلسة أسبوعية مع مدرب + تحديات يومية داخل المنصة
                 </p>
               </div>
             </div>

@@ -25,7 +25,7 @@ interface PillarData {
   description: string;
   competencies: string[];
   sessionFocus: string;
-  botChallengeExample: {
+  dailyChallengeExample: {
     title: string;
     description: string;
     points: number;
@@ -57,10 +57,9 @@ export function PillarsSection() {
       ],
       sessionFocus:
         'يساعد المدرب الطفل على استكشاف مشاعره خلال مواقف الأسبوع الواقعية، وتحليل أسبابها عبر لعب الأدوار والأسئلة التأملية.',
-      botChallengeExample: {
+      dailyChallengeExample: {
         title: 'تمرين «مرآة المشاعر»',
-        description:
-          'سجّل في دفترك ٣ مواقف أثارت انفعالك هذا الأسبوع وكيف استعدت هدوءك في أقل من دقيقة.',
+        description: 'سجّل في دفترك ٣ مواقف أثارت انفعالك هذا الأسبوع وكيف استعدت هدوءك وتوازنك.',
         points: 15,
         badge: 'شارة الثبات الانفعالي',
       },
@@ -88,7 +87,7 @@ export function PillarsSection() {
       ],
       sessionFocus:
         'محاكاة مواقف اجتماعية مثل التعرف على أصدقاء جدد، أو التعامل مع خلاف في الملعب، وتدريب الطفل على اتخاذ موقف متزن.',
-      botChallengeExample: {
+      dailyChallengeExample: {
         title: 'مبادرة «صانع الوفاق»',
         description:
           'استمع اليوم باهتمام كامل لأحد أفراد أسرتك دون مقاطعة، ثم لخّص ما قاله بابتسامة.',
@@ -119,7 +118,7 @@ export function PillarsSection() {
       ],
       sessionFocus:
         'استخلاص الدروس من قصص وسير القدوة الملهمة، وربط المبادئ الأخلاقية بسلوكيات الطفل اليومية في البيت والمدرسة.',
-      botChallengeExample: {
+      dailyChallengeExample: {
         title: 'موقف «أمانة السر والعهد»',
         description:
           'سيناريو تفاعلي: ماذا تفعل لو وجدت أداة لزميلك دون أن يراك أحد؟ اختر التصرف القيمي الأمثل.',
@@ -150,7 +149,7 @@ export function PillarsSection() {
       ],
       sessionFocus:
         'مراجعة روتين الطفل اليومي، ووضع خطة عملية بالتعاون معه لاكتساب عادة صحية جديدة خطوة بخطوة.',
-      botChallengeExample: {
+      dailyChallengeExample: {
         title: 'ساعة الحيوية «بدون شاشات»',
         description:
           'ابتعد عن أي شاشة لمدة ساعة كاملة بعد العصر واستبدلها بنشاط حركي أو قراءة كتاب.',
@@ -181,7 +180,7 @@ export function PillarsSection() {
       ],
       sessionFocus:
         'تدريب الطالب على تخطيط أسبوعه الدراسي والمهاري، وتفكيك مشكلة واقعية واجهته إلى خيارات وبدائل.',
-      botChallengeExample: {
+      dailyChallengeExample: {
         title: 'خريطة «أهدافي للأسبوع»',
         description: 'حدد هدفين رئيسيين لهذا الأسبوع وضع لكل منهما ٣ خطوات تنفيذية محددة بوقت.',
         points: 20,
@@ -224,7 +223,7 @@ export function PillarsSection() {
                 key={pillar.id}
                 type="button"
                 onClick={() => setActivePillarId(pillar.id)}
-                className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition-all ${
+                className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-[#0f3d2e] text-white shadow-md scale-102 ring-2 ring-[#e8892b]/50'
                     : 'bg-white text-[#0f3d2e] border border-[#0f3d2e]/10 hover:bg-[#0f3d2e]/5'
@@ -294,7 +293,7 @@ export function PillarsSection() {
               </div>
             </div>
 
-            {/* Right Column: In Action (Coach Session + Bot Challenge) */}
+            {/* Right Column: In Action (Coach Session + Daily Challenge) */}
             <div className="lg:col-span-5 space-y-5">
               {/* Coach Session card */}
               <div className="rounded-2xl border border-[#0f3d2e]/15 bg-[#faf8f5] p-5 shadow-xs">
@@ -312,22 +311,22 @@ export function PillarsSection() {
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-bold text-[#e8892b] flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
-                    <span>نموذج التحدي اليومي للبوت الداعم</span>
+                    <span>نموذج التحدي اليومي داخل المنصة</span>
                   </span>
                   <span className="rounded-full bg-[#e8892b]/20 px-2.5 py-0.5 text-xs font-bold text-[#e8892b]">
-                    +{activePillar.botChallengeExample.points} نقطة
+                    +{activePillar.dailyChallengeExample.points} نقطة
                   </span>
                 </div>
                 <h5 className="text-sm font-bold text-[#0f3d2e]">
-                  {activePillar.botChallengeExample.title}
+                  {activePillar.dailyChallengeExample.title}
                 </h5>
                 <p className="mt-2 text-xs text-[#0f3d2e]/75 leading-relaxed">
-                  {activePillar.botChallengeExample.description}
+                  {activePillar.dailyChallengeExample.description}
                 </p>
                 <div className="mt-4 pt-3 border-t border-[#0f3d2e]/10 flex items-center justify-between text-xs font-semibold text-[#0f3d2e]/90">
                   <span>المكافأة المستحقة:</span>
                   <span className="rounded-md bg-[#0f3d2e]/10 px-2 py-1 text-[#0f3d2e]">
-                    🎖️ {activePillar.botChallengeExample.badge}
+                    🎖️ {activePillar.dailyChallengeExample.badge}
                   </span>
                 </div>
               </div>

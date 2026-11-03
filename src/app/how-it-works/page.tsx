@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   Video,
-  Bot,
   FileText,
   ShieldCheck,
   CheckCircle2,
@@ -12,6 +11,7 @@ import {
   HelpCircle,
   Compass,
   Lock,
+  Trophy,
 } from 'lucide-react';
 import { getSupportEmail } from '@/lib/support';
 import { Navbar } from '@/components/Navbar';
@@ -20,7 +20,7 @@ import { Footer } from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'كيف تعمل الجلسات | رائد',
   description:
-    'شرح رحلة الطفل في رائد: جلسة فردية أسبوعية 40 دقيقة مع مدرب معتمد، تحدٍّ يومي بالتلعيب، وتقارير أسبوعية لولي الأمر.',
+    'شرح رحلة الطفل في رائد: جلسة فردية أسبوعية 40 دقيقة مع مدرب معتمد، تحدٍّ يومي قصير داخل المنصة بالتلعيب، وتقارير أسبوعية لولي الأمر.',
 };
 
 export default function HowItWorksPage() {
@@ -48,8 +48,8 @@ export default function HowItWorksPage() {
       title: 'انطلاق الجلسات والتفاعل المزدوج',
       subtitle: 'جلسة أسبوعية + تطبيق يومي',
       description:
-        'جلسة فيديو فردية خاصة (٤٠ دقيقة) أسبوعياً مع المدرب المعتمد لممارسة المهارات ولعب الأدوار، يتبعها تحدٍّ يومي خفيف من البوت الذكي يرسخ ما تعلمه في حياته الواقعية.',
-      tag: 'تفاعل بشري مدعوم بتقنية ذكية',
+        'جلسة فيديو فردية خاصة (٤٠ دقيقة) أسبوعياً مع المدرب المعتمد لممارسة المهارات ولعب الأدوار، يتبعها تحدٍّ يومي قصير داخل المنصة مع تنبيه بالبريد لولي الأمر، يرسخ ما تعلمه في حياته الواقعية.',
+      tag: 'تفاعل بشري وممارسة يومية مستمرة',
     },
     {
       num: '٠٤',
@@ -82,8 +82,9 @@ export default function HowItWorksPage() {
               منظومة تربوية متكاملة تجمع بين{' '}
               <strong className="text-raed-green">التوجيه البشري المباشر</strong> في الجلسة
               الأسبوعية الفردية، و
-              <strong className="text-raed-green">الممارسة اليومية المستمرة</strong> عبر التحديات
-              الذكية، و<strong className="text-raed-green">الشراكة الشفافة</strong> مع ولي الأمر.
+              <strong className="text-raed-green">الممارسة اليومية المستمرة</strong> عبر التحدي
+              اليومي داخل المنصة، و<strong className="text-raed-green">الشراكة الشفافة</strong> مع
+              ولي الأمر.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
@@ -96,8 +97,8 @@ export default function HowItWorksPage() {
                 <span>جلسة فردية ١:١ خاصة</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
-                <Bot className="h-4 w-4 text-raed-orange" />
-                <span>تحدٍّ يومي خفيف بالتلعيب</span>
+                <Sparkles className="h-4 w-4 text-raed-orange" />
+                <span>تحدٍّ يومي قصير بالتلعيب</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
                 <FileText className="h-4 w-4 text-raed-green" />
@@ -162,7 +163,7 @@ export default function HowItWorksPage() {
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-raed-orange text-white">
-                      <Bot className="h-6 w-6" />
+                      <Trophy className="h-6 w-6" />
                     </div>
                     <span className="rounded-full bg-raed-orange/15 px-3 py-1 text-xs font-bold text-raed-orange">
                       الركن الثاني
@@ -170,16 +171,19 @@ export default function HowItWorksPage() {
                   </div>
 
                   <h3 className="text-xl font-bold text-raed-green mb-3">
-                    التحدي اليومي بالتلعيب (٥ دقائق)
+                    التحدي اليومي داخل المنصة بالتلعيب
                   </h3>
                   <p className="text-xs sm:text-sm text-raed-green/80 leading-relaxed mb-5">
-                    رسائل وتحديات يومية قصيرة يرسلها البوت الذكي للطفل لربط التدريب بواقعه.
+                    تحديات يومية قصيرة تظهر للطفل داخل المنصة وتنبيه بالبريد لولي الأمر، لربط
+                    التدريب بواقعه وتطبيق ما تعلمه.
                   </p>
 
                   <ul className="space-y-2.5 text-xs text-raed-green/85">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-raed-green shrink-0 mt-0.5" />
-                      <span>تطبيق عملي سريع للمفهوم الذي تدرب عليه في جلسة الأسبوع.</span>
+                      <span>
+                        تطبيق عملي لتحدٍّ يومي قصير يعزز المفهوم الذي تدرب عليه في جلسة الأسبوع.
+                      </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="h-4 w-4 text-raed-green shrink-0 mt-0.5" />

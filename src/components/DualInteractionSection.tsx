@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Video, Bot, Gamepad2, CheckCircle2, Sparkles, Trophy } from 'lucide-react';
+import { Video, Gamepad2, CheckCircle2, Sparkles, Trophy } from 'lucide-react';
 
 export function DualInteractionSection() {
-  // Interactive bot simulation
+  // Interactive challenge simulation
   const [selectedScenarioOption, setSelectedScenarioOption] = useState<number | null>(null);
   const [points, setPoints] = useState(0);
   const [awarded, setAwarded] = useState(false);
@@ -62,7 +62,8 @@ export function DualInteractionSection() {
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
             نموذج تعليمي مبتكر يتجاوز التعليم التقليدي: نجمع بين الدفء والتوجيه الإنساني في الجلسات
-            الفردية الأسبوعية، وبين التعزيز والممارسة اليومية عبر البوت الذكي والتلعيب.
+            الفردية الأسبوعية، وبين التعزيز والممارسة اليومية عبر التحدي اليومي داخل المنصة ونظام
+            التلعيب.
           </p>
         </div>
 
@@ -125,37 +126,37 @@ export function DualInteractionSection() {
             </div>
           </div>
 
-          {/* Card 2: Smart Daily Bot & Gamification */}
+          {/* Card 2: Daily Challenge & Gamification */}
           <div className="rounded-3xl border-2 border-[#e8892b]/30 bg-white p-7 sm:p-9 shadow-md flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8892b] text-white">
-                  <Bot className="h-6 w-6" />
+                  <Sparkles className="h-6 w-6" />
                 </div>
                 <span className="rounded-full bg-[#e8892b]/15 px-3 py-1 text-xs font-bold text-[#e8892b]">
-                  الدعم التقني والتلعيب
+                  التحدي اليومي والتلعيب
                 </span>
               </div>
 
               <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
-                البوت الذكي الداعم والتحديات اليومية
+                التحدي اليومي داخل المنصة والتلعيب
               </h3>
 
               <div className="mt-4 flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#0f3d2e] bg-[#0f3d2e]/10 p-3 rounded-xl">
-                <span>📱 ٥ دقائق يومياً</span>
+                <span>⚡ تحدٍّ يومي قصير</span>
                 <span>•</span>
                 <span>🎮 نظام تلعيب ونقاط وشارات</span>
                 <span>•</span>
-                <span>⚡ تعزيز الاستمرارية</span>
+                <span>🌱 تعزيز الاستمرارية</span>
               </div>
 
               <div className="mt-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">تعزيز التعلم:</span> إرسال تحديات
-                    يومية قصيرة وموجهة للطفل تعزز ما تدرب عليه في الجلسة وتطبق المفاهيم في حياته
-                    الواقعية.
+                    <span className="font-bold text-[#0f3d2e]">تعزيز التعلم:</span> تحديات يومية
+                    قصيرة تظهر للطفل داخل المنصة مع تنبيه بالبريد لولي الأمر، تعزز ما تدرب عليه في
+                    الجلسة وتطبق المفاهيم في حياته الواقعية.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
@@ -188,7 +189,7 @@ export function DualInteractionSection() {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-[#e8892b] mb-1">
                 <Gamepad2 className="h-4 w-4" />
-                <span>محاكاة توضيحية لتجربة الطفل اليومية (ليست بيانات حقيقية)</span>
+                <span>محاكاة توضيحية لتجربة التحدي اليومي داخل المنصة (ليست بيانات حقيقية)</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
                 جرّب تحدي اليوم: سيناريو «ماذا تفعل لو...؟»
@@ -265,7 +266,7 @@ export function DualInteractionSection() {
                 </div>
 
                 <div className="rounded-xl bg-white/10 p-4 text-xs sm:text-sm text-white/95 leading-relaxed">
-                  <span className="font-bold text-[#e8892b]">ملاحظة البوت التربوية: </span>
+                  <span className="font-bold text-[#e8892b]">إضاءة التحدي التربوية: </span>
                   {scenario.options[selectedScenarioOption].feedback}
                 </div>
 
@@ -273,7 +274,7 @@ export function DualInteractionSection() {
                   <button
                     type="button"
                     onClick={resetChallenge}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#e8892b] px-4 py-2 text-xs font-bold text-white hover:bg-[#d3751a]"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#e8892b] px-4 py-2 text-xs font-bold text-white hover:bg-[#d3751a] cursor-pointer"
                   >
                     <span>جرّب اختياراً آخر</span>
                   </button>
