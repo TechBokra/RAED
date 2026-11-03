@@ -61,6 +61,33 @@ describe('الصدق وعدم كتابة بيانات في الكود (§1)', ()
   });
 });
 
+describe('الأسرار وعميل service_role (§7)', () => {
+  it('اسم مفتاح service_role لا يُذكر إلا في env.ts وعميل الإدارة', () => {
+    const offenders = nonTestSrc.filter(
+      (f) =>
+        !['src/lib/env.ts', 'src/lib/supabase/admin.ts'].includes(rel(f)) &&
+        /SERVICE_ROLE/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('لا متغير NEXT_PUBLIC_ يحمل اسم سر', () => {
+    const offenders = nonTestSrc.filter((f) =>
+      /NEXT_PUBLIC_[A-Z_]*(SERVICE|SECRET|PRIVATE)/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it("عميل الإدارة لا يُستورد من مكوّنات العميل ('use client') ولا من components/", () => {
+    const offenders = nonTestSrc.filter((f) => {
+      const text = read(f);
+      if (!/lib\/supabase\/admin/.test(text)) return false;
+      return rel(f).startsWith('src/components/') || /^\s*['"]use client['"]/m.test(text);
+    });
+    expect(offenders.map(rel)).toEqual([]);
+  });
+});
+
 describe('TypeScript (§3)', () => {
   it('لا `as any` ولا `@ts-ignore` في الكود', () => {
     const offenders = srcFiles.filter((f) => /\bas\s+any\b|@ts-ignore/.test(read(f)));
