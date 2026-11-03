@@ -44,3 +44,21 @@ export const FIELD_LABELS: Record<string, string> = {
   suspended_at: 'الإيقاف',
   archived_at: 'الأرشفة',
 };
+
+export const SESSION_STATUS_LABELS: Record<string, string> = {
+  unscheduled: 'غير مجدولة',
+  pending: 'بانتظار التأكيد',
+  scheduled: 'مجدولة',
+  confirmed: 'مؤكدة',
+  completed: 'مكتملة',
+  missed_student: 'غاب الطفل',
+  missed_instructor: 'غاب المدرب',
+  cancelled: 'ملغاة',
+};
+
+/** دور الطرف في الجلسة (كما تسجّله القاعدة في الطلبات والبلاغات). */
+export const ROLE_BY_PARTY: Record<string, string> = {
+  guardian: 'ولي أمر',
+  student: 'طفل',
+  instructor: 'مدرب',
+};

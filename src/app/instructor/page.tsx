@@ -70,12 +70,20 @@ export default async function InstructorHome() {
                   </p>
                   <p className="text-sm text-raed-green/70">{formatCairoDateTime(s.scheduledAt)}</p>
                 </div>
-                <Link
-                  href={`/session/${s.id}`}
-                  className="rounded-lg bg-raed-green px-4 py-2 text-sm font-semibold text-white hover:bg-raed-green-light"
-                >
-                  صفحة الجلسة
-                </Link>
+                <div className="flex gap-2">
+                  <Link
+                    href={`/session/${s.id}`}
+                    className="rounded-lg bg-raed-green px-4 py-2 text-sm font-semibold text-white hover:bg-raed-green-light"
+                  >
+                    صفحة الجلسة
+                  </Link>
+                  <Link
+                    href={`/instructor/sessions/${s.id}`}
+                    className="rounded-lg border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+                  >
+                    تغيير موعد / بلاغ
+                  </Link>
+                </div>
               </li>
             ))}
           </ul>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAdminOverview } from '@/data/admin-overview';
+import { getSupportCounts } from '@/data/admin-support';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'لوحة الإدارة | رائد' };
@@ -16,7 +17,7 @@ function Stat({ label, value, note }: { label: string; value: number; note?: str
 }
 
 export default async function AdminHome() {
-  const o = await getAdminOverview();
+  const [o, support] = await Promise.all([getAdminOverview(), getSupportCounts()]);
   if (!o) {
     return (
       <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
@@ -40,6 +41,23 @@ export default async function AdminHome() {
     <div className="space-y-8">
       <h1 className="text-2xl font-bold">نظرة عامة</h1>
 
+      {support && (support.urgentIncidents > 0 || support.openIncidents > 0) ? (
+        <div
+          role="alert"
+          className={`rounded-2xl border p-5 ${
+            support.urgentIncidents > 0
+              ? 'border-red-300 bg-red-50'
+              : 'border-raed-orange/30 bg-raed-orange-light'
+          }`}
+        >
+          <Link href="/admin/incidents" className="font-bold hover:underline">
+            {support.urgentIncidents > 0
+              ? `${support.urgentIncidents} بلاغ عاجل مفتوح يحتاج متابعة الآن`
+              : `${support.openIncidents} بلاغ مفتوح`}
+          </Link>
+        </div>
+      ) : null}
+
       {nextStep ? (
         <div className="rounded-2xl border border-raed-orange/30 bg-raed-orange-light p-5">
           <p className="mb-1 text-sm font-bold">الخطوة التالية لفتح الاشتراك</p>
@@ -59,6 +77,12 @@ export default async function AdminHome() {
         />
         <Stat label="الخطط المفعّلة" value={o.plansActive} note={`من ${o.plansTotal}`} />
         <Stat label="بانتظار تأكيد الدفع" value={pending} />
+        {support ? (
+          <>
+            <Stat label="طلبات تغيير مواعيد معلّقة" value={support.pendingChanges} />
+            <Stat label="بلاغات مفتوحة" value={support.openIncidents} />
+          </>
+        ) : null}
       </section>
 
       <section aria-label="الاشتراكات حسب الحالة">

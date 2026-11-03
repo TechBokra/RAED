@@ -32,7 +32,17 @@ export default async function AccountPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold">أهلًا بك</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">أهلًا بك</h1>
+        {data.enrollments.length > 0 ? (
+          <Link
+            href="/account/sessions"
+            className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+          >
+            كل الجلسات: تغيير موعد، تقييم، بلاغ
+          </Link>
+        ) : null}
+      </div>
 
       <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
 
