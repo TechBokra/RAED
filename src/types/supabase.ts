@@ -1270,6 +1270,10 @@ export type Database = {
         Returns: string;
       };
       assign_daily_challenges: { Args: { p_date?: string }; Returns: number };
+      assign_instructor: {
+        Args: { p_enrollment: string; p_instructor: string };
+        Returns: undefined;
+      };
       cairo_today: { Args: never; Returns: string };
       can_answer_for_child: { Args: { p_child: string }; Returns: boolean };
       cancel_session_change: { Args: { p_request: string }; Returns: undefined };
@@ -1334,6 +1338,10 @@ export type Database = {
           session_position: number;
           title: string;
         }[];
+      };
+      promote_to_instructor: {
+        Args: { p_display_name: string; p_user: string };
+        Returns: string;
       };
       report_incident: {
         Args: {

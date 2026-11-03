@@ -12,6 +12,7 @@ export type AdminEnrollmentRow = {
   reference: string;
   paymentMethod: string | null;
   createdAt: string;
+  instructorId: string | null;
   /** رابط مؤقت (5 دقائق) لعرض الإيصال، لصفوف «بانتظار التأكيد» فقط. */
   receiptUrl: string | null;
 };
@@ -24,7 +25,7 @@ export async function getAdminEnrollments(limit = 100): Promise<AdminEnrollmentR
   const { data, error } = await supabase
     .from('enrollments')
     .select(
-      'id, status, amount, payment_reference, payment_method, receipt_path, created_at, child_profiles(full_name), program_plans(name), guardian:user_profiles!enrollments_guardian_id_fkey(full_name)',
+      'id, status, amount, payment_reference, payment_method, receipt_path, created_at, instructor_id, child_profiles(full_name), program_plans(name), guardian:user_profiles!enrollments_guardian_id_fkey(full_name)',
     )
     .order('created_at', { ascending: false })
     .limit(limit);
@@ -47,6 +48,7 @@ export async function getAdminEnrollments(limit = 100): Promise<AdminEnrollmentR
         reference: e.payment_reference,
         paymentMethod: e.payment_method,
         createdAt: e.created_at,
+        instructorId: e.instructor_id,
         receiptUrl,
       } satisfies AdminEnrollmentRow;
     }),

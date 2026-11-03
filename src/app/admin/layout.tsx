@@ -10,6 +10,7 @@ const NAV = [
   { href: '/admin/challenges', label: 'التحديات اليومية' },
   { href: '/admin/plans', label: 'الخطط والأسعار' },
   { href: '/admin/enrollments', label: 'الاشتراكات والدفع' },
+  { href: '/admin/instructors', label: 'المدربون' },
   { href: '/admin/activity', label: 'سجل القرارات' },
   { href: '/admin/users', label: 'المستخدمون' },
   { href: '/admin/settings', label: 'الإعدادات' },

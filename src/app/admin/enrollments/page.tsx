@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
+import { assignInstructorAction } from '@/actions/admin-instructors';
 import { decidePaymentAction } from '@/actions/admin-payments';
+import { AssignInstructorForm } from '@/components/admin/AssignInstructorForm';
 import { PaymentDecisionForm } from '@/components/admin/PaymentDecisionForm';
 import { getAdminEnrollments } from '@/data/admin-enrollments';
+import { getActiveInstructors } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
@@ -10,9 +13,11 @@ export const metadata: Metadata = { title: 'الاشتراكات | إدارة ر
 
 export default async function AdminEnrollmentsPage() {
   await requirePermission('canConfirmPayments');
-  const [rows, canConfirm] = await Promise.all([
+  const [rows, canConfirm, canAssign, instructors] = await Promise.all([
     getAdminEnrollments(),
     hasPermission('canConfirmPayments'),
+    hasPermission('canManageEnrollments'),
+    getActiveInstructors(),
   ]);
 
   if (!rows) {
@@ -61,6 +66,15 @@ export default async function AdminEnrollmentsPage() {
                   · {formatCairoDateTime(e.createdAt)}
                 </p>
               </div>
+              {e.status === 'active' && !e.instructorId && canAssign ? (
+                <div className="border-t border-raed-green/10 pt-3">
+                  <AssignInstructorForm
+                    action={assignInstructorAction}
+                    enrollmentId={e.id}
+                    instructors={instructors ?? []}
+                  />
+                </div>
+              ) : null}
               {e.status === 'awaiting_verification' ? (
                 <div className="space-y-3 border-t border-raed-green/10 pt-3">
                   {e.receiptUrl ? (

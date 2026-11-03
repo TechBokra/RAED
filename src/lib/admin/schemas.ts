@@ -27,3 +27,25 @@ export const challengeStatusSchema = z
     status: z.enum(['published', 'draft'], 'حالة غير صالحة'),
   })
   .refine((v) => Boolean(v.itemId) !== Boolean(v.sessionId), 'حدّد تحديًا واحدًا أو جلسة كاملة');
+
+export const promoteInstructorSchema = z.object({
+  userId: z.uuid('اختر المستخدم'),
+  displayName: z.string().trim().min(2, 'اكتب اسم المدرب').max(120, 'الاسم طويل جدًا'),
+});
+
+export const instructorStatusSchema = z.object({
+  instructorId: z.uuid('مدرب غير صالح'),
+  status: z.enum(['active', 'suspended', 'pending_training', 'pending_approval'], 'حالة غير صالحة'),
+});
+
+export const accreditationSchema = z.object({
+  instructorId: z.uuid('مدرب غير صالح'),
+  domain: z.enum(['psychological', 'social', 'religious', 'health', 'personal'], 'مجال غير صالح'),
+  ageBand: z.enum(['6-9', '10-12', '13-15', '16-18'], 'فئة عمرية غير صالحة'),
+  approve: z.enum(['true', 'false']).transform((v) => v === 'true'),
+});
+
+export const assignInstructorSchema = z.object({
+  enrollmentId: z.uuid('اشتراك غير صالح'),
+  instructorId: z.uuid('اختر المدرب'),
+});

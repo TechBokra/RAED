@@ -1,0 +1,68 @@
+import 'server-only';
+import { createServerSupabase } from '@/lib/supabase/server';
+import type { Database } from '@/types/supabase';
+
+export type InstructorSession = {
+  id: string;
+  position: number;
+  title: string;
+  scheduledAt: string;
+  status: Database['public']['Enums']['session_status'];
+  /** الاسم الأول فقط: لا نعرض الاسم الكامل للمدرب (تقليل بيانات الطفل). */
+  childFirstName: string;
+  hasReport: boolean;
+};
+
+const OPEN = ['pending', 'scheduled', 'confirmed'];
+
+export async function getInstructorSessions(): Promise<InstructorSession[] | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+
+  const { data, error } = await supabase
+    .from('sessions')
+    .select(
+      'id, position, status, scheduled_at, program_sessions(title), enrollments(child_profiles(full_name)), session_reports(id)',
+    )
+    .not('scheduled_at', 'is', null)
+    .neq('status', 'cancelled')
+    .order('scheduled_at', { ascending: true })
+    .limit(200);
+  if (error) return null;
+
+  return data.flatMap((s) => {
+    if (!s.scheduled_at) return [];
+    const fullName = s.enrollments?.child_profiles?.full_name ?? '';
+    return [
+      {
+        id: s.id,
+        position: s.position,
+        title: s.program_sessions?.title ?? '',
+        scheduledAt: s.scheduled_at,
+        status: s.status,
+        childFirstName: fullName.split(' ')[0] ?? '',
+        hasReport: Array.isArray(s.session_reports)
+          ? s.session_reports.length > 0
+          : Boolean(s.session_reports),
+      },
+    ];
+  });
+}
+
+export function needsReport(s: InstructorSession, now: number = Date.now()): boolean {
+  return OPEN.includes(s.status) && !s.hasReport && new Date(s.scheduledAt).getTime() <= now;
+}
+
+export async function getSessionForReport(id: string): Promise<InstructorSession | null> {
+  const all = await getInstructorSessions();
+  return all?.find((s) => s.id === id) ?? null;
+}
+
+/** تقسيم الجلسات: تقارير مطلوبة (مضى موعدها بلا تقرير) والقادمة. الوقت يُؤخذ هنا لا في المكوّن. */
+export function partitionSessions(sessions: InstructorSession[], now: number = Date.now()) {
+  const pendingReports = sessions.filter((s) => needsReport(s, now));
+  const upcoming = sessions.filter(
+    (s) => new Date(s.scheduledAt).getTime() > now && !pendingReports.includes(s),
+  );
+  return { pendingReports, upcoming };
+}
