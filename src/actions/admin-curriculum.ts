@@ -1,7 +1,12 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { planActiveSchema, planPriceSchema, sessionStatusSchema } from '@/lib/admin/schemas';
+import {
+  challengeStatusSchema,
+  planActiveSchema,
+  planPriceSchema,
+  sessionStatusSchema,
+} from '@/lib/admin/schemas';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
@@ -114,4 +119,49 @@ export async function updatePlanPriceAction(
 
   revalidatePath('/admin/plans');
   return ok({ message: 'حُدِّث السعر.' });
+}
+
+/** نشر تحدٍّ (أو كل مسودات جلسة) أو إرجاعه لمسودة. النشر يعني: راجعته وصار يظهر للأطفال. */
+export async function setChallengeStatusAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  const profile = await requirePermission('canManageContent');
+  const parsed = challengeStatusSchema.safeParse({
+    itemId: str(formData, 'itemId') || undefined,
+    sessionId: str(formData, 'sessionId') || undefined,
+    status: str(formData, 'status'),
+  });
+  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+
+  const publishing = parsed.data.status === 'published';
+  const patch = publishing
+    ? {
+        status: 'published' as const,
+        reviewed_by: profile.id,
+        reviewed_at: new Date().toISOString(),
+      }
+    : { status: 'draft' as const };
+
+  let query = supabase.from('challenge_items').update(patch);
+  query = parsed.data.itemId
+    ? query.eq('id', parsed.data.itemId)
+    : query
+        .eq('program_session_id', parsed.data.sessionId ?? '')
+        .eq('status', publishing ? 'draft' : 'published');
+  const { data, error } = await query.select('id');
+
+  if (error) {
+    console.error('setChallengeStatus failed', { code: error.code });
+    return fail(dbMessage(error));
+  }
+  if (data.length === 0) return fail('لا شيء لتحديثه، أو لا تملك الصلاحية.');
+
+  revalidatePath('/admin/challenges');
+  return ok({
+    message: publishing ? `نُشر ${data.length} تحدٍّ.` : `أُعيد ${data.length} تحدٍّ إلى مسودة.`,
+  });
 }

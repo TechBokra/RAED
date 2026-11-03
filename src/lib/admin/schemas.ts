@@ -19,3 +19,11 @@ export const planPriceSchema = z.object({
     .transform(Number)
     .refine((n) => n > 0 && n <= 1_000_000, 'السعر خارج الحدود المعقولة'),
 });
+
+export const challengeStatusSchema = z
+  .object({
+    itemId: z.uuid('معرّف التحدي غير صالح').optional(),
+    sessionId: z.uuid('معرّف الجلسة غير صالح').optional(),
+    status: z.enum(['published', 'draft'], 'حالة غير صالحة'),
+  })
+  .refine((v) => Boolean(v.itemId) !== Boolean(v.sessionId), 'حدّد تحديًا واحدًا أو جلسة كاملة');

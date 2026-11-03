@@ -7,6 +7,7 @@ import { ROLE_LABELS } from '@/lib/labels';
 const NAV = [
   { href: '/admin', label: 'نظرة عامة' },
   { href: '/admin/curriculum', label: 'المنهج' },
+  { href: '/admin/challenges', label: 'التحديات اليومية' },
   { href: '/admin/plans', label: 'الخطط والأسعار' },
   { href: '/admin/enrollments', label: 'الاشتراكات والدفع' },
   { href: '/admin/activity', label: 'سجل القرارات' },
@@ -14,11 +15,7 @@ const NAV = [
   { href: '/admin/settings', label: 'الإعدادات' },
 ] as const;
 
-const COMING_SOON = [
-  'المدربون واعتماداتهم',
-  'البلاغات وطلبات التأجيل',
-  'بنك التحديات اليومية',
-] as const;
+const COMING_SOON = ['المدربون واعتماداتهم', 'البلاغات وطلبات التأجيل'] as const;
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const profile = await requireRole(['general_supervisor', 'super_admin']);
