@@ -10,3 +10,4 @@
 | [0004](0004-manual-payments-mvp.md) | الدفع اليدوي فقط في MVP | معتمد |
 | [0005](0005-points-server-only.md) | النقاط والتصحيح من الخادم فقط | معتمد |
 | [0006](0006-plans-gated-by-curriculum.md) | لا تُفعَّل خطة قبل اكتمال منهجها | معتمد |
+| [0007](0007-storage-split.md) | تقسيم التخزين: الحساس في Supabase والعام في Cloudinary | معتمد |
