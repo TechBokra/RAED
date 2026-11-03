@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { getInstructorSessions, partitionSessions } from '@/data/instructor-dashboard';
 import { formatCairoDateTime } from '@/lib/format';
 
@@ -9,11 +10,7 @@ export default async function InstructorHome() {
   const sessions = await getInstructorSessions();
 
   if (!sessions) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل جلساتك الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="جلساتك" />;
   }
 
   const { pendingReports, upcoming } = partitionSessions(sessions);
@@ -25,7 +22,7 @@ export default async function InstructorHome() {
       <section aria-label="تقارير مطلوبة" className="space-y-3">
         <h2 className="text-lg font-bold">تقارير مطلوبة</h2>
         {pendingReports.length === 0 ? (
-          <p className="rounded-xl bg-white px-4 py-5 text-raed-green/70">لا تقارير مطلوبة الآن.</p>
+          <EmptyState align="start">لا تقارير مطلوبة الآن.</EmptyState>
         ) : (
           <ul className="space-y-3">
             {pendingReports.map((s) => (
@@ -55,7 +52,7 @@ export default async function InstructorHome() {
       <section aria-label="الجلسات القادمة" className="space-y-3">
         <h2 className="text-lg font-bold">الجلسات القادمة</h2>
         {upcoming.length === 0 ? (
-          <p className="rounded-xl bg-white px-4 py-5 text-raed-green/70">لا جلسات مجدولة بعد.</p>
+          <EmptyState align="start">لا جلسات مجدولة بعد.</EmptyState>
         ) : (
           <ul className="space-y-3">
             {upcoming.map((s) => (

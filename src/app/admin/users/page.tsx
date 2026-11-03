@@ -6,6 +6,7 @@ import {
 } from '@/actions/admin-users';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { CreateUserForm } from '@/components/admin/CreateUserForm';
+import { LoadError } from '@/components/ui/PageStates';
 import { getAdminUsers } from '@/data/admin-users';
 import { isSuperAdminUser, requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
@@ -18,11 +19,7 @@ export default async function UsersPage() {
   const [data, superAdmin] = await Promise.all([getAdminUsers(), isSuperAdminUser()]);
 
   if (!data) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل المستخدمين الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="المستخدمين" />;
   }
 
   return (

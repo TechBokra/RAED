@@ -3,6 +3,7 @@
 import { useActionState } from 'react';
 import { WEEKDAYS } from '@/lib/enrollment/schemas';
 import { formatEgp } from '@/lib/format';
+import { inputClass } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Plan = {
@@ -18,9 +19,6 @@ type Props = {
   childId: string;
   plans: Plan[];
 };
-
-const inputClass =
-  'w-full rounded-xl border border-raed-green/20 bg-white px-4 py-3 text-raed-green outline-none transition focus:border-raed-orange focus:ring-2 focus:ring-raed-orange/30';
 
 export function EnrollForm({ action, childId, plans }: Props) {
   const [state, formAction, pending] = useActionState(action, null);

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError } from '@/components/ui/PageStates';
 import { updatePaymentSettingsAction } from '@/actions/admin-payments';
 import { PaymentSettingsForm } from '@/components/admin/PaymentSettingsForm';
 import { getPaymentSettings } from '@/data/admin-enrollments';
@@ -11,11 +12,7 @@ export default async function SettingsPage() {
   const values = await getPaymentSettings();
 
   if (!values) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل الإعدادات الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="الإعدادات" />;
   }
 
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError } from '@/components/ui/PageStates';
 import { setPlanActiveAction, updatePlanPriceAction } from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { PlanPriceForm } from '@/components/admin/PlanPriceForm';
@@ -16,11 +17,7 @@ export default async function PlansPage() {
   ]);
 
   if (!data) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل الخطط الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="الخطط" />;
   }
 
   return (

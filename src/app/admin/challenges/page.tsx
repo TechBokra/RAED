@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { setChallengeStatusAction } from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { getChallengeBank } from '@/data/admin-challenges';
@@ -23,11 +24,7 @@ export default async function ChallengesPage() {
   ]);
 
   if (!groups) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل التحديات الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="التحديات" />;
   }
 
   const all = groups.flatMap((g) => g.items);
@@ -48,9 +45,7 @@ export default async function ChallengesPage() {
       </div>
 
       {groups.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا تحديات بعد.
-        </p>
+        <EmptyState>لا تحديات بعد.</EmptyState>
       ) : (
         groups.map((g) => {
           const drafts = g.items.filter((i) => i.status === 'draft').length;

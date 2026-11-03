@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { getRecentActivity } from '@/data/admin-activity';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
@@ -11,11 +12,7 @@ export default async function ActivityPage() {
   const rows = await getRecentActivity();
 
   if (!rows) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل السجل الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="السجل" />;
   }
 
   return (
@@ -27,9 +24,7 @@ export default async function ActivityPage() {
         </p>
       </div>
       {rows.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا قرارات مسجّلة بعد.
-        </p>
+        <EmptyState>لا قرارات مسجّلة بعد.</EmptyState>
       ) : (
         <ul className="space-y-3">
           {rows.map((r) => (

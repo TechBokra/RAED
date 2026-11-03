@@ -6,6 +6,7 @@ import {
 } from '@/actions/admin-instructors';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { PromoteInstructorForm } from '@/components/admin/PromoteInstructorForm';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { getInstructorsAdmin } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { DOMAIN_LABELS } from '@/lib/labels';
@@ -33,11 +34,7 @@ export default async function InstructorsPage() {
   ]);
 
   if (!data) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل المدربين الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="المدربين" />;
   }
 
   return (
@@ -58,9 +55,7 @@ export default async function InstructorsPage() {
       ) : null}
 
       {data.instructors.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا مدربين بعد.
-        </p>
+        <EmptyState>لا مدربين بعد.</EmptyState>
       ) : (
         <ul className="space-y-4">
           {data.instructors.map((i) => (

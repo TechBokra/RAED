@@ -1,59 +1,45 @@
 'use client';
 
 import { useActionState } from 'react';
-import { FormStatus, inputClass, primaryButton } from './FormStatus';
+import { Field, fieldProps } from '@/components/ui/Field';
+import { FormMessage, fieldErrorOf } from '@/components/ui/FormMessage';
+import { inputClass, primaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
-type Props = {
-  action: FormAction;
-  sessionId: string;
-};
+type Props = { action: FormAction; sessionId: string };
 
 export function ChangeRequestForm({ action, sessionId }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
-  const fieldError = (name: string) =>
-    state && !state.success && state.field === name ? state.error : null;
+  const err = (name: string) => fieldErrorOf(state, name);
 
   return (
     <form action={formAction} className="space-y-4" noValidate>
       <input type="hidden" name="sessionId" value={sessionId} />
-      <div>
-        <label htmlFor="proposedLocal" className="mb-1 block text-sm font-semibold">
-          الموعد المقترح (بتوقيت القاهرة)
-        </label>
+      <Field
+        id="proposedLocal"
+        label="الموعد المقترح (بتوقيت القاهرة)"
+        error={err('proposedLocal')}
+      >
         <input
-          id="proposedLocal"
-          name="proposedLocal"
+          {...fieldProps('proposedLocal', err('proposedLocal'))}
           type="datetime-local"
           required
-          aria-invalid={Boolean(fieldError('proposedLocal'))}
           className={inputClass}
         />
-        {fieldError('proposedLocal') ? (
-          <p className="mt-1 text-sm text-red-600">{fieldError('proposedLocal')}</p>
-        ) : null}
-      </div>
-      <div>
-        <label htmlFor="reason" className="mb-1 block text-sm font-semibold">
-          سبب التغيير
-        </label>
+      </Field>
+      <Field id="reason" label="سبب التغيير" error={err('reason')}>
         <textarea
-          id="reason"
-          name="reason"
+          {...fieldProps('reason', err('reason'))}
           rows={3}
           maxLength={1000}
           required
-          aria-invalid={Boolean(fieldError('reason'))}
           className={inputClass}
         />
-        {fieldError('reason') ? (
-          <p className="mt-1 text-sm text-red-600">{fieldError('reason')}</p>
-        ) : null}
-      </div>
+      </Field>
       <button type="submit" disabled={pending} className={primaryButton}>
         {pending ? 'جارٍ الإرسال…' : 'أرسل طلب التغيير'}
       </button>
-      <FormStatus state={state} />
+      <FormMessage state={state} />
     </form>
   );
 }

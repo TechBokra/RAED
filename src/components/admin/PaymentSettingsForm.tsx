@@ -1,6 +1,9 @@
 'use client';
 
 import { useActionState } from 'react';
+import { Field, fieldProps } from '@/components/ui/Field';
+import { FormMessage, fieldErrorOf } from '@/components/ui/FormMessage';
+import { inputClass, smallPrimaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
@@ -8,60 +11,34 @@ type Props = {
   initial: { instapay: string; vodafoneCash: string };
 };
 
-const inputClass =
-  'w-full rounded-xl border border-raed-green/20 bg-white px-4 py-3 text-start outline-none focus:border-raed-orange focus:ring-2 focus:ring-raed-orange/30';
-
 export function PaymentSettingsForm({ action, initial }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
-  const error = state && !state.success ? state : null;
+  const err = (name: string) => fieldErrorOf(state, name);
 
   return (
     <form action={formAction} className="max-w-md space-y-5" noValidate>
-      <div>
-        <label htmlFor="instapay" className="mb-1.5 block text-sm font-semibold">
-          عنوان إنستاباي
-        </label>
+      <Field id="instapay" label="عنوان إنستاباي" error={err('instapay')}>
         <input
-          id="instapay"
-          name="instapay"
+          {...fieldProps('instapay', err('instapay'))}
           dir="ltr"
           defaultValue={initial.instapay}
-          className={inputClass}
+          className={`${inputClass} text-start`}
         />
-        {error?.field === 'instapay' ? (
-          <p className="mt-1 text-sm text-red-600">{error.error}</p>
-        ) : null}
-      </div>
-      <div>
-        <label htmlFor="vodafoneCash" className="mb-1.5 block text-sm font-semibold">
-          رقم فودافون كاش
-        </label>
+      </Field>
+      <Field id="vodafoneCash" label="رقم فودافون كاش" error={err('vodafoneCash')}>
         <input
-          id="vodafoneCash"
-          name="vodafoneCash"
+          {...fieldProps('vodafoneCash', err('vodafoneCash'))}
           dir="ltr"
           inputMode="numeric"
           defaultValue={initial.vodafoneCash}
-          className={inputClass}
+          className={`${inputClass} text-start`}
         />
-        {error?.field === 'vodafoneCash' ? (
-          <p className="mt-1 text-sm text-red-600">{error.error}</p>
-        ) : null}
-      </div>
-      {error && !error.field ? (
-        <p role="alert" className="text-sm text-red-600">
-          {error.error}
-        </p>
-      ) : null}
-      {state && state.success ? (
-        <p role="status" className="text-sm text-raed-green-muted">
-          {state.data.message}
-        </p>
-      ) : null}
+      </Field>
+      <FormMessage state={state} />
       <button
         type="submit"
         disabled={pending}
-        className="rounded-xl bg-raed-green px-5 py-2.5 font-bold text-white hover:bg-raed-green-light disabled:opacity-50"
+        className={`${smallPrimaryButton} px-5 py-2.5 text-base`}
       >
         {pending ? 'لحظة…' : 'حفظ'}
       </button>

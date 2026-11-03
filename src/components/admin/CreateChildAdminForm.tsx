@@ -1,15 +1,13 @@
 'use client';
 
 import { useActionState } from 'react';
+import { compactInputClass } from '@/components/ui/styles';
 import type { AdminPayload, FormAction } from '@/lib/result';
 
 type Props = {
   action: FormAction<AdminPayload>;
   guardians: Array<{ id: string; fullName: string }>;
 };
-
-const inputClass =
-  'w-full rounded-lg border border-raed-green/20 bg-white px-3 py-2 text-sm outline-none focus:border-raed-orange';
 
 export function CreateChildAdminForm({ action, guardians }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
@@ -31,7 +29,13 @@ export function CreateChildAdminForm({ action, guardians }: Props) {
           <label htmlFor="guardianId" className="mb-1 block text-xs font-semibold">
             ولي الأمر
           </label>
-          <select id="guardianId" name="guardianId" defaultValue="" required className={inputClass}>
+          <select
+            id="guardianId"
+            name="guardianId"
+            defaultValue=""
+            required
+            className={compactInputClass}
+          >
             <option value="" disabled>
               اختر
             </option>
@@ -49,7 +53,7 @@ export function CreateChildAdminForm({ action, guardians }: Props) {
           <label htmlFor="child-name" className="mb-1 block text-xs font-semibold">
             اسم الطفل
           </label>
-          <input id="child-name" name="fullName" required className={inputClass} />
+          <input id="child-name" name="fullName" required className={compactInputClass} />
           {fieldError('fullName') ? (
             <p className="mt-1 text-xs text-red-600">{fieldError('fullName')}</p>
           ) : null}
@@ -64,7 +68,7 @@ export function CreateChildAdminForm({ action, guardians }: Props) {
             type="date"
             dir="ltr"
             required
-            className={`${inputClass} text-start`}
+            className={`${compactInputClass} text-start`}
           />
           {fieldError('birthDate') ? (
             <p className="mt-1 text-xs text-red-600">{fieldError('birthDate')}</p>
@@ -74,7 +78,7 @@ export function CreateChildAdminForm({ action, guardians }: Props) {
           <label htmlFor="child-gender" className="mb-1 block text-xs font-semibold">
             الجنس (اختياري)
           </label>
-          <select id="child-gender" name="gender" defaultValue="" className={inputClass}>
+          <select id="child-gender" name="gender" defaultValue="" className={compactInputClass}>
             <option value="">بدون تحديد</option>
             <option value="male">ذكر</option>
             <option value="female">أنثى</option>

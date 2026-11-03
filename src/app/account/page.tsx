@@ -6,6 +6,7 @@ import {
   UpcomingSessionCard,
   WeeklyReportCard,
 } from '@/components/dashboard/guardian';
+import { LoadError } from '@/components/ui/PageStates';
 import { createStudentAccountAction, resetStudentPasswordAction } from '@/actions/student-accounts';
 import { StudentAccountPanel } from '@/components/forms/StudentAccountPanel';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
@@ -16,11 +17,7 @@ export default async function AccountPage() {
   const data = await getGuardianDashboard();
 
   if (!data) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل بياناتك الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="بياناتك" />;
   }
 
   const open = data.enrollments.filter((e) => e.status !== 'cancelled' && e.status !== 'completed');

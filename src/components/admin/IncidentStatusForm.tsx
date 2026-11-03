@@ -2,6 +2,8 @@
 
 import { useActionState } from 'react';
 import { INCIDENT_STATUS_LABELS } from '@/lib/support/schemas';
+import { InlineMessage } from '@/components/ui/FormMessage';
+import { compactInputClass, smallPrimaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
@@ -28,7 +30,7 @@ export function IncidentStatusForm({ action, incidentId, currentStatus, currentN
             id={statusId}
             name="status"
             defaultValue={currentStatus}
-            className="rounded-lg border border-raed-green/20 bg-white px-3 py-1.5 text-sm"
+            className={compactInputClass}
           >
             {Object.entries(INCIDENT_STATUS_LABELS).map(([v, l]) => (
               <option key={v} value={v}>
@@ -47,27 +49,14 @@ export function IncidentStatusForm({ action, incidentId, currentStatus, currentN
             type="text"
             maxLength={2000}
             defaultValue={currentNote ?? ''}
-            className="w-full rounded-lg border border-raed-green/20 bg-white px-3 py-1.5 text-sm"
+            className={compactInputClass}
           />
         </div>
-        <button
-          type="submit"
-          disabled={pending}
-          className="rounded-lg bg-raed-green px-3 py-1.5 text-sm font-semibold text-white hover:bg-raed-green-light disabled:opacity-50"
-        >
+        <button type="submit" disabled={pending} className={smallPrimaryButton}>
           {pending ? 'لحظة…' : 'حفظ'}
         </button>
       </div>
-      {state && !state.success ? (
-        <p role="alert" className="text-xs text-red-600">
-          {state.error}
-        </p>
-      ) : null}
-      {state && state.success ? (
-        <p role="status" className="text-xs text-raed-green-muted">
-          {state.data.message}
-        </p>
-      ) : null}
+      <InlineMessage state={state} />
     </form>
   );
 }

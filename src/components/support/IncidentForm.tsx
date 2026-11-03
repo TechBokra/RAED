@@ -1,40 +1,32 @@
 'use client';
 
 import { useActionState, useState } from 'react';
+import { Field, fieldProps } from '@/components/ui/Field';
+import { FormMessage, fieldErrorOf } from '@/components/ui/FormMessage';
+import { inputClass, primaryButton } from '@/components/ui/styles';
+import type { FormAction } from '@/lib/result';
 import {
   ALWAYS_URGENT,
   INCIDENT_CATEGORIES,
   INCIDENT_CATEGORY_LABELS,
 } from '@/lib/support/schemas';
-import { FormStatus, inputClass, primaryButton } from './FormStatus';
-import type { FormAction } from '@/lib/result';
 
-type Props = {
-  action: FormAction;
-  sessionId: string;
-};
+type Props = { action: FormAction; sessionId: string };
 
 export function IncidentForm({ action, sessionId }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
   const [category, setCategory] = useState('');
-  const fieldError = (name: string) =>
-    state && !state.success && state.field === name ? state.error : null;
-  const alwaysUrgent = ALWAYS_URGENT.has(category);
+  const err = (name: string) => fieldErrorOf(state, name);
 
   return (
     <form action={formAction} className="space-y-4" noValidate>
       <input type="hidden" name="sessionId" value={sessionId} />
-      <div>
-        <label htmlFor="category" className="mb-1 block text-sm font-semibold">
-          نوع البلاغ
-        </label>
+      <Field id="category" label="نوع البلاغ" error={err('category')}>
         <select
-          id="category"
-          name="category"
+          {...fieldProps('category', err('category'))}
           required
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          aria-invalid={Boolean(fieldError('category'))}
           className={inputClass}
         >
           <option value="">اختر…</option>
@@ -44,12 +36,9 @@ export function IncidentForm({ action, sessionId }: Props) {
             </option>
           ))}
         </select>
-        {fieldError('category') ? (
-          <p className="mt-1 text-sm text-red-600">{fieldError('category')}</p>
-        ) : null}
-      </div>
+      </Field>
 
-      {alwaysUrgent ? (
+      {ALWAYS_URGENT.has(category) ? (
         <p role="status" className="rounded-xl bg-raed-orange-light px-4 py-3 text-sm">
           هذا النوع يُعامل بصفة عاجلة دائمًا ويصل إلى الإدارة فورًا.
         </p>
@@ -60,31 +49,25 @@ export function IncidentForm({ action, sessionId }: Props) {
         </label>
       )}
 
-      <div>
-        <label htmlFor="description" className="mb-1 block text-sm font-semibold">
-          ماذا حدث؟
-        </label>
+      <Field
+        id="description"
+        label="ماذا حدث؟"
+        hint="اكتب الوقائع كما حدثت دون استنتاجات. البلاغ سري ولا يراه غير فريق الإدارة المختص."
+        error={err('description')}
+      >
         <textarea
-          id="description"
-          name="description"
+          {...fieldProps('description', err('description'))}
           rows={5}
           maxLength={4000}
           required
-          aria-invalid={Boolean(fieldError('description'))}
           className={inputClass}
         />
-        {fieldError('description') ? (
-          <p className="mt-1 text-sm text-red-600">{fieldError('description')}</p>
-        ) : null}
-        <p className="mt-1 text-xs text-raed-green/60">
-          اكتب الوقائع كما حدثت دون استنتاجات. البلاغ سري ولا يراه غير فريق الإدارة المختص.
-        </p>
-      </div>
+      </Field>
 
       <button type="submit" disabled={pending} className={primaryButton}>
         {pending ? 'جارٍ الإرسال…' : 'أرسل البلاغ'}
       </button>
-      <FormStatus state={state} />
+      <FormMessage state={state} />
     </form>
   );
 }

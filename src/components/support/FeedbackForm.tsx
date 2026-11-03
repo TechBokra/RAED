@@ -1,13 +1,12 @@
 'use client';
 
 import { useActionState } from 'react';
-import { FormStatus, inputClass, primaryButton } from './FormStatus';
+import { Field, fieldProps } from '@/components/ui/Field';
+import { FieldError, FormMessage, fieldErrorOf } from '@/components/ui/FormMessage';
+import { inputClass, primaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
-type Props = {
-  action: FormAction;
-  sessionId: string;
-};
+type Props = { action: FormAction; sessionId: string };
 
 const SCALE = [1, 2, 3, 4, 5] as const;
 
@@ -37,15 +36,14 @@ function Scale({
         ))}
         <span className="text-xs text-raed-green/60">{high}</span>
       </div>
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      <FieldError id={name} error={error} />
     </fieldset>
   );
 }
 
 export function FeedbackForm({ action, sessionId }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
-  const fieldError = (name: string) =>
-    state && !state.success && state.field === name ? state.error : null;
+  const err = (name: string) => fieldErrorOf(state, name);
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
@@ -55,14 +53,14 @@ export function FeedbackForm({ action, sessionId }: Props) {
         legend="كم فهم طفلك من الجلسة؟"
         low="قليلًا"
         high="كثيرًا"
-        error={fieldError('understanding')}
+        error={err('understanding')}
       />
       <Scale
         name="comfort"
         legend="كم كان مرتاحًا أثناء الجلسة؟"
         low="غير مرتاح"
         high="مرتاح جدًا"
-        error={fieldError('comfort')}
+        error={err('comfort')}
       />
       <fieldset className="space-y-2">
         <legend className="mb-1 text-sm font-semibold">هل يرغب طفلك في متابعة الجلسات؟</legend>
@@ -76,20 +74,20 @@ export function FeedbackForm({ action, sessionId }: Props) {
             لا
           </label>
         </div>
-        {fieldError('wantsToContinue') ? (
-          <p className="text-sm text-red-600">{fieldError('wantsToContinue')}</p>
-        ) : null}
+        <FieldError id="wantsToContinue" error={err('wantsToContinue')} />
       </fieldset>
-      <div>
-        <label htmlFor="comment" className="mb-1 block text-sm font-semibold">
-          ملاحظة (اختياري)
-        </label>
-        <textarea id="comment" name="comment" rows={3} maxLength={1000} className={inputClass} />
-      </div>
+      <Field id="comment" label="ملاحظة" optional error={err('comment')}>
+        <textarea
+          {...fieldProps('comment', err('comment'))}
+          rows={3}
+          maxLength={1000}
+          className={inputClass}
+        />
+      </Field>
       <button type="submit" disabled={pending} className={primaryButton}>
         {pending ? 'جارٍ الإرسال…' : 'أرسل التقييم'}
       </button>
-      <FormStatus state={state} />
+      <FormMessage state={state} />
     </form>
   );
 }

@@ -4,6 +4,7 @@ import {
   markAllNotificationsReadAction,
   markNotificationReadAction,
 } from '@/actions/notifications';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { getNotifications } from '@/data/notifications';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
@@ -42,13 +43,9 @@ export default async function NotificationsPage() {
         </div>
 
         {!rows ? (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-            تعذّر تحميل الإشعارات الآن. حدّث الصفحة بعد قليل.
-          </p>
+          <LoadError what="الإشعارات" />
         ) : rows.length === 0 ? (
-          <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-            لا إشعارات حتى الآن.
-          </p>
+          <EmptyState>لا إشعارات حتى الآن.</EmptyState>
         ) : (
           <ul className="space-y-3">
             {rows.map((n) => (

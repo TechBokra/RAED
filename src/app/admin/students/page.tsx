@@ -5,6 +5,7 @@ import {
 } from '@/actions/admin-users';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { CreateChildAdminForm } from '@/components/admin/CreateChildAdminForm';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { getAdminChildren } from '@/data/admin-users';
 import { ageBandFor, ageBandLabel } from '@/lib/age';
 import { cairoToday } from '@/lib/cairo-time';
@@ -17,11 +18,7 @@ export default async function StudentsPage() {
   const data = await getAdminChildren();
 
   if (!data) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل الطلاب الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="الطلاب" />;
   }
   const today = cairoToday();
 
@@ -41,9 +38,7 @@ export default async function StudentsPage() {
       </section>
 
       {data.children.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا أطفال بعد.
-        </p>
+        <EmptyState>لا أطفال بعد.</EmptyState>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-raed-green/10 bg-white">
           <table className="w-full text-start text-sm">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LoadError } from '@/components/ui/PageStates';
 import { getAdminOverview } from '@/data/admin-overview';
 import { getSupportCounts } from '@/data/admin-support';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
@@ -19,11 +20,7 @@ function Stat({ label, value, note }: { label: string; value: number; note?: str
 export default async function AdminHome() {
   const [o, support] = await Promise.all([getAdminOverview(), getSupportCounts()]);
   if (!o) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل الأرقام الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="الأرقام" />;
   }
 
   const pending = o.enrollmentsByStatus['awaiting_verification'] ?? 0;

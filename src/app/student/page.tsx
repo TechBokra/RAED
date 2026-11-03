@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError } from '@/components/ui/PageStates';
 import { submitChallengeAnswerAction } from '@/actions/student';
 import {
   BadgeGallery,
@@ -22,11 +23,7 @@ export default async function StudentPage({ searchParams }: Props) {
   const [{ e }, data] = await Promise.all([searchParams, getStudentDashboard()]);
 
   if (!data) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل لوحتك الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="لوحتك" />;
   }
 
   const earnedCount = data.badges.filter((b) => b.earned).length;

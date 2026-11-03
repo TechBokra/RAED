@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { createDiscountAction, setDiscountActiveAction } from '@/actions/admin-discounts';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { CreateDiscountForm } from '@/components/admin/CreateDiscountForm';
@@ -34,13 +35,9 @@ export default async function DiscountsPage() {
       <section aria-label="الأكواد" className="space-y-3">
         <h2 className="text-lg font-bold">الأكواد الحالية</h2>
         {!rows ? (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-            تعذّر تحميل الأكواد الآن. حدّث الصفحة بعد قليل.
-          </p>
+          <LoadError what="الأكواد" />
         ) : rows.length === 0 ? (
-          <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-            لا أكواد بعد.
-          </p>
+          <EmptyState>لا أكواد بعد.</EmptyState>
         ) : (
           <ul className="space-y-3">
             {rows.map((d) => (

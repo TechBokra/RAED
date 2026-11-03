@@ -1,15 +1,13 @@
 'use client';
 
 import { useActionState } from 'react';
+import { compactInputClass } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
   action: FormAction;
   candidates: Array<{ id: string; fullName: string }>;
 };
-
-const inputClass =
-  'w-full rounded-lg border border-raed-green/20 bg-white px-3 py-2 text-sm outline-none focus:border-raed-orange';
 
 export function PromoteInstructorForm({ action, candidates }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
@@ -32,7 +30,7 @@ export function PromoteInstructorForm({ action, candidates }: Props) {
         <label htmlFor="userId" className="mb-1 block text-xs font-semibold">
           الحساب
         </label>
-        <select id="userId" name="userId" defaultValue="" required className={inputClass}>
+        <select id="userId" name="userId" defaultValue="" required className={compactInputClass}>
           <option value="" disabled>
             اختر حسابًا
           </option>
@@ -47,7 +45,7 @@ export function PromoteInstructorForm({ action, candidates }: Props) {
         <label htmlFor="displayName" className="mb-1 block text-xs font-semibold">
           الاسم الظاهر لأولياء الأمور
         </label>
-        <input id="displayName" name="displayName" required className={inputClass} />
+        <input id="displayName" name="displayName" required className={compactInputClass} />
       </div>
       <button
         type="submit"

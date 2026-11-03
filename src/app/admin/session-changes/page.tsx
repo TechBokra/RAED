@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { decideSessionChangeAction } from '@/actions/admin-support';
-import { ChangeDecisionForm } from '@/components/admin/ChangeDecisionForm';
+import { DecisionForm } from '@/components/admin/DecisionForm';
 import { getAdminChangeRequests } from '@/data/admin-support';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
@@ -14,11 +15,7 @@ export default async function SessionChangesPage() {
   const rows = await getAdminChangeRequests();
 
   if (!rows) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل الطلبات الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="الطلبات" />;
   }
 
   return (
@@ -32,9 +29,7 @@ export default async function SessionChangesPage() {
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا طلبات حتى الآن.
-        </p>
+        <EmptyState>لا طلبات حتى الآن.</EmptyState>
       ) : (
         <ul className="space-y-4">
           {rows.map((r) => (
@@ -67,7 +62,13 @@ export default async function SessionChangesPage() {
               </p>
               {r.status === 'pending' ? (
                 <div className="border-t border-raed-green/10 pt-3">
-                  <ChangeDecisionForm action={decideSessionChangeAction} requestId={r.id} />
+                  <DecisionForm
+                    action={decideSessionChangeAction}
+                    hidden={{ requestId: r.id }}
+                    noteLabel="ملاحظة (إلزامية عند الرفض، وتصل لصاحب الطلب)"
+                    approveLabel="موافقة وتحديث الموعد"
+                    rejectLabel="رفض"
+                  />
                 </div>
               ) : r.adminNote ? (
                 <p className="text-sm text-raed-green/70">ملاحظة الإدارة: {r.adminNote}</p>

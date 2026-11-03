@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { addQaReviewAction } from '@/actions/admin-quality';
 import { QaReviewForm } from '@/components/admin/QaReviewForm';
 import { getQualityOverview } from '@/data/admin-quality';
@@ -27,11 +28,7 @@ export default async function QualityPage() {
   const q = await getQualityOverview();
 
   if (!q) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل بيانات الجودة الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="بيانات الجودة" />;
   }
 
   const noData = q.completedSessions === 0 && q.feedback.count === 0;
@@ -59,17 +56,13 @@ export default async function QualityPage() {
       </section>
 
       {noData ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا جلسات مكتملة بعد. ستظهر هنا العينات والتقييمات بعد أول الجلسات.
-        </p>
+        <EmptyState>لا جلسات مكتملة بعد. ستظهر هنا العينات والتقييمات بعد أول الجلسات.</EmptyState>
       ) : null}
 
       <section aria-label="عينات للمراجعة" className="space-y-4">
         <h2 className="text-lg font-bold">عينات جلسات للمراجعة</h2>
         {q.samples.length === 0 ? (
-          <p className="rounded-xl bg-white px-4 py-5 text-raed-green/70">
-            لا جلسات مكتملة بانتظار مراجعة جودة.
-          </p>
+          <EmptyState align="start">لا جلسات مكتملة بانتظار مراجعة جودة.</EmptyState>
         ) : (
           <ul className="space-y-4">
             {q.samples.map((s) => (
@@ -132,7 +125,7 @@ export default async function QualityPage() {
       <section aria-label="مراجعات سابقة" className="space-y-3">
         <h2 className="text-lg font-bold">آخر مراجعات الجودة</h2>
         {q.reviews.length === 0 ? (
-          <p className="rounded-xl bg-white px-4 py-5 text-raed-green/70">لا مراجعات بعد.</p>
+          <EmptyState align="start">لا مراجعات بعد.</EmptyState>
         ) : (
           <ul className="space-y-2">
             {q.reviews.map((r) => (
@@ -153,7 +146,7 @@ export default async function QualityPage() {
       <section aria-label="آخر تقييمات الأسر" className="space-y-3">
         <h2 className="text-lg font-bold">آخر تقييمات الأسر</h2>
         {q.recentFeedback.length === 0 ? (
-          <p className="rounded-xl bg-white px-4 py-5 text-raed-green/70">لا تقييمات بعد.</p>
+          <EmptyState align="start">لا تقييمات بعد.</EmptyState>
         ) : (
           <ul className="space-y-2">
             {q.recentFeedback.map((f) => (

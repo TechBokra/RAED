@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { getGuardianSessions, type GuardianSessionRow } from '@/data/guardian-sessions';
 import { formatCairoDateTime } from '@/lib/format';
 import { SESSION_STATUS_LABELS } from '@/lib/labels';
@@ -11,7 +12,7 @@ function SessionList({ title, rows }: { title: string; rows: GuardianSessionRow[
     <section aria-label={title} className="space-y-3">
       <h2 className="text-lg font-bold">{title}</h2>
       {rows.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-5 text-raed-green/70">لا جلسات هنا الآن.</p>
+        <EmptyState align="start">لا جلسات هنا الآن.</EmptyState>
       ) : (
         <ul className="space-y-3">
           {rows.map((s) => (
@@ -46,11 +47,7 @@ function SessionList({ title, rows }: { title: string; rows: GuardianSessionRow[
 export default async function GuardianSessionsPage() {
   const rows = await getGuardianSessions();
   if (!rows) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل الجلسات الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="الجلسات" />;
   }
 
   const open = new Set(['pending', 'scheduled', 'confirmed']);

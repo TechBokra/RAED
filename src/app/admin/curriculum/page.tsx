@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LoadError } from '@/components/ui/PageStates';
 import { setSessionStatusAction } from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { getCurriculumOverview } from '@/data/admin-curriculum';
@@ -16,11 +17,7 @@ export default async function CurriculumPage() {
   ]);
 
   if (!data) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل المنهج الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="المنهج" />;
   }
 
   const approved = data.sessions.filter((s) => s.status === 'approved').length;

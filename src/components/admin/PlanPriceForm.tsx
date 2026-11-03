@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+import { InlineMessage } from '@/components/ui/FormMessage';
 import type { AdminPayload, FormAction } from '@/lib/result';
 
 type Props = {
@@ -36,16 +37,7 @@ export function PlanPriceForm({ action, planId, currentPrice }: Props) {
       >
         {pending ? 'لحظة…' : 'حفظ السعر'}
       </button>
-      {state && !state.success ? (
-        <span role="alert" className="text-xs text-red-600">
-          {state.error}
-        </span>
-      ) : null}
-      {state && state.success ? (
-        <span role="status" className="text-xs text-raed-green-muted">
-          {state.data.message}
-        </span>
-      ) : null}
+      <InlineMessage state={state} />
     </form>
   );
 }

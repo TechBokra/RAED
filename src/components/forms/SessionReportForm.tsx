@@ -2,15 +2,13 @@
 
 import { useActionState, useState } from 'react';
 import { OBJECTIVES_LABELS, PARTICIPATION_LABELS } from '@/lib/instructor/schemas';
+import { inputClass } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
   action: FormAction;
   sessionId: string;
 };
-
-const areaClass =
-  'w-full rounded-xl border border-raed-green/20 bg-white px-4 py-3 text-sm outline-none focus:border-raed-orange focus:ring-2 focus:ring-raed-orange/30';
 
 export function SessionReportForm({ action, sessionId }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
@@ -82,7 +80,7 @@ export function SessionReportForm({ action, sessionId }: Props) {
         <label htmlFor="summary" className="mb-1.5 block text-sm font-semibold">
           ملخص الجلسة (لولي الأمر)
         </label>
-        <textarea id="summary" name="summary" rows={4} maxLength={4000} className={areaClass} />
+        <textarea id="summary" name="summary" rows={4} maxLength={4000} className={inputClass} />
         <p className="mt-1 text-xs text-raed-green/70">
           اكتب ما تدرّب عليه الطفل وما أنجزه بلغة إيجابية ومهذبة. بلا تشخيصات ولا مصطلحات علاجية.
         </p>
@@ -100,7 +98,7 @@ export function SessionReportForm({ action, sessionId }: Props) {
           name="homeRecommendation"
           rows={3}
           maxLength={2000}
-          className={areaClass}
+          className={inputClass}
         />
         {fieldError('homeRecommendation') ? (
           <p className="text-sm text-red-600">{fieldError('homeRecommendation')}</p>

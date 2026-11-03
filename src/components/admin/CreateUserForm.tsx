@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from 'react';
 import { CredentialsBox } from '@/components/admin/CredentialsBox';
+import { compactInputClass } from '@/components/ui/styles';
 import type { AdminPayload, FormAction } from '@/lib/result';
 
 type Props = {
@@ -9,9 +10,6 @@ type Props = {
   adminRoles: Array<{ id: string; name: string }>;
   canGrantAdmin: boolean;
 };
-
-const inputClass =
-  'w-full rounded-lg border border-raed-green/20 bg-white px-3 py-2 text-sm outline-none focus:border-raed-orange';
 
 export function CreateUserForm({ action, adminRoles, canGrantAdmin }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
@@ -26,7 +24,7 @@ export function CreateUserForm({ action, adminRoles, canGrantAdmin }: Props) {
           <label htmlFor="fullName" className="mb-1 block text-xs font-semibold">
             الاسم الكامل
           </label>
-          <input id="fullName" name="fullName" required className={inputClass} />
+          <input id="fullName" name="fullName" required className={compactInputClass} />
           {fieldError('fullName') ? (
             <p className="mt-1 text-xs text-red-600">{fieldError('fullName')}</p>
           ) : null}
@@ -41,7 +39,7 @@ export function CreateUserForm({ action, adminRoles, canGrantAdmin }: Props) {
             type="email"
             dir="ltr"
             required
-            className={`${inputClass} text-start`}
+            className={`${compactInputClass} text-start`}
           />
           {fieldError('email') ? (
             <p className="mt-1 text-xs text-red-600">{fieldError('email')}</p>
@@ -56,7 +54,7 @@ export function CreateUserForm({ action, adminRoles, canGrantAdmin }: Props) {
             name="role"
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className={inputClass}
+            className={compactInputClass}
           >
             <option value="guardian">ولي أمر</option>
             <option value="instructor">مدرب</option>
@@ -76,7 +74,7 @@ export function CreateUserForm({ action, adminRoles, canGrantAdmin }: Props) {
               name="adminRoleId"
               defaultValue=""
               required
-              className={inputClass}
+              className={compactInputClass}
             >
               <option value="" disabled>
                 اختر

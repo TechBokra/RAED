@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { assignInstructorAction } from '@/actions/admin-instructors';
 import { decidePaymentAction } from '@/actions/admin-payments';
 import { AssignInstructorForm } from '@/components/admin/AssignInstructorForm';
-import { PaymentDecisionForm } from '@/components/admin/PaymentDecisionForm';
+import { DecisionForm } from '@/components/admin/DecisionForm';
 import { getAdminEnrollments } from '@/data/admin-enrollments';
 import { getActiveInstructors } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
@@ -21,11 +22,7 @@ export default async function AdminEnrollmentsPage() {
   ]);
 
   if (!rows) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل الاشتراكات الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="الاشتراكات" />;
   }
 
   return (
@@ -39,9 +36,7 @@ export default async function AdminEnrollmentsPage() {
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا اشتراكات بعد.
-        </p>
+        <EmptyState>لا اشتراكات بعد.</EmptyState>
       ) : (
         <ul className="space-y-4">
           {rows.map((e) => (
@@ -93,7 +88,14 @@ export default async function AdminEnrollmentsPage() {
                     <p className="text-sm text-red-600">تعذّر فتح الإيصال. حدّث الصفحة.</p>
                   )}
                   {canConfirm ? (
-                    <PaymentDecisionForm action={decidePaymentAction} enrollmentId={e.id} />
+                    <DecisionForm
+                      action={decidePaymentAction}
+                      hidden={{ enrollmentId: e.id }}
+                      noteLabel="سبب الرفض (يصل لولي الأمر)"
+                      approveLabel="تأكيد الدفع"
+                      rejectLabel="رفض الإيصال"
+                      confirmApprove="تأكيد الدفع وتفعيل الاشتراك؟ تأكد أن المبلغ وصل فعلًا."
+                    />
                   ) : null}
                 </div>
               ) : null}

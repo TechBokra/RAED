@@ -1,82 +1,56 @@
 'use client';
 
 import { useActionState } from 'react';
+import { Field, fieldProps } from '@/components/ui/Field';
+import { FormMessage, fieldErrorOf } from '@/components/ui/FormMessage';
+import { inputClass, primaryButtonBlock } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
   action: FormAction;
 };
 
-const inputClass =
-  'w-full rounded-xl border border-raed-green/20 bg-white px-4 py-3 text-raed-green outline-none transition focus:border-raed-orange focus:ring-2 focus:ring-raed-orange/30 aria-[invalid=true]:border-red-500';
-
 export function AddChildForm({ action }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
-  const error = state && !state.success ? state : null;
-  const fieldError = (name: string) => (error?.field === name ? error.error : null);
+  const err = (name: string) => fieldErrorOf(state, name);
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
-      <div>
-        <label htmlFor="fullName" className="mb-1.5 block text-sm font-semibold">
-          اسم الابن
-        </label>
+      <Field id="fullName" label="اسم الابن" error={err('fullName')}>
         <input
-          id="fullName"
-          name="fullName"
+          {...fieldProps('fullName', err('fullName'))}
           type="text"
           required
           className={inputClass}
-          aria-invalid={fieldError('fullName') ? true : undefined}
         />
-        {fieldError('fullName') ? (
-          <p className="mt-1.5 text-sm text-red-600">{fieldError('fullName')}</p>
-        ) : null}
-      </div>
+      </Field>
 
-      <div>
-        <label htmlFor="birthDate" className="mb-1.5 block text-sm font-semibold">
-          تاريخ الميلاد
-        </label>
+      <Field
+        id="birthDate"
+        label="تاريخ الميلاد"
+        hint="منه نحدد الفئة العمرية المناسبة. لا نطلب عنوانًا ولا مدرسة ولا هاتفًا للطفل."
+        error={err('birthDate')}
+      >
         <input
-          id="birthDate"
-          name="birthDate"
+          {...fieldProps('birthDate', err('birthDate'))}
           type="date"
           dir="ltr"
           required
           className={`${inputClass} text-start`}
-          aria-invalid={fieldError('birthDate') ? true : undefined}
         />
-        <p className="mt-1.5 text-xs text-raed-green/70">
-          منه نحدد الفئة العمرية المناسبة. لا نطلب عنوانًا ولا مدرسة ولا هاتفًا للطفل.
-        </p>
-        {fieldError('birthDate') ? (
-          <p className="mt-1.5 text-sm text-red-600">{fieldError('birthDate')}</p>
-        ) : null}
-      </div>
+      </Field>
 
-      <div>
-        <label htmlFor="gender" className="mb-1.5 block text-sm font-semibold">
-          الجنس <span className="font-normal text-raed-green/60">(اختياري)</span>
-        </label>
-        <select id="gender" name="gender" defaultValue="" className={inputClass}>
+      <Field id="gender" label="الجنس" optional error={err('gender')}>
+        <select {...fieldProps('gender', err('gender'))} defaultValue="" className={inputClass}>
           <option value="">بدون تحديد</option>
           <option value="male">ذكر</option>
           <option value="female">أنثى</option>
         </select>
-      </div>
+      </Field>
 
-      {error && !error.field ? (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error.error}
-        </p>
-      ) : null}
+      <FormMessage state={state} />
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full rounded-xl bg-raed-orange px-4 py-3 font-bold text-white transition hover:bg-raed-orange-hover disabled:cursor-not-allowed disabled:opacity-60"
-      >
+      <button type="submit" disabled={pending} className={primaryButtonBlock}>
         {pending ? 'لحظة…' : 'إضافة الابن'}
       </button>
     </form>

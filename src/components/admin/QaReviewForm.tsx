@@ -1,6 +1,8 @@
 'use client';
 
 import { useActionState } from 'react';
+import { InlineMessage } from '@/components/ui/FormMessage';
+import { compactInputClass, smallPrimaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
@@ -32,26 +34,13 @@ export function QaReviewForm({ action, sessionId }: Props) {
           name="notes"
           rows={2}
           maxLength={4000}
-          className="w-full rounded-lg border border-raed-green/20 bg-white px-3 py-1.5 text-sm"
+          className={compactInputClass}
         />
       </div>
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-lg bg-raed-green px-3 py-1.5 text-sm font-semibold text-white hover:bg-raed-green-light disabled:opacity-50"
-      >
+      <button type="submit" disabled={pending} className={smallPrimaryButton}>
         {pending ? 'لحظة…' : 'سجّل المراجعة'}
       </button>
-      {state && !state.success ? (
-        <p role="alert" className="text-xs text-red-600">
-          {state.error}
-        </p>
-      ) : null}
-      {state && state.success ? (
-        <p role="status" className="text-xs text-raed-green-muted">
-          {state.data.message}
-        </p>
-      ) : null}
+      <InlineMessage state={state} />
     </form>
   );
 }

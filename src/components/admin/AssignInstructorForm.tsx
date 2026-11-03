@@ -1,6 +1,8 @@
 'use client';
 
 import { useActionState } from 'react';
+import { InlineMessage } from '@/components/ui/FormMessage';
+import { smallPrimaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
@@ -44,23 +46,10 @@ export function AssignInstructorForm({ action, enrollmentId, instructors }: Prop
           ))}
         </select>
       </div>
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-lg bg-raed-green px-3 py-1.5 text-sm font-semibold text-white hover:bg-raed-green-light disabled:opacity-50"
-      >
+      <button type="submit" disabled={pending} className={smallPrimaryButton}>
         {pending ? 'لحظة…' : 'تعيين'}
       </button>
-      {state && !state.success ? (
-        <span role="alert" className="text-xs text-red-600">
-          {state.error}
-        </span>
-      ) : null}
-      {state && state.success ? (
-        <span role="status" className="text-xs text-raed-green-muted">
-          {state.data.message}
-        </span>
-      ) : null}
+      <InlineMessage state={state} />
     </form>
   );
 }

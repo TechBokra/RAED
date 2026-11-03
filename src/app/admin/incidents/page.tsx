@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { LoadError, EmptyState } from '@/components/ui/PageStates';
 import { updateIncidentAction } from '@/actions/admin-support';
 import { IncidentStatusForm } from '@/components/admin/IncidentStatusForm';
 import { getAdminIncidents } from '@/data/admin-support';
@@ -14,11 +15,7 @@ export default async function IncidentsPage() {
   const rows = await getAdminIncidents();
 
   if (!rows) {
-    return (
-      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
-        تعذّر تحميل البلاغات الآن. حدّث الصفحة بعد قليل.
-      </p>
-    );
+    return <LoadError what="البلاغات" />;
   }
 
   return (
@@ -32,9 +29,7 @@ export default async function IncidentsPage() {
       </div>
 
       {rows.length === 0 ? (
-        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
-          لا بلاغات حتى الآن.
-        </p>
+        <EmptyState>لا بلاغات حتى الآن.</EmptyState>
       ) : (
         <ul className="space-y-4">
           {rows.map((i) => {

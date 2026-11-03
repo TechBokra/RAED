@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+import { InlineMessage } from '@/components/ui/FormMessage';
 import type { AdminPayload, FormAction } from '@/lib/result';
 
 type Props = {
@@ -49,16 +50,7 @@ export function AdminActionForm({
         {pending ? 'لحظة…' : label}
       </button>
       {disabledReason ? <span className="text-xs text-raed-green/70">{disabledReason}</span> : null}
-      {state && !state.success ? (
-        <span role="alert" className="text-xs text-red-600">
-          {state.error}
-        </span>
-      ) : null}
-      {state && state.success ? (
-        <span role="status" className="text-xs text-raed-green-muted">
-          {state.data.message}
-        </span>
-      ) : null}
+      <InlineMessage state={state} />
       {state && state.success && state.data.credentials ? (
         <span className="mt-1 block rounded-lg border border-raed-orange/40 bg-white p-2 text-xs">
           <span className="block font-bold">احفظ البيانات الآن (لن تظهر مرة أخرى):</span>
