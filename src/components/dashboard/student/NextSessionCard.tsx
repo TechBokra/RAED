@@ -1,8 +1,11 @@
+import Link from 'next/link';
 import { Calendar, Clock, Video } from 'lucide-react';
 import type { StudentSessionData } from './types';
 
 export interface NextSessionCardProps {
   session?: StudentSessionData | null;
+  /** إن وُجد يصبح الزر رابطًا لصفحة الجلسة (التي تفتح الغرفة في نافذتها)، وإلا يبقى معطّلًا. */
+  sessionHref?: string;
 }
 
 function formatCairoDateTime(isoString: string): string {
@@ -25,7 +28,7 @@ function formatCairoDateTime(isoString: string): string {
   }
 }
 
-export function NextSessionCard({ session }: NextSessionCardProps) {
+export function NextSessionCard({ session, sessionHref }: NextSessionCardProps) {
   if (!session) {
     return (
       <section
@@ -84,16 +87,26 @@ export function NextSessionCard({ session }: NextSessionCardProps) {
         </p>
 
         {/* زر الانضمام معطّل دائمًا بنص صريح ومفهوم */}
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          title="الغرفة تُفتح قبل الموعد"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green/40 px-5 py-2.5 text-sm font-semibold text-white cursor-not-allowed shadow-none"
-        >
-          <Video className="h-4 w-4" aria-hidden="true" />
-          <span>الغرفة تُفتح قبل الموعد</span>
-        </button>
+        {sessionHref ? (
+          <Link
+            href={sessionHref}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-raed-green-light"
+          >
+            <Video className="h-4 w-4" aria-hidden="true" />
+            <span>صفحة الجلسة</span>
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="الغرفة تُفتح قبل الموعد"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green/40 px-5 py-2.5 text-sm font-semibold text-white cursor-not-allowed shadow-none"
+          >
+            <Video className="h-4 w-4" aria-hidden="true" />
+            <span>الغرفة تُفتح قبل الموعد</span>
+          </button>
+        )}
       </div>
     </section>
   );

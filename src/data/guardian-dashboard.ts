@@ -16,6 +16,7 @@ export type GuardianEnrollment = {
   completedSessions: number;
   totalSessions: number;
   nextSessionAt: string | null;
+  nextSessionId: string | null;
 };
 
 export type GuardianReport = {
@@ -70,7 +71,7 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
   const sessionsRes = enrollmentIds.length
     ? await supabase
         .from('sessions')
-        .select('enrollment_id, status, scheduled_at')
+        .select('id, enrollment_id, status, scheduled_at')
         .in('enrollment_id', enrollmentIds)
     : { data: [], error: null };
   if (sessionsRes.error) return null;
@@ -78,11 +79,12 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
   const now = Date.now();
   const enrollments: GuardianEnrollment[] = enrollmentsRes.data.map((e) => {
     const mine = sessionsRes.data.filter((s) => s.enrollment_id === e.id);
+    // نبقي الجلسة «قادمة» حتى تنتهي نافذة الدخول (60 دقيقة بعد بدايتها) كي يجد الناس زر الانضمام.
     const next = mine
       .filter((s) => UPCOMING.has(s.status) && s.scheduled_at !== null)
-      .map((s) => s.scheduled_at as string)
-      .filter((at) => new Date(at).getTime() > now)
-      .sort()[0];
+      .map((s) => ({ id: s.id, at: s.scheduled_at as string }))
+      .filter((s) => new Date(s.at).getTime() > now - 60 * 60 * 1000)
+      .sort((a, b) => a.at.localeCompare(b.at))[0];
     return {
       id: e.id,
       childId: e.child_id,
@@ -91,7 +93,8 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
       status: e.status,
       completedSessions: mine.filter((s) => s.status === 'completed').length,
       totalSessions: e.program_plans?.sessions_count ?? 0,
-      nextSessionAt: next ?? null,
+      nextSessionAt: next?.at ?? null,
+      nextSessionId: next?.id ?? null,
     };
   });
 

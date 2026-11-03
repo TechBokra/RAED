@@ -70,14 +70,12 @@ export default async function InstructorHome() {
                   </p>
                   <p className="text-sm text-raed-green/70">{formatCairoDateTime(s.scheduledAt)}</p>
                 </div>
-                <button
-                  type="button"
-                  disabled
-                  title="الغرفة تُفتح قبل الموعد"
-                  className="cursor-not-allowed rounded-lg bg-raed-green/40 px-4 py-2 text-sm font-semibold text-white"
+                <Link
+                  href={`/session/${s.id}`}
+                  className="rounded-lg bg-raed-green px-4 py-2 text-sm font-semibold text-white hover:bg-raed-green-light"
                 >
-                  الغرفة تُفتح قبل الموعد
-                </button>
+                  صفحة الجلسة
+                </Link>
               </li>
             ))}
           </ul>

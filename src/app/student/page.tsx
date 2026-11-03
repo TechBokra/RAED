@@ -52,7 +52,12 @@ export default async function StudentPage({ searchParams }: Props) {
         action={submitChallengeAnswerAction}
       />
       <NextSessionCard
-        session={data.nextSessionAt ? { id: 'next', scheduledAt: data.nextSessionAt } : null}
+        session={
+          data.nextSessionAt && data.nextSessionId
+            ? { id: data.nextSessionId, scheduledAt: data.nextSessionAt }
+            : null
+        }
+        {...(data.nextSessionId ? { sessionHref: `/session/${data.nextSessionId}` } : {})}
       />
       <BadgeGallery badges={data.badges} />
     </div>

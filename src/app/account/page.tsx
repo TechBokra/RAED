@@ -132,7 +132,12 @@ export default async function AccountPage() {
                 }}
               />
               <UpcomingSessionCard
-                session={e.nextSessionAt ? { id: e.id, scheduledAt: e.nextSessionAt } : null}
+                session={
+                  e.nextSessionAt && e.nextSessionId
+                    ? { id: e.nextSessionId, scheduledAt: e.nextSessionAt }
+                    : null
+                }
+                {...(e.nextSessionId ? { sessionHref: `/session/${e.nextSessionId}` } : {})}
               />
             </div>
           </section>

@@ -21,6 +21,7 @@ export type StudentDashboard = {
     answered: boolean;
   } | null;
   nextSessionAt: string | null;
+  nextSessionId: string | null;
 };
 
 const UPCOMING = ['pending', 'scheduled', 'confirmed'] as const;
@@ -52,9 +53,9 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
       .maybeSingle(),
     supabase
       .from('sessions')
-      .select('scheduled_at')
+      .select('id, scheduled_at')
       .in('status', UPCOMING)
-      .gt('scheduled_at', new Date().toISOString())
+      .gt('scheduled_at', new Date(Date.now() - 60 * 60 * 1000).toISOString())
       .order('scheduled_at', { ascending: true })
       .limit(1)
       .maybeSingle(),
@@ -102,5 +103,6 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
         ? { assignmentId: a.id, prompt: item.prompt, options, answered: a.status === 'answered' }
         : null,
     nextSessionAt: sessionRes.data?.scheduled_at ?? null,
+    nextSessionId: sessionRes.data?.id ?? null,
   };
 }

@@ -4,6 +4,8 @@ import type { UpcomingSessionData } from './types';
 
 export interface UpcomingSessionCardProps {
   session?: UpcomingSessionData | null;
+  /** إن وُجد يصبح زر الانضمام رابطًا لصفحة الجلسة (تفتح الغرفة في نافذتها)، وإلا يبقى معطّلًا. */
+  sessionHref?: string;
   rescheduleHref?: string;
 }
 
@@ -27,7 +29,11 @@ function formatCairoDateTime(isoString: string): string {
   }
 }
 
-export function UpcomingSessionCard({ session, rescheduleHref }: UpcomingSessionCardProps) {
+export function UpcomingSessionCard({
+  session,
+  sessionHref,
+  rescheduleHref,
+}: UpcomingSessionCardProps) {
   if (!session) {
     return (
       <section
@@ -84,16 +90,26 @@ export function UpcomingSessionCard({ session, rescheduleHref }: UpcomingSession
         ) : null}
 
         {/* زر الانضمام معطّل دائمًا مع نص صريح ومفهوم */}
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          title="الغرفة تُفتح قبل الموعد"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green/40 px-5 py-2.5 text-sm font-semibold text-white cursor-not-allowed shadow-none"
-        >
-          <Video className="h-4 w-4" aria-hidden="true" />
-          <span>الغرفة تُفتح قبل الموعد</span>
-        </button>
+        {sessionHref ? (
+          <Link
+            href={sessionHref}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-raed-green-light"
+          >
+            <Video className="h-4 w-4" aria-hidden="true" />
+            <span>صفحة الجلسة</span>
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="الغرفة تُفتح قبل الموعد"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green/40 px-5 py-2.5 text-sm font-semibold text-white cursor-not-allowed shadow-none"
+          >
+            <Video className="h-4 w-4" aria-hidden="true" />
+            <span>الغرفة تُفتح قبل الموعد</span>
+          </button>
+        )}
       </div>
     </section>
   );
