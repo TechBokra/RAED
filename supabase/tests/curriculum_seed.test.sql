@@ -30,3 +30,18 @@ end $$;
 \i ../seed/curriculum_psych_social_6_9.sql
 select t.ok((select count(*) from public.program_sessions) = 36 and (select count(*) from public.program_plans) = 2, 'إعادة التشغيل لا تكرر شيئًا');
 \echo ✅ اكتملت اختبارات بذرة المنهج
+
+-- العرض المختصر: لا يظهر إلا المعتمد في برنامج مفعّل
+select t.as_anon();
+select t.ok((select count(*) from public.program_outline((select id from public.programs limit 1))) = 0, 'لا شيء يظهر قبل التفعيل والاعتماد');
+select t.as_service();
+update public.program_sessions set status = 'approved', approved_at = now() where position <= 3;
+select t.as_anon();
+select t.ok((select count(*) from public.program_outline((select id from public.programs limit 1))) = 0, 'برنامج غير مفعّل لا يظهر منهجه');
+select t.as_service();
+update public.programs set is_active = true;
+select t.as_anon();
+select t.ok((select count(*) from public.program_outline((select id from public.programs limit 1))) = 3, 'يظهر المعتمد فقط (3 جلسات) للزائر');
+select t.ok((select count(*) from public.program_sessions) = 0, 'الزائر ما زال لا يقرأ جدول الجلسات نفسه');
+select t.as_service();
+\echo ✅ اختبار العرض المختصر

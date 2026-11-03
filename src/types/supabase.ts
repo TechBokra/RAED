@@ -1326,6 +1326,15 @@ export type Database = {
         };
         Returns: undefined;
       };
+      program_outline: {
+        Args: { p_program: string };
+        Returns: {
+          domain: Database['public']['Enums']['content_domain'];
+          main_goal: string;
+          session_position: number;
+          title: string;
+        }[];
+      };
       report_incident: {
         Args: {
           p_category: Database['public']['Enums']['incident_category'];

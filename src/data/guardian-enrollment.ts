@@ -13,9 +13,13 @@ export type EnrollablePlan = {
   priceTotal: number;
 };
 
+export type OutlineSession = { position: number; domain: string; title: string; mainGoal: string };
+
 export type EnrollOptions = {
   child: { id: string; fullName: string };
   plans: EnrollablePlan[];
+  /** عناوين الجلسات المعتمدة وأهدافها (دون أنشطتها) ليعرف ولي الأمر ما سيتعلمه ابنه. */
+  outline: OutlineSession[];
   /** لا خطط لأن عمر الطفل خارج الفئات المتاحة أو لأن لا خطة مفعّلة بعد. */
   reason: 'ok' | 'age' | 'none_active';
 };
@@ -35,12 +39,17 @@ export async function getEnrollOptions(childId: string): Promise<EnrollOptions |
 
   const band = ageBandFor(child.birth_date, cairoToday());
   if (!band)
-    return { child: { id: child.id, fullName: child.full_name }, plans: [], reason: 'age' };
+    return {
+      child: { id: child.id, fullName: child.full_name },
+      plans: [],
+      outline: [],
+      reason: 'age',
+    };
 
   const { data: plans, error: pErr } = await supabase
     .from('program_plans')
     .select(
-      'id, name, sessions_count, duration_months, price_total, programs!inner(name, age_band, is_active)',
+      'id, name, sessions_count, duration_months, price_total, programs!inner(id, name, age_band, is_active)',
     )
     .eq('is_active', true)
     .eq('programs.is_active', true)
@@ -56,9 +65,21 @@ export async function getEnrollOptions(childId: string): Promise<EnrollOptions |
     durationMonths: p.duration_months,
     priceTotal: Number(p.price_total),
   }));
+  const programId = plans[0]?.programs?.id;
+  let outline: OutlineSession[] = [];
+  if (programId) {
+    const { data: rows } = await supabase.rpc('program_outline', { p_program: programId });
+    outline = (rows ?? []).map((r) => ({
+      position: r.session_position,
+      domain: r.domain,
+      title: r.title,
+      mainGoal: r.main_goal,
+    }));
+  }
   return {
     child: { id: child.id, fullName: child.full_name },
     plans: list,
+    outline,
     reason: list.length === 0 ? 'none_active' : 'ok',
   };
 }

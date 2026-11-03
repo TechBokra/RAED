@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
 import { getEnrollOptions } from '@/data/guardian-enrollment';
+import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'اشتراك جديد | رائد' };
 
@@ -25,6 +26,27 @@ export default async function EnrollPage({ searchParams }: Props) {
           <p className="mb-8 text-raed-green/70">
             اختر الخطة والموعد المفضل، ثم أكمل الدفع بالتحويل.
           </p>
+          {options.outline.length > 0 ? (
+            <details className="mb-8 rounded-2xl border border-raed-green/10 bg-white p-5">
+              <summary className="cursor-pointer font-bold">
+                ماذا سيتعلم {options.child.fullName}؟
+              </summary>
+              <ol className="mt-4 space-y-3 text-sm">
+                {options.outline.map((s) => (
+                  <li key={s.position}>
+                    <p className="font-semibold">
+                      <span className="tabular-nums">{s.position}</span> · {s.title}
+                      <span className="text-raed-green/60">
+                        {' '}
+                        · {DOMAIN_LABELS[s.domain] ?? s.domain}
+                      </span>
+                    </p>
+                    <p className="text-raed-green/70">{s.mainGoal}</p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ) : null}
           <EnrollForm
             action={createEnrollmentAction}
             childId={options.child.id}
