@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChildrenList, EnrollmentCard, UpcomingSessionCard } from '@/components/dashboard/guardian';
+import { createStudentAccountAction, resetStudentPasswordAction } from '@/actions/student-accounts';
+import { StudentAccountPanel } from '@/components/forms/StudentAccountPanel';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
 
 export const metadata: Metadata = { title: 'لوحة ولي الأمر | رائد' };
@@ -28,6 +30,29 @@ export default async function AccountPage() {
       <h1 className="text-2xl font-bold">أهلًا بك</h1>
 
       <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
+
+      {data.children.length > 0 ? (
+        <section
+          aria-label="حسابات دخول الأبناء"
+          className="space-y-3 rounded-2xl border border-raed-green/10 bg-white p-6"
+        >
+          <h2 className="font-bold">حسابات دخول الأبناء</h2>
+          <p className="text-sm text-raed-green/70">
+            الطفل يدخل بحسابه الخاص ليرى تحدي اليوم ونقاطه وموعد جلسته. لا يرى المدفوعات ولا
+            بياناتك.
+          </p>
+          {data.children.map((c) => (
+            <StudentAccountPanel
+              key={c.id}
+              childId={c.id}
+              childName={c.fullName}
+              hasAccount={c.hasAccount}
+              createAction={createStudentAccountAction}
+              resetAction={resetStudentPasswordAction}
+            />
+          ))}
+        </section>
+      ) : null}
 
       {childrenToEnroll.length > 0 || awaitingPayment.length > 0 ? (
         <section

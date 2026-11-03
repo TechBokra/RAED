@@ -50,12 +50,12 @@ export function AuthForm({ mode, action, next }: Props) {
 
       <div>
         <label htmlFor="email" className="mb-1.5 block text-sm font-semibold">
-          البريد الإلكتروني
+          {mode === 'login' ? 'البريد الإلكتروني أو اسم الدخول' : 'البريد الإلكتروني'}
         </label>
         <input
           id="email"
           name="email"
-          type="email"
+          type={mode === 'login' ? 'text' : 'email'}
           dir="ltr"
           autoComplete="email"
           required

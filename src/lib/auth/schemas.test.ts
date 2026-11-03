@@ -31,6 +31,14 @@ describe('signUpSchema', () => {
   });
 });
 
+describe('signInSchema (اسم دخول الطفل)', () => {
+  it('اسم الدخول يتحول لبريد الطفل', () => {
+    const r = signInSchema.safeParse({ email: 'Raed-ab12cd', password: 'x' });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.email).toBe('raed-ab12cd@students.raed.app');
+  });
+});
+
 describe('signInSchema', () => {
   it('يتطلب بريدًا وكلمة مرور', () => {
     expect(signInSchema.safeParse({ email: 'a@b.co', password: '' }).success).toBe(false);

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { loginIdentifierToEmail } from '@/lib/children/credentials';
 
 /** مخططات التحقق لنماذج الدخول والتسجيل (docs/engineering-standards.md §5). رسائلها عربية للمستخدم. */
 
@@ -22,8 +23,17 @@ export const signUpSchema = z.object({
   password,
 });
 
+/** الدخول بالبريد (ولي الأمر/المدرب/الإدارة) أو باسم دخول (حساب طفل). */
+const loginIdentifier = z
+  .string()
+  .trim()
+  .min(1, 'اكتب بريدك الإلكتروني أو اسم الدخول')
+  .max(254, 'القيمة طويلة جدًا')
+  .transform(loginIdentifierToEmail)
+  .pipe(z.email('اكتب بريدًا إلكترونيًا أو اسم دخول صحيحًا'));
+
 export const signInSchema = z.object({
-  email,
+  email: loginIdentifier,
   password: z.string().min(1, 'اكتب كلمة المرور').max(72),
 });
 

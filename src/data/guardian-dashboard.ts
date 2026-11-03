@@ -5,7 +5,7 @@ import type { Database } from '@/types/supabase';
 
 type EnrollmentStatus = Database['public']['Enums']['enrollment_status'];
 
-export type GuardianChild = { id: string; fullName: string; ageGroup: string };
+export type GuardianChild = { id: string; fullName: string; ageGroup: string; hasAccount: boolean };
 
 export type GuardianEnrollment = {
   id: string;
@@ -37,7 +37,7 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
   const [childrenRes, enrollmentsRes] = await Promise.all([
     supabase
       .from('child_profiles')
-      .select('id, full_name, birth_date')
+      .select('id, full_name, birth_date, account_profile_id')
       .is('archived_at', null)
       .order('created_at', { ascending: true }),
     supabase
@@ -52,6 +52,7 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
     id: c.id,
     fullName: c.full_name,
     ageGroup: ageBandLabel(ageBandFor(c.birth_date, today)),
+    hasAccount: c.account_profile_id !== null,
   }));
   const nameById = new Map(children.map((c) => [c.id, c.fullName]));
 
