@@ -35,6 +35,11 @@ insert into public.child_profiles (id, guardian_id, full_name, birth_date, accou
 insert into public.child_profiles (id, guardian_id, full_name, birth_date) values
   ('00000000-0000-0000-0000-00000000ca02', '00000000-0000-0000-0000-0000000000a2', 'طفل ٢', date '2017-01-01');
 
+-- الترحيلات تهيّئ إعداد واتساب العام؛ نتحقق منه ثم نصفّر الجدول ليحسب الاختبار أعداده هو.
+select t.ok(exists (select 1 from public.site_settings where key = 'contact.whatsapp' and is_public),
+  'رقم واتساب المنصة مهيّأ وعام');
+delete from public.site_settings;
+
 insert into public.site_settings (key, value, is_public) values
   ('support.email', '"x@example.test"', true),
   ('payment.wallet', '"000"', false);

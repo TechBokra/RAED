@@ -31,8 +31,17 @@ export type FormAction<T = { message: string }> = (
   formData: FormData,
 ) => Promise<ActionState<T>>;
 
-/** بيانات دخول مؤقتة تُعرض مرة واحدة بعد إنشاء حساب أو إعادة تعيين كلمة سره. */
-export type OneTimeCredentials = { identifier: string; password: string };
+/**
+ * بيانات دخول مؤقتة تُعرض مرة واحدة بعد إنشاء حساب أو إعادة تعيين كلمة سره.
+ * `recipient` و`loginUrl` اختياريان: يُبنى منهما زر «إرسال عبر واتساب» برسالة جاهزة (src/lib/whatsapp.ts).
+ */
+export type OneTimeCredentials = {
+  identifier: string;
+  password: string;
+  /** صاحب الحساب الذي ستُرسل إليه الرسالة؛ phone فارغ = تختار الإدارة جهة الاتصال في واتساب. */
+  recipient?: { name?: string; phone?: string | null; note?: string };
+  loginUrl?: string;
+};
 
 /** نتيجة إجراء إداري: رسالة، ومعها بيانات دخول مؤقتة عند إنشاء حساب. */
 export type AdminPayload = { message: string; credentials?: OneTimeCredentials };

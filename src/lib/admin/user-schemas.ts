@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { ADMIN_PERMISSIONS } from '@/lib/auth/roles';
+import { normalizePhone, PHONE_ERROR } from '@/lib/phone';
 
 const CREATABLE_ROLES = ['guardian', 'instructor', 'general_supervisor', 'super_admin'] as const;
 /** أدوار إدارية: لا يمنحها إلا المدير العام (تفرضه القاعدة للمتصفح، ونفرضه هنا للخادم لأنه يتجاوز القاعدة). */
@@ -10,6 +11,17 @@ export const createUserSchema = z
   .object({
     fullName: z.string().trim().min(2, 'اكتب الاسم الكامل').max(120, 'الاسم طويل جدًا'),
     email: z.string().trim().toLowerCase().max(254).pipe(z.email('اكتب بريدًا إلكترونيًا صحيحًا')),
+    /** واتساب/هاتف صاحب الحساب (اختياري): يُحفظ في ملفه ويُستعمل لإرسال بيانات الدخول. */
+    phone: z
+      .string()
+      .trim()
+      .transform((v, ctx) => {
+        if (v === '') return undefined;
+        const n = normalizePhone(v);
+        if (!n) ctx.addIssue({ code: 'custom', message: PHONE_ERROR });
+        return n ?? undefined;
+      })
+      .optional(),
     role: z.enum(CREATABLE_ROLES, 'اختر الدور'),
     adminRoleId: z.uuid().optional(),
   })

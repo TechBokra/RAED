@@ -3,8 +3,11 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { DEFAULT_POLICY } from '@/lib/settings/platform';
+
 import { LEGAL_DOCS, LEGAL_ORDER } from './index';
 import { REVIEW_STATUS, UPDATED_AT, VERSION } from './meta';
+import { renderLegalDoc } from './render';
 
 describe('المستندات القانونية', () => {
   it('كل مستند في الترتيب ومعرّفه يطابق مفتاحه، وله صفحة فعلية', () => {
@@ -47,5 +50,19 @@ describe('المستندات القانونية', () => {
     const terms = JSON.stringify(LEGAL_DOCS.terms);
     expect(terms).toContain('أربع وعشرين ساعة');
     expect(terms).toContain('طلبان');
+  });
+
+  it('كل رمز {{...}} في النصوص له قيمة، ولا يبقى رمز بعد العرض', () => {
+    for (const doc of Object.values(LEGAL_DOCS)) {
+      const rendered = JSON.stringify(renderLegalDoc(doc, DEFAULT_POLICY));
+      expect(rendered, doc.slug).not.toMatch(/\{\{/);
+    }
+  });
+
+  it('قيم الإعدادات تظهر في النص بعد العرض', () => {
+    const text = JSON.stringify(
+      renderLegalDoc(LEGAL_DOCS.refund, { ...DEFAULT_POLICY, refundFullDays: 14 }),
+    );
+    expect(text).toContain('١٤ يومًا');
   });
 });

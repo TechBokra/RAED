@@ -13,6 +13,7 @@ const NAV = [
   { href: '/admin/plans', label: 'الخطط والأسعار' },
   { href: '/admin/enrollments', label: 'الاشتراكات والدفع' },
   { href: '/admin/instructors', label: 'المدربون' },
+  { href: '/admin/join-requests', label: 'طلبات المدربين' },
   { href: '/admin/incidents', label: 'البلاغات' },
   { href: '/admin/session-changes', label: 'طلبات تغيير المواعيد' },
   { href: '/admin/quality', label: 'الجودة والتقييمات' },

@@ -4,8 +4,15 @@ import { MarketingShell } from '@/components/MarketingShell';
 import { CollapsibleNav } from '@/components/ui/CollapsibleNav';
 import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
 import { DRAFT_NOTICE, PLATFORM_NAME, REVIEW_STATUS, UPDATED_AT, VERSION } from '@/lib/legal/meta';
+import { renderLegalDoc } from '@/lib/legal/render';
 import type { LegalBlock, LegalSlug } from '@/lib/legal/types';
+import {
+  DEFAULT_POLICY,
+  formatInternational,
+  type PlatformSettings,
+} from '@/lib/settings/platform';
 import { getSupportEmail } from '@/lib/support';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 function Block({ block }: { block: LegalBlock }) {
   if (typeof block === 'string') {
@@ -28,8 +35,16 @@ const dateFormat = new Intl.DateTimeFormat('ar-EG', {
 });
 
 /** عرض موحّد للمستندات القانونية: فهرس، وسم المسودة، قناة التواصل، وروابط بقية السياسات. */
-export function LegalDocument({ slug }: { slug: LegalSlug }) {
-  const doc = LEGAL_DOCS[slug];
+export function LegalDocument({
+  slug,
+  settings,
+}: {
+  slug: LegalSlug;
+  /** إعدادات المنصة (تملأ أرقام السياسات ورقم واتساب). الافتراضي المثالي عند غيابها. */
+  settings?: PlatformSettings;
+}) {
+  const policy = settings ?? { whatsapp: null, ...DEFAULT_POLICY };
+  const doc = renderLegalDoc(LEGAL_DOCS[slug], policy);
   const supportEmail = getSupportEmail();
   const others = LEGAL_ORDER.filter((s) => s !== slug);
 
@@ -93,17 +108,37 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
             className="scroll-mt-24 rounded-2xl border border-raed-green/10 bg-white p-6"
           >
             <h2 className="text-lg font-extrabold">التواصل بشأن هذه السياسة</h2>
-            {supportEmail ? (
-              <p className="mt-2 leading-8">
-                راسلنا على{' '}
-                <a
-                  href={`mailto:${supportEmail}`}
-                  className="break-all font-bold text-raed-orange hover:underline"
-                >
-                  {supportEmail}
-                </a>
-                .
-              </p>
+            {policy.whatsapp || supportEmail ? (
+              <ul className="mt-2 space-y-1 leading-8">
+                {policy.whatsapp ? (
+                  <li>
+                    واتساب:{' '}
+                    <a
+                      href={buildWhatsAppLink(
+                        policy.whatsapp,
+                        'السلام عليكم، لدي استفسار بخصوص منصة رائد',
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      dir="ltr"
+                      className="inline-block py-1 font-bold text-raed-orange hover:underline"
+                    >
+                      {formatInternational(policy.whatsapp)}
+                    </a>
+                  </li>
+                ) : null}
+                {supportEmail ? (
+                  <li>
+                    البريد:{' '}
+                    <a
+                      href={`mailto:${supportEmail}`}
+                      className="break-all font-bold text-raed-orange hover:underline"
+                    >
+                      {supportEmail}
+                    </a>
+                  </li>
+                ) : null}
+              </ul>
             ) : (
               <p className="mt-2 leading-8 text-raed-green/80">
                 ستُعلن قناة التواصل الرسمية في هذه الصفحة قبل فتح الاشتراك.

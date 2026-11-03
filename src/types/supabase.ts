@@ -574,6 +574,108 @@ export type Database = {
           },
         ];
       };
+      join_requests: {
+        Row: {
+          birth_date: string;
+          city: string;
+          created_at: string;
+          degree: string;
+          domains: Database['public']['Enums']['content_domain'][];
+          email: string;
+          experience_age_bands: Database['public']['Enums']['age_band'][];
+          experience_description: string | null;
+          experience_years: number | null;
+          full_name: string;
+          gender: string | null;
+          graduation_year: number;
+          has_experience: boolean;
+          id: string;
+          major: string;
+          phone: string;
+          preferred_age_bands: Database['public']['Enums']['age_band'][];
+          review_note: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          signature_name: string;
+          status: string;
+          tech_skills: string[];
+          university: string;
+          updated_at: string;
+          user_id: string | null;
+        };
+        Insert: {
+          birth_date: string;
+          city: string;
+          created_at?: string;
+          degree: string;
+          domains: Database['public']['Enums']['content_domain'][];
+          email: string;
+          experience_age_bands?: Database['public']['Enums']['age_band'][];
+          experience_description?: string | null;
+          experience_years?: number | null;
+          full_name: string;
+          gender?: string | null;
+          graduation_year: number;
+          has_experience: boolean;
+          id?: string;
+          major: string;
+          phone: string;
+          preferred_age_bands: Database['public']['Enums']['age_band'][];
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          signature_name: string;
+          status?: string;
+          tech_skills?: string[];
+          university: string;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          birth_date?: string;
+          city?: string;
+          created_at?: string;
+          degree?: string;
+          domains?: Database['public']['Enums']['content_domain'][];
+          email?: string;
+          experience_age_bands?: Database['public']['Enums']['age_band'][];
+          experience_description?: string | null;
+          experience_years?: number | null;
+          full_name?: string;
+          gender?: string | null;
+          graduation_year?: number;
+          has_experience?: boolean;
+          id?: string;
+          major?: string;
+          phone?: string;
+          preferred_age_bands?: Database['public']['Enums']['age_band'][];
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          signature_name?: string;
+          status?: string;
+          tech_skills?: string[];
+          university?: string;
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'join_requests_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'join_requests_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       notifications: {
         Row: {
           created_at: string;
@@ -1323,8 +1425,16 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_accept_join_request: {
+        Args: { p_request: string; p_user: string };
+        Returns: string;
+      };
       admin_decide_payment: {
         Args: { p_approve: boolean; p_enrollment: string; p_note?: string };
+        Returns: undefined;
+      };
+      admin_review_join_request: {
+        Args: { p_note?: string; p_request: string; p_status: string };
         Returns: undefined;
       };
       age_band_for: {
@@ -1426,6 +1536,30 @@ export type Database = {
       submit_challenge_answer: {
         Args: { p_assignment: string; p_response: Json; p_time_ms?: number };
         Returns: Json;
+      };
+      submit_join_request: {
+        Args: {
+          p_birth_date: string;
+          p_city: string;
+          p_confirmed: boolean;
+          p_degree: string;
+          p_domains: Database['public']['Enums']['content_domain'][];
+          p_email: string;
+          p_experience_age_bands: Database['public']['Enums']['age_band'][];
+          p_experience_description: string;
+          p_experience_years: number;
+          p_full_name: string;
+          p_gender: string;
+          p_graduation_year: number;
+          p_has_experience: boolean;
+          p_major: string;
+          p_phone: string;
+          p_preferred_age_bands: Database['public']['Enums']['age_band'][];
+          p_signature_name: string;
+          p_tech_skills: string[];
+          p_university: string;
+        };
+        Returns: undefined;
       };
       submit_payment_receipt: {
         Args: { p_enrollment: string; p_method: string; p_path: string };

@@ -3,16 +3,20 @@ import {
   FileCheck,
   GraduationCap,
   Heart,
-  Lock,
   ShieldCheck,
   Sparkles,
   Users,
 } from 'lucide-react';
 import type { Metadata } from 'next';
 
+import { submitJoinRequestAction } from '@/actions/join-requests';
 import { Footer } from '@/components/Footer';
+import { JoinRequestForm } from '@/components/forms/JoinRequestForm';
 import { Navbar } from '@/components/Navbar';
+import { getPlatformSettings } from '@/data/platform-settings';
+import { formatInternational } from '@/lib/settings/platform';
 import { getSupportEmail } from '@/lib/support';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
   title: 'انضم كمدرب | رائد',
@@ -20,8 +24,11 @@ export const metadata: Metadata = {
     'معايير ومراحل انضمام المدربين التربويين المعتمدين في رائد: التدريب المهاري، حماية الطفل، والاعتماد التخصصي.',
 };
 
-export default function BecomeATrainerPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function BecomeATrainerPage() {
   const supportEmail = getSupportEmail();
+  const settings = await getPlatformSettings();
 
   const criteriaList = [
     {
@@ -199,60 +206,59 @@ export default function BecomeATrainerPage() {
           </div>
         </section>
 
-        {/* Application Action Section (Disabled with honest reason) */}
-        <section className="py-16 sm:py-24">
+        {/* طلب الانضمام: نموذج التقديم الإلكتروني. الإرسال لا ينشئ حسابًا؛ الإدارة تراجع وتقبل. */}
+        <section id="apply" className="scroll-mt-20 py-16 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl border-2 border-raed-green/20 bg-white p-8 sm:p-12 shadow-md text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-raed-green/10 text-raed-green mb-5">
-                <Lock className="h-7 w-7 text-raed-orange" />
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-raed-green">
+            <div className="rounded-3xl border-2 border-raed-green/20 bg-white p-6 shadow-md sm:p-10">
+              <h2 className="text-center text-2xl font-extrabold text-raed-green sm:text-3xl">
                 طلب الانضمام كمدرب في رائد
               </h2>
-
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-raed-green/85 max-w-xl mx-auto">
-                نعمل حالياً على استكمال تدريب واعتماد الدفعة الأولى من المدربين المتخصصين لمرحلة
-                الإطلاق التجريبي. سيتم فتح باب استقبال طلبات الانضمام للدفعة القادمة إلكترونياً
-                قريباً.
+              <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-raed-green/85 sm:text-base">
+                املأ النموذج بدقة. تراجع الإدارة طلبك، وإن قُبل أنشأنا لك حسابًا وأرسلنا بيانات
+                الدخول على واتساب لتبدأ مرحلة التدريب والاعتماد.
               </p>
-
-              {/* Disabled Application Button */}
               <div className="mt-8">
-                <div className="inline-block">
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    className="inline-flex items-center gap-2 rounded-2xl bg-raed-green/50 px-8 py-4 text-sm sm:text-base font-bold text-white shadow-xs cursor-not-allowed opacity-75"
-                  >
-                    <Lock className="h-4 w-4 text-raed-orange" />
-                    <span>باب التقديم مغلق حالياً — يُفتح قريباً</span>
-                  </button>
-                  <p className="mt-3 text-xs text-raed-green/70">
-                    وفق مبادئ الصدق والشفافية: الزر معطّل لحين جاهزية بوابة استقبال وتدقيق الطلبات.
-                  </p>
-                </div>
+                <JoinRequestForm action={submitJoinRequestAction} />
               </div>
 
-              {/* Inquiries */}
-              <div className="mt-10 pt-8 border-t border-raed-green/10">
-                <h4 className="text-sm font-bold text-raed-green mb-2">
-                  هل لديك استفسار مهني أو رغبة في معرفة موعد فتح باب التقديم؟
-                </h4>
-                {supportEmail ? (
-                  <p className="text-xs text-raed-green/80">
-                    يمكنك مراسلتنا عبر البريد المعتمد:{' '}
-                    <a
-                      className="underline font-bold text-raed-orange"
-                      href={`mailto:${supportEmail}`}
-                    >
-                      {supportEmail}
-                    </a>
-                  </p>
+              <div className="mt-10 border-t border-raed-green/10 pt-6 text-center">
+                <h3 className="mb-2 text-sm font-bold text-raed-green">
+                  لديك استفسار قبل التقديم؟
+                </h3>
+                {settings.whatsapp || supportEmail ? (
+                  <ul className="space-y-1 text-sm">
+                    {settings.whatsapp ? (
+                      <li>
+                        واتساب:{' '}
+                        <a
+                          className="inline-block py-1 font-bold text-raed-orange underline"
+                          dir="ltr"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href={buildWhatsAppLink(
+                            settings.whatsapp,
+                            'السلام عليكم، لدي استفسار بخصوص الانضمام مدربًا في رائد',
+                          )}
+                        >
+                          {formatInternational(settings.whatsapp)}
+                        </a>
+                      </li>
+                    ) : null}
+                    {supportEmail ? (
+                      <li>
+                        البريد:{' '}
+                        <a
+                          className="break-all font-bold text-raed-orange underline"
+                          href={`mailto:${supportEmail}`}
+                        >
+                          {supportEmail}
+                        </a>
+                      </li>
+                    ) : null}
+                  </ul>
                 ) : (
                   <p className="text-xs text-raed-green/70">
-                    سيُعلن عن موعد الدفعة التدريبية القادمة وقنوات التواصل فور فتح باب التقديم.
+                    ستُعلن قنوات التواصل فور الإطلاق الرسمي.
                   </p>
                 )}
               </div>

@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react';
 
+import { CredentialsBox } from '@/components/admin/CredentialsBox';
 import { InlineMessage } from '@/components/ui/FormMessage';
 import type { AdminPayload, FormAction } from '@/lib/result';
 
@@ -53,15 +54,7 @@ export function AdminActionForm({
       {disabledReason ? <span className="text-xs text-raed-green/70">{disabledReason}</span> : null}
       <InlineMessage state={state} />
       {state && state.success && state.data.credentials ? (
-        <span className="mt-1 block rounded-lg border border-raed-orange/40 bg-white p-2 text-xs">
-          <span className="block font-bold">احفظ البيانات الآن (لن تظهر مرة أخرى):</span>
-          <span className="block" dir="ltr">
-            {state.data.credentials.identifier}
-          </span>
-          <span className="block font-bold tabular-nums" dir="ltr">
-            {state.data.credentials.password}
-          </span>
-        </span>
+        <CredentialsBox credentials={state.data.credentials} compact />
       ) : null}
     </form>
   );

@@ -24,11 +24,19 @@ import {
   type AdminPayload,
   fail,
   ok,
+  type OneTimeCredentials,
   SERVICE_UNAVAILABLE,
   UNEXPECTED_ERROR,
 } from '@/lib/result';
+import { loginUrl } from '@/lib/site-url';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
+
+/** رابط الدخول لرسالة واتساب (يُحذف من الكائن إن تعذّر معرفته). */
+async function optionalLoginUrl(): Promise<{ loginUrl?: string }> {
+  const url = await loginUrl();
+  return url ? { loginUrl: url } : {};
+}
 
 const NO_SERVICE = 'إنشاء الحسابات من الإدارة يحتاج مفتاح الخادم (service role) في إعدادات Vercel.';
 const SUPER_ONLY = 'المدير العام وحده يمنح أو يعدّل الأدوار الإدارية.';
@@ -49,6 +57,7 @@ export async function createUserAction(
   const parsed = createUserSchema.safeParse({
     fullName: formString(formData, 'fullName'),
     email: formString(formData, 'email'),
+    phone: formString(formData, 'phone'),
     role: formString(formData, 'role'),
     adminRoleId: formString(formData, 'adminRoleId') || undefined,
   });
@@ -83,11 +92,12 @@ export async function createUserAction(
     await admin.auth.admin.deleteUser(userId);
   };
 
-  if (d.role !== 'guardian') {
+  if (d.role !== 'guardian' || d.phone) {
     const upd = await admin
       .from('user_profiles')
       .update({
-        role: d.role,
+        ...(d.phone ? { phone: d.phone } : {}),
+        ...(d.role !== 'guardian' ? { role: d.role } : {}),
         ...(d.role === 'general_supervisor' ? { admin_role_id: d.adminRoleId ?? null } : {}),
       })
       .eq('id', userId);
@@ -120,7 +130,12 @@ export async function createUserAction(
   revalidatePath('/admin/instructors');
   return ok({
     message: 'أُنشئ الحساب. أعطِ صاحبه هذه البيانات، ويُنصح بتغيير السر بعد أول دخول.',
-    credentials: { identifier: d.email, password },
+    credentials: {
+      identifier: d.email,
+      password,
+      recipient: { name: d.fullName, phone: d.phone ?? null },
+      ...(await optionalLoginUrl()),
+    },
   });
 }
 
@@ -130,6 +145,41 @@ async function loadTargetRole(
 ) {
   const { data } = await admin.from('user_profiles').select('role').eq('id', userId).maybeSingle();
   return data?.role ?? null;
+}
+
+type AdminClient = NonNullable<ReturnType<typeof createAdminSupabase>>;
+
+/** من تُرسَل إليه بيانات الدخول: صاحب الحساب نفسه، أو وليّ الأمر إن كان الحساب لطفل. */
+async function loadRecipient(
+  admin: AdminClient,
+  userId: string,
+  role: string,
+  guardianId?: string,
+): Promise<NonNullable<OneTimeCredentials['recipient']>> {
+  let ownerId = userId;
+  let note: string | undefined;
+  if (role === 'student') {
+    if (guardianId) ownerId = guardianId;
+    else {
+      const { data: child } = await admin
+        .from('child_profiles')
+        .select('guardian_id')
+        .eq('account_profile_id', userId)
+        .maybeSingle();
+      if (child) ownerId = child.guardian_id;
+    }
+    note = 'هذه بيانات دخول حساب الطالب (طفلك).';
+  }
+  const { data } = await admin
+    .from('user_profiles')
+    .select('full_name, phone')
+    .eq('id', ownerId)
+    .maybeSingle();
+  return {
+    ...(data?.full_name ? { name: data.full_name } : {}),
+    phone: data?.phone ?? null,
+    ...(note ? { note } : {}),
+  };
 }
 
 /** إيقاف/تفعيل حساب. لا يوقف الإداري نفسه، ولا يوقف مديرًا عامًا إلا مدير عام. */
@@ -207,6 +257,8 @@ export async function resetUserPasswordAction(
     credentials: {
       identifier: role === 'student' ? (email.split('@')[0] ?? email) : email,
       password,
+      recipient: await loadRecipient(admin, parsed.data.userId, role),
+      ...(await optionalLoginUrl()),
     },
   });
 }
@@ -296,7 +348,12 @@ export async function createStudentAccountForChildAction(
   revalidatePath('/admin/students');
   return ok({
     message: 'أُنشئ حساب الطفل.',
-    credentials: { identifier: result.data.username, password: result.data.password },
+    credentials: {
+      identifier: result.data.username,
+      password: result.data.password,
+      recipient: await loadRecipient(admin, child.id, 'student', child.guardian_id),
+      ...(await optionalLoginUrl()),
+    },
   });
 }
 

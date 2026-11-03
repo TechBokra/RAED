@@ -47,6 +47,23 @@ export function CreateUserForm({ action, adminRoles, canGrantAdmin }: Props) {
           ) : null}
         </div>
         <div>
+          <label htmlFor="phone" className="mb-1 block text-xs font-semibold">
+            رقم واتساب (اختياري)
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            dir="ltr"
+            placeholder="01012345678"
+            className={`${compactInputClass} text-start`}
+          />
+          {fieldError('phone') ? (
+            <p className="mt-1 text-xs text-red-600">{fieldError('phone')}</p>
+          ) : null}
+        </div>
+        <div>
           <label htmlFor="role" className="mb-1 block text-xs font-semibold">
             الدور
           </label>
@@ -98,7 +115,8 @@ export function CreateUserForm({ action, adminRoles, canGrantAdmin }: Props) {
         ) : null}
       </div>
       <p className="text-xs text-raed-green/70">
-        يُنشأ الحساب مؤكَّدًا بسر مؤقت يظهر لك هنا مرة واحدة. الطالب (الطفل) يُنشأ من صفحة «الطلاب».
+        يُنشأ الحساب مؤكَّدًا بسر مؤقت يظهر لك هنا مرة واحدة، ومعه زر لإرساله عبر واتساب. الطالب
+        (الطفل) يُنشأ من صفحة «الطلاب».
       </p>
       {error && !error.field ? (
         <p role="alert" className="text-sm text-red-600">
