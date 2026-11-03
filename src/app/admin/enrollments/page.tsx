@@ -1,0 +1,89 @@
+import type { Metadata } from 'next';
+import { decidePaymentAction } from '@/actions/admin-payments';
+import { PaymentDecisionForm } from '@/components/admin/PaymentDecisionForm';
+import { getAdminEnrollments } from '@/data/admin-enrollments';
+import { hasPermission, requirePermission } from '@/lib/auth/session';
+import { formatCairoDateTime, formatEgp } from '@/lib/format';
+import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
+
+export const metadata: Metadata = { title: 'الاشتراكات | إدارة رائد' };
+
+export default async function AdminEnrollmentsPage() {
+  await requirePermission('canConfirmPayments');
+  const [rows, canConfirm] = await Promise.all([
+    getAdminEnrollments(),
+    hasPermission('canConfirmPayments'),
+  ]);
+
+  if (!rows) {
+    return (
+      <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-red-700">
+        تعذّر تحميل الاشتراكات الآن. حدّث الصفحة بعد قليل.
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold">الاشتراكات</h1>
+        <p className="mt-1 text-sm text-raed-green/70">
+          افتح الإيصال وقارن المبلغ والرقم المرجعي بما وصل فعلًا، ثم أكّد أو ارفض. التأكيد يفعّل
+          الاشتراك ويولّد جلساته.
+        </p>
+      </div>
+
+      {rows.length === 0 ? (
+        <p className="rounded-xl bg-white px-4 py-6 text-center text-raed-green/70">
+          لا اشتراكات بعد.
+        </p>
+      ) : (
+        <ul className="space-y-4">
+          {rows.map((e) => (
+            <li
+              key={e.id}
+              className="space-y-3 rounded-2xl border border-raed-green/10 bg-white p-5"
+            >
+              <div>
+                <p className="font-bold">
+                  {e.childName} · {e.planName}
+                </p>
+                <p className="text-sm text-raed-green/70">
+                  ولي الأمر: {e.guardianName} ·{' '}
+                  <span className="tabular-nums">{formatEgp(e.amount)}</span> ·{' '}
+                  {ENROLLMENT_STATUS_LABELS[e.status] ?? e.status}
+                </p>
+                <p className="text-sm text-raed-green/70">
+                  المرجع:{' '}
+                  <span className="tabular-nums" dir="ltr">
+                    {e.reference}
+                  </span>{' '}
+                  · {formatCairoDateTime(e.createdAt)}
+                </p>
+              </div>
+              {e.status === 'awaiting_verification' ? (
+                <div className="space-y-3 border-t border-raed-green/10 pt-3">
+                  {e.receiptUrl ? (
+                    <a
+                      href={e.receiptUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-bold text-raed-orange hover:underline"
+                    >
+                      عرض الإيصال (الرابط مؤقت لـ5 دقائق)
+                    </a>
+                  ) : (
+                    <p className="text-sm text-red-600">تعذّر فتح الإيصال. حدّث الصفحة.</p>
+                  )}
+                  {canConfirm ? (
+                    <PaymentDecisionForm action={decidePaymentAction} enrollmentId={e.id} />
+                  ) : null}
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

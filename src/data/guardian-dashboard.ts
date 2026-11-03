@@ -9,6 +9,7 @@ export type GuardianChild = { id: string; fullName: string; ageGroup: string };
 
 export type GuardianEnrollment = {
   id: string;
+  childId: string;
   childName: string;
   planName: string;
   status: EnrollmentStatus;
@@ -73,6 +74,7 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
       .sort()[0];
     return {
       id: e.id,
+      childId: e.child_id,
       childName: nameById.get(e.child_id) ?? '',
       planName: e.program_plans?.name ?? '',
       status: e.status,

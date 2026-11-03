@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ChildrenList, EnrollmentCard, UpcomingSessionCard } from '@/components/dashboard/guardian';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
 
@@ -16,12 +17,49 @@ export default async function AccountPage() {
   }
 
   const open = data.enrollments.filter((e) => e.status !== 'cancelled' && e.status !== 'completed');
+  const enrolledChildIds = new Set(open.map((e) => e.childId));
+  const childrenToEnroll = data.children.filter((c) => !enrolledChildIds.has(c.id));
+  const awaitingPayment = open.filter(
+    (e) => e.status === 'pending_payment' || e.status === 'awaiting_verification',
+  );
 
   return (
     <div className="space-y-8">
       <h1 className="text-2xl font-bold">أهلًا بك</h1>
 
       <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
+
+      {childrenToEnroll.length > 0 || awaitingPayment.length > 0 ? (
+        <section
+          aria-label="الاشتراك"
+          className="space-y-2 rounded-2xl border border-raed-green/10 bg-white p-6"
+        >
+          <h2 className="font-bold">الاشتراك</h2>
+          <ul className="space-y-1.5 text-sm">
+            {awaitingPayment.map((e) => (
+              <li key={e.id}>
+                <Link
+                  href={`/account/enrollments/${e.id}`}
+                  className="font-bold text-raed-orange hover:underline"
+                >
+                  {e.status === 'pending_payment' ? 'أكمل الدفع' : 'متابعة حالة الدفع'} ·{' '}
+                  {e.childName}
+                </Link>
+              </li>
+            ))}
+            {childrenToEnroll.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/account/enroll?child=${c.id}`}
+                  className="font-bold text-raed-orange hover:underline"
+                >
+                  اشتراك جديد لـ {c.fullName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {open.length === 0 ? (
         <div className="grid gap-6 md:grid-cols-2">

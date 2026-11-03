@@ -1,0 +1,49 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { createEnrollmentAction } from '@/actions/enrollment';
+import { EnrollForm } from '@/components/forms/EnrollForm';
+import { getEnrollOptions } from '@/data/guardian-enrollment';
+
+export const metadata: Metadata = { title: 'اشتراك جديد | رائد' };
+
+type Props = { searchParams: Promise<{ child?: string }> };
+
+export default async function EnrollPage({ searchParams }: Props) {
+  const { child } = await searchParams;
+  if (!child || !/^[0-9a-f-]{36}$/i.test(child)) notFound();
+
+  const options = await getEnrollOptions(child);
+  if (!options) notFound();
+
+  return (
+    <div className="mx-auto max-w-lg">
+      <h1 className="mb-2 text-2xl font-bold">اشتراك جديد لـ {options.child.fullName}</h1>
+
+      {options.reason === 'ok' ? (
+        <>
+          <p className="mb-8 text-raed-green/70">
+            اختر الخطة والموعد المفضل، ثم أكمل الدفع بالتحويل.
+          </p>
+          <EnrollForm
+            action={createEnrollmentAction}
+            childId={options.child.id}
+            plans={options.plans}
+          />
+        </>
+      ) : (
+        <p className="rounded-xl bg-white px-4 py-6 text-raed-green/80">
+          {options.reason === 'age'
+            ? 'عمر هذا الابن خارج الفئات العمرية المتاحة حاليًا (من 6 إلى 18 سنة).'
+            : 'لا توجد خطط متاحة لفئته العمرية حاليًا. سنفتح الاشتراك فور اعتماد المنهج.'}
+        </p>
+      )}
+
+      <p className="mt-6 text-sm">
+        <Link href="/account" className="font-bold text-raed-orange hover:underline">
+          رجوع للوحة
+        </Link>
+      </p>
+    </div>
+  );
+}

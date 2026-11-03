@@ -1257,6 +1257,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_decide_payment: {
+        Args: { p_approve: boolean; p_enrollment: string; p_note?: string };
+        Returns: undefined;
+      };
       age_band_for: {
         Args: { birth: string; on_date?: string };
         Returns: Database['public']['Enums']['age_band'];
@@ -1339,6 +1343,10 @@ export type Database = {
       submit_challenge_answer: {
         Args: { p_assignment: string; p_response: Json; p_time_ms?: number };
         Returns: Json;
+      };
+      submit_payment_receipt: {
+        Args: { p_enrollment: string; p_method: string; p_path: string };
+        Returns: undefined;
       };
       submit_session_feedback: {
         Args: {

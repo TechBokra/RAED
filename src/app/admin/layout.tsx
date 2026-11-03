@@ -8,12 +8,13 @@ const NAV = [
   { href: '/admin', label: 'نظرة عامة' },
   { href: '/admin/curriculum', label: 'المنهج' },
   { href: '/admin/plans', label: 'الخطط والأسعار' },
+  { href: '/admin/enrollments', label: 'الاشتراكات والدفع' },
   { href: '/admin/activity', label: 'سجل القرارات' },
   { href: '/admin/users', label: 'المستخدمون' },
+  { href: '/admin/settings', label: 'الإعدادات' },
 ] as const;
 
 const COMING_SOON = [
-  'الاشتراكات وتأكيد الدفع (تحتاج رفع الإيصالات)',
   'المدربون واعتماداتهم',
   'البلاغات وطلبات التأجيل',
   'بنك التحديات اليومية',
