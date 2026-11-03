@@ -38,8 +38,28 @@ export function Footer({ supportEmail }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/about" className="hover:text-white transition-colors">
+                  عن رائد
+                </Link>
+              </li>
+              <li>
+                <Link href="/pillars" className="hover:text-white transition-colors">
+                  المحاور الخمسة للتنمية
+                </Link>
+              </li>
+              <li>
                 <Link href="/how-it-works" className="hover:text-white transition-colors">
                   كيف تعمل الجلسات
+                </Link>
+              </li>
+              <li>
+                <Link href="/assessment" className="hover:text-white transition-colors">
+                  رحلة التقييم المبدئي
+                </Link>
+              </li>
+              <li>
+                <Link href="/pricing" className="hover:text-white transition-colors">
+                  الباقات والأسعار
                 </Link>
               </li>
               <li>
@@ -50,11 +70,6 @@ export function Footer({ supportEmail }: FooterProps) {
               <li>
                 <Link href="/become-a-trainer" className="hover:text-white transition-colors">
                   انضم كمدرب
-                </Link>
-              </li>
-              <li>
-                <Link href="/#pillars" className="hover:text-white transition-colors">
-                  المحاور الخمسة للتنمية
                 </Link>
               </li>
             </ul>

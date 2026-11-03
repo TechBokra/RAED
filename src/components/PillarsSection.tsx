@@ -203,7 +203,7 @@ export function PillarsSection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#e8892b]/15 px-3.5 py-1 text-xs font-bold text-[#e8892b]">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>البند الثاني</span>
+            <span>منهجية رائد</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
             المحاور الأساسية للتنمية (الركائز الخمس)

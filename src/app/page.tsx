@@ -1,30 +1,24 @@
-import { AssessmentJourneySection } from '@/components/AssessmentJourneySection';
-import { DualInteractionSection } from '@/components/DualInteractionSection';
-import { ExpansionSection } from '@/components/ExpansionSection';
-import { Footer } from '@/components/Footer';
-import { FoundationsSection } from '@/components/FoundationsSection';
 import { HeroSection } from '@/components/HeroSection';
-import { Navbar } from '@/components/Navbar';
-import { PillarsSection } from '@/components/PillarsSection';
-import { QualityAndCoachesSection } from '@/components/QualityAndCoachesSection';
-import { getSupportEmail } from '@/lib/support';
+import { HomeFinalCta } from '@/components/marketing/HomeFinalCta';
+import { HomeJourney } from '@/components/marketing/HomeJourney';
+import { HomePillars } from '@/components/marketing/HomePillars';
+import { HomePlansTeaser } from '@/components/marketing/HomePlansTeaser';
+import { MarketingShell } from '@/components/MarketingShell';
+import { getPublicPlans } from '@/data/public-plans';
 
-export default function HomePage() {
-  const supportEmail = getSupportEmail();
+// معاينة الأسعار من القاعدة وقت الطلب.
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const plans = await getPublicPlans();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#faf8f5] text-[#0f3d2e]">
-      <Navbar />
-      <main className="flex-1">
-        <HeroSection />
-        <FoundationsSection />
-        <PillarsSection />
-        <AssessmentJourneySection />
-        <DualInteractionSection />
-        <QualityAndCoachesSection />
-        <ExpansionSection />
-      </main>
-      <Footer supportEmail={supportEmail} />
-    </div>
+    <MarketingShell>
+      <HeroSection />
+      <HomeJourney />
+      <HomePillars />
+      <HomePlansTeaser plans={plans} />
+      <HomeFinalCta />
+    </MarketingShell>
   );
 }

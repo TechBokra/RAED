@@ -1,0 +1,27 @@
+import type { Metadata } from 'next';
+
+import { ExpansionSection } from '@/components/ExpansionSection';
+import { FoundationsSection } from '@/components/FoundationsSection';
+import { PageHero } from '@/components/marketing/PageHero';
+import { MarketingShell } from '@/components/MarketingShell';
+import { QualityAndCoachesSection } from '@/components/QualityAndCoachesSection';
+
+export const metadata: Metadata = {
+  title: 'عن رائد | رؤيتنا وقيمنا وجودة المدربين',
+  description: 'رؤية رائد ورسالته وقيمه، وكيف نضمن جودة المحتوى واختيار المدربين ومتابعة الأطفال.',
+};
+
+export default function AboutPage() {
+  return (
+    <MarketingShell>
+      <PageHero
+        eyebrow="عن رائد"
+        title="من نحن وكيف نعمل"
+        lead="رؤيتنا ورسالتنا وقيمنا، ومعايير الجودة التي نلتزم بها في المحتوى والمدربين."
+      />
+      <FoundationsSection />
+      <QualityAndCoachesSection />
+      <ExpansionSection />
+    </MarketingShell>
+  );
+}

@@ -184,3 +184,41 @@ describe('الاتساق وعدم التكرار (§16)', () => {
     expect(offenders.map(rel)).toEqual([]);
   });
 });
+
+describe('الصفحات العامة (التسويق)', () => {
+  const publicFiles = [
+    ...walk(join(ROOT, 'src/components/marketing'), ['.tsx']),
+    ...walk(join(ROOT, 'src/app/pricing'), ['.tsx']),
+    join(ROOT, 'src/app/page.tsx'),
+  ].filter((f) => !/\.test\.tsx?$/.test(f));
+
+  it('لا أسعار مكتوبة في الكود: الأسعار من program_plans فقط', () => {
+    const offenders = publicFiles.filter((f) =>
+      /[0-9٠-٩][0-9٠-٩,.،]*\s*(جنيه|ج\.م|EGP)/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+
+  it('كل رابط داخلي في القائمة والتذييل له صفحة فعلية', () => {
+    const links = new Set<string>();
+    for (const f of ['src/components/Navbar.tsx', 'src/components/Footer.tsx']) {
+      for (const m of read(join(ROOT, f)).matchAll(/href[:=]\s*['"{]*['"](\/[a-z-]*)['"]/g)) {
+        if (m[1]) links.add(m[1]);
+      }
+    }
+    const missing = [...links].filter(
+      (href) =>
+        !existsSync(join(ROOT, 'src/app', href === '/' ? '' : href, 'page.tsx')) &&
+        !existsSync(join(ROOT, 'src/app/(auth)', href, 'page.tsx')),
+    );
+    expect(links.size).toBeGreaterThan(5);
+    expect(missing).toEqual([]);
+  });
+
+  it('لا وسوم «البند …» الداخلية في الصفحات العامة', () => {
+    const offenders = nonTestSrc.filter(
+      (f) => /components\/[A-Za-z]+Section\.tsx$/.test(f) && /<span>البند/.test(read(f)),
+    );
+    expect(offenders.map(rel)).toEqual([]);
+  });
+});

@@ -9,9 +9,11 @@ export function Navbar() {
 
   const links = [
     { label: 'الرئيسية', href: '/' },
+    { label: 'عن رائد', href: '/about' },
+    { label: 'المحاور الخمسة', href: '/pillars' },
     { label: 'كيف تعمل الجلسات', href: '/how-it-works' },
+    { label: 'الباقات', href: '/pricing' },
     { label: 'الأسئلة الشائعة', href: '/faq' },
-    { label: 'انضم كمدرب', href: '/become-a-trainer' },
   ];
 
   return (
@@ -36,7 +38,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-6">
           {links.map((link) => (
             <Link
               key={link.href}

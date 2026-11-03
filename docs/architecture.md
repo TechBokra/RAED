@@ -14,7 +14,8 @@ src/
     forms/ support/     نماذج أولياء الأمور والجلسات (useActionState)
     admin/              نماذج وأزرار لوحة الإدارة
     dashboard/          مكوّنات عرض صرفة (props فقط) — مجال AI Studio
-    *.tsx               أقسام الصفحة التسويقية — مجال AI Studio
+    *.tsx               أقسام الصفحات التسويقية — مجال AI Studio (تُركَّب في app/about و/pillars و/assessment و/how-it-works)
+    marketing/          مكوّنات الرئيسية والباقات (CC): HomeJourney وHomePillars وHomePlansTeaser وPlanCards وPageHero
   lib/                  منطق نقي وأدوات بلا واجهة (انظر §3)
   types/supabase.ts     مولَّد من القاعدة الحقيقية (لا يُعدَّل يدويًا)
   proxy.ts              تجديد الجلسة وحماية المسارات حسب الدور

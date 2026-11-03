@@ -50,7 +50,7 @@ export function FoundationsSection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3d2e]/10 px-3.5 py-1 text-xs font-bold text-[#0f3d2e]">
             <Sparkles className="h-3.5 w-3.5 text-[#e8892b]" />
-            <span>البند الأول</span>
+            <span>رؤيتنا وقيمنا</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
             الأسس والمرتكزات

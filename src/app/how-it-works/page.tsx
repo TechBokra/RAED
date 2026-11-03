@@ -14,6 +14,7 @@ import {
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { DualInteractionSection } from '@/components/DualInteractionSection';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { getSupportEmail } from '@/lib/support';
@@ -348,6 +349,8 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
+        <DualInteractionSection />
+
         {/* CTA Next Steps */}
         <section className="pb-16 sm:pb-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
@@ -369,7 +372,7 @@ export default function HowItWorksPage() {
                 </Link>
 
                 <Link
-                  href="/#pillars"
+                  href="/pillars"
                   className="inline-flex items-center gap-2 rounded-xl border border-raed-green/20 bg-raed-cream px-5 py-3 text-xs sm:text-sm font-bold text-raed-green hover:bg-raed-green/5 transition-all"
                 >
                   <ArrowLeft className="h-4 w-4 text-raed-orange" />
