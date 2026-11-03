@@ -1,7 +1,7 @@
 import 'server-only';
 import { redirect } from 'next/navigation';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { homePathForRole, type UserRole } from './roles';
+import { homePathForRole, type AdminPermission, type UserRole } from './roles';
 
 export type CurrentProfile = {
   id: string;
@@ -48,4 +48,26 @@ export async function requireRole(allowed: readonly UserRole[]): Promise<Current
   const profile = await requireUser();
   if (!allowed.includes(profile.role)) redirect(homePathForRole(profile.role));
   return profile;
+}
+
+/**
+ * إداري يملك صلاحية محددة. السؤال يُطرح على القاعدة (`has_permission`) فهي مصدر الحقيقة،
+ * وليس على الدور فقط: المدير العام يملك الكل، والمشرف يملك ما في دوره الإداري.
+ * من لا يملكها يعود للوحة الإدارة الرئيسية.
+ */
+export async function requirePermission(permission: AdminPermission): Promise<CurrentProfile> {
+  const profile = await requireRole(['general_supervisor', 'super_admin']);
+  const supabase = await createServerSupabase();
+  if (!supabase) redirect('/admin');
+  const { data } = await supabase.rpc('has_permission', { perm: permission });
+  if (data !== true) redirect('/admin');
+  return profile;
+}
+
+/** هل يملك الإداري الحالي الصلاحية؟ (للعرض فقط؛ الفرض الحقيقي في القاعدة وفي `requirePermission`). */
+export async function hasPermission(permission: AdminPermission): Promise<boolean> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return false;
+  const { data } = await supabase.rpc('has_permission', { perm: permission });
+  return data === true;
 }

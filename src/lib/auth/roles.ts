@@ -49,3 +49,18 @@ export function safeNextPath(next: string | null | undefined, fallback: string):
     return fallback;
   return next;
 }
+
+/** صلاحيات الإداريين (تطابق قيد admin_roles_permissions_allowed في القاعدة). */
+export const ADMIN_PERMISSIONS = [
+  'canManageUsers',
+  'canManageInstructors',
+  'canManageEnrollments',
+  'canConfirmPayments',
+  'canManageContent',
+  'canReviewQuality',
+  'canManageSettings',
+  'canViewReports',
+  'canManageIncidents',
+] as const;
+
+export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number];
