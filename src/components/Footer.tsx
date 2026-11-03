@@ -95,8 +95,16 @@ export function Footer({ supportEmail }: FooterProps) {
         {/* Bottom Bar */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
-            © {new Date().getFullYear()} منصة رائد (تيك بكرة). جميع الحقوق محفوظة وفق منهجية رائد
-            للتدريب والتنمية.
+            © {new Date().getFullYear()} منصة رائد، إحدى منصات{' '}
+            <a
+              href="https://www.tech-bokra.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-white/80 underline underline-offset-2 hover:text-white"
+            >
+              تيك بكرة للحلول البرمجية المتكاملة
+            </a>
+            . جميع الحقوق محفوظة وفق منهجية رائد للتدريب والتنمية.
           </div>
           <div className="flex items-center gap-4 text-[11px]">
             <span>تدريب مهاري وتربوي متوازن</span>
