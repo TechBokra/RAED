@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Compass, Menu, X, Sparkles } from 'lucide-react';
+import { Compass, Menu, X, LogIn, UserPlus } from 'lucide-react';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,14 +48,20 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* CTA Button */}
+        {/* Desktop Auth Actions */}
         <div className="hidden sm:flex items-center gap-3">
           <Link
-            href="/#pillars"
-            className="inline-flex items-center gap-2 rounded-lg bg-raed-green px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all hover:bg-raed-green-light"
+            href="/login"
+            className="text-sm font-semibold text-raed-green/85 px-3 py-2 rounded-lg transition-colors hover:text-raed-orange hover:bg-raed-green/5"
           >
-            <Sparkles className="h-3.5 w-3.5 text-raed-orange" />
-            <span>استكشف المحاور</span>
+            تسجيل الدخول
+          </Link>
+          <Link
+            href="/signup"
+            className="inline-flex items-center gap-2 rounded-lg bg-raed-orange px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-raed-orange-hover"
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            <span>إنشاء حساب</span>
           </Link>
         </div>
 
@@ -84,14 +90,22 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <div className="pt-2">
+          <div className="pt-3 border-t border-raed-green/10 space-y-2">
             <Link
-              href="/#pillars"
+              href="/login"
               onClick={() => setIsOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-raed-green py-2.5 text-xs font-semibold text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-raed-green/20 bg-white py-2.5 text-xs font-bold text-raed-green hover:bg-raed-green/5"
             >
-              <Sparkles className="h-3.5 w-3.5 text-raed-orange" />
-              <span>استكشف المحاور الخمسة</span>
+              <LogIn className="h-3.5 w-3.5 text-raed-orange" />
+              <span>تسجيل الدخول</span>
+            </Link>
+            <Link
+              href="/signup"
+              onClick={() => setIsOpen(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-raed-orange py-2.5 text-xs font-bold text-white shadow-xs hover:bg-raed-orange-hover"
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              <span>إنشاء حساب</span>
             </Link>
           </div>
         </div>

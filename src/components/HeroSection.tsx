@@ -1,4 +1,5 @@
-import { Sparkles, Compass, Target, Award, Users } from 'lucide-react';
+import Link from 'next/link';
+import { Sparkles, Compass, Target, Award, Users, ArrowLeft } from 'lucide-react';
 
 export function HeroSection() {
   return (
@@ -35,6 +36,13 @@ export function HeroSection() {
 
         {/* CTAs */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/signup"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-raed-orange-hover hover:shadow-lg hover:-translate-y-0.5"
+          >
+            <span>ابدأ الآن</span>
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
           <a
             href="#pillars"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f3d2e] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:bg-[#195e47] hover:shadow-lg hover:-translate-y-0.5"

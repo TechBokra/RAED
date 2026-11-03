@@ -1,0 +1,137 @@
+import { CheckCircle2, Sparkles, Send } from 'lucide-react';
+import type { ChallengeOption } from './types';
+
+export interface DailyChallengeCardProps {
+  assignmentId?: string;
+  prompt?: string;
+  options?: ChallengeOption[] | null;
+  action?: (formData: FormData) => void | Promise<void>;
+  answered?: boolean;
+}
+
+export function DailyChallengeCard({
+  assignmentId,
+  prompt,
+  options,
+  action,
+  answered = false,
+}: DailyChallengeCardProps) {
+  const hasContent = Boolean(assignmentId && prompt && options && options.length > 0);
+
+  if (!hasContent) {
+    return (
+      <section
+        aria-labelledby="daily-challenge-heading"
+        className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
+      >
+        <div className="flex flex-col items-center justify-center text-center py-6">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-raed-sand/50 text-raed-green/70">
+            <Sparkles className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h2 id="daily-challenge-heading" className="text-lg font-bold text-raed-green">
+            التحدي اليومي
+          </h2>
+          <p className="mt-2 text-sm text-raed-green/70">لا تحدي اليوم بعد</p>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      aria-labelledby="daily-challenge-heading"
+      className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
+    >
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-raed-green/10 pb-4">
+        <div>
+          <h2 id="daily-challenge-heading" className="text-lg font-bold text-raed-green">
+            التحدي اليومي
+          </h2>
+          <p className="mt-1 text-xs text-raed-green/70">
+            تحدٍّ يومي قصير لتطبيق ما تعلمته في حياتك اليومية
+          </p>
+        </div>
+        <div className="text-xs text-raed-green/70">
+          <span>تطبيق عملي</span>
+          <span className="mx-1.5 text-raed-green/40" aria-hidden="true">
+            ·
+          </span>
+          <span>نقاط عند الإتمام</span>
+        </div>
+      </div>
+
+      <div className="mt-6">
+        {/* Prompt */}
+        <div className="rounded-xl bg-raed-cream/70 p-4 border border-raed-green/10">
+          <p className="text-sm font-semibold text-raed-green sm:text-base leading-relaxed">
+            {prompt}
+          </p>
+        </div>
+
+        {/* Form */}
+        <form action={action} className="mt-5 space-y-4">
+          <input type="hidden" name="assignmentId" value={assignmentId} />
+
+          <fieldset disabled={answered} className="space-y-3">
+            <legend className="sr-only">اختر إجابة واحدة للتحدي اليومي</legend>
+
+            {options?.map((option, index) => {
+              const inputId = `challenge-opt-${option.id}`;
+
+              return (
+                <label
+                  key={option.id}
+                  htmlFor={inputId}
+                  className={`flex items-start gap-3 rounded-xl border p-4 text-sm font-medium transition-colors ${
+                    answered
+                      ? 'border-raed-green/10 bg-gray-50/70 text-raed-green/70 cursor-not-allowed'
+                      : 'border-raed-green/15 bg-white text-raed-green hover:border-raed-orange/40 hover:bg-raed-sand/20 cursor-pointer'
+                  }`}
+                >
+                  <input
+                    id={inputId}
+                    type="radio"
+                    name="choice"
+                    value={option.id}
+                    disabled={answered}
+                    defaultChecked={answered && index === 0}
+                    className="mt-1 h-4 w-4 border-raed-green/30 text-raed-orange focus:ring-raed-orange disabled:opacity-50"
+                  />
+                  <span className="leading-relaxed">{option.label}</span>
+                </label>
+              );
+            })}
+          </fieldset>
+
+          {/* Answered Banner or Submit Button */}
+          {answered ? (
+            <div
+              role="status"
+              className="mt-6 flex items-center gap-3 rounded-xl bg-raed-green p-4 text-white shadow-xs"
+            >
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20 text-raed-orange">
+                <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-white">أحسنت! أتممت تحدي اليوم</p>
+                <p className="text-xs text-white/80 mt-0.5">
+                  تم تسجيل إتمامك وإضافة نقاط التحدي إلى رصيدك
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="pt-2 flex justify-end">
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-6 py-3 text-sm font-bold text-white shadow-xs transition-all hover:bg-raed-orange-hover focus:outline-none focus:ring-2 focus:ring-raed-orange/40"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>إرسال الإجابة</span>
+              </button>
+            </div>
+          )}
+        </form>
+      </div>
+    </section>
+  );
+}
