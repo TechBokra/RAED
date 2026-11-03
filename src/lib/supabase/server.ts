@@ -9,9 +9,11 @@ import type { Database } from '@/types/supabase';
  * هذا هو العميل الافتراضي لكل قراءة وكتابة باسم المستخدم.
  */
 export async function createServerSupabase() {
+  // نقرأ الكوكيز أولًا دائمًا: يجعل أي صفحة تستعمل الجلسة ديناميكية حتى لو غابت المتغيرات وقت البناء
+  // (وإلا تُولَّد ساكنة وتحوّل الجميع لصفحة الدخول).
+  const cookieStore = await cookies();
   const env = readPublicEnv();
   if (!env) return null;
-  const cookieStore = await cookies();
   return createServerClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
