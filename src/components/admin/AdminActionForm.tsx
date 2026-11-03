@@ -59,6 +59,17 @@ export function AdminActionForm({
           {state.data.message}
         </span>
       ) : null}
+      {state && state.success && state.data.credentials ? (
+        <span className="mt-1 block rounded-lg border border-raed-orange/40 bg-white p-2 text-xs">
+          <span className="block font-bold">احفظ البيانات الآن (لن تظهر مرة أخرى):</span>
+          <span className="block" dir="ltr">
+            {state.data.credentials.identifier}
+          </span>
+          <span className="block font-bold tabular-nums" dir="ltr">
+            {state.data.credentials.password}
+          </span>
+        </span>
+      ) : null}
     </form>
   );
 }

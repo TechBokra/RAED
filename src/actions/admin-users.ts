@@ -1,0 +1,355 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import type { AdminActionState } from '@/actions/admin-curriculum';
+import { provisionStudentAccount } from '@/lib/admin/provision';
+import {
+  PRIVILEGED_ROLES,
+  adminRoleSchema,
+  childIdSchema,
+  createChildSchema,
+  createUserSchema,
+  suspendSchema,
+  userIdSchema,
+} from '@/lib/admin/user-schemas';
+import { ageBandFor, ageInYears, cairoToday } from '@/lib/age';
+import { firstIssue } from '@/lib/auth/schemas';
+import { hasPermission, isSuperAdminUser, requirePermission } from '@/lib/auth/session';
+import { generatePassword } from '@/lib/children/credentials';
+import { UNEXPECTED_ERROR, fail, ok } from '@/lib/result';
+import { createAdminSupabase } from '@/lib/supabase/admin';
+import { createServerSupabase } from '@/lib/supabase/server';
+
+const NO_SERVICE = 'إنشاء الحسابات من الإدارة يحتاج مفتاح الخادم (service role) في إعدادات Vercel.';
+const SUPER_ONLY = 'المدير العام وحده يمنح أو يعدّل الأدوار الإدارية.';
+
+function str(formData: FormData, key: string): string {
+  const v = formData.get(key);
+  return typeof v === 'string' ? v : '';
+}
+
+function isPrivileged(role: string): boolean {
+  return (PRIVILEGED_ROLES as readonly string[]).includes(role);
+}
+
+/**
+ * إنشاء مستخدم من الإدارة (ولي أمر، مدرب، مشرف، مدير عام): حساب مؤكَّد بسر مؤقت يظهر لك مرة واحدة.
+ * الخادم يتجاوز RLS هنا، فنفرض القواعد في الكود: الأدوار الإدارية للمدير العام فقط، والمدرب يحتاج صلاحية المدربين.
+ */
+export async function createUserAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  const actor = await requirePermission('canManageUsers');
+  const parsed = createUserSchema.safeParse({
+    fullName: str(formData, 'fullName'),
+    email: str(formData, 'email'),
+    role: str(formData, 'role'),
+    adminRoleId: str(formData, 'adminRoleId') || undefined,
+  });
+  if (!parsed.success) {
+    const { message, field } = firstIssue(parsed.error);
+    return fail(message, field);
+  }
+  const d = parsed.data;
+
+  if (isPrivileged(d.role) && !(await isSuperAdminUser())) return fail(SUPER_ONLY);
+  if (d.role === 'instructor' && !(await hasPermission('canManageInstructors'))) {
+    return fail('إضافة مدرب تحتاج صلاحية إدارة المدربين.');
+  }
+
+  const admin = createAdminSupabase();
+  if (!admin) return fail(NO_SERVICE);
+
+  const password = generatePassword();
+  const { data: created, error } = await admin.auth.admin.createUser({
+    email: d.email,
+    password,
+    email_confirm: true,
+    user_metadata: { full_name: d.fullName },
+  });
+  if (error || !created.user) {
+    if (error?.status === 422) return fail('هذا البريد مسجّل بالفعل.', 'email');
+    console.error('createUser failed', { status: error?.status });
+    return fail(UNEXPECTED_ERROR);
+  }
+  const userId = created.user.id;
+  const rollback = async () => {
+    await admin.auth.admin.deleteUser(userId);
+  };
+
+  if (d.role !== 'guardian') {
+    const upd = await admin
+      .from('user_profiles')
+      .update({
+        role: d.role,
+        ...(d.role === 'general_supervisor' ? { admin_role_id: d.adminRoleId ?? null } : {}),
+      })
+      .eq('id', userId);
+    if (upd.error) {
+      console.error('set role failed', { code: upd.error.code });
+      await rollback();
+      return fail(UNEXPECTED_ERROR);
+    }
+  }
+  if (d.role === 'instructor') {
+    const ins = await admin
+      .from('instructors')
+      .insert({ user_id: userId, display_name: d.fullName, status: 'pending_training' });
+    if (ins.error) {
+      console.error('create instructor failed', { code: ins.error.code });
+      await rollback();
+      return fail(UNEXPECTED_ERROR);
+    }
+  }
+
+  await admin.from('audit_logs').insert({
+    actor_id: actor.id,
+    action: 'create_user',
+    entity: 'user_profiles',
+    entity_id: userId,
+    details: { role: d.role },
+  });
+
+  revalidatePath('/admin/users');
+  revalidatePath('/admin/instructors');
+  return ok({
+    message: 'أُنشئ الحساب. أعطِ صاحبه هذه البيانات، ويُنصح بتغيير السر بعد أول دخول.',
+    credentials: { identifier: d.email, password },
+  });
+}
+
+async function loadTargetRole(
+  admin: NonNullable<ReturnType<typeof createAdminSupabase>>,
+  userId: string,
+) {
+  const { data } = await admin.from('user_profiles').select('role').eq('id', userId).maybeSingle();
+  return data?.role ?? null;
+}
+
+/** إيقاف/تفعيل حساب. لا يوقف الإداري نفسه، ولا يوقف مديرًا عامًا إلا مدير عام. */
+export async function setUserSuspendedAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  const actor = await requirePermission('canManageUsers');
+  const parsed = suspendSchema.safeParse({
+    userId: str(formData, 'userId'),
+    suspend: str(formData, 'suspend'),
+  });
+  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (parsed.data.userId === actor.id) return fail('لا يمكنك إيقاف حسابك.');
+
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  const { data: target } = await supabase
+    .from('user_profiles')
+    .select('role')
+    .eq('id', parsed.data.userId)
+    .maybeSingle();
+  if (!target) return fail('المستخدم غير موجود.');
+  if (isPrivileged(target.role) && !(await isSuperAdminUser())) return fail(SUPER_ONLY);
+
+  const { data, error } = await supabase
+    .from('user_profiles')
+    .update(
+      parsed.data.suspend
+        ? { suspended_at: new Date().toISOString(), suspension_reason: 'أوقفته الإدارة' }
+        : { suspended_at: null, suspension_reason: null },
+    )
+    .eq('id', parsed.data.userId)
+    .select('id');
+  if (error) {
+    console.error('suspend failed', { code: error.code });
+    return fail(UNEXPECTED_ERROR);
+  }
+  if (data.length === 0) return fail('لا تملك صلاحية تعديل هذا الحساب.');
+  revalidatePath('/admin/users');
+  return ok({ message: parsed.data.suspend ? 'أُوقف الحساب.' : 'فُعِّل الحساب.' });
+}
+
+/** سر جديد لأي حساب (ينسى صاحبه سره). يظهر مرة واحدة. الأدوار الإدارية للمدير العام فقط. */
+export async function resetUserPasswordAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  const actor = await requirePermission('canManageUsers');
+  const parsed = userIdSchema.safeParse({ userId: str(formData, 'userId') });
+  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+
+  const admin = createAdminSupabase();
+  if (!admin) return fail(NO_SERVICE);
+  const role = await loadTargetRole(admin, parsed.data.userId);
+  if (!role) return fail('المستخدم غير موجود.');
+  if (isPrivileged(role) && !(await isSuperAdminUser())) return fail(SUPER_ONLY);
+
+  const password = generatePassword();
+  const { data, error } = await admin.auth.admin.updateUserById(parsed.data.userId, { password });
+  const email = data.user?.email;
+  if (error || !email) {
+    console.error('reset password failed', { status: error?.status });
+    return fail(UNEXPECTED_ERROR);
+  }
+  await admin.from('audit_logs').insert({
+    actor_id: actor.id,
+    action: 'reset_password',
+    entity: 'user_profiles',
+    entity_id: parsed.data.userId,
+    details: {},
+  });
+  return ok({
+    message: 'تم إنشاء سر جديد.',
+    credentials: {
+      identifier: role === 'student' ? (email.split('@')[0] ?? email) : email,
+      password,
+    },
+  });
+}
+
+/** إضافة طفل لولي أمر قائم (من الإدارة). العمر 6–18 كما في إضافة ولي الأمر. */
+export async function createChildForGuardianAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  const actor = await requirePermission('canManageUsers');
+  const parsed = createChildSchema.safeParse({
+    guardianId: str(formData, 'guardianId'),
+    fullName: str(formData, 'fullName'),
+    birthDate: str(formData, 'birthDate'),
+    gender: str(formData, 'gender'),
+  });
+  if (!parsed.success) {
+    const { message, field } = firstIssue(parsed.error);
+    return fail(message, field);
+  }
+  const d = parsed.data;
+  const age = ageInYears(d.birthDate, cairoToday());
+  if (age === null || age < 6 || age > 18)
+    return fail('البرامج الحالية لأعمار من 6 إلى 18 سنة.', 'birthDate');
+
+  const admin = createAdminSupabase();
+  if (!admin) return fail(NO_SERVICE);
+
+  const { error } = await admin.from('child_profiles').insert({
+    guardian_id: d.guardianId,
+    full_name: d.fullName,
+    birth_date: d.birthDate,
+    gender: d.gender === 'male' || d.gender === 'female' ? d.gender : null,
+  });
+  if (error) {
+    console.error('admin createChild failed', { code: error.code });
+    return fail(error.code === '23514' ? error.message : UNEXPECTED_ERROR);
+  }
+  await admin.from('audit_logs').insert({
+    actor_id: actor.id,
+    action: 'create_child',
+    entity: 'child_profiles',
+    entity_id: d.guardianId,
+    details: {},
+  });
+  revalidatePath('/admin/students');
+  return ok({ message: 'أُضيف الطفل. أنشئ له حساب دخول من القائمة.' });
+}
+
+/** إنشاء حساب دخول لطفل (من الإدارة). يظهر اسم الدخول والسر مرة واحدة. */
+export async function createStudentAccountForChildAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  const actor = await requirePermission('canManageUsers');
+  const parsed = childIdSchema.safeParse({ childId: str(formData, 'childId') });
+  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+
+  const admin = createAdminSupabase();
+  if (!admin) return fail(NO_SERVICE);
+
+  const { data: child } = await admin
+    .from('child_profiles')
+    .select('id, full_name, birth_date, guardian_id, account_profile_id, archived_at')
+    .eq('id', parsed.data.childId)
+    .maybeSingle();
+  if (!child || child.archived_at !== null) return fail('ملف الطفل غير موجود.');
+  if (child.account_profile_id) return fail('لهذا الطفل حساب دخول بالفعل.');
+  const band = ageBandFor(child.birth_date, cairoToday());
+  if (band !== '6-9' && band !== '10-12')
+    return fail('حسابات هذه الفئة العمرية لها سياسة خاصة لم تُفعَّل بعد.');
+
+  const result = await provisionStudentAccount(admin, {
+    id: child.id,
+    fullName: child.full_name,
+    guardianId: child.guardian_id,
+  });
+  if (!result.success) return result;
+
+  await admin.from('audit_logs').insert({
+    actor_id: actor.id,
+    action: 'create_student_account',
+    entity: 'child_profiles',
+    entity_id: child.id,
+    details: { by: 'admin' },
+  });
+  revalidatePath('/admin/students');
+  return ok({
+    message: 'أُنشئ حساب الطفل.',
+    credentials: { identifier: result.data.username, password: result.data.password },
+  });
+}
+
+/** إنشاء/تعديل دور إداري (مجموعة صلاحيات). المدير العام فقط (والقاعدة تفرضه أيضًا). */
+export async function saveAdminRoleAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  await requirePermission('canManageUsers');
+  if (!(await isSuperAdminUser())) return fail(SUPER_ONLY);
+
+  const parsed = adminRoleSchema.safeParse({
+    roleId: str(formData, 'roleId') || undefined,
+    name: str(formData, 'name'),
+    permissions: formData.getAll('permissions').filter((v): v is string => typeof v === 'string'),
+  });
+  if (!parsed.success) {
+    const { message, field } = firstIssue(parsed.error);
+    return fail(message, field);
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+
+  const { roleId, name, permissions } = parsed.data;
+  const { error } = roleId
+    ? await supabase.from('admin_roles').update({ name, permissions }).eq('id', roleId)
+    : await supabase.from('admin_roles').insert({ name, permissions });
+  if (error) {
+    console.error('saveAdminRole failed', { code: error.code });
+    return fail(UNEXPECTED_ERROR);
+  }
+  revalidatePath('/admin/roles');
+  return ok({ message: roleId ? 'حُدِّث الدور.' : 'أُنشئ الدور.' });
+}
+
+/** تعيين الدور الإداري لمشرف قائم. */
+export async function assignAdminRoleAction(
+  _prev: AdminActionState,
+  formData: FormData,
+): Promise<AdminActionState> {
+  await requirePermission('canManageUsers');
+  if (!(await isSuperAdminUser())) return fail(SUPER_ONLY);
+  const parsed = userIdSchema.safeParse({ userId: str(formData, 'userId') });
+  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const roleId = str(formData, 'adminRoleId');
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail('الخدمة غير مهيأة بعد.');
+  const { data, error } = await supabase
+    .from('user_profiles')
+    .update({ admin_role_id: roleId || null })
+    .eq('id', parsed.data.userId)
+    .eq('role', 'general_supervisor')
+    .select('id');
+  if (error) {
+    console.error('assignAdminRole failed', { code: error.code });
+    return fail(UNEXPECTED_ERROR);
+  }
+  if (data.length === 0) return fail('هذا المستخدم ليس مشرفًا.');
+  revalidatePath('/admin/users');
+  return ok({ message: 'حُدِّث الدور الإداري.' });
+}

@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { ageBandFor, cairoToday } from '@/lib/age';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
-import { generatePassword, generateUsername, studentEmail } from '@/lib/children/credentials';
+import { provisionStudentAccount } from '@/lib/admin/provision';
+import { generatePassword } from '@/lib/children/credentials';
 import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -60,47 +61,12 @@ export async function createStudentAccountAction(
   const admin = createAdminSupabase();
   if (!admin) return fail('إنشاء حسابات الأطفال غير مفعّل بعد. تواصل مع الدعم.');
 
-  const password = generatePassword();
-  let created: { id: string; username: string } | null = null;
-  for (let attempt = 0; attempt < 5 && !created; attempt += 1) {
-    const username = generateUsername();
-    const { data, error } = await admin.auth.admin.createUser({
-      email: studentEmail(username),
-      password,
-      email_confirm: true,
-      user_metadata: { full_name: child.full_name },
-    });
-    if (data.user) created = { id: data.user.id, username };
-    else if (error && error.status !== 422) {
-      console.error('createStudentUser failed', { status: error.status });
-      return fail(UNEXPECTED_ERROR);
-    }
-  }
-  if (!created) return fail(UNEXPECTED_ERROR);
-
-  const rollback = async () => {
-    await admin.auth.admin.deleteUser(created.id);
-  };
-
-  const roleRes = await admin
-    .from('user_profiles')
-    .update({ role: 'student' })
-    .eq('id', created.id);
-  if (roleRes.error) {
-    console.error('promote student failed', { code: roleRes.error.code });
-    await rollback();
-    return fail(UNEXPECTED_ERROR);
-  }
-  const linkRes = await admin
-    .from('child_profiles')
-    .update({ account_profile_id: created.id })
-    .eq('id', child.id)
-    .eq('guardian_id', profile.id);
-  if (linkRes.error) {
-    console.error('link student failed', { code: linkRes.error.code });
-    await rollback();
-    return fail(UNEXPECTED_ERROR);
-  }
+  const result = await provisionStudentAccount(admin, {
+    id: child.id,
+    fullName: child.full_name,
+    guardianId: profile.id,
+  });
+  if (!result.success) return result;
 
   // بلا اسم الطفل في السجل: المعرّف يكفي.
   await admin.from('audit_logs').insert({
@@ -111,7 +77,7 @@ export async function createStudentAccountAction(
     details: {},
   });
 
-  return ok({ username: created.username, password });
+  return result;
 }
 
 /** إعادة تعيين سر الطفل: سر جديد يظهر مرة واحدة. */

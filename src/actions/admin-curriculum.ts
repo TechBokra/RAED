@@ -12,7 +12,8 @@ import { requirePermission } from '@/lib/auth/session';
 import { UNEXPECTED_ERROR, fail, ok, type Result } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
-export type AdminActionState = Result<{ message: string }> | null;
+export type AdminCredentials = { identifier: string; password: string };
+export type AdminActionState = Result<{ message: string; credentials?: AdminCredentials }> | null;
 
 function str(formData: FormData, key: string): string {
   const v = formData.get(key);

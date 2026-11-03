@@ -71,3 +71,11 @@ export async function hasPermission(permission: AdminPermission): Promise<boolea
   const { data } = await supabase.rpc('has_permission', { perm: permission });
   return data === true;
 }
+
+/** هل المستخدم الحالي مدير عام؟ (لقرارات لا يملكها غيره: منح أدوار إدارية). */
+export async function isSuperAdminUser(): Promise<boolean> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return false;
+  const { data } = await supabase.rpc('is_super_admin');
+  return data === true;
+}
