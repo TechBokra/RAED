@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { firstName, formatCairoDateTime, formatEgp } from './format';
+import { firstName, formatCairoDateTime, formatDayMonth, formatEgp } from './format';
 
 describe('formatCairoDateTime', () => {
   it('يعرض بتوقيت القاهرة (UTC+2 شتاءً)', () => {
@@ -25,5 +25,15 @@ describe('firstName', () => {
     expect(firstName('')).toBe('');
     expect(firstName(null)).toBe('');
     expect(firstName(undefined)).toBe('');
+  });
+});
+
+describe('formatDayMonth', () => {
+  it('يعرض اليوم والشهر من تاريخ تقويمي', () => {
+    expect(formatDayMonth('2026-11-07')).toContain('نوفمبر');
+    expect(formatDayMonth('2026-11-07T22:00:00Z')).toBe(formatDayMonth('2026-11-07'));
+  });
+  it('تاريخ غير صالح: نص فارغ', () => {
+    expect(formatDayMonth('x')).toBe('');
   });
 });

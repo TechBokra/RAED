@@ -1,4 +1,6 @@
+import { BarChart3, MessageCircleHeart } from 'lucide-react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import { submitChallengeAnswerAction } from '@/actions/student';
 import {
@@ -8,6 +10,8 @@ import {
   PointsSummary,
 } from '@/components/dashboard/student';
 import { LoadError } from '@/components/ui/PageStates';
+import { getFeatureFlags } from '@/data/feature-flags';
+import { getCoachMessages } from '@/data/messages';
 import { getStudentDashboard } from '@/data/student-dashboard';
 
 export const metadata: Metadata = { title: 'لوحتي | رائد' };
@@ -21,7 +25,14 @@ const ERRORS: Record<string, string> = {
 type Props = { searchParams: Promise<{ e?: string }> };
 
 export default async function StudentPage({ searchParams }: Props) {
-  const [{ e }, data] = await Promise.all([searchParams, getStudentDashboard()]);
+  const [{ e }, data, flags] = await Promise.all([
+    searchParams,
+    getStudentDashboard(),
+    getFeatureFlags(),
+  ]);
+  const latestMessage = flags['messages.coach']
+    ? ((await getCoachMessages({ limit: 1 }))?.[0] ?? null)
+    : null;
 
   if (!data) {
     return <LoadError what="لوحتك" />;
@@ -37,6 +48,29 @@ export default async function StudentPage({ searchParams }: Props) {
           {ERRORS[e]}
         </p>
       ) : null}
+      <nav aria-label="اختصارات" className="grid gap-3 sm:grid-cols-2">
+        {flags['messages.coach'] ? (
+          <Link
+            href="/student/message"
+            className="flex items-center gap-3 rounded-2xl border border-raed-green/10 bg-white p-4 font-bold transition hover:border-raed-orange"
+          >
+            <MessageCircleHeart className="h-6 w-6 text-raed-orange" aria-hidden="true" />
+            رسالتي من المدرب
+            {latestMessage && !latestMessage.read ? (
+              <span className="rounded-full bg-raed-orange px-2 py-0.5 text-xs text-white">
+                جديدة
+              </span>
+            ) : null}
+          </Link>
+        ) : null}
+        <Link
+          href="/student/progress"
+          className="flex items-center gap-3 rounded-2xl border border-raed-green/10 bg-white p-4 font-bold transition hover:border-raed-orange"
+        >
+          <BarChart3 className="h-6 w-6 text-raed-orange" aria-hidden="true" />
+          تقدّمي
+        </Link>
+      </nav>
       <PointsSummary points={data.points} badgesCount={earnedCount} />
       <DailyChallengeCard
         {...(data.challenge

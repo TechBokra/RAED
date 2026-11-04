@@ -32,6 +32,20 @@ export const FEATURE_FLAGS = [
     description: 'عند الإغلاق يختفي نموذج «انضم كمدرب» وتُرفض الطلبات الجديدة.',
     default: true,
   },
+  {
+    key: 'messages.coach',
+    label: 'رسالة المدرب الأسبوعية للطفل',
+    description:
+      'يكتب المدرب رسالة قصيرة أسبوعية يقرؤها الطفل (قراءة فقط ولا ردّ) ويراها ولي الأمر. تُمنع فيها بيانات التواصل الخارجي وتستطيع الإدارة إخفاءها.',
+    default: false,
+  },
+  {
+    key: 'messages.parent_trainer',
+    label: 'مراسلة ولي الأمر والمدرب',
+    description:
+      'رسائل وطلبات لقاء بين ولي الأمر ومدرب اشتراكه الفعّال، داخل المنصة فقط ودون بيانات تواصل خارجية، بحدّ يومي ومراجعة للإدارة.',
+    default: false,
+  },
 ] as const;
 
 export type FeatureKey = (typeof FEATURE_FLAGS)[number]['key'];
@@ -65,4 +79,6 @@ export const FEATURE_CLOSED_MESSAGES: Record<FeatureKey, string> = {
   'signup.open': 'التسجيل مغلق مؤقتًا. نفتحه قريبًا؛ تابعنا على واتساب.',
   'enrollment.open': 'الاشتراكات الجديدة مغلقة مؤقتًا. سنعلن عن فتحها قريبًا.',
   'trainers.applications_open': 'باب التقديم للمدربين مغلق مؤقتًا. سنعلن عن فتحه قريبًا.',
+  'messages.coach': 'رسائل المدرب الأسبوعية غير متاحة حاليًا. ستظهر هنا حين تُفعَّل.',
+  'messages.parent_trainer': 'المراسلة مع المدرب غير متاحة حاليًا. سنعلن عن فتحها قريبًا.',
 };

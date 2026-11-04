@@ -27,6 +27,12 @@ export default async function InstructorHome() {
           التقارير الأسبوعية
         </Link>
         <Link
+          href="/instructor/messages"
+          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+        >
+          الرسائل
+        </Link>
+        <Link
           href="/instructor/intro"
           className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
         >

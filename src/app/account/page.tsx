@@ -11,12 +11,13 @@ import {
 import { StudentAccountPanel } from '@/components/forms/StudentAccountPanel';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
+import { getFeatureFlags } from '@/data/feature-flags';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
 
 export const metadata: Metadata = { title: 'لوحة ولي الأمر | رائد' };
 
 export default async function AccountPage() {
-  const data = await getGuardianDashboard();
+  const [data, flags] = await Promise.all([getGuardianDashboard(), getFeatureFlags()]);
 
   if (!data) {
     return <LoadError what="بياناتك" />;
@@ -41,6 +42,14 @@ export default async function AccountPage() {
             كل الجلسات: تغيير موعد، تقييم، بلاغ
           </Link>
         ) : null}
+        {data.enrollments.length > 0 && flags['messages.parent_trainer'] ? (
+          <Link
+            href="/account/messages"
+            className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+          >
+            التواصل مع المدرب
+          </Link>
+        ) : null}
         {data.enrollments.length > 0 ? (
           <Link
             href="/account/reports"
@@ -52,6 +61,32 @@ export default async function AccountPage() {
       </div>
 
       <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
+
+      {data.enrollments.length > 0 ? (
+        <section
+          aria-label="تقدّم أبنائك"
+          className="rounded-2xl border border-raed-green/10 bg-white p-5"
+        >
+          <h2 className="text-lg font-bold">تقدّم أبنائك</h2>
+          <p className="mt-1 text-sm text-raed-green/70">
+            الجلسات والتحديات والنقاط والشارات في صفحة واحدة لكل ابن.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {data.children
+              .filter((c) => data.enrollments.some((e) => e.childId === c.id))
+              .map((c) => (
+                <li key={c.id}>
+                  <Link
+                    href={`/account/progress/${c.id}`}
+                    className="inline-block rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+                  >
+                    {c.fullName}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ) : null}
 
       {data.children.length > 0 ? (
         <section

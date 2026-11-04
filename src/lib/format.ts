@@ -21,3 +21,15 @@ export function formatEgp(amount: number): string {
 export function firstName(fullName: string | null | undefined): string {
   return (fullName ?? '').trim().split(/\s+/)[0] ?? '';
 }
+
+/** تاريخ فقط («7 نوفمبر») من YYYY-MM-DD أو ISO؛ يُقرأ كتاريخ تقويمي بلا إزاحة منطقة زمنية. */
+export function formatDayMonth(isoDate: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate);
+  if (!m) return '';
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12));
+  return new Intl.DateTimeFormat('ar-EG', {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'long',
+  }).format(d);
+}

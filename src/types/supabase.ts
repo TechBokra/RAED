@@ -424,6 +424,77 @@ export type Database = {
           },
         ];
       };
+      coach_messages: {
+        Row: {
+          body: string;
+          child_id: string;
+          created_at: string;
+          enrollment_id: string;
+          hidden_at: string | null;
+          hidden_by: string | null;
+          id: string;
+          instructor_id: string | null;
+          read_at: string | null;
+          updated_at: string;
+          week_start: string;
+        };
+        Insert: {
+          body: string;
+          child_id: string;
+          created_at?: string;
+          enrollment_id: string;
+          hidden_at?: string | null;
+          hidden_by?: string | null;
+          id?: string;
+          instructor_id?: string | null;
+          read_at?: string | null;
+          updated_at?: string;
+          week_start: string;
+        };
+        Update: {
+          body?: string;
+          child_id?: string;
+          created_at?: string;
+          enrollment_id?: string;
+          hidden_at?: string | null;
+          hidden_by?: string | null;
+          id?: string;
+          instructor_id?: string | null;
+          read_at?: string | null;
+          updated_at?: string;
+          week_start?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'coach_messages_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'coach_messages_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'coach_messages_hidden_by_fkey';
+            columns: ['hidden_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'coach_messages_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       coach_observations: {
         Row: {
           child_id: string;
@@ -1896,6 +1967,77 @@ export type Database = {
           },
         ];
       };
+      trainer_messages: {
+        Row: {
+          body: string;
+          created_at: string;
+          enrollment_id: string;
+          guardian_id: string;
+          hidden_at: string | null;
+          hidden_by: string | null;
+          id: string;
+          instructor_id: string | null;
+          kind: string;
+          read_at: string | null;
+          sender: string;
+        };
+        Insert: {
+          body: string;
+          created_at?: string;
+          enrollment_id: string;
+          guardian_id: string;
+          hidden_at?: string | null;
+          hidden_by?: string | null;
+          id?: string;
+          instructor_id?: string | null;
+          kind?: string;
+          read_at?: string | null;
+          sender: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          enrollment_id?: string;
+          guardian_id?: string;
+          hidden_at?: string | null;
+          hidden_by?: string | null;
+          id?: string;
+          instructor_id?: string | null;
+          kind?: string;
+          read_at?: string | null;
+          sender?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'trainer_messages_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'trainer_messages_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'trainer_messages_hidden_by_fkey';
+            columns: ['hidden_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'trainer_messages_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_profiles: {
         Row: {
           admin_role_id: string | null;
@@ -2035,6 +2177,20 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_set_message_hidden: {
+        Args: { p_hidden: boolean; p_id: string; p_kind: string };
+        Returns: undefined;
+      };
+      child_progress: { Args: { p_child: string }; Returns: Json };
+      contains_contact_info: { Args: { p_text: string }; Returns: boolean };
+      instructor_assigned_to: { Args: { p_enrollment: string }; Returns: boolean };
+      mark_coach_message_read: { Args: { p_message: string }; Returns: undefined };
+      mark_trainer_thread_read: { Args: { p_enrollment: string }; Returns: undefined };
+      send_coach_message: { Args: { p_body: string; p_enrollment: string }; Returns: string };
+      send_trainer_message: {
+        Args: { p_body: string; p_enrollment: string; p_kind?: string };
+        Returns: string;
+      };
       admin_accept_join_request: {
         Args: { p_request: string; p_user: string };
         Returns: string;
