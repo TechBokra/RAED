@@ -2,6 +2,8 @@ import 'server-only';
 
 import { cache } from 'react';
 
+import { cachedPublic, PUBLIC_TAGS } from '@/lib/public-cache';
+import { createPublicSupabase } from '@/lib/supabase/public';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type FaqCategory = 'general' | 'sessions' | 'privacy' | 'payment';
@@ -17,9 +19,9 @@ export type FaqEntry = {
   isPublished: boolean;
 };
 
-async function readFaq(publishedOnly: boolean): Promise<FaqEntry[] | null> {
-  const supabase = await createServerSupabase();
-  if (!supabase) return null;
+type Client = NonNullable<Awaited<ReturnType<typeof createServerSupabase>>>;
+
+async function readFaq(supabase: Client, publishedOnly: boolean): Promise<FaqEntry[] | null> {
   let query = supabase
     .from('faq_items')
     .select('id, slug, category, question, answer, points, sort_order, is_published')
@@ -42,8 +44,24 @@ async function readFaq(publishedOnly: boolean): Promise<FaqEntry[] | null> {
   }));
 }
 
-/** المنشور للجمهور. null = تعذّرت القراءة (الصفحة تعرض خطأ صادقًا لا قائمة فارغة). */
-export const getPublishedFaq = cache(() => readFaq(true));
+const loadPublished = cachedPublic<FaqEntry[] | null>(
+  ['faq-published'],
+  PUBLIC_TAGS.faq,
+  async () => {
+    const supabase = createPublicSupabase();
+    if (!supabase) throw new Error('supabase env missing');
+    const rows = await readFaq(supabase, true);
+    if (!rows) throw new Error('faq read failed');
+    return rows;
+  },
+  null,
+);
+
+/** المنشور للجمهور (مخزَّن مؤقتًا). null = تعذّرت القراءة (الصفحة تعرض خطأ صادقًا لا قائمة فارغة). */
+export const getPublishedFaq = cache(loadPublished);
 
 /** كل الأسئلة للإدارة (المنشور والمخفي). */
-export const getAdminFaq = () => readFaq(false);
+export async function getAdminFaq(): Promise<FaqEntry[] | null> {
+  const supabase = await createServerSupabase();
+  return supabase ? readFaq(supabase, false) : null;
+}

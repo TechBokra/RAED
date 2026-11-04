@@ -7,8 +7,8 @@ import { MarketingShell } from '@/components/MarketingShell';
 import { getPublicPlans } from '@/data/public-plans';
 import { getSiteSections } from '@/data/site-sections';
 
-// معاينة الأسعار والأقسام من القاعدة وقت الطلب.
-export const dynamic = 'force-dynamic';
+// صفحة ساكنة تُجدَّد كل خمس دقائق وفورًا عند حفظ الإدارة (وسوم التخزين في lib/public-cache.ts).
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [plans, sections] = await Promise.all([getPublicPlans(), getSiteSections()]);

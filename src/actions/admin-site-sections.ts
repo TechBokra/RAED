@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 
 import { requirePermission } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
+import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { SITE_SECTIONS, SITE_SECTIONS_KEY } from '@/lib/site/sections';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -26,6 +27,7 @@ export async function saveSiteSectionsAction(
     console.error('saveSiteSections failed', { code: error.code });
     return fail(dbUserMessage(error));
   }
+  invalidatePublic(PUBLIC_TAGS.siteSections, PUBLIC_TAGS.ads);
   for (const path of [
     '/',
     '/workshops',

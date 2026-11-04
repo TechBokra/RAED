@@ -12,6 +12,7 @@ import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formString } from '@/lib/forms';
+import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, type AdminPayload, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -78,6 +79,7 @@ export async function setPlanActiveAction(
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الخطة.');
 
+  invalidatePublic(PUBLIC_TAGS.plans);
   revalidatePath('/admin/plans');
   revalidatePath('/admin');
   return ok({ message: parsed.data.active ? 'فُعِّلت الخطة.' : 'أُوقفت الخطة.' });
@@ -108,6 +110,7 @@ export async function updatePlanPriceAction(
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الخطة.');
 
+  invalidatePublic(PUBLIC_TAGS.plans);
   revalidatePath('/admin/plans');
   return ok({ message: 'حُدِّث السعر.' });
 }

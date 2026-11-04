@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     'شرح رحلة الطفل في رائد: جلسة فردية أسبوعية 40 دقيقة مع مدرب معتمد، تحدٍّ يومي قصير داخل المنصة بالتلعيب، وتقارير أسبوعية لولي الأمر.',
 };
 
+export const revalidate = 300;
+
 export default function HowItWorksPage() {
   const journeySteps = [
     {

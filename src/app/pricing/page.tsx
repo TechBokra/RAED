@@ -14,8 +14,7 @@ export const metadata: Metadata = {
     'باقات الاشتراك في رائد: جلسات فردية أسبوعية مع مدرب معتمد، السعر الإجمالي وسعر الجلسة، وخطوات الدفع بالتحويل.',
 };
 
-// الأسعار تأتي من القاعدة وقت الطلب، فلا تُخزَّن الصفحة مؤقتًا.
-export const dynamic = 'force-dynamic';
+// الأسعار من القاعدة، تُخزَّن الصفحة وتُجدَّد كل خمس دقائق وفورًا عند تعديل خطة (وسم plans).
 
 const INCLUDED = [
   { icon: Video, text: 'جلسة فيديو فردية ٤٠ دقيقة أسبوعيًا مع مدرب معتمد مخصص لطفلك' },
@@ -28,6 +27,8 @@ const PAYMENT_STEPS = [
   'حوّل المبلغ عبر إنستاباي أو فودافون كاش، وارفع صورة الإيصال.',
   'يؤكد فريق رائد الدفع، ثم تُجدول الجلسات وتبدأ الرحلة.',
 ] as const;
+
+export const revalidate = 300;
 
 export default async function PricingPage() {
   const plans = await getPublicPlans();

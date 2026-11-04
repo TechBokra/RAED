@@ -6,11 +6,13 @@ import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString } from '@/lib/forms';
+import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { faqFormSchema, newFaqSlug } from '@/lib/site/faq';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 function revalidateFaq() {
+  invalidatePublic(PUBLIC_TAGS.faq);
   revalidatePath('/faq');
   revalidatePath('/admin/faq');
   revalidatePath('/admin/site');

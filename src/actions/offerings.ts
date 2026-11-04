@@ -12,12 +12,14 @@ import {
   setInterestStatusSchema,
   setOfferingStatusSchema,
 } from '@/lib/offerings/schemas';
+import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, type AdminPayload, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 const CHUNK = 30;
 
 function revalidateOfferings() {
+  invalidatePublic(PUBLIC_TAGS.offerings);
   revalidatePath('/workshops');
   revalidatePath('/admin/offerings');
   revalidatePath('/admin');

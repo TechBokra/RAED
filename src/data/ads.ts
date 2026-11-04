@@ -3,6 +3,8 @@ import 'server-only';
 import { cache } from 'react';
 
 import { type AdStatus, adStatus } from '@/lib/ads/placements';
+import { cachedPublic, PUBLIC_TAGS } from '@/lib/public-cache';
+import { createPublicSupabase } from '@/lib/supabase/public';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 import { isSectionEnabled } from './site-sections';
@@ -17,34 +19,42 @@ export type PublicAd = {
   isInternal: boolean;
 };
 
+function loadAds(placement: string) {
+  return cachedPublic<PublicAd[]>(
+    ['ads', placement],
+    PUBLIC_TAGS.ads,
+    async () => {
+      const supabase = createPublicSupabase();
+      if (!supabase) throw new Error('supabase env missing');
+      const { data, error } = await supabase
+        .from('ads')
+        .select('id, title, advertiser_name, image_url, image_url_mobile, link_url, sort_order')
+        .contains('placements', [placement])
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false })
+        .limit(5);
+      if (error) throw new Error(`ads: ${error.code}`);
+      return data.map((a) => ({
+        id: a.id,
+        title: a.title,
+        advertiserName: a.advertiser_name,
+        imageUrl: a.image_url,
+        imageUrlMobile: a.image_url_mobile,
+        hasLink: a.link_url !== null,
+        isInternal: a.link_url === null || a.link_url.startsWith('/'),
+      }));
+    },
+    [],
+  )();
+}
+
 /**
- * إعلانات خانة ما الظاهرة الآن. تُرجع [] (فتُرسَم لا شيء) إن أُغلق مفتاح الإعلانات العام أو تعذّرت القراءة.
- * سياسة القاعدة تُرجع الشغّال وضمن نافذته فقط، فلا يُعتمد على الواجهة وحدها.
+ * إعلانات خانة ما الظاهرة الآن (مخزَّنة مؤقتًا بحد أقصى خمس دقائق، فتحترم النوافذ الزمنية). تُرجع [] (فتُرسَم لا شيء)
+ * إن أُغلق مفتاح الإعلانات العام أو تعذّرت القراءة. سياسة القاعدة تُرجع الشغّال وضمن نافذته فقط.
  */
 export const getAdsForPlacement = cache(async (placement: string): Promise<PublicAd[]> => {
   if (!(await isSectionEnabled('ads.enabled'))) return [];
-  const supabase = await createServerSupabase();
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from('ads')
-    .select('id, title, advertiser_name, image_url, image_url_mobile, link_url, sort_order')
-    .contains('placements', [placement])
-    .order('sort_order', { ascending: true })
-    .order('created_at', { ascending: false })
-    .limit(5);
-  if (error) {
-    console.error('getAdsForPlacement failed', { code: error.code });
-    return [];
-  }
-  return data.map((a) => ({
-    id: a.id,
-    title: a.title,
-    advertiserName: a.advertiser_name,
-    imageUrl: a.image_url,
-    imageUrlMobile: a.image_url_mobile,
-    hasLink: a.link_url !== null,
-    isInternal: a.link_url === null || a.link_url.startsWith('/'),
-  }));
+  return loadAds(placement);
 });
 
 export type AdminAd = {

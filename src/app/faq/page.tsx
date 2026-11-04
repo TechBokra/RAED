@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     'إجابات عن الفئات العمرية، مدة الجلسة، إعادة الجدولة، خصوصية الطفل، وطرق الاشتراك في رائد.',
 };
 
+export const revalidate = 300;
+
 export default async function FaqPage() {
   if (!(await getSiteSections())['page.faq']) notFound();
   const items = await getPublishedFaq();

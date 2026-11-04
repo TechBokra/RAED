@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   description: 'رؤية رائد ورسالته وقيمه، وكيف نضمن جودة المحتوى واختيار المدربين ومتابعة الأطفال.',
 };
 
+export const revalidate = 300;
+
 export default function AboutPage() {
   return (
     <MarketingShell adPage="about">

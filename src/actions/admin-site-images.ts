@@ -6,6 +6,7 @@ import { requirePermission } from '@/lib/auth/session';
 import { getCloudinaryConfig, isOurCloudinaryImage } from '@/lib/cloudinary';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formString } from '@/lib/forms';
+import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import {
   getImageSlot,
@@ -72,6 +73,7 @@ export async function saveSiteImageAction(
     console.error('saveSiteImage failed', { code: error.code });
     return fail(dbUserMessage(error));
   }
+  invalidatePublic(PUBLIC_TAGS.siteImages);
   for (const path of PUBLIC_PAGES) revalidatePath(path);
   return ok({ message: remove ? 'أُزيلت الصورة.' : 'حُفظت الصورة وهي ظاهرة للزوار الآن.' });
 }

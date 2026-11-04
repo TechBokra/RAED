@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     'المحاور الخمسة التي تبني عليها رائد شخصية الطفل: النفسي والاجتماعي والشخصي والديني والصحي.',
 };
 
+export const revalidate = 300;
+
 export default function PillarsPage() {
   return (
     <MarketingShell adPage="pillars">
