@@ -20,6 +20,7 @@ const NAV = [
   { href: '/admin/quality', label: 'الجودة والتقييمات' },
   { href: '/admin/activity', label: 'سجل القرارات' },
   { href: '/admin/users', label: 'المستخدمون' },
+  { href: '/admin/offerings', label: 'الورش والاستشارات' },
   { href: '/admin/data-requests', label: 'طلبات البيانات' },
   { href: '/admin/students', label: 'الطلاب' },
   { href: '/admin/roles', label: 'الأدوار الإدارية' },

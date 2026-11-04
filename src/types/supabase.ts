@@ -810,6 +810,149 @@ export type Database = {
           },
         ];
       };
+      offering_interests: {
+        Row: {
+          child_id: string | null;
+          created_at: string;
+          guardian_id: string;
+          handled_at: string | null;
+          handled_by: string | null;
+          id: string;
+          note: string | null;
+          offering_id: string;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          child_id?: string | null;
+          created_at?: string;
+          guardian_id: string;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          note?: string | null;
+          offering_id: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          child_id?: string | null;
+          created_at?: string;
+          guardian_id?: string;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          note?: string | null;
+          offering_id?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'offering_interests_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'offering_interests_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'offering_interests_handled_by_fkey';
+            columns: ['handled_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'offering_interests_offering_id_fkey';
+            columns: ['offering_id'];
+            isOneToOne: false;
+            referencedRelation: 'offerings';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      offerings: {
+        Row: {
+          activities: string[];
+          age_max: number | null;
+          age_min: number | null;
+          audience: string | null;
+          category: string | null;
+          created_at: string;
+          description: string | null;
+          domain: Database['public']['Enums']['content_domain'] | null;
+          duration_note: string | null;
+          goal: string | null;
+          id: string;
+          kind: string;
+          notes: string | null;
+          price_note: string | null;
+          published_at: string | null;
+          slug: string;
+          sort_order: number;
+          source: string;
+          status: string;
+          title: string;
+          topics: string[];
+          updated_at: string;
+        };
+        Insert: {
+          activities?: string[];
+          age_max?: number | null;
+          age_min?: number | null;
+          audience?: string | null;
+          category?: string | null;
+          created_at?: string;
+          description?: string | null;
+          domain?: Database['public']['Enums']['content_domain'] | null;
+          duration_note?: string | null;
+          goal?: string | null;
+          id?: string;
+          kind: string;
+          notes?: string | null;
+          price_note?: string | null;
+          published_at?: string | null;
+          slug: string;
+          sort_order?: number;
+          source: string;
+          status?: string;
+          title: string;
+          topics?: string[];
+          updated_at?: string;
+        };
+        Update: {
+          activities?: string[];
+          age_max?: number | null;
+          age_min?: number | null;
+          audience?: string | null;
+          category?: string | null;
+          created_at?: string;
+          description?: string | null;
+          domain?: Database['public']['Enums']['content_domain'] | null;
+          duration_note?: string | null;
+          goal?: string | null;
+          id?: string;
+          kind?: string;
+          notes?: string | null;
+          price_note?: string | null;
+          published_at?: string | null;
+          slug?: string;
+          sort_order?: number;
+          source?: string;
+          status?: string;
+          title?: string;
+          topics?: string[];
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       points_ledger: {
         Row: {
           child_id: string;
@@ -1537,6 +1680,10 @@ export type Database = {
         Args: { p_note?: string; p_request: string; p_status: string };
         Returns: undefined;
       };
+      admin_set_interest_status: {
+        Args: { p_interest: string; p_status: string };
+        Returns: undefined;
+      };
       age_band_for: {
         Args: { birth: string; on_date?: string };
         Returns: Database['public']['Enums']['age_band'];
@@ -1559,6 +1706,10 @@ export type Database = {
         Returns: undefined;
       };
       evaluate_badges: { Args: { p_child: string }; Returns: number };
+      express_offering_interest: {
+        Args: { p_child?: string; p_note?: string; p_offering: string };
+        Returns: string;
+      };
       generate_enrollment_sessions: {
         Args: { p_enrollment: string };
         Returns: number;

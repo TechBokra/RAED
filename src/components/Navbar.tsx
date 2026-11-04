@@ -13,6 +13,7 @@ export function Navbar() {
     { label: 'المحاور الخمسة', href: '/pillars' },
     { label: 'كيف تعمل الجلسات', href: '/how-it-works' },
     { label: 'الباقات', href: '/pricing' },
+    { label: 'الورش', href: '/workshops' },
     { label: 'الأسئلة الشائعة', href: '/faq' },
   ];
 

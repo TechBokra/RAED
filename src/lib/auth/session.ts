@@ -17,7 +17,7 @@ export type CurrentProfile = {
  * المستخدم الحالي مع ملفه. `getUser()` يتحقق من الجلسة لدى Supabase (لا يكتفي بقراءة الكوكي)،
  * فهو الذي يُعتمد عليه في القرارات الأمنية. يرجع null إن لم يوجد مستخدم صالح.
  */
-async function getCurrentProfile(): Promise<CurrentProfile | null> {
+export async function getCurrentProfile(): Promise<CurrentProfile | null> {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
   const { data: auth } = await supabase.auth.getUser();
