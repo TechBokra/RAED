@@ -1,10 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { PublicPlan } from '@/data/public-plans';
+import type { OfferingCardData } from '@/lib/offerings/types';
+
+// نموذج الاهتمام يستورد إجراء خادم؛ لا حاجة له في رسم الكتالوج ساكنًا.
+vi.mock('@/components/forms/OfferingInterestSlot', () => ({ OfferingInterestSlot: () => null }));
 
 import { HomePlansTeaser } from './HomePlansTeaser';
 import { PlanExplorer } from './PlanExplorer';
+import { WorkshopCatalog } from './WorkshopCatalog';
 
 // بيانات اختبار صريحة داخل الاختبار فقط (ليست بيانات منتج).
 const plan = (over: Partial<PublicPlan>): PublicPlan => ({
@@ -98,5 +103,52 @@ describe('HomePlansTeaser', () => {
     );
     expect(html).toContain('جنيه');
     expect(html).toContain('شاهد الباقات');
+  });
+});
+
+describe('WorkshopCatalog', () => {
+  const offering = (over: Partial<OfferingCardData>): OfferingCardData => ({
+    id: 'o1',
+    kind: 'workshop',
+    title: 'ورشة اختبار',
+    domain: 'psychological',
+    category: null,
+    ageMin: 6,
+    ageMax: 9,
+    audience: null,
+    goal: null,
+    description: 'وصف الورشة',
+    topics: [],
+    activities: [],
+    durationNote: '60 دقيقة',
+    notes: null,
+    ...over,
+  });
+  const headers = { psychological: <i key="p" />, _other: <i key="o" /> };
+
+  it('يعرض المجموعات والعدد وشرائح التصفية للموجود فقط', () => {
+    const html = renderToStaticMarkup(
+      <WorkshopCatalog
+        offerings={[
+          offering({}),
+          offering({ id: 'o2', kind: 'consultation', domain: null, ageMin: null, ageMax: null }),
+        ]}
+        headerImages={headers}
+      />,
+    );
+    expect(html).toContain('المحور نفسي');
+    expect(html).toContain('ورش عامة وخدمات استشارية');
+    expect(html).toContain('وصف الورشة');
+    expect(html).toContain('60 دقيقة');
+    expect(html).toContain('عمر طفلك');
+    expect(html).not.toContain('المحور اجتماعي');
+  });
+
+  it('لا يرسم نموذج الاهتمام قبل الضغط (لا 77 نموذجًا في الصفحة)', () => {
+    const html = renderToStaticMarkup(
+      <WorkshopCatalog offerings={[offering({})]} headerImages={headers} />,
+    );
+    expect(html).toContain('سجّل اهتمامك');
+    expect(html).not.toContain('سجّل الدخول');
   });
 });

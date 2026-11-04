@@ -82,7 +82,7 @@ export const SITE_IMAGE_SLOTS = [
   {
     key: 'pillarPsychological',
     label: 'المحور النفسي',
-    location: 'بطاقة المحور في الرئيسية وصفحة المحاور',
+    location: 'بطاقة المحور في الرئيسية وصفحة المحاور ورأس مجموعته في صفحة الورش',
     hint: '3:2 — 800×533',
     ratio: '3:2',
     width: 800,
@@ -92,7 +92,7 @@ export const SITE_IMAGE_SLOTS = [
   {
     key: 'pillarSocial',
     label: 'المحور الاجتماعي',
-    location: 'بطاقة المحور في الرئيسية وصفحة المحاور',
+    location: 'بطاقة المحور في الرئيسية وصفحة المحاور ورأس مجموعته في صفحة الورش',
     hint: '3:2 — 800×533',
     ratio: '3:2',
     width: 800,
@@ -102,7 +102,7 @@ export const SITE_IMAGE_SLOTS = [
   {
     key: 'pillarReligious',
     label: 'المحور الديني والقيمي',
-    location: 'بطاقة المحور في الرئيسية وصفحة المحاور',
+    location: 'بطاقة المحور في الرئيسية وصفحة المحاور ورأس مجموعته في صفحة الورش',
     hint: '3:2 — 800×533',
     ratio: '3:2',
     width: 800,
@@ -112,7 +112,7 @@ export const SITE_IMAGE_SLOTS = [
   {
     key: 'pillarHealth',
     label: 'المحور الصحي',
-    location: 'بطاقة المحور في الرئيسية وصفحة المحاور',
+    location: 'بطاقة المحور في الرئيسية وصفحة المحاور ورأس مجموعته في صفحة الورش',
     hint: '3:2 — 800×533',
     ratio: '3:2',
     width: 800,
@@ -122,7 +122,7 @@ export const SITE_IMAGE_SLOTS = [
   {
     key: 'pillarPersonal',
     label: 'المحور الشخصي',
-    location: 'بطاقة المحور في الرئيسية وصفحة المحاور',
+    location: 'بطاقة المحور في الرئيسية وصفحة المحاور ورأس مجموعته في صفحة الورش',
     hint: '3:2 — 800×533',
     ratio: '3:2',
     width: 800,
@@ -206,6 +206,17 @@ export const SITE_IMAGE_SLOTS = [
     hint: '16:9 — 1000×563',
     ratio: '16:9',
     width: 1000,
+    fit: 'fill',
+    group: 'pages',
+  },
+  {
+    key: 'workshopsGeneral',
+    label: 'الورش العامة والاستشارات',
+    location:
+      'رأس مجموعة «ورش عامة وخدمات استشارية» في صفحة الورش (صور المحاور الخمسة من مجموعة المحاور)',
+    hint: '3:2 — 800×533',
+    ratio: '3:2',
+    width: 800,
     fit: 'fill',
     group: 'pages',
   },

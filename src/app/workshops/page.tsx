@@ -1,17 +1,18 @@
-import { GraduationCap } from 'lucide-react';
+import { Activity, Brain, GraduationCap, HeartHandshake, MoonStar, Target } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
 
-import { OfferingInterestSlot } from '@/components/forms/OfferingInterestSlot';
 import { PageHero } from '@/components/marketing/PageHero';
+import { WorkshopCatalog } from '@/components/marketing/WorkshopCatalog';
 import { MarketingShell } from '@/components/MarketingShell';
+import { SlotImage } from '@/components/site/SlotImage';
 import { LoadError } from '@/components/ui/PageStates';
 import { getPublishedOfferings } from '@/data/offerings';
 import { getSiteSections } from '@/data/site-sections';
-import { DOMAIN_LABELS } from '@/lib/labels';
-import { ageRangeLabel, OFFERING_KIND_LABELS } from '@/lib/offerings/schemas';
-import type { OfferingCardData } from '@/lib/offerings/types';
+import { OTHER_GROUP } from '@/lib/offerings/catalog';
+import type { SiteImageKey } from '@/lib/site/image-slots';
 
 export const metadata: Metadata = {
   title: 'الورش والخدمات الاستشارية | رائد',
@@ -22,75 +23,15 @@ export const metadata: Metadata = {
 // الصفحة ساكنة تتجدد كل 5 دقائق، وتُبطَل فورًا عند أي تغيير من لوحة الإدارة (الوسم offerings).
 export const revalidate = 300;
 
-function groupByDomain(items: OfferingCardData[]) {
-  const groups = new Map<string, OfferingCardData[]>();
-  for (const o of items) {
-    const key = o.domain ?? '_other';
-    groups.set(key, [...(groups.get(key) ?? []), o]);
-  }
-  return [...groups.entries()];
-}
-
-function OfferingCard({ o }: { o: OfferingCardData }) {
-  const age = ageRangeLabel(o.ageMin, o.ageMax);
-  return (
-    <article className="rounded-2xl border border-raed-green/10 bg-white p-6">
-      <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-        <span className="rounded-full bg-raed-orange/15 px-2.5 py-0.5 text-raed-orange">
-          {OFFERING_KIND_LABELS[o.kind]}
-        </span>
-        {age ? <span className="rounded-full bg-raed-sand px-2.5 py-0.5">{age}</span> : null}
-        {o.category ? (
-          <span className="rounded-full bg-raed-sand px-2.5 py-0.5">{o.category}</span>
-        ) : null}
-        {o.durationNote ? <span className="text-raed-green/60">{o.durationNote}</span> : null}
-      </div>
-      <h3 className="mt-3 text-lg font-extrabold">{o.title}</h3>
-      {(o.goal ?? o.description) ? (
-        <p className="mt-2 text-sm leading-relaxed text-raed-green/80">{o.goal ?? o.description}</p>
-      ) : null}
-
-      {o.topics.length > 0 || o.activities.length > 0 || o.audience || o.notes ? (
-        <details className="mt-3 text-sm">
-          <summary className="cursor-pointer font-bold text-raed-orange">التفاصيل</summary>
-          <div className="mt-3 space-y-3 text-raed-green/85">
-            {o.audience ? (
-              <p>
-                <span className="font-bold">الفئة المستهدفة: </span>
-                {o.audience}
-              </p>
-            ) : null}
-            {o.topics.length > 0 ? (
-              <div>
-                <p className="font-bold">المحاور</p>
-                <ul className="mt-1 list-disc space-y-0.5 ps-5">
-                  {o.topics.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            {o.activities.length > 0 ? (
-              <div>
-                <p className="font-bold">الأنشطة</p>
-                <ul className="mt-1 list-disc space-y-0.5 ps-5">
-                  {o.activities.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            {o.notes ? <p>{o.notes}</p> : null}
-          </div>
-        </details>
-      ) : null}
-
-      <div className="mt-4 border-t border-raed-green/10 pt-4">
-        <OfferingInterestSlot offeringId={o.id} />
-      </div>
-    </article>
-  );
-}
+// صورة رأس كل مجموعة: مساحة المحور من «صور الموقع»، أو مساحة الورش العامة. لوحة زخرفية حتى ترفع الإدارة صورة.
+const GROUP_VISUALS: Record<string, { slot: SiteImageKey; icon: ReactNode }> = {
+  psychological: { slot: 'pillarPsychological', icon: <Brain aria-hidden="true" /> },
+  social: { slot: 'pillarSocial', icon: <HeartHandshake aria-hidden="true" /> },
+  religious: { slot: 'pillarReligious', icon: <MoonStar aria-hidden="true" /> },
+  health: { slot: 'pillarHealth', icon: <Activity aria-hidden="true" /> },
+  personal: { slot: 'pillarPersonal', icon: <Target aria-hidden="true" /> },
+  [OTHER_GROUP]: { slot: 'workshopsGeneral', icon: <GraduationCap aria-hidden="true" /> },
+};
 
 export default async function WorkshopsPage() {
   if (!(await getSiteSections())['page.workshops']) notFound();
@@ -106,7 +47,7 @@ export default async function WorkshopsPage() {
         lead="إلى جانب الجلسات الفردية الأسبوعية، نقدّم ورشًا تدريبية في المحاور الخمسة وخدمات استشارية للأسر والمدارس. سجّل اهتمامك، وحين يكتمل العدد نتواصل معك بالموعد والتفاصيل."
       />
       <section className="py-14 sm:py-20">
-        <div className="mx-auto max-w-5xl space-y-12 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {offerings === null ? (
             <LoadError what="الورش" />
           ) : offerings.length === 0 ? (
@@ -123,20 +64,21 @@ export default async function WorkshopsPage() {
               </Link>
             </div>
           ) : (
-            groupByDomain(offerings).map(([key, items]) => (
-              <div key={key} className="space-y-4">
-                <h2 className="text-xl font-extrabold sm:text-2xl">
-                  {key === '_other'
-                    ? 'خدمات استشارية وإرشادية'
-                    : `المحور ${DOMAIN_LABELS[key] ?? key}`}
-                </h2>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {items.map((o) => (
-                    <OfferingCard key={o.id} o={o} />
-                  ))}
-                </div>
-              </div>
-            ))
+            <WorkshopCatalog
+              offerings={offerings}
+              headerImages={Object.fromEntries(
+                Object.entries(GROUP_VISUALS).map(([key, v]) => [
+                  key,
+                  <SlotImage
+                    key={key}
+                    slot={v.slot}
+                    fallback={v.icon}
+                    sizes="128px"
+                    tone={key === OTHER_GROUP ? 'orange' : 'green'}
+                  />,
+                ]),
+              )}
+            />
           )}
         </div>
       </section>
