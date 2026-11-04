@@ -73,7 +73,8 @@ export default async function WorkshopsPage() {
                     key={key}
                     slot={v.slot}
                     fallback={v.icon}
-                    sizes="128px"
+                    sizes="(min-width: 640px) 16vw, 33vw"
+                    bare
                     tone={key === OTHER_GROUP ? 'orange' : 'green'}
                   />,
                 ]),

@@ -11,9 +11,31 @@ export type CatalogFilter = {
   band: AgeBand | null;
   /** مفتاح محور أو OTHER_GROUP، وnull = الكل. */
   group: string | null;
+  /** بحث نصي في العنوان والهدف والوصف. */
+  query: string;
 };
 
-export const NO_FILTER: CatalogFilter = { kind: null, band: null, group: null };
+export const NO_FILTER: CatalogFilter = { kind: null, band: null, group: null, query: '' };
+
+export function isFiltered(f: CatalogFilter): boolean {
+  return f.kind !== null || f.band !== null || f.group !== null || f.query.trim() !== '';
+}
+
+/** توحيد خفيف للبحث العربي: بلا تشكيل، والهمزات والألف المقصورة والتاء المربوطة كما يكتبها الناس. */
+function normalize(text: string): string {
+  return text
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .toLowerCase();
+}
+
+function matchesQuery(o: OfferingCardData, query: string): boolean {
+  const q = normalize(query.trim());
+  if (q === '') return true;
+  return normalize([o.title, o.goal, o.description].filter(Boolean).join(' ')).includes(q);
+}
 
 const BAND_RANGES: Record<AgeBand, readonly [number, number]> = {
   '6-9': [6, 9],
@@ -56,8 +78,25 @@ export function filterOfferings(items: OfferingCardData[], f: CatalogFilter): Of
     (o) =>
       (f.kind === null || o.kind === f.kind) &&
       (f.band === null || matchesBand(o, f.band)) &&
-      (f.group === null || groupKey(o) === f.group),
+      (f.group === null || groupKey(o) === f.group) &&
+      matchesQuery(o, f.query),
   );
+}
+
+/** عدّادات الشرائح: كل بُعد يُعدّ تحت بقية الشروط دون شرطه هو، فيرى الزائر ما سيجده لو اختاره. */
+export function facetCounts(
+  items: OfferingCardData[],
+  f: CatalogFilter,
+): { kind: Record<string, number>; group: Record<string, number> } {
+  const tally = (list: OfferingCardData[], key: (o: OfferingCardData) => string) => {
+    const out: Record<string, number> = {};
+    for (const o of list) out[key(o)] = (out[key(o)] ?? 0) + 1;
+    return out;
+  };
+  return {
+    kind: tally(filterOfferings(items, { ...f, kind: null }), (o) => o.kind),
+    group: tally(filterOfferings(items, { ...f, group: null }), groupKey),
+  };
 }
 
 /** يجمع في مجموعات مرتبة؛ ترتيب العناصر داخل المجموعة كما وصلت (sort_order من القاعدة). */

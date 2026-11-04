@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   availableGroups,
+  facetCounts,
   filterOfferings,
   groupOfferings,
+  isFiltered,
   matchesBand,
   NO_FILTER,
   OTHER_GROUP,
@@ -79,5 +81,30 @@ describe('groupOfferings', () => {
   });
   it('availableGroups لا يذكر إلا الموجود', () => {
     expect(availableGroups([item({ domain: 'social' })])).toEqual(['social']);
+  });
+});
+
+describe('البحث والعدّادات', () => {
+  const all = [
+    item({ id: 'a', title: 'أنا ومشاعري', domain: 'psychological' }),
+    item({ id: 'b', title: 'قوتي', description: 'ثقة بالنفس', domain: 'psychological' }),
+    item({ id: 'c', kind: 'consultation', title: 'تحليل سلوك', domain: null }),
+  ];
+  const ids = (xs: OfferingCardData[]) => xs.map((o) => o.id);
+
+  it('يبحث في العنوان والوصف مع توحيد الهمزات والتاء المربوطة', () => {
+    expect(ids(filterOfferings(all, { ...NO_FILTER, query: 'انا' }))).toEqual(['a']);
+    expect(ids(filterOfferings(all, { ...NO_FILTER, query: 'ثقه' }))).toEqual(['b']);
+    expect(ids(filterOfferings(all, { ...NO_FILTER, query: '  ' }))).toHaveLength(3);
+  });
+  it('isFiltered يتجاهل الفراغ', () => {
+    expect(isFiltered(NO_FILTER)).toBe(false);
+    expect(isFiltered({ ...NO_FILTER, query: ' ' })).toBe(false);
+    expect(isFiltered({ ...NO_FILTER, band: '6-9' })).toBe(true);
+  });
+  it('عدّاد كل بُعد يستثني شرطه هو', () => {
+    const c = facetCounts(all, { ...NO_FILTER, kind: 'consultation' });
+    expect(c.kind).toEqual({ workshop: 2, consultation: 1 });
+    expect(c.group).toEqual({ _other: 1 });
   });
 });
