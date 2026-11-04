@@ -1,5 +1,6 @@
 import { registerAdView } from '@/data/ads';
 import { isSectionEnabled } from '@/data/site-sections';
+import { allowRequest, clientKey } from '@/lib/rate-limit';
 
 /**
  * ظهور إعلان: إشارة خفيفة من المتصفح عند وصول الإعلان إلى الشاشة (مرة لكل إعلان وخانة في الزيارة).
@@ -11,9 +12,13 @@ export const dynamic = 'force-dynamic';
 const UUID = /^[0-9a-f-]{36}$/i;
 const SLOT = /^[a-z-]{1,40}:mid$/;
 const MAX_BODY = 300;
+/** حدّ كريم لزائر حقيقي (عدة إعلانات في الصفحة) يكبح الإغراق فقط. */
+const LIMIT = 60;
+const WINDOW_MS = 60_000;
 
 export async function POST(request: Request) {
   const done = new Response(null, { status: 204 });
+  if (!allowRequest(`ad-view:${clientKey(request)}`, LIMIT, WINDOW_MS)) return done;
   try {
     const text = await request.text();
     if (text.length > MAX_BODY) return done;

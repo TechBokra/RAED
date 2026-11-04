@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 
 import { registerAdClick } from '@/data/ads';
 import { isSectionEnabled } from '@/data/site-sections';
+import { allowRequest, clientKey } from '@/lib/rate-limit';
 
 /**
  * نقرة إعلان: تُعدّ على الخادم (مع الصفحة المصدر من `?p=`) ثم يُحوَّل الزائر.
@@ -14,6 +15,10 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
   const { id } = await context.params;
   const home = new URL('/', request.nextUrl.origin);
   if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.redirect(home, 302);
+  // إغراق بالنقرات: يُحوَّل للرئيسية دون عدّ
+  if (!allowRequest(`ad-click:${clientKey(request)}`, 30, 60_000)) {
+    return NextResponse.redirect(home, 302);
+  }
   if (!(await isSectionEnabled('ads.enabled'))) return NextResponse.redirect(home, 302);
 
   const slot = request.nextUrl.searchParams.get('p') ?? '';
