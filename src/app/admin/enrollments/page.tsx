@@ -6,7 +6,7 @@ import { AssignInstructorForm } from '@/components/admin/AssignInstructorForm';
 import { DecisionForm } from '@/components/admin/DecisionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getAdminEnrollments } from '@/data/admin-enrollments';
-import { getActiveInstructors } from '@/data/admin-instructors';
+import { getActiveInstructors, getInstructorSuggestions } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
@@ -25,6 +25,17 @@ export default async function AdminEnrollmentsPage() {
   if (!rows) {
     return <LoadError what="الاشتراكات" />;
   }
+
+  // اقتراحات المدربين للاشتراكات النشطة التي تنتظر تعيينًا فقط (دالة القاعدة تتحقق من الصلاحية).
+  const suggestionsById = new Map(
+    canAssign
+      ? await Promise.all(
+          rows
+            .filter((r) => r.status === 'active' && !r.instructorId)
+            .map(async (r) => [r.id, await getInstructorSuggestions(r.id)] as const),
+        )
+      : [],
+  );
 
   return (
     <div className="space-y-6">
@@ -71,6 +82,7 @@ export default async function AdminEnrollmentsPage() {
                     action={assignInstructorAction}
                     enrollmentId={e.id}
                     instructors={instructors ?? []}
+                    suggestions={suggestionsById.get(e.id) ?? null}
                   />
                 </div>
               ) : null}

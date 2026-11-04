@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { firstName } from '@/lib/format';
+import { type AvailabilityWindow, parseSchedule } from '@/lib/instructor/availability';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
 
@@ -67,4 +68,19 @@ export function partitionSessions(sessions: InstructorSession[], now: number = D
     (s) => new Date(s.scheduledAt).getTime() > now && !pendingReports.includes(s),
   );
   return { pendingReports, upcoming };
+}
+
+/** جدول توافري الأسبوعي. RLS تحصره في صفي (instructors_select_own). */
+export async function getMyAvailability(): Promise<AvailabilityWindow[] | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return null;
+  const { data, error } = await supabase
+    .from('instructors')
+    .select('weekly_schedule')
+    .eq('user_id', auth.user.id)
+    .maybeSingle();
+  if (error || !data) return null;
+  return parseSchedule(data.weekly_schedule);
 }

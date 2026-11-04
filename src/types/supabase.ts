@@ -2224,6 +2224,18 @@ export type Database = {
       contains_contact_info: { Args: { p_text: string }; Returns: boolean };
       instructor_assigned_to: { Args: { p_enrollment: string }; Returns: boolean };
       start_independent_member: { Args: Record<PropertyKey, never>; Returns: string };
+      is_valid_weekly_schedule: { Args: { p: Json }; Returns: boolean };
+      suggest_instructors: {
+        Args: { p_enrollment: string };
+        Returns: Array<{
+          instructor_id: string;
+          display_name: string;
+          slot_status: string;
+          has_conflict: boolean;
+          month_load: number;
+          load_ok: boolean;
+        }>;
+      };
       admin_unlink_member: { Args: { p_member: string; p_reason: string }; Returns: undefined };
       acts_as_guardian_role: {
         Args: { bd: string; r: Database['public']['Enums']['user_role'] };

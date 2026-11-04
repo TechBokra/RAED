@@ -4,18 +4,32 @@ import { useActionState } from 'react';
 
 import { InlineMessage } from '@/components/ui/FormMessage';
 import { smallPrimaryButton } from '@/components/ui/styles';
+import {
+  type InstructorSuggestion,
+  isIdealSuggestion,
+  suggestionLabel,
+} from '@/lib/instructor/availability';
 import type { FormAction } from '@/lib/result';
 
 type Props = {
   action: FormAction;
   enrollmentId: string;
   instructors: Array<{ id: string; displayName: string }>;
+  /** المدربون المعتمدون للخطة مرتبين بالأنسب؛ تُفضَّل على القائمة العامة إن توفرت. */
+  suggestions?: InstructorSuggestion[] | null;
 };
 
-export function AssignInstructorForm({ action, enrollmentId, instructors }: Props) {
+export function AssignInstructorForm({ action, enrollmentId, instructors, suggestions }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
 
-  if (instructors.length === 0) {
+  if (suggestions && suggestions.length === 0) {
+    return (
+      <p className="text-xs text-raed-green/70">
+        لا مدرب معتمد لمجالات هذه الخطة وفئتها بعد. اعتمد مدربًا من صفحة المدربين.
+      </p>
+    );
+  }
+  if (!suggestions && instructors.length === 0) {
     return (
       <p className="text-xs text-raed-green/70">
         لا مدربين مفعّلين بعد. أضف مدربًا واعتمده من صفحة المدربين.
@@ -40,11 +54,18 @@ export function AssignInstructorForm({ action, enrollmentId, instructors }: Prop
           <option value="" disabled>
             اختر
           </option>
-          {instructors.map((i) => (
-            <option key={i.id} value={i.id}>
-              {i.displayName}
-            </option>
-          ))}
+          {suggestions
+            ? suggestions.map((i) => (
+                <option key={i.instructorId} value={i.instructorId}>
+                  {isIdealSuggestion(i) ? '✓ ' : ''}
+                  {suggestionLabel(i)}
+                </option>
+              ))
+            : instructors.map((i) => (
+                <option key={i.id} value={i.id}>
+                  {i.displayName}
+                </option>
+              ))}
         </select>
       </div>
       <button type="submit" disabled={pending} className={smallPrimaryButton}>

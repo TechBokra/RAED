@@ -5,7 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional } from '@/lib/forms';
+import { formOptional, formString } from '@/lib/forms';
+import { buildSchedule } from '@/lib/instructor/availability';
 import { sessionReportSchema } from '@/lib/instructor/schemas';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -47,4 +48,32 @@ export async function submitSessionReportAction(
 
   revalidatePath('/instructor');
   return ok({ message: 'حُفظ التقرير وأُرسل لولي الأمر.' });
+}
+
+/** المدرب يحفظ أوقاته الأسبوعية المتاحة. القالب يُتحقق منه هنا وتعيد القاعدة التحقق (instructors_guard). */
+export async function saveAvailabilityAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const profile = await requireRole(['instructor']);
+  const built = buildSchedule((name) => formString(formData, name));
+  if (!built.ok) return fail(built.error);
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const { data, error } = await supabase
+    .from('instructors')
+    .update({ weekly_schedule: built.schedule })
+    .eq('user_id', profile.id)
+    .select('id');
+  if (error) {
+    console.error('saveAvailability failed', { code: error.code });
+    return fail(dbUserMessage(error));
+  }
+  if (data.length === 0) return fail('تعذّر حفظ أوقاتك. حدّث الصفحة وحاول مرة أخرى.');
+
+  revalidatePath('/instructor/availability');
+  return ok({
+    message: built.schedule.length === 0 ? 'مُسحت أوقاتك المتاحة.' : 'حُفظت أوقاتك المتاحة.',
+  });
 }

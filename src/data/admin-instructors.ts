@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { type InstructorSuggestion, type SlotStatus } from '@/lib/instructor/availability';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
 
@@ -66,4 +67,24 @@ export async function getActiveInstructors(): Promise<Array<{
     .order('display_name');
   if (error) return null;
   return data.map((i) => ({ id: i.id, displayName: i.display_name }));
+}
+
+const SLOT_STATUSES: readonly SlotStatus[] = ['fits', 'outside', 'no_schedule', 'no_slot'];
+
+/** المدربون المعتمدون لخطة الاشتراك مرتبين بالأنسب، مع ملاءمة الموعد والتعارض والسعة (دالة القاعدة). */
+export async function getInstructorSuggestions(
+  enrollmentId: string,
+): Promise<InstructorSuggestion[] | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('suggest_instructors', { p_enrollment: enrollmentId });
+  if (error) return null;
+  return data.map((r) => ({
+    instructorId: r.instructor_id,
+    displayName: r.display_name,
+    slotStatus: SLOT_STATUSES.find((s) => s === r.slot_status) ?? 'no_slot',
+    hasConflict: r.has_conflict,
+    monthLoad: r.month_load,
+    loadOk: r.load_ok,
+  }));
 }
