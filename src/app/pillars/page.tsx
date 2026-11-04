@@ -15,7 +15,7 @@ export const revalidate = 300;
 
 export default function PillarsPage() {
   return (
-    <MarketingShell adPage="pillars">
+    <MarketingShell>
       <PageHero
         slot="heroPillars"
         icon={<Sparkles aria-hidden="true" />}

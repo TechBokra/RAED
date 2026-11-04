@@ -20,7 +20,10 @@ export default async function InstructorIntroPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/instructor" className="text-sm font-semibold text-raed-orange hover:underline">
+        <Link
+          href="/instructor"
+          className="text-sm font-semibold text-raed-orange-deep hover:underline"
+        >
           ← جلساتي
         </Link>
         <h1 className="mt-2 text-2xl font-bold">الجلسات التعريفية</h1>
@@ -48,7 +51,7 @@ export default async function InstructorIntroPage() {
                     href={i.meetingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-bold text-raed-orange hover:underline"
+                    className="text-sm font-bold text-raed-orange-deep hover:underline"
                   >
                     رابط الجلسة
                   </a>

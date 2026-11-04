@@ -10,7 +10,10 @@ export default function LinkMemberPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <div>
-        <Link href="/account" className="text-sm font-semibold text-raed-orange hover:underline">
+        <Link
+          href="/account"
+          className="text-sm font-semibold text-raed-orange-deep hover:underline"
+        >
           ← حسابي
         </Link>
         <h1 className="mt-2 text-2xl font-bold">ربط حساب ابن سجّل بنفسه</h1>

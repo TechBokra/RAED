@@ -26,7 +26,7 @@ export function Footer({ supportEmail, hiddenHrefs = [] }: FooterProps) {
               منهجية رائد للتدريب والتنمية — منظومة تربوية متكاملة لبناء شخصية متوازنة وقوية وملهمة
               للأطفال والمراهقين في العالم العربي.
             </p>
-            <div className="flex items-center gap-2 text-xs text-raed-orange font-medium pt-1">
+            <div className="flex items-center gap-2 text-xs text-raed-orange-deep font-medium pt-1">
               <Shield className="h-4 w-4" />
               <span>حماية خصوصية وبيانات الأطفال والمراهقين التزام مطلق</span>
             </div>
@@ -34,7 +34,7 @@ export function Footer({ supportEmail, hiddenHrefs = [] }: FooterProps) {
 
           {/* Platform Pages */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-raed-orange">روابط المنصة</h4>
+            <h4 className="text-sm font-bold text-raed-orange-deep">روابط المنصة</h4>
             <ul className="space-y-2 text-xs text-white/75">
               <li>
                 <Link href="/" className="inline-block py-2 hover:text-white transition-colors">
@@ -104,7 +104,7 @@ export function Footer({ supportEmail, hiddenHrefs = [] }: FooterProps) {
 
           {/* Contact & Support */}
           <div className="md:col-span-4 space-y-3">
-            <h4 className="text-sm font-bold text-raed-orange">التواصل والدعم</h4>
+            <h4 className="text-sm font-bold text-raed-orange-deep">التواصل والدعم</h4>
             <p className="text-xs text-white/75 leading-relaxed">
               يسعدنا الإجابة عن استفسارات أولياء الأمور والمدربين، وبحث الشراكات المؤسسية مع المدارس
               والمراكز التربوية.

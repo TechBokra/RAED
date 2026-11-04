@@ -14,6 +14,7 @@ import {
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { AdSlot } from '@/components/ads/AdSlot';
 import { DualInteractionSection } from '@/components/DualInteractionSection';
 import { MarketingShell } from '@/components/MarketingShell';
 import { SlotImage } from '@/components/site/SlotImage';
@@ -63,11 +64,11 @@ export default function HowItWorksPage() {
   ];
 
   return (
-    <MarketingShell adPage="how-it-works">
+    <MarketingShell>
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-raed-green/10 bg-white/60">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange mb-4">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange-deep mb-4">
             <Sparkles className="h-3.5 w-3.5" />
             <span>رحلة التعلم والتنمية</span>
           </div>
@@ -168,7 +169,7 @@ export default function HowItWorksPage() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-raed-orange text-white">
                     <Trophy className="h-6 w-6" />
                   </div>
-                  <span className="rounded-full bg-raed-orange/15 px-3 py-1 text-xs font-bold text-raed-orange">
+                  <span className="rounded-full bg-raed-orange/15 px-3 py-1 text-xs font-bold text-raed-orange-deep">
                     الركن الثاني
                   </span>
                 </div>
@@ -239,6 +240,8 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
+      <AdSlot page="how-it-works" />
+
       {/* 4 Steps Roadmap */}
       <section className="py-16 sm:py-24 bg-white/70 border-y border-raed-green/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -270,7 +273,9 @@ export default function HowItWorksPage() {
                 </div>
 
                 <div className="mt-6 pt-3 border-t border-raed-green/10">
-                  <span className="text-[11px] font-semibold text-raed-orange">{step.tag}</span>
+                  <span className="text-[11px] font-semibold text-raed-orange-deep">
+                    {step.tag}
+                  </span>
                 </div>
               </div>
             ))}
@@ -287,7 +292,7 @@ export default function HowItWorksPage() {
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <div>
-                <span className="text-xs font-semibold uppercase text-raed-orange tracking-wider">
+                <span className="text-xs font-semibold uppercase text-raed-orange-deep tracking-wider">
                   معايير الأمان
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold">

@@ -32,7 +32,7 @@ export default async function GuardianThreadPage({
       <div>
         <Link
           href="/account/messages"
-          className="text-sm font-semibold text-raed-orange hover:underline"
+          className="text-sm font-semibold text-raed-orange-deep hover:underline"
         >
           ← كل المحادثات
         </Link>

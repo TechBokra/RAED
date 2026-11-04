@@ -97,7 +97,7 @@ export function BadgeGallery({ badges }: BadgeGalleryProps) {
 
                   <span
                     className={`text-xs font-semibold ${
-                      isEarned ? 'text-raed-orange' : 'text-raed-green/50'
+                      isEarned ? 'text-raed-orange-deep' : 'text-raed-green/50'
                     }`}
                   >
                     {isEarned ? 'شارات مكتسبة' : 'لم تُكتسب بعد'}

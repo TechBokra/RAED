@@ -7,38 +7,40 @@ import { cairoLocalToIso } from '@/lib/cairo-time';
  *
  * قواعد منصة للأطفال:
  *  • الإعلانات في الصفحات التسويقية العامة فقط؛ لا خانة في حسابات الطلاب أو المدربين أو غرف الجلسات (لا توجد خانات لها هنا أصلًا).
+ *  • الشاشات الرئيسية هي الأساس: لا إعلان أعلى الصفحة ولا أسفلها، بل بطاقة مضغوطة بين الأقسام.
  *  • كل إعلان يحمل علامة «إعلان» ظاهرة، حتى لو كان المعلن هو رائد نفسها.
  *  • الصورة من سحابتنا فقط، والرابط https أو مسار داخلي؛ الهدف يُقرأ من القاعدة عند النقر لا من الرابط.
  *  • خانة بلا إعلان لا ترسم شيئًا ولا مسافة.
  */
 
-const AD_POSITIONS = ['top', 'bottom'] as const;
-export type AdPosition = (typeof AD_POSITIONS)[number];
+/** الخانة الوحيدة: بطاقة داخل المحتوى بين أقسام الصفحة (لا أول الصفحة ولا آخرها). */
+const AD_POSITION = 'mid' as const;
+export type AdPosition = typeof AD_POSITION;
 
+/** الصفحات التي تحمل خانة إعلان: متعددة الأقسام فقط، فيقع الإعلان بين أقسام حقيقية لا بعد صفحة من قسم واحد. */
 const AD_PAGES = [
   { id: 'home', label: 'الرئيسية' },
   { id: 'about', label: 'عن رائد' },
-  { id: 'pillars', label: 'المحاور' },
   { id: 'how-it-works', label: 'كيف تعمل الجلسات' },
   { id: 'pricing', label: 'الباقات' },
-  { id: 'workshops', label: 'الورش' },
-  { id: 'faq', label: 'الأسئلة الشائعة' },
 ] as const;
 
 export type AdPageId = (typeof AD_PAGES)[number]['id'];
 
-const POSITION_LABELS: Record<AdPosition, string> = { top: 'أعلى الصفحة', bottom: 'أسفل الصفحة' };
-
-export function placementKey(page: AdPageId, position: AdPosition): string {
+export function placementKey(page: AdPageId, position: AdPosition = AD_POSITION): string {
   return `${page}:${position}`;
 }
 
-export const AD_PLACEMENTS = AD_PAGES.flatMap((page) =>
-  AD_POSITIONS.map((position) => ({
-    key: placementKey(page.id, position),
-    label: `${page.label} — ${POSITION_LABELS[position]}`,
-  })),
-);
+export const AD_PLACEMENTS = AD_PAGES.map((page) => ({
+  key: placementKey(page.id),
+  label: `${page.label} — بين الأقسام`,
+}));
+
+/** اسم الصفحة لخانة ما (للتقارير). مجهول → null. */
+export function placementPageLabel(key: string): string | null {
+  const page = AD_PAGES.find((p) => placementKey(p.id) === key);
+  return page ? page.label : null;
+}
 
 const KEYS = new Set(AD_PLACEMENTS.map((p) => p.key));
 

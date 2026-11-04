@@ -32,15 +32,18 @@ export function Navbar({ logoUrl, hiddenHrefs = [] }: NavbarProps) {
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 group">
           {logoUrl ? (
-            <Image
-              src={logoUrl}
-              alt="رائد"
-              width={120}
-              height={40}
-              unoptimized
-              priority
-              className="h-10 w-auto max-w-[8rem] object-contain transition-transform duration-300 group-hover:scale-105"
-            />
+            // الشعار المرفوع بخلفية بيضاء: نضعه في لوحة بيضاء مقصودة بإطار خفيف، فيُقرأ عنصرًا مصمَّمًا لا مربعًا أبيض عشوائيًا.
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-raed-green/15 bg-white p-1.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src={logoUrl}
+                alt="رائد"
+                width={96}
+                height={96}
+                unoptimized
+                priority
+                className="h-full w-full object-contain"
+              />
+            </span>
           ) : (
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-raed-green text-raed-orange shadow-xs transition-transform duration-300 group-hover:scale-105">
               <Compass className="h-5 w-5" />
@@ -49,11 +52,11 @@ export function Navbar({ logoUrl, hiddenHrefs = [] }: NavbarProps) {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl font-bold tracking-tight text-raed-green">رائد</span>
-              <span className="rounded-full bg-raed-orange/15 px-2 py-0.5 text-xs font-semibold text-raed-orange">
+              <span className="rounded-full bg-raed-orange/15 px-2 py-0.5 text-xs font-bold text-raed-orange-deep">
                 المنهجية التربوية
               </span>
             </div>
-            <p className="text-[11px] text-raed-green/70 hidden sm:block">
+            <p className="text-xs text-raed-green/80 hidden sm:block">
               منظومة التدريب والتنمية المتكاملة
             </p>
           </div>

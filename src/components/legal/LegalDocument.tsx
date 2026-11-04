@@ -52,7 +52,7 @@ export function LegalDocument({
     <MarketingShell>
       <header className="border-b border-raed-green/10 bg-white/60 py-10 sm:py-14">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold text-raed-orange">{PLATFORM_NAME}</p>
+          <p className="text-xs font-bold text-raed-orange-deep">{PLATFORM_NAME}</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{doc.title}</h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-raed-green/75">{doc.summary}</p>
           <p className="mt-4 text-xs text-raed-green/60">

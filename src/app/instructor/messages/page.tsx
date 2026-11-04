@@ -21,7 +21,10 @@ export default async function InstructorMessagesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <Link href="/instructor" className="text-sm font-semibold text-raed-orange hover:underline">
+        <Link
+          href="/instructor"
+          className="text-sm font-semibold text-raed-orange-deep hover:underline"
+        >
           ← جلساتي
         </Link>
         <h1 className="mt-2 text-2xl font-bold">الرسائل</h1>

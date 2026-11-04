@@ -69,7 +69,7 @@ export function HomePillars() {
         <div className="mt-8 text-center">
           <Link
             href="/pillars"
-            className="inline-flex items-center gap-2 py-2 text-sm font-bold text-raed-orange hover:underline"
+            className="inline-flex items-center gap-2 py-2 text-sm font-bold text-raed-orange-deep hover:underline"
           >
             <span>استكشف المحاور بالتفصيل</span>
             <ArrowLeft className="h-4 w-4" />

@@ -38,6 +38,38 @@ export type Database = {
         };
         Relationships: [];
       };
+      ad_stats_daily: {
+        Row: {
+          ad_id: string;
+          clicks: number;
+          day: string;
+          impressions: number;
+          placement: string;
+        };
+        Insert: {
+          ad_id: string;
+          clicks?: number;
+          day: string;
+          impressions?: number;
+          placement: string;
+        };
+        Update: {
+          ad_id?: string;
+          clicks?: number;
+          day?: string;
+          impressions?: number;
+          placement?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ad_stats_daily_ad_id_fkey';
+            columns: ['ad_id'];
+            isOneToOne: false;
+            referencedRelation: 'ads';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       ads: {
         Row: {
           advertiser_name: string | null;
@@ -2428,7 +2460,8 @@ export type Database = {
         Args: { p_version: string };
         Returns: undefined;
       };
-      register_ad_click: { Args: { p_ad: string }; Returns: string };
+      register_ad_click: { Args: { p_ad: string; p_placement?: string }; Returns: string };
+      register_ad_view: { Args: { p_ad: string; p_placement: string }; Returns: undefined };
       report_incident: {
         Args: {
           p_category: Database['public']['Enums']['incident_category'];

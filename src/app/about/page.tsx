@@ -1,6 +1,7 @@
 import { Users } from 'lucide-react';
 import type { Metadata } from 'next';
 
+import { AdSlot } from '@/components/ads/AdSlot';
 import { ExpansionSection } from '@/components/ExpansionSection';
 import { FoundationsSection } from '@/components/FoundationsSection';
 import { PageHero } from '@/components/marketing/PageHero';
@@ -16,7 +17,7 @@ export const revalidate = 300;
 
 export default function AboutPage() {
   return (
-    <MarketingShell adPage="about">
+    <MarketingShell>
       <PageHero
         slot="heroAbout"
         icon={<Users aria-hidden="true" />}
@@ -25,6 +26,7 @@ export default function AboutPage() {
         lead="رؤيتنا ورسالتنا وقيمنا، ومعايير الجودة التي نلتزم بها في المحتوى والمدربين."
       />
       <FoundationsSection />
+      <AdSlot page="about" />
       <QualityAndCoachesSection />
       <ExpansionSection />
     </MarketingShell>

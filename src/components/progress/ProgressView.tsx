@@ -30,7 +30,7 @@ function Stat({
         <div className="text-xs font-medium text-raed-green/75">{label}</div>
         <div className="text-xl font-black tabular-nums">
           {value}
-          <span className="ms-1 text-xs font-bold text-raed-orange">{unit}</span>
+          <span className="ms-1 text-xs font-bold text-raed-orange-deep">{unit}</span>
         </div>
       </div>
     </div>

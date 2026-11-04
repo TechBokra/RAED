@@ -42,7 +42,7 @@ export default async function AdminFaqPage() {
         <ul className="space-y-3">
           {items.map((item) => (
             <li key={item.id} className={cardClass}>
-              <p className="text-xs font-semibold text-raed-orange">
+              <p className="text-xs font-semibold text-raed-orange-deep">
                 {CATEGORY_LABELS.get(item.category) ?? item.category} · ترتيب {item.sortOrder} ·{' '}
                 {item.isPublished ? 'منشور' : 'مخفي'}
               </p>
@@ -64,7 +64,7 @@ export default async function AdminFaqPage() {
                 />
               </div>
               <details className="mt-4">
-                <summary className="cursor-pointer text-sm font-semibold text-raed-orange">
+                <summary className="cursor-pointer text-sm font-semibold text-raed-orange-deep">
                   تعديل
                 </summary>
                 <div className="mt-4">

@@ -118,6 +118,9 @@ describe('transformedImageUrl', () => {
   });
   it('الشعار يُصغَّر كاملًا دون قص', () => {
     expect(transformedImageUrl(url, { width: 240, fit: 'contain' })).toContain('c_limit,w_240');
+    expect(transformedImageUrl(url, { width: 240, fit: 'contain', trim: true })).toContain(
+      '/upload/e_trim:10/f_auto,',
+    );
   });
   it('لا يعبث برابط غير سحابي ولا بنسبة مشبوهة', () => {
     expect(transformedImageUrl('https://x.test/a.jpg', { width: 100, fit: 'fill' })).toBe(

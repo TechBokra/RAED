@@ -98,7 +98,7 @@ export default async function AdminSitePage() {
             className={`${cardClass} block transition hover:border-raed-orange/50`}
           >
             <h2 className="font-bold">{c.title}</h2>
-            <p className="mt-1 text-xs font-semibold text-raed-orange">{c.status}</p>
+            <p className="mt-1 text-xs font-semibold text-raed-orange-deep">{c.status}</p>
             <p className="mt-2 text-sm text-raed-green/70">{c.text}</p>
           </Link>
         ))}

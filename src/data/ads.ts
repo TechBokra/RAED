@@ -3,6 +3,7 @@ import 'server-only';
 import { cache } from 'react';
 
 import { type AdStatus, adStatus } from '@/lib/ads/placements';
+import { type AdStatRow, type AdTotals, summarizeAdStats } from '@/lib/ads/stats';
 import { cachedPublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { createPublicSupabase } from '@/lib/supabase/public';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -106,13 +107,53 @@ export async function getAdminAds(now: Date): Promise<AdminAd[] | null> {
  * يعدّ نقرة ويُرجع رابط الهدف من القاعدة. الزائر يرسل المعرّف فقط، وإعلان غير شغّال (أو خارج نافذته) يرجع null.
  * استثناء مقصود من قراءة-فقط: الكتابة الوحيدة هنا عدّاد عبر دالة آمنة، ولا تُكشف كإجراء خادم.
  */
-export async function registerAdClick(id: string): Promise<string | null> {
+export async function registerAdClick(id: string, placement?: string): Promise<string | null> {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
-  const { data, error } = await supabase.rpc('register_ad_click', { p_ad: id });
+  const { data, error } = await supabase.rpc('register_ad_click', {
+    p_ad: id,
+    ...(placement ? { p_placement: placement } : {}),
+  });
   if (error) {
     console.error('register_ad_click failed', { code: error.code });
     return null;
   }
   return typeof data === 'string' && data.trim() !== '' ? data.trim() : null;
+}
+
+/**
+ * يعدّ ظهورًا واحدًا لإعلان في خانة. الدالة في القاعدة تتجاهل ما ليس شغّالًا أو ليس من خانات الإعلان،
+ * فالفشل هنا صامت (لا يستحق إزعاج الزائر): نسجّل الرمز فقط.
+ */
+export async function registerAdView(id: string, placement: string): Promise<void> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return;
+  const { error } = await supabase.rpc('register_ad_view', { p_ad: id, p_placement: placement });
+  if (error) console.error('register_ad_view failed', { code: error.code });
+}
+
+const STATS_DAYS = 30;
+
+/** إحصاءات آخر 30 يومًا لكل إعلان (المفتاح '*' = الإجمالي). null عند تعذّر القراءة. الصلاحية من سياسة القاعدة. */
+export async function getAdStats(now: Date): Promise<Map<string, AdTotals> | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const since = new Date(now.getTime() - (STATS_DAYS - 1) * 86_400_000).toISOString().slice(0, 10);
+  const { data, error } = await supabase
+    .from('ad_stats_daily')
+    .select('ad_id, day, placement, impressions, clicks')
+    .gte('day', since)
+    .limit(5000);
+  if (error) {
+    console.error('getAdStats failed', { code: error.code });
+    return null;
+  }
+  const rows: AdStatRow[] = data.map((r) => ({
+    adId: r.ad_id,
+    day: r.day,
+    placement: r.placement,
+    impressions: r.impressions,
+    clicks: r.clicks,
+  }));
+  return summarizeAdStats(rows, now.toISOString().slice(0, 10));
 }

@@ -1,3 +1,4 @@
+import { AdSlot } from '@/components/ads/AdSlot';
 import { HeroSection } from '@/components/HeroSection';
 import { HomeFinalCta } from '@/components/marketing/HomeFinalCta';
 import { HomeJourney } from '@/components/marketing/HomeJourney';
@@ -14,10 +15,11 @@ export default async function HomePage() {
   const [plans, sections] = await Promise.all([getPublicPlans(), getSiteSections()]);
 
   return (
-    <MarketingShell adPage="home">
+    <MarketingShell>
       <HeroSection />
       {sections['home.journey'] ? <HomeJourney /> : null}
       {sections['home.pillars'] ? <HomePillars /> : null}
+      <AdSlot page="home" />
       {sections['home.plans'] ? <HomePlansTeaser plans={plans} /> : null}
       <HomeFinalCta />
     </MarketingShell>

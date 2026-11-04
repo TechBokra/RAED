@@ -93,7 +93,7 @@ export default async function AdminEnrollmentsPage() {
                       href={e.receiptUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm font-bold text-raed-orange hover:underline"
+                      className="text-sm font-bold text-raed-orange-deep hover:underline"
                     >
                       عرض الإيصال (الرابط مؤقت لـ5 دقائق)
                     </a>

@@ -24,7 +24,10 @@ export default async function InstructorChildProgressPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/instructor" className="text-sm font-semibold text-raed-orange hover:underline">
+        <Link
+          href="/instructor"
+          className="text-sm font-semibold text-raed-orange-deep hover:underline"
+        >
           ← جلساتي
         </Link>
         <h1 className="mt-2 text-2xl font-bold">تقدّم {firstName(name)}</h1>

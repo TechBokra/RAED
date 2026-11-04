@@ -19,7 +19,7 @@ export function HomeJourney() {
           <ol className="grid gap-5 sm:grid-cols-2">
             {STEPS.map((step, i) => (
               <li key={step.title} className="rounded-2xl border border-raed-green/10 bg-white p-5">
-                <span className="text-sm font-bold tabular-nums text-raed-orange">
+                <span className="text-sm font-bold tabular-nums text-raed-orange-deep">
                   {new Intl.NumberFormat('ar-EG').format(i + 1)}
                 </span>
                 <h3 className="mt-1 text-base font-bold">{step.title}</h3>
@@ -36,7 +36,7 @@ export function HomeJourney() {
         <div className="mt-8 text-center">
           <Link
             href="/how-it-works"
-            className="inline-flex items-center gap-2 py-2 text-sm font-bold text-raed-orange hover:underline"
+            className="inline-flex items-center gap-2 py-2 text-sm font-bold text-raed-orange-deep hover:underline"
           >
             <span>التفاصيل الكاملة للرحلة</span>
             <ArrowLeft className="h-4 w-4" />

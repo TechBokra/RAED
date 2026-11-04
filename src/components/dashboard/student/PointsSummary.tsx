@@ -40,7 +40,7 @@ export function PointsSummary({ points = 0, badgesCount = 0 }: PointsSummaryProp
             <div className="text-xs font-medium text-raed-green/75">إجمالي النقاط</div>
             <div className="text-2xl font-black text-raed-green tabular-nums">
               {points}
-              <span className="text-xs font-bold text-raed-orange me-1"> نقطة</span>
+              <span className="text-xs font-bold text-raed-orange-deep me-1"> نقطة</span>
             </div>
           </div>
         </div>

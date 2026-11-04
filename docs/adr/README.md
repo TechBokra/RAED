@@ -15,3 +15,4 @@
 | [0009](0009-independent-member-and-unlink.md) | المسار المستقل لمن بلغ 18 وفك ربط «المستخدم» | معتمد |
 | [0010](0010-instructor-availability-and-suggestions.md) | توافر المدرب الأسبوعي واقتراح المدربين عند التعيين | معتمد |
 | [0011](0011-trainer-accreditation-pipeline.md) | مسار اعتماد المدرب وبوابته | معتمد |
+| [0012](0012-ad-placement-and-analytics.md) | موضع الإعلان بين الأقسام وتحليلاته (ظهور ونقرات حسب الصفحة) | معتمد |

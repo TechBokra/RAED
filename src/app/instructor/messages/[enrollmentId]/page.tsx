@@ -32,14 +32,14 @@ export default async function InstructorThreadPage({
       <div>
         <Link
           href="/instructor/messages"
-          className="text-sm font-semibold text-raed-orange hover:underline"
+          className="text-sm font-semibold text-raed-orange-deep hover:underline"
         >
           ← الرسائل
         </Link>
         <h1 className="mt-2 text-2xl font-bold">ولي أمر {thread.childName}</h1>
         <Link
           href={`/instructor/progress/${thread.childId}`}
-          className="mt-1 inline-block text-sm font-semibold text-raed-orange hover:underline"
+          className="mt-1 inline-block text-sm font-semibold text-raed-orange-deep hover:underline"
         >
           تقدّم {thread.childName}
         </Link>

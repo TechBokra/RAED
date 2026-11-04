@@ -135,7 +135,7 @@ export default async function AdminOfferingsPage() {
                     {isPublished ? 'منشور' : 'مسودة'}
                   </span>
                   {o.interestsOpen > 0 ? (
-                    <span className="text-xs font-bold text-raed-orange">
+                    <span className="text-xs font-bold text-raed-orange-deep">
                       {o.interestsOpen} اهتمام مفتوح
                     </span>
                   ) : null}

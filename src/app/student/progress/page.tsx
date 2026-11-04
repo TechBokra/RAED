@@ -15,7 +15,10 @@ export default async function StudentProgressPage() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/student" className="text-sm font-semibold text-raed-orange hover:underline">
+        <Link
+          href="/student"
+          className="text-sm font-semibold text-raed-orange-deep hover:underline"
+        >
           ← لوحتي
         </Link>
         <h1 className="mt-2 text-2xl font-bold">تقدّمي يا {child.fullName.split(' ')[0]}</h1>

@@ -7,6 +7,7 @@ import {
   adStatus,
   cleanPlacements,
   isAdPlacement,
+  placementPageLabel,
 } from './placements';
 
 const NOW = new Date('2026-11-10T10:00:00Z');
@@ -16,20 +17,26 @@ const base = {
   imageUrl: 'https://res.cloudinary.com/c/image/upload/v1/raed/ads/a.jpg',
   imageUrlMobile: '',
   linkUrl: '',
-  placements: ['home:top'],
+  placements: ['home:mid'],
   startsAt: '',
   endsAt: '',
 };
 
 describe('الخانات', () => {
-  it('خانتان لكل صفحة تسويقية ولا خانة داخل حسابات الطلاب أو المدربين', () => {
-    expect(AD_PLACEMENTS.length).toBe(14);
+  it('خانة واحدة داخل المحتوى لكل صفحة متعددة الأقسام، ولا خانة أول الصفحة أو آخرها', () => {
+    expect(AD_PLACEMENTS.length).toBe(4);
+    expect(AD_PLACEMENTS.every((p) => p.key.endsWith(':mid'))).toBe(true);
     expect(AD_PLACEMENTS.some((p) => /student|instructor|account|session/.test(p.key))).toBe(false);
   });
   it('يقبل المعروف فقط ويزيل المكرر', () => {
-    expect(isAdPlacement('home:top')).toBe(true);
-    expect(isAdPlacement('home:middle')).toBe(false);
-    expect(cleanPlacements(['home:top', 'home:top', 'x:top', 5])).toEqual(['home:top']);
+    expect(isAdPlacement('home:mid')).toBe(true);
+    expect(isAdPlacement('home:top')).toBe(false);
+    expect(isAdPlacement('faq:mid')).toBe(false);
+    expect(cleanPlacements(['home:mid', 'home:mid', 'x:mid', 5])).toEqual(['home:mid']);
+  });
+  it('اسم الصفحة للتقارير', () => {
+    expect(placementPageLabel('pricing:mid')).toBe('الباقات');
+    expect(placementPageLabel('other')).toBeNull();
   });
 });
 
@@ -80,7 +87,7 @@ describe('adFormSchema', () => {
   });
   it('يشترط مكانًا واحدًا على الأقل ويتجاهل المجهول', () => {
     expect(adFormSchema.safeParse({ ...base, placements: [] }).success).toBe(false);
-    expect(adFormSchema.safeParse({ ...base, placements: ['nope:top'] }).success).toBe(false);
+    expect(adFormSchema.safeParse({ ...base, placements: ['nope:mid'] }).success).toBe(false);
   });
   it('تواريخ القاهرة تتحول إلى ISO والنهاية بعد البداية', () => {
     const ok = adFormSchema.safeParse({

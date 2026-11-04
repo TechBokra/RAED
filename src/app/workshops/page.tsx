@@ -97,7 +97,7 @@ export default async function WorkshopsPage() {
   const offerings = await getPublishedOfferings();
 
   return (
-    <MarketingShell adPage="workshops">
+    <MarketingShell>
       <PageHero
         slot="heroWorkshops"
         icon={<GraduationCap aria-hidden="true" />}

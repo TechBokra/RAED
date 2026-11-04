@@ -24,7 +24,7 @@ export default async function FaqPage() {
   const items = await getPublishedFaq();
 
   return (
-    <MarketingShell adPage="faq">
+    <MarketingShell>
       <PageHero
         eyebrow="إجابات واضحة وشفافة"
         title="الأسئلة الشائعة"

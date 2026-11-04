@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { PublicAd } from '@/data/ads';
 import { transformedImageUrl } from '@/lib/cloudinary';
@@ -14,12 +14,48 @@ const ROTATE_MS = 6000;
  *  • ارتفاع ثابت بنسبة الصورة، فلا ينزلق المحتوى فيُنقر شيء بالخطأ.
  *  • يحترم prefers-reduced-motion (لا تبديل تلقائي)، ويتوقف عند المرور والتركيز.
  *  • النقر عبر /go/ad/<id> ليُعدّ على الخادم، والهدف يُقرأ من القاعدة لا من الرابط.
+ *  • الظهور يُسجَّل مرة لكل إعلان في الزيارة، وعند بلوغه نصف الشاشة والتبويب ظاهر فقط (لا عدّ لما لم يره أحد).
  */
+
+/** إشارة ظهور خفيفة: sendBeacon إن وُجد، وإلا fetch بـkeepalive. الفشل صامت (لا يؤثر على الزائر). */
+function reportView(id: string, placement: string) {
+  const body = JSON.stringify({ id, p: placement });
+  try {
+    if (navigator.sendBeacon?.('/api/ads/view', new Blob([body], { type: 'application/json' }))) {
+      return;
+    }
+    void fetch('/api/ads/view', { method: 'POST', body, keepalive: true }).catch(() => undefined);
+  } catch {
+    // لا شيء
+  }
+}
 export function AdSlider({ ads, placement }: { ads: PublicAd[]; placement: string }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const rootRef = useRef<HTMLElement>(null);
+  const counted = useRef(new Set<string>());
   const count = ads.length;
+  const active = Math.min(index, Math.max(count - 1, 0));
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), {
+      threshold: 0.5,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const activeId = ads[active]?.id;
+  useEffect(() => {
+    if (!visible || !activeId || counted.current.has(activeId)) return;
+    if (document.visibilityState !== 'visible') return;
+    counted.current.add(activeId);
+    reportView(activeId, placement);
+  }, [visible, activeId, placement]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,17 +72,17 @@ export function AdSlider({ ads, placement }: { ads: PublicAd[]; placement: strin
   }, [count, paused, reduced]);
 
   if (count === 0) return null;
-  const active = Math.min(index, count - 1);
 
   return (
     <section
+      ref={rootRef}
       aria-label="إعلانات"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-raed-green/10 bg-raed-sand/40">
+      <div className="relative overflow-hidden rounded-xl border border-raed-green/10 bg-raed-sand/40">
         <div className="relative aspect-[3/1] w-full sm:aspect-[6/1]">
           {ads.map((ad, i) => (
             <AdFrame key={ad.id} ad={ad} placement={placement} active={i === active} />

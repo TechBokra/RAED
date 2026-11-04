@@ -4,7 +4,7 @@ import { registerAdClick } from '@/data/ads';
 import { isSectionEnabled } from '@/data/site-sections';
 
 /**
- * نقرة إعلان: تُعدّ على الخادم ثم يُحوَّل الزائر.
+ * نقرة إعلان: تُعدّ على الخادم (مع الصفحة المصدر من `?p=`) ثم يُحوَّل الزائر.
  * الأمان: الزائر يرسل المعرّف فقط، والهدف يأتي من القاعدة (دالة register_ad_click)؛ فلا يصير المسار تحويلًا مفتوحًا
  * إلى أي عنوان. إعلان غير شغّال أو مفتاح الإعلانات مغلق أو أي خطأ → الرئيسية.
  */
@@ -16,7 +16,8 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
   if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.redirect(home, 302);
   if (!(await isSectionEnabled('ads.enabled'))) return NextResponse.redirect(home, 302);
 
-  const target = await registerAdClick(id);
+  const slot = request.nextUrl.searchParams.get('p') ?? '';
+  const target = await registerAdClick(id, /^[a-z-]{1,40}:mid$/.test(slot) ? slot : undefined);
   if (!target) return NextResponse.redirect(home, 302);
   try {
     return NextResponse.redirect(

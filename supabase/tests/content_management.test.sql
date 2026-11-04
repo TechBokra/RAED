@@ -47,16 +47,16 @@ select t.ok(not exists (select 1 from public.faq_items where slug = 'q-test'), '
 
 -- ٣) الإعلانات
 insert into public.ads (title, image_url, link_url, placements, is_active) values
-  ('إعلان تجريبي شغّال', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a1.jpg', 'https://example.test/offer', array['home:top','pricing:bottom'], false);
+  ('إعلان تجريبي شغّال', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a1.jpg', 'https://example.test/offer', array['home:mid','pricing:mid'], false);
 select t.ok((select is_active = false from public.ads where title = 'إعلان تجريبي شغّال'), 'الإعلان يُنشأ موقوفًا');
-select t.denied($$insert into public.ads (title, image_url, placements, is_active) values ('مفعّل عند الإنشاء', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a2.jpg', array['home:top'], true)$$, 'لا إنشاء مفعَّل مباشرة');
-select t.denied($$insert into public.ads (title, image_url, placements) values ('صورة خارجية', 'https://evil.example/a.jpg', array['home:top'])$$, 'الصورة لا تكون من خارج سحابتنا');
-select t.denied($$insert into public.ads (title, image_url, link_url, placements) values ('رابط خطر', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', 'javascript:alert(1)', array['home:top'])$$, 'رابط javascript مرفوض');
-select t.denied($$insert into public.ads (title, image_url, link_url, placements) values ('رابط http', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', 'http://example.test', array['home:top'])$$, 'http غير مشفَّر مرفوض');
-select t.denied($$insert into public.ads (title, image_url, link_url, placements) values ('رابط مفتوح', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', '//evil.example/x', array['home:top'])$$, 'رابط بروتوكول نسبي مرفوض');
-select t.denied($$insert into public.ads (title, image_url, placements) values ('خانة سيئة', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', array['home:middle'])$$, 'موضع غير معروف مرفوض');
+select t.denied($$insert into public.ads (title, image_url, placements, is_active) values ('مفعّل عند الإنشاء', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a2.jpg', array['home:mid'], true)$$, 'لا إنشاء مفعَّل مباشرة');
+select t.denied($$insert into public.ads (title, image_url, placements) values ('صورة خارجية', 'https://evil.example/a.jpg', array['home:mid'])$$, 'الصورة لا تكون من خارج سحابتنا');
+select t.denied($$insert into public.ads (title, image_url, link_url, placements) values ('رابط خطر', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', 'javascript:alert(1)', array['home:mid'])$$, 'رابط javascript مرفوض');
+select t.denied($$insert into public.ads (title, image_url, link_url, placements) values ('رابط http', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', 'http://example.test', array['home:mid'])$$, 'http غير مشفَّر مرفوض');
+select t.denied($$insert into public.ads (title, image_url, link_url, placements) values ('رابط مفتوح', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', '//evil.example/x', array['home:mid'])$$, 'رابط بروتوكول نسبي مرفوض');
+select t.denied($$insert into public.ads (title, image_url, placements) values ('خانة سيئة', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', array['home:top'])$$, 'موضع قديم (أعلى الصفحة) لم يعد مقبولًا');
 select t.denied($$insert into public.ads (title, image_url, placements) values ('بلا خانات', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', array[]::text[])$$, 'خانة واحدة على الأقل');
-select t.denied($$insert into public.ads (title, image_url, placements, starts_at, ends_at) values ('نافذة معكوسة', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', array['home:top'], now() + interval '2 days', now() + interval '1 day')$$, 'النهاية بعد البداية');
+select t.denied($$insert into public.ads (title, image_url, placements, starts_at, ends_at) values ('نافذة معكوسة', 'https://res.cloudinary.com/demo/image/upload/v1/raed/ads/a3.jpg', array['home:mid'], now() + interval '2 days', now() + interval '1 day')$$, 'النهاية بعد البداية');
 
 select t.as_anon();
 select t.ok((select count(*) from public.ads) = 0, 'الزائر لا يرى الموقوف');
@@ -71,9 +71,25 @@ update public.ads set is_active = true where title = 'إعلان تجريبي ش
 select t.ok((select count(*) from public.audit_logs where entity = 'ads' and action = 'update') >= 1, 'تفعيل الإعلان يُسجَّل');
 select t.as_anon();
 select t.ok((select count(*) from public.ads) = 1, 'المفعَّل يظهر للزائر');
-select t.ok(public.register_ad_click(current_setting('test.ad')::uuid) = 'https://example.test/offer', 'الشغّال يعيد الرابط من القاعدة');
+select t.ok(public.register_ad_click(current_setting('test.ad')::uuid, 'home:mid') = 'https://example.test/offer', 'الشغّال يعيد الرابط من القاعدة');
+select public.register_ad_view(current_setting('test.ad')::uuid, 'home:mid');
+select public.register_ad_view(current_setting('test.ad')::uuid, 'home:mid');
+select public.register_ad_view(current_setting('test.ad')::uuid, 'pricing:mid');
+select public.register_ad_view(current_setting('test.ad')::uuid, 'faq:mid');
+select public.register_ad_view(current_setting('test.ad')::uuid, 'drop table;');
+select public.register_ad_view(null, 'home:mid');
+select public.register_ad_view(gen_random_uuid(), 'home:mid');
+select public.register_ad_click(current_setting('test.ad')::uuid, 'faq:mid');
+select public.register_ad_click(current_setting('test.ad')::uuid);
+select t.ok((select count(*) from public.ad_stats_daily) = 0, 'الزائر لا يقرأ الإحصاءات');
+select t.denied($$insert into public.ad_stats_daily (ad_id, day, placement, impressions) values (gen_random_uuid(), current_date, 'home:mid', 5)$$, 'الزائر لا يكتب إحصاءات مباشرة');
 select t.as_user('ffffffff-0000-0000-0000-000000000001');
-select t.ok((select click_count = 1 from public.ads where title = 'إعلان تجريبي شغّال'), 'النقرة معدودة');
+select t.ok((select click_count = 3 from public.ads where title = 'إعلان تجريبي شغّال'), 'النقرات معدودة (الخانة المجهولة تُحسب أيضًا)');
+select t.ok((select impressions = 2 and clicks = 1 from public.ad_stats_daily where placement = 'home:mid'), 'الرئيسية: ظهوران ونقرة');
+select t.ok((select impressions = 1 and clicks = 0 from public.ad_stats_daily where placement = 'pricing:mid'), 'الباقات: ظهور واحد');
+select t.ok(not exists (select 1 from public.ad_stats_daily where placement in ('faq:mid', 'drop table;')), 'خانة ليست للإعلان لا تُسجَّل ظهورًا');
+select t.ok((select clicks = 2 from public.ad_stats_daily where placement = 'other'), 'نقرة بخانة غير مسموحة أو بدونها تُجمع تحت other');
+select t.ok((select count(*) from public.ad_stats_daily) = 3, 'ثلاثة صفوف فقط (home وpricing وother)');
 -- نافذة زمنية
 update public.ads set starts_at = now() + interval '1 day' where title = 'إعلان تجريبي شغّال';
 select t.as_anon();
@@ -86,6 +102,8 @@ select t.ok((select count(*) from public.ads) = 0, 'منتهٍ = غير ظاهر
 select t.ok(public.register_ad_click(current_setting('test.ad')::uuid) is null, 'ولا يحوّل بعد نهايته');
 select t.as_user('ffffffff-0000-0000-0000-000000000002');
 select t.ok((select count(*) from public.ads) = 0, 'ولي الأمر لا يرى المنتهي');
+select t.ok((select count(*) from public.ad_stats_daily) = 0, 'ولي الأمر لا يقرأ الإحصاءات');
 delete from public.ads;
 select t.as_service();
+select t.ok((select count(*) from public.ad_stats_daily) = 3, 'ولي الأمر لا يحذف الإعلانات فلا تُحذف إحصاءاتها');
 select t.ok((select count(*) from public.ads) = 1, 'ولي الأمر لا يحذف الإعلانات (الحذف لا يطال أي صف)');

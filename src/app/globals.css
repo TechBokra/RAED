@@ -7,6 +7,8 @@
   --color-raed-green-muted: #2d7a5f;
   --color-raed-orange: #e8892b;
   --color-raed-orange-hover: #d3751a;
+  /* برتقالي للنص الصغير على الخلفيات الفاتحة (تباين ≥ 4.5:1)؛ الأساسي #e8892b للأزرار والعناصر الكبيرة فقط */
+  --color-raed-orange-deep: #a8540f;
   --color-raed-orange-light: #fef5ea;
   --color-raed-cream: #faf8f5;
   --color-raed-sand: #f4ede2;

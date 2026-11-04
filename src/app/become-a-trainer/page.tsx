@@ -106,7 +106,7 @@ export default async function BecomeATrainerPage() {
         {/* Hero */}
         <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-raed-green/10 bg-white/60">
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange mb-4">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange-deep mb-4">
               <Sparkles className="h-3.5 w-3.5" />
               <span>شراكة التربية والأثر</span>
             </div>

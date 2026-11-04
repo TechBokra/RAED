@@ -2,6 +2,7 @@ import { ArrowLeft, CreditCard, Receipt, ShieldCheck, Video, Wallet } from 'luci
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { AdSlot } from '@/components/ads/AdSlot';
 import { PageHero } from '@/components/marketing/PageHero';
 import { PlanCards } from '@/components/marketing/PlanCards';
 import { MarketingShell } from '@/components/MarketingShell';
@@ -34,7 +35,7 @@ export default async function PricingPage() {
   const plans = await getPublicPlans();
 
   return (
-    <MarketingShell adPage="pricing">
+    <MarketingShell>
       <PageHero
         slot="heroPricing"
         icon={<Wallet aria-hidden="true" />}
@@ -75,6 +76,8 @@ export default async function PricingPage() {
         </div>
       </section>
 
+      <AdSlot page="pricing" />
+
       <section className="border-y border-raed-green/10 bg-white/60 py-14 sm:py-16">
         <div className="mx-auto grid max-w-5xl gap-10 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
           <div>
@@ -106,7 +109,7 @@ export default async function PricingPage() {
         <p className="text-sm text-raed-green/75">لديك سؤال عن الأسعار أو المواعيد؟</p>
         <Link
           href="/faq"
-          className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-raed-orange hover:underline"
+          className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-raed-orange-deep hover:underline"
         >
           <span>راجع الأسئلة الشائعة</span>
           <ArrowLeft className="h-4 w-4" />

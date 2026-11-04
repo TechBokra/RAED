@@ -18,7 +18,7 @@ export function PageHero({ eyebrow, title, lead, children, slot, icon }: Props) 
   const text = (
     <>
       {eyebrow ? (
-        <span className="inline-block rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange">
+        <span className="inline-block rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange-deep">
           {eyebrow}
         </span>
       ) : null}

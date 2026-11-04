@@ -100,7 +100,7 @@ export default async function QualityPage() {
                     ) : null}
                   </dl>
                 ) : (
-                  <p className="text-sm text-raed-orange">لا تقرير مدرب لهذه الجلسة.</p>
+                  <p className="text-sm text-raed-orange-deep">لا تقرير مدرب لهذه الجلسة.</p>
                 )}
                 {s.summary ? (
                   <p className="whitespace-pre-wrap text-sm">

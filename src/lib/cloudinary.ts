@@ -90,11 +90,12 @@ export type ImageFit = 'fill' | 'contain';
 /**
  * رابط صورة محسَّن لمساحة بعينها. يُدخل التحويل بعد `/image/upload/`:
  * fill = قصّ ذكي (g_auto) على نسبة المساحة، contain = تصغير كامل دون قص (للشعارات).
+ * trim = قصّ الهوامش الفارغة حول الصورة أولًا (للشعارات المرفوعة بخلفية بيضاء واسعة).
  * رابط غير سحابي يُرجَع كما هو (لا نحوّل ما لا نعرفه).
  */
 export function transformedImageUrl(
   url: string,
-  opts: { width: number; ratio?: string | undefined; fit: ImageFit },
+  opts: { width: number; ratio?: string | undefined; fit: ImageFit; trim?: boolean | undefined },
 ): string {
   const marker = '/image/upload/';
   const at = url.indexOf(marker);
@@ -107,7 +108,8 @@ export function transformedImageUrl(
   } else {
     parts.push('c_limit', `w_${width}`);
   }
-  return `${url.slice(0, at + marker.length)}${parts.join(',')}/${url.slice(at + marker.length)}`;
+  const trim = opts.trim ? 'e_trim:10/' : '';
+  return `${url.slice(0, at + marker.length)}${trim}${parts.join(',')}/${url.slice(at + marker.length)}`;
 }
 
 const PUBLIC_ID = /^[a-zA-Z0-9][a-zA-Z0-9/_-]{0,200}$/;
