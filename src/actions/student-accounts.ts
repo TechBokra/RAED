@@ -94,6 +94,16 @@ export async function resetStudentPasswordAction(
   const admin = createAdminSupabase();
   if (!admin) return fail('الخدمة غير مفعّلة بعد. تواصل مع الدعم.');
 
+  // حساب سجّله الابن بنفسه (مستخدم) ببريده: لا يُعاد تعيين سره من ولي الأمر، يستعيده بنفسه.
+  const { data: account } = await admin
+    .from('user_profiles')
+    .select('role')
+    .eq('id', accountId)
+    .maybeSingle();
+  if (account?.role !== 'student') {
+    return fail('هذا الحساب سجّله ابنك بنفسه. يستعيد كلمة المرور من «نسيت كلمة المرور».');
+  }
+
   const password = generatePassword();
   const { data, error } = await admin.auth.admin.updateUserById(accountId, { password });
   const email = data.user?.email;

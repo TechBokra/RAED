@@ -424,6 +424,42 @@ export type Database = {
           },
         ];
       };
+      member_link_codes: {
+        Row: {
+          code: string;
+          created_at: string;
+          expires_at: string;
+          id: string;
+          member_id: string;
+          used_at: string | null;
+          used_by: string | null;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          expires_at: string;
+          id?: string;
+          member_id: string;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          member_id?: string;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Relationships: [];
+      };
+      link_code_attempts: {
+        Row: { attempted_at: string; guardian_id: string; id: string };
+        Insert: { attempted_at?: string; guardian_id: string; id?: string };
+        Update: { attempted_at?: string; guardian_id?: string; id?: string };
+        Relationships: [];
+      };
       coach_messages: {
         Row: {
           body: string;
@@ -2043,6 +2079,7 @@ export type Database = {
           admin_role_id: string | null;
           archived_at: string | null;
           avatar_url: string | null;
+          birth_date: string | null;
           created_at: string;
           full_name: string;
           id: string;
@@ -2056,6 +2093,7 @@ export type Database = {
           admin_role_id?: string | null;
           archived_at?: string | null;
           avatar_url?: string | null;
+          birth_date?: string | null;
           created_at?: string;
           full_name: string;
           id: string;
@@ -2069,6 +2107,7 @@ export type Database = {
           admin_role_id?: string | null;
           archived_at?: string | null;
           avatar_url?: string | null;
+          birth_date?: string | null;
           created_at?: string;
           full_name?: string;
           id?: string;
@@ -2184,6 +2223,9 @@ export type Database = {
       child_progress: { Args: { p_child: string }; Returns: Json };
       contains_contact_info: { Args: { p_text: string }; Returns: boolean };
       instructor_assigned_to: { Args: { p_enrollment: string }; Returns: boolean };
+      create_member_link_code: { Args: Record<PropertyKey, never>; Returns: Json };
+      preview_member_link: { Args: { p_code: string }; Returns: Json };
+      redeem_member_link: { Args: { p_code: string }; Returns: Json };
       mark_coach_message_read: { Args: { p_message: string }; Returns: undefined };
       mark_trainer_thread_read: { Args: { p_enrollment: string }; Returns: undefined };
       send_coach_message: { Args: { p_body: string; p_enrollment: string }; Returns: string };
@@ -2457,7 +2499,8 @@ export type Database = {
         | 'missed_student'
         | 'missed_instructor'
         | 'cancelled';
-      user_role: 'guardian' | 'student' | 'instructor' | 'general_supervisor' | 'super_admin';
+      user_role:
+        'guardian' | 'student' | 'instructor' | 'general_supervisor' | 'super_admin' | 'member';
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -2614,7 +2657,14 @@ export const Constants = {
         'missed_instructor',
         'cancelled',
       ],
-      user_role: ['guardian', 'student', 'instructor', 'general_supervisor', 'super_admin'],
+      user_role: [
+        'guardian',
+        'student',
+        'instructor',
+        'general_supervisor',
+        'super_admin',
+        'member',
+      ],
     },
   },
 } as const;

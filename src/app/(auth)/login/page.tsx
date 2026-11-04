@@ -48,6 +48,13 @@ export default async function LoginPage({ searchParams }: Props) {
           >
             أنشئ حساب ولي أمر
           </Link>
+          {' · '}
+          <Link
+            href="/signup/member"
+            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+          >
+            عمري 13–18 وأسجّل بنفسي
+          </Link>
         </p>
       </main>
       <Footer supportEmail={getSupportEmail()} />

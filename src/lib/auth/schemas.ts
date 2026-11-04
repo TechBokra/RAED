@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { ageInYears } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 import { loginIdentifierToEmail } from '@/lib/children/credentials';
 
 /** مخططات التحقق لنماذج الدخول والتسجيل (docs/engineering-standards.md §5). رسائلها عربية للمستخدم. */
@@ -23,6 +25,28 @@ export const signUpSchema = z.object({
   email,
   password,
 });
+
+/** تسجيل «مستخدم»: من 13 إلى 18 سنة (مطابق لقيد القاعدة)، بتاريخ ميلاد صحيح. */
+export const memberSignUpSchema = signUpSchema
+  .extend({ birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'اختر تاريخ ميلادك') })
+  .superRefine((v, ctx) => {
+    const age = ageInYears(v.birthDate, cairoToday());
+    if (age === null) {
+      ctx.addIssue({ code: 'custom', path: ['birthDate'], message: 'تاريخ الميلاد غير صحيح' });
+    } else if (age < 13) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['birthDate'],
+        message: 'حساب «مستخدم» لمن عمره 13 سنة فأكثر. يسجّل ولي أمرك ويضيفك من حسابه.',
+      });
+    } else if (age > 18) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['birthDate'],
+        message: 'البرامج الحالية لأعمار من 13 إلى 18 سنة.',
+      });
+    }
+  });
 
 /** الدخول بالبريد (ولي الأمر/المدرب/الإدارة) أو باسم دخول (حساب طفل). */
 const loginIdentifier = z
@@ -48,6 +72,7 @@ export const resetPasswordSchema = z
   });
 
 export type SignUpInput = z.infer<typeof signUpSchema>;
+export type MemberSignUpInput = z.infer<typeof memberSignUpSchema>;
 export type SignInInput = z.infer<typeof signInSchema>;
 
 /** يحوّل أول خطأ Zod إلى (رسالة، حقل) ليعرضه النموذج عند الخانة المعنية. */

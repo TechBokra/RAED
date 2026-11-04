@@ -2,7 +2,14 @@ import type { Database } from '@/types/supabase';
 
 export type UserRole = Database['public']['Enums']['user_role'];
 
-const ROLES = ['guardian', 'student', 'instructor', 'general_supervisor', 'super_admin'] as const;
+const ROLES = [
+  'guardian',
+  'student',
+  'member',
+  'instructor',
+  'general_supervisor',
+  'super_admin',
+] as const;
 
 export function isUserRole(value: unknown): value is UserRole {
   return typeof value === 'string' && (ROLES as readonly string[]).includes(value);
@@ -15,6 +22,9 @@ export function homePathForRole(role: UserRole): string {
       return '/account';
     case 'student':
       return '/student';
+    case 'member':
+      // يحوّله /member إلى /student بعد ربطه بولي أمر.
+      return '/member';
     case 'instructor':
       return '/instructor';
     case 'general_supervisor':
@@ -26,7 +36,8 @@ export function homePathForRole(role: UserRole): string {
 /** المسارات المحمية والدور المطلوب لكل بادئة. */
 const PROTECTED_PREFIXES: ReadonlyArray<{ prefix: string; roles: readonly UserRole[] }> = [
   { prefix: '/account', roles: ['guardian'] },
-  { prefix: '/student', roles: ['student'] },
+  { prefix: '/student', roles: ['student', 'member'] },
+  { prefix: '/member', roles: ['member'] },
   { prefix: '/instructor', roles: ['instructor'] },
   { prefix: '/admin', roles: ['general_supervisor', 'super_admin'] },
 ];

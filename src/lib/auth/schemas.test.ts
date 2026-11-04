@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { cairoToday } from '@/lib/cairo-time';
+
 import { authErrorMessage } from './errors';
-import { firstIssue, signInSchema, signUpSchema } from './schemas';
+import { firstIssue, memberSignUpSchema, signInSchema, signUpSchema } from './schemas';
 
 describe('signUpSchema', () => {
   it('يقبل بيانات صحيحة ويطبّع البريد', () => {
@@ -54,5 +56,38 @@ describe('authErrorMessage', () => {
   it('رسالة عامة لأي خطأ غير معروف (لا تسريب تفاصيل)', () => {
     expect(authErrorMessage('some_internal_thing')).toBe('تعذّر إتمام العملية. حاول مرة أخرى.');
     expect(authErrorMessage(undefined)).toBe('تعذّر إتمام العملية. حاول مرة أخرى.');
+  });
+});
+
+function yearsAgo(years: number): string {
+  const [y, m, d] = cairoToday().split('-');
+  return `${Number(y) - years}-${m}-${d}`;
+}
+
+describe('memberSignUpSchema', () => {
+  const base = { fullName: 'سارة أحمد', email: 'sara@example.com', password: 'secret-pass-1' };
+
+  it('يقبل 13 و15 و18 سنة', () => {
+    for (const age of [13, 15, 18]) {
+      expect(memberSignUpSchema.safeParse({ ...base, birthDate: yearsAgo(age) }).success).toBe(
+        true,
+      );
+    }
+  });
+
+  it('يرفض الأصغر من 13 برسالة توجّه لولي الأمر', () => {
+    const r = memberSignUpSchema.safeParse({ ...base, birthDate: yearsAgo(12) });
+    expect(r.success).toBe(false);
+    if (!r.success) {
+      expect(firstIssue(r.error).field).toBe('birthDate');
+      expect(r.error.issues[0]?.message).toContain('ولي أمرك');
+    }
+  });
+
+  it('يرفض الأكبر من 18 وتاريخًا تالفًا ومستقبليًا', () => {
+    expect(memberSignUpSchema.safeParse({ ...base, birthDate: yearsAgo(25) }).success).toBe(false);
+    expect(memberSignUpSchema.safeParse({ ...base, birthDate: '2015-02-31' }).success).toBe(false);
+    expect(memberSignUpSchema.safeParse({ ...base, birthDate: '2999-01-01' }).success).toBe(false);
+    expect(memberSignUpSchema.safeParse({ ...base, birthDate: '' }).success).toBe(false);
   });
 });

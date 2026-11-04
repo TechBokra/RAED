@@ -17,7 +17,7 @@ const answerSchema = z.object({
  * والمفتاح لا يغادر القاعدة. لا نُظهر للطفل «صح/خطأ» أبدًا، فنتجاهل ناتج الدالة هنا.
  */
 export async function submitChallengeAnswerAction(formData: FormData): Promise<void> {
-  await requireRole(['student']);
+  await requireRole(['student', 'member']);
   const raw = {
     assignmentId: formData.get('assignmentId'),
     choice: formData.get('choice'),

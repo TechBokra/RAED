@@ -8,6 +8,7 @@ import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
 import {
   firstIssue,
   forgotPasswordSchema,
+  memberSignUpSchema,
   resetPasswordSchema,
   signInSchema,
   signUpSchema,
@@ -51,6 +52,50 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
 
   // جلسة فورية = التأكيد بالبريد معطّل في المشروع؛ وإلا ننتظر رابط التأكيد.
   if (data.session) redirect(homePathForRole('guardian'));
+  return ok({ message: 'أرسلنا لك رسالة لتأكيد البريد. افتحها لإكمال التسجيل.' });
+}
+
+/**
+ * تسجيل «مستخدم» (13–18 سنة). الخادم يتحقق من العمر هنا، ومُشغِّل القاعدة يتحقق مرة ثانية قبل منح الدور member.
+ * لا اشتراك قبل ربط الحساب بولي أمر بكود (انظر /member).
+ */
+export async function signUpMemberAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  if (!(await isFeatureEnabled('members.signup_open'))) {
+    return fail(FEATURE_CLOSED_MESSAGES['members.signup_open']);
+  }
+  const parsed = memberSignUpSchema.safeParse({
+    fullName: formString(formData, 'fullName'),
+    email: formString(formData, 'email'),
+    password: formString(formData, 'password'),
+    birthDate: formString(formData, 'birthDate'),
+  });
+  if (!parsed.success) {
+    const { message, field } = firstIssue(parsed.error);
+    return fail(message, field);
+  }
+
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const base = siteUrl();
+  const { data, error } = await supabase.auth.signUp({
+    email: parsed.data.email,
+    password: parsed.data.password,
+    options: {
+      data: {
+        full_name: parsed.data.fullName,
+        signup_kind: 'member',
+        birth_date: parsed.data.birthDate,
+      },
+      ...(base ? { emailRedirectTo: `${base}/auth/callback` } : {}),
+    },
+  });
+  if (error) return fail(authErrorMessage(error.code));
+
+  if (data.session) redirect(homePathForRole('member'));
   return ok({ message: 'أرسلنا لك رسالة لتأكيد البريد. افتحها لإكمال التسجيل.' });
 }
 

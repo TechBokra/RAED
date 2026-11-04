@@ -6,6 +6,7 @@ describe('homePathForRole', () => {
   it('لكل دور صفحة', () => {
     expect(homePathForRole('guardian')).toBe('/account');
     expect(homePathForRole('student')).toBe('/student');
+    expect(homePathForRole('member')).toBe('/member');
     expect(homePathForRole('instructor')).toBe('/instructor');
     expect(homePathForRole('general_supervisor')).toBe('/admin');
     expect(homePathForRole('super_admin')).toBe('/admin');
@@ -26,6 +27,8 @@ describe('protectedPrefixFor', () => {
     expect(protectedPrefixFor('/admin/users')?.prefix).toBe('/admin');
     expect(protectedPrefixFor('/administrator')).toBeUndefined();
     expect(protectedPrefixFor('/faq')).toBeUndefined();
+    expect(protectedPrefixFor('/member')?.roles).toEqual(['member']);
+    expect(protectedPrefixFor('/student/progress')?.roles).toContain('member');
   });
 });
 

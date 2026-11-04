@@ -45,7 +45,16 @@ export default async function SignUpPage() {
           </Link>
           .
         </p>
-        <p className="mt-6 text-sm">
+        <p className="mt-6 text-sm leading-7">
+          عمرك من 13 إلى 18 سنة وتريد التسجيل بنفسك؟{' '}
+          <Link
+            href="/signup/member"
+            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+          >
+            أنشئ حساب مستخدم
+          </Link>
+        </p>
+        <p className="mt-2 text-sm">
           لديك حساب؟{' '}
           <Link
             href="/login"

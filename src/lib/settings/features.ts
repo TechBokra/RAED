@@ -20,6 +20,13 @@ export const FEATURE_FLAGS = [
     default: true,
   },
   {
+    key: 'members.signup_open',
+    label: 'فتح تسجيل «مستخدم» (13–18 سنة)',
+    description:
+      'يسمح لمن عمره 13–18 سنة بإنشاء حسابه بنفسه. لا يستطيع الاشتراك قبل ربط حسابه بولي أمر بكود، وولي الأمر هو من يشترك ويدفع ويتابع تقدّمه.',
+    default: false,
+  },
+  {
     key: 'enrollment.open',
     label: 'قبول اشتراكات جديدة',
     description:
@@ -77,6 +84,8 @@ export function featureFlagsFromForm(isChecked: (key: FeatureKey) => boolean): F
 
 export const FEATURE_CLOSED_MESSAGES: Record<FeatureKey, string> = {
   'signup.open': 'التسجيل مغلق مؤقتًا. نفتحه قريبًا؛ تابعنا على واتساب.',
+  'members.signup_open':
+    'تسجيل حساب «مستخدم» مغلق مؤقتًا. نفتحه قريبًا؛ يمكن لولي أمرك التسجيل وإضافتك في الوقت الحالي.',
   'enrollment.open': 'الاشتراكات الجديدة مغلقة مؤقتًا. سنعلن عن فتحها قريبًا.',
   'trainers.applications_open': 'باب التقديم للمدربين مغلق مؤقتًا. سنعلن عن فتحه قريبًا.',
   'messages.coach': 'رسائل المدرب الأسبوعية غير متاحة حاليًا. ستظهر هنا حين تُفعَّل.',

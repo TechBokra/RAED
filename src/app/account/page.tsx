@@ -50,6 +50,14 @@ export default async function AccountPage() {
             التواصل مع المدرب
           </Link>
         ) : null}
+        {flags['members.signup_open'] ? (
+          <Link
+            href="/account/link"
+            className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+          >
+            ربط حساب ابن سجّل بنفسه
+          </Link>
+        ) : null}
         {data.enrollments.length > 0 ? (
           <Link
             href="/account/reports"
@@ -138,16 +146,23 @@ export default async function AccountPage() {
             الطفل يدخل بحسابه الخاص ليرى تحدي اليوم ونقاطه وموعد جلسته. لا يرى المدفوعات ولا
             بياناتك.
           </p>
-          {data.children.map((c) => (
-            <StudentAccountPanel
-              key={c.id}
-              childId={c.id}
-              childName={c.fullName}
-              hasAccount={c.hasAccount}
-              createAction={createStudentAccountAction}
-              resetAction={resetStudentPasswordAction}
-            />
-          ))}
+          {data.children.map((c) =>
+            c.selfRegistered ? (
+              <p key={c.id} className="rounded-xl bg-raed-cream/60 p-4 text-sm leading-7">
+                <span className="font-semibold">{c.fullName}</span> سجّل حسابه بنفسه ويدخل ببريده.
+                إن نسي كلمة المرور فمن «نسيت كلمة المرور» في صفحة الدخول.
+              </p>
+            ) : (
+              <StudentAccountPanel
+                key={c.id}
+                childId={c.id}
+                childName={c.fullName}
+                hasAccount={c.hasAccount}
+                createAction={createStudentAccountAction}
+                resetAction={resetStudentPasswordAction}
+              />
+            ),
+          )}
         </section>
       ) : null}
 

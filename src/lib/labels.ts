@@ -21,6 +21,7 @@ export const ENROLLMENT_STATUS_LABELS: Record<string, string> = {
 export const ROLE_LABELS: Record<UserRole, string> = {
   guardian: 'ولي أمر',
   student: 'طفل',
+  member: 'مستخدم',
   instructor: 'مدرب',
   general_supervisor: 'مشرف',
   super_admin: 'مدير عام',
@@ -60,5 +61,6 @@ export const SESSION_STATUS_LABELS: Record<string, string> = {
 export const ROLE_BY_PARTY: Record<string, string> = {
   guardian: 'ولي أمر',
   student: 'طفل',
+  member: 'مستخدم',
   instructor: 'مدرب',
 };

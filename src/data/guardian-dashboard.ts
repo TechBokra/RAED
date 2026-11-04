@@ -7,7 +7,14 @@ import type { Database } from '@/types/supabase';
 
 type EnrollmentStatus = Database['public']['Enums']['enrollment_status'];
 
-export type GuardianChild = { id: string; fullName: string; ageGroup: string; hasAccount: boolean };
+export type GuardianChild = {
+  id: string;
+  fullName: string;
+  ageGroup: string;
+  hasAccount: boolean;
+  /** حساب أنشأه الابن بنفسه (دور مستخدم) وربطه بكود: يدخل ببريده ولا يُعاد تعيين سره من هنا. */
+  selfRegistered: boolean;
+};
 
 export type GuardianEnrollment = {
   id: string;
@@ -60,12 +67,23 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
   ]);
   if (childrenRes.error || enrollmentsRes.error) return null;
 
+  // حسابات الأبناء التي سجّلها أصحابها بأنفسهم (RLS تسمح لولي الأمر بقراءة دور حساب ابنه).
+  const accountIds = childrenRes.data
+    .map((c) => c.account_profile_id)
+    .filter((id): id is string => id !== null);
+  const rolesRes = accountIds.length
+    ? await supabase.from('user_profiles').select('id, role').in('id', accountIds)
+    : { data: [], error: null };
+  if (rolesRes.error) return null;
+  const selfRegistered = new Set(rolesRes.data.filter((r) => r.role === 'member').map((r) => r.id));
+
   const today = cairoToday();
   const children: GuardianChild[] = childrenRes.data.map((c) => ({
     id: c.id,
     fullName: c.full_name,
     ageGroup: ageBandLabel(ageBandFor(c.birth_date, today)),
     hasAccount: c.account_profile_id !== null,
+    selfRegistered: c.account_profile_id !== null && selfRegistered.has(c.account_profile_id),
   }));
   const nameById = new Map(children.map((c) => [c.id, c.fullName]));
 

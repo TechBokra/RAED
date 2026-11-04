@@ -99,7 +99,7 @@ const idSchema = z.uuid();
 
 /** يُستدعى من العميل عند فتح رسالة الطفل. بلا revalidate عمدًا (لا حلقة إعادة رسم). */
 export async function markCoachMessageReadAction(messageId: string): Promise<void> {
-  await requireRole(['student']);
+  await requireRole(['student', 'member']);
   if (!idSchema.safeParse(messageId).success) return;
   const supabase = await createServerSupabase();
   if (!supabase) return;
