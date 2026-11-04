@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { addQaReviewAction } from '@/actions/admin-quality';
 import { QaReviewForm } from '@/components/admin/QaReviewForm';
+import { StatCard } from '@/components/admin/StatCard';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getQualityOverview } from '@/data/admin-quality';
 import { requirePermission } from '@/lib/auth/session';
@@ -10,16 +11,6 @@ import { OBJECTIVES_LABELS, PARTICIPATION_LABELS } from '@/lib/instructor/schema
 import { ROLE_BY_PARTY } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'الجودة والتقييمات | إدارة رائد' };
-
-function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
-  return (
-    <div className="rounded-2xl border border-raed-green/10 bg-white p-5">
-      <p className="text-sm text-raed-green/70">{label}</p>
-      <p className="mt-1 text-3xl font-bold tabular-nums">{value}</p>
-      {note ? <p className="mt-1 text-xs text-raed-green/60">{note}</p> : null}
-    </div>
-  );
-}
 
 const dash = '—';
 const fmt = (n: number | null, suffix = '') => (n === null ? dash : `${n}${suffix}`);
@@ -44,16 +35,16 @@ export default async function QualityPage() {
       </div>
 
       <section aria-label="الأرقام" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Stat label="جلسات مكتملة" value={String(q.completedSessions)} />
-        <Stat
+        <StatCard label="جلسات مكتملة" value={String(q.completedSessions)} />
+        <StatCard
           label="نسبة حضور الأطفال"
           value={fmt(q.attendancePct, '%')}
           note={`من ${q.reportsCount} تقرير`}
         />
-        <Stat label="تقييمات الأسر" value={String(q.feedback.count)} />
-        <Stat label="متوسط الفهم (من 5)" value={fmt(q.feedback.avgUnderstanding)} />
-        <Stat label="متوسط الراحة (من 5)" value={fmt(q.feedback.avgComfort)} />
-        <Stat label="يرغبون بالمتابعة" value={fmt(q.feedback.wantsContinuePct, '%')} />
+        <StatCard label="تقييمات الأسر" value={String(q.feedback.count)} />
+        <StatCard label="متوسط الفهم (من 5)" value={fmt(q.feedback.avgUnderstanding)} />
+        <StatCard label="متوسط الراحة (من 5)" value={fmt(q.feedback.avgComfort)} />
+        <StatCard label="يرغبون بالمتابعة" value={fmt(q.feedback.wantsContinuePct, '%')} />
       </section>
 
       {noData ? (

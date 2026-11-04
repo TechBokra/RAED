@@ -6,15 +6,11 @@ import { DataRequestForm } from '@/components/forms/DataRequestForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { getPrivacyOverview } from '@/data/guardian-privacy';
+import { formatCairoDate } from '@/lib/format';
 import { CONSENT_KIND_LABELS, type ConsentKind } from '@/lib/legal/consent';
 import { DATA_REQUEST_KIND_LABELS, DATA_REQUEST_STATUS_LABELS } from '@/lib/privacy/schemas';
 
 export const metadata: Metadata = { title: 'الخصوصية وبياناتك | رائد' };
-
-const dateFormat = new Intl.DateTimeFormat('ar-EG', {
-  timeZone: 'Africa/Cairo',
-  dateStyle: 'medium',
-});
 
 export default async function PrivacyPage() {
   const data = await getPrivacyOverview();
@@ -51,8 +47,7 @@ export default async function PrivacyPage() {
                   {CONSENT_KIND_LABELS[c.kind as ConsentKind] ?? c.kind}
                 </span>
                 <span className="text-raed-green/70">
-                  النسخة <span dir="ltr">{c.version}</span> ·{' '}
-                  {dateFormat.format(new Date(c.acceptedAt))}
+                  النسخة <span dir="ltr">{c.version}</span> · {formatCairoDate(c.acceptedAt)}
                 </span>
               </li>
             ))}
@@ -81,9 +76,7 @@ export default async function PrivacyPage() {
                   {DATA_REQUEST_STATUS_LABELS[r.status]}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-raed-green/60">
-                {dateFormat.format(new Date(r.createdAt))}
-              </p>
+              <p className="mt-1 text-xs text-raed-green/60">{formatCairoDate(r.createdAt)}</p>
               {r.note ? <p className="mt-2 text-sm">ملاحظتك: {r.note}</p> : null}
               {r.reviewNote ? (
                 <p className="mt-2 text-sm text-raed-green/80">رد الإدارة: {r.reviewNote}</p>

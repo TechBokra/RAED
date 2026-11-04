@@ -4,17 +4,13 @@ import { resolveDataRequestAction } from '@/actions/privacy';
 import { DataRequestActions } from '@/components/admin/DataRequestActions';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
+import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
 import { getDataRequests } from '@/data/admin-data-requests';
 import { requirePermission } from '@/lib/auth/session';
+import { formatCairoDate } from '@/lib/format';
 import { DATA_REQUEST_KIND_LABELS, DATA_REQUEST_STATUS_LABELS } from '@/lib/privacy/schemas';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const metadata: Metadata = { title: 'طلبات البيانات | إدارة رائد' };
-
-const dateFormat = new Intl.DateTimeFormat('ar-EG', {
-  timeZone: 'Africa/Cairo',
-  dateStyle: 'medium',
-});
 
 export default async function DataRequestsPage() {
   await requirePermission('canManageUsers');
@@ -47,7 +43,7 @@ export default async function DataRequestsPage() {
                   {DATA_REQUEST_STATUS_LABELS[r.status]}
                 </span>
                 <time className="ms-auto text-xs text-raed-green/60" dateTime={r.createdAt}>
-                  {dateFormat.format(new Date(r.createdAt))}
+                  {formatCairoDate(r.createdAt)}
                 </time>
               </div>
               <p className="text-sm">
@@ -55,18 +51,10 @@ export default async function DataRequestsPage() {
                 {r.requesterPhone ? (
                   <>
                     {' · '}
-                    <a
-                      href={buildWhatsAppLink(
-                        r.requesterPhone,
-                        'السلام عليكم، بخصوص طلبك في رائد.',
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      dir="ltr"
-                      className="font-bold text-raed-orange hover:underline"
-                    >
-                      +{r.requesterPhone}
-                    </a>
+                    <WhatsAppLink
+                      phone={r.requesterPhone}
+                      message={'السلام عليكم، بخصوص طلبك في رائد.'}
+                    />
                   </>
                 ) : null}
               </p>

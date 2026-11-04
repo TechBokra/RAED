@@ -1,22 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { StatCard } from '@/components/admin/StatCard';
 import { LoadError } from '@/components/ui/PageStates';
 import { getAdminOverview } from '@/data/admin-overview';
 import { getSupportCounts } from '@/data/admin-support';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'لوحة الإدارة | رائد' };
-
-function Stat({ label, value, note }: { label: string; value: number; note?: string }) {
-  return (
-    <div className="rounded-2xl border border-raed-green/10 bg-white p-5">
-      <p className="text-sm text-raed-green/70">{label}</p>
-      <p className="mt-1 text-3xl font-bold tabular-nums">{value}</p>
-      {note ? <p className="mt-1 text-xs text-raed-green/60">{note}</p> : null}
-    </div>
-  );
-}
 
 export default async function AdminHome() {
   const [o, support] = await Promise.all([getAdminOverview(), getSupportCounts()]);
@@ -66,19 +57,19 @@ export default async function AdminHome() {
       ) : null}
 
       <section aria-label="الأرقام" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Stat label="أولياء الأمور" value={o.guardians} />
-        <Stat label="الأبناء المسجلون" value={o.children} />
-        <Stat
+        <StatCard label="أولياء الأمور" value={o.guardians} />
+        <StatCard label="الأبناء المسجلون" value={o.children} />
+        <StatCard
           label="جلسات المنهج المعتمدة"
           value={o.sessionsApproved}
           note={`من ${o.sessionsTotal}`}
         />
-        <Stat label="الخطط المفعّلة" value={o.plansActive} note={`من ${o.plansTotal}`} />
-        <Stat label="بانتظار تأكيد الدفع" value={pending} />
+        <StatCard label="الخطط المفعّلة" value={o.plansActive} note={`من ${o.plansTotal}`} />
+        <StatCard label="بانتظار تأكيد الدفع" value={pending} />
         {support ? (
           <>
-            <Stat label="طلبات تغيير مواعيد معلّقة" value={support.pendingChanges} />
-            <Stat label="بلاغات مفتوحة" value={support.openIncidents} />
+            <StatCard label="طلبات تغيير مواعيد معلّقة" value={support.pendingChanges} />
+            <StatCard label="بلاغات مفتوحة" value={support.openIncidents} />
           </>
         ) : null}
       </section>

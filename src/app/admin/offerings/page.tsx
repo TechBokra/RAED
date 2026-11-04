@@ -8,22 +8,18 @@ import {
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
+import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
 import { getOfferingsAdminData } from '@/data/admin-offerings';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
+import { formatCairoDate } from '@/lib/format';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import {
   ageRangeLabel,
   INTEREST_STATUS_LABELS,
   OFFERING_KIND_LABELS,
 } from '@/lib/offerings/schemas';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const metadata: Metadata = { title: 'الورش والاستشارات | إدارة رائد' };
-
-const dateFormat = new Intl.DateTimeFormat('ar-EG', {
-  timeZone: 'Africa/Cairo',
-  dateStyle: 'medium',
-});
 
 export default async function AdminOfferingsPage() {
   await requirePermission('canManageContent');
@@ -67,7 +63,7 @@ export default async function AdminOfferingsPage() {
                   {INTEREST_STATUS_LABELS[i.status]}
                 </span>
                 <time className="ms-auto text-xs text-raed-green/60" dateTime={i.createdAt}>
-                  {dateFormat.format(new Date(i.createdAt))}
+                  {formatCairoDate(i.createdAt)}
                 </time>
               </div>
               <p className="text-sm">
@@ -76,18 +72,10 @@ export default async function AdminOfferingsPage() {
                 {i.guardianPhone ? (
                   <>
                     {' · '}
-                    <a
-                      href={buildWhatsAppLink(
-                        i.guardianPhone,
-                        'السلام عليكم، بخصوص اهتمامك بورش رائد.',
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      dir="ltr"
-                      className="font-bold text-raed-orange hover:underline"
-                    >
-                      +{i.guardianPhone}
-                    </a>
+                    <WhatsAppLink
+                      phone={i.guardianPhone}
+                      message={'السلام عليكم، بخصوص اهتمامك بورش رائد.'}
+                    />
                   </>
                 ) : null}
               </p>

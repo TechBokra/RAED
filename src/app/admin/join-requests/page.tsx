@@ -3,16 +3,17 @@ import type { Metadata } from 'next';
 import { acceptJoinRequestAction, reviewJoinRequestAction } from '@/actions/join-requests';
 import { JoinRequestActions } from '@/components/admin/JoinRequestActions';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
+import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
 import { getJoinRequests, type JoinRequestRow } from '@/data/admin-join-requests';
 import { ageBandLabel } from '@/lib/age';
 import { requirePermission } from '@/lib/auth/session';
+import { formatCairoDate } from '@/lib/format';
 import {
   DEGREE_LABELS,
   REQUEST_STATUS_LABELS,
   TECH_SKILL_LABELS,
 } from '@/lib/join-requests/schemas';
 import { DOMAIN_LABELS } from '@/lib/labels';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const metadata: Metadata = { title: 'طلبات انضمام المدربين | إدارة رائد' };
 
@@ -22,11 +23,6 @@ const STATUS_TONE: Record<string, string> = {
   accepted: 'bg-raed-green text-white',
   rejected: 'bg-red-100 text-red-700',
 };
-
-const dateFormat = new Intl.DateTimeFormat('ar-EG', {
-  timeZone: 'Africa/Cairo',
-  dateStyle: 'medium',
-});
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -56,25 +52,18 @@ function RequestCard({ r }: { r: JoinRequestRow }) {
           {REQUEST_STATUS_LABELS[r.status]}
         </span>
         <time className="ms-auto text-xs text-raed-green/60" dateTime={r.createdAt}>
-          {dateFormat.format(new Date(r.createdAt))}
+          {formatCairoDate(r.createdAt)}
         </time>
       </summary>
 
       <div className="space-y-5 border-t border-raed-green/10 p-4">
         <dl className="space-y-2">
           <Row label="الهاتف">
-            <a
-              href={buildWhatsAppLink(
-                r.phone,
-                `السلام عليكم ${r.fullName}، بخصوص طلب انضمامك مدربًا في رائد.`,
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              dir="ltr"
-              className="inline-block py-1 font-bold text-raed-orange hover:underline"
-            >
-              +{r.phone}
-            </a>
+            <WhatsAppLink
+              phone={r.phone}
+              message={`السلام عليكم ${r.fullName}، بخصوص طلب انضمامك مدربًا في رائد.`}
+              className="inline-block py-1"
+            />
           </Row>
           <Row label="البريد">
             <span dir="ltr" className="break-all">

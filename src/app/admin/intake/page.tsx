@@ -5,11 +5,11 @@ import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { ScheduleIntroForm } from '@/components/admin/ScheduleIntroForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
+import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
 import { getIntakeAdminData } from '@/data/admin-intake';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { INTRO_STATUS_LABELS } from '@/lib/intake/schemas';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const metadata: Metadata = { title: 'الجلسات التعريفية | إدارة رائد' };
 
@@ -54,18 +54,10 @@ export default async function AdminIntakePage() {
                 {i.guardianPhone ? (
                   <>
                     {' · '}
-                    <a
-                      href={buildWhatsAppLink(
-                        i.guardianPhone,
-                        'السلام عليكم، بخصوص الجلسة التعريفية في رائد.',
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      dir="ltr"
-                      className="font-bold text-raed-orange hover:underline"
-                    >
-                      +{i.guardianPhone}
-                    </a>
+                    <WhatsAppLink
+                      phone={i.guardianPhone}
+                      message={'السلام عليكم، بخصوص الجلسة التعريفية في رائد.'}
+                    />
                   </>
                 ) : null}
               </p>

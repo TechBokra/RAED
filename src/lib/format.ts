@@ -12,6 +12,17 @@ export function formatCairoDateTime(iso: string): string {
   }).format(d);
 }
 
+const CAIRO_DATE = new Intl.DateTimeFormat('ar-EG', {
+  timeZone: 'Africa/Cairo',
+  dateStyle: 'medium',
+});
+
+/** تاريخ فقط بتوقيت القاهرة («٤ نوفمبر ٢٠٢٦»)؛ فارغ إن كان النص غير صالح. */
+export function formatCairoDate(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : CAIRO_DATE.format(d);
+}
+
 /** مبلغ بالجنيه المصري بأرقام عربية مفصولة. */
 export function formatEgp(amount: number): string {
   return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2 }).format(amount)} جنيه`;
