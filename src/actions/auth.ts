@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation';
 
+import { isFeatureEnabled } from '@/data/feature-flags';
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
 import {
@@ -13,6 +14,7 @@ import {
 } from '@/lib/auth/schemas';
 import { formString } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
+import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 function siteUrl(): string | null {
@@ -22,6 +24,7 @@ function siteUrl(): string | null {
 
 /** تسجيل ولي أمر. الدور guardian يفرضه مُشغِّل القاعدة دائمًا، لا يُرسَل من هنا. */
 export async function signUpAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await isFeatureEnabled('signup.open'))) return fail(FEATURE_CLOSED_MESSAGES['signup.open']);
   const parsed = signUpSchema.safeParse({
     fullName: formString(formData, 'fullName'),
     email: formString(formData, 'email'),

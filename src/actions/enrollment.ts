@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
+import { isFeatureEnabled } from '@/data/feature-flags';
 import { hasCurrentConsents } from '@/data/guardian-consents';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
@@ -17,6 +18,7 @@ import {
 import { formString } from '@/lib/forms';
 import { CURRENT_CONSENT_VERSION } from '@/lib/legal/consent';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
+import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /** إنشاء اشتراك. المبلغ والحالة تفرضهما القاعدة؛ لا نرسل أيًّا منهما. */
@@ -25,6 +27,9 @@ export async function createEnrollmentAction(
   formData: FormData,
 ): Promise<ActionState> {
   const profile = await requireRole(['guardian']);
+  if (!(await isFeatureEnabled('enrollment.open'))) {
+    return fail(FEATURE_CLOSED_MESSAGES['enrollment.open']);
+  }
   const parsed = createEnrollmentSchema.safeParse({
     childId: formString(formData, 'childId'),
     planId: formString(formData, 'planId'),

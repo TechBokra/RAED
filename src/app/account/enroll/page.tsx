@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation';
 
 import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
+import { isFeatureEnabled } from '@/data/feature-flags';
 import { hasCurrentConsents } from '@/data/guardian-consents';
 import { getEnrollOptions } from '@/data/guardian-enrollment';
 import { isUuid } from '@/lib/ids';
 import { DOMAIN_LABELS } from '@/lib/labels';
+import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 
 export const metadata: Metadata = { title: 'اشتراك جديد | رائد' };
 
@@ -20,12 +22,17 @@ export default async function EnrollPage({ searchParams }: Props) {
   const options = await getEnrollOptions(child);
   if (!options) notFound();
   const needsConsent = (await hasCurrentConsents()) !== true;
+  const enrollmentOpen = await isFeatureEnabled('enrollment.open');
 
   return (
     <div className="mx-auto max-w-lg">
       <h1 className="mb-2 text-2xl font-bold">اشتراك جديد لـ {options.child.fullName}</h1>
 
-      {options.reason === 'ok' ? (
+      {!enrollmentOpen ? (
+        <p role="status" className="rounded-xl bg-white px-4 py-6 text-raed-green/80">
+          {FEATURE_CLOSED_MESSAGES['enrollment.open']}
+        </p>
+      ) : options.reason === 'ok' ? (
         <>
           <p className="mb-8 text-raed-green/70">
             اختر الخطة والموعد المفضل، ثم أكمل الدفع بالتحويل.

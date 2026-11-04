@@ -5,11 +5,16 @@ import { signUpAction } from '@/actions/auth';
 import { Footer } from '@/components/Footer';
 import { AuthForm } from '@/components/forms/AuthForm';
 import { Navbar } from '@/components/Navbar';
+import { isFeatureEnabled } from '@/data/feature-flags';
+import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { getSupportEmail } from '@/lib/support';
 
 export const metadata: Metadata = { title: 'إنشاء حساب ولي أمر | رائد' };
 
-export default function SignUpPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function SignUpPage() {
+  const open = await isFeatureEnabled('signup.open');
   return (
     <div className="flex min-h-screen flex-col bg-raed-cream text-raed-green">
       <Navbar />
@@ -18,7 +23,13 @@ export default function SignUpPage() {
         <p className="mb-8 text-raed-green/70">
           الحساب لولي الأمر. تضيف بعده ملف طفلك وتشترك في البرنامج المناسب لعمره.
         </p>
-        <AuthForm mode="signup" action={signUpAction} />
+        {open ? (
+          <AuthForm mode="signup" action={signUpAction} />
+        ) : (
+          <p role="status" className="rounded-xl bg-white px-4 py-6 text-raed-green/80">
+            {FEATURE_CLOSED_MESSAGES['signup.open']}
+          </p>
+        )}
         <p className="mt-4 text-xs leading-6 text-raed-green/70">
           بإنشاء الحساب فأنت توافق على{' '}
           <Link href="/terms" className="font-semibold underline">

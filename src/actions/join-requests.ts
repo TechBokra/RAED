@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
+import { isFeatureEnabled } from '@/data/feature-flags';
 import { firstIssue } from '@/lib/auth/schemas';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { generatePassword } from '@/lib/children/credentials';
@@ -20,6 +21,7 @@ import {
   SERVICE_UNAVAILABLE,
   UNEXPECTED_ERROR,
 } from '@/lib/result';
+import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { loginUrl } from '@/lib/site-url';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -36,6 +38,9 @@ export async function submitJoinRequestAction(
   formData: FormData,
 ): Promise<ActionState> {
   if (formString(formData, 'website').trim() !== '') return ok({ message: RECEIVED });
+  if (!(await isFeatureEnabled('trainers.applications_open'))) {
+    return fail(FEATURE_CLOSED_MESSAGES['trainers.applications_open']);
+  }
 
   const parsed = joinRequestSchema.safeParse({
     fullName: formString(formData, 'fullName'),

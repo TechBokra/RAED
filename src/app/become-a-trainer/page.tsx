@@ -13,7 +13,9 @@ import { submitJoinRequestAction } from '@/actions/join-requests';
 import { Footer } from '@/components/Footer';
 import { JoinRequestForm } from '@/components/forms/JoinRequestForm';
 import { Navbar } from '@/components/Navbar';
+import { isFeatureEnabled } from '@/data/feature-flags';
 import { getPlatformSettings } from '@/data/platform-settings';
+import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { formatInternational } from '@/lib/settings/platform';
 import { getSupportEmail } from '@/lib/support';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
@@ -29,6 +31,7 @@ export const dynamic = 'force-dynamic';
 export default async function BecomeATrainerPage() {
   const supportEmail = getSupportEmail();
   const settings = await getPlatformSettings();
+  const applicationsOpen = await isFeatureEnabled('trainers.applications_open');
 
   const criteriaList = [
     {
@@ -218,7 +221,13 @@ export default async function BecomeATrainerPage() {
                 الدخول على واتساب لتبدأ مرحلة التدريب والاعتماد.
               </p>
               <div className="mt-8">
-                <JoinRequestForm action={submitJoinRequestAction} />
+                {applicationsOpen ? (
+                  <JoinRequestForm action={submitJoinRequestAction} />
+                ) : (
+                  <p role="status" className="rounded-xl bg-white px-4 py-6 text-raed-green/80">
+                    {FEATURE_CLOSED_MESSAGES['trainers.applications_open']}
+                  </p>
+                )}
               </div>
 
               <div className="mt-10 border-t border-raed-green/10 pt-6 text-center">

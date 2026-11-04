@@ -1,0 +1,68 @@
+import { z } from 'zod';
+
+/**
+ * مفاتيح الإطلاق: يقرّر المالك من لوحة التحكم ما يُفتح للجمهور الآن وما يؤجَّل، دون نشر كود.
+ * لا تُسجَّل هنا إلا ميزات موجودة ومربوطة فعلًا؛ كل مفتاح يُفرَض في الخادم (الإجراء) وتُعرض له رسالة في الواجهة.
+ * ملاحظة صدق: الإغلاق على مستوى تطبيق الويب. دوال القاعدة العامة تبقى كما هي (قيودها وصلاحياتها لا تتغير).
+ *
+ * التخزين: صف واحد في `site_settings` بمفتاح `features.flags` وقيمته كائن { مفتاح: منطقي }.
+ * غياب مفتاح أو فساد القيمة يرجع إلى الافتراضي المسجَّل أدناه.
+ */
+
+export const FEATURES_KEY = 'features.flags';
+
+export const FEATURE_FLAGS = [
+  {
+    key: 'signup.open',
+    label: 'فتح تسجيل أولياء الأمور',
+    description:
+      'عند الإغلاق تظهر صفحة التسجيل برسالة «التسجيل مغلق مؤقتًا» ويرفض الخادم أي محاولة.',
+    default: true,
+  },
+  {
+    key: 'enrollment.open',
+    label: 'قبول اشتراكات جديدة',
+    description:
+      'عند الإغلاق لا يستطيع أولياء الأمور بدء اشتراك جديد؛ تبقى الاشتراكات القائمة وجلساتها كما هي.',
+    default: true,
+  },
+  {
+    key: 'trainers.applications_open',
+    label: 'استقبال طلبات انضمام المدربين',
+    description: 'عند الإغلاق يختفي نموذج «انضم كمدرب» وتُرفض الطلبات الجديدة.',
+    default: true,
+  },
+] as const;
+
+export type FeatureKey = (typeof FEATURE_FLAGS)[number]['key'];
+export type FeatureFlags = Record<FeatureKey, boolean>;
+
+export function defaultFeatureFlags(): FeatureFlags {
+  return Object.fromEntries(FEATURE_FLAGS.map((f) => [f.key, f.default])) as FeatureFlags;
+}
+
+/** يبني الحالة من صفوف `site_settings`: القيم المنطقية المعروفة فقط، وما سواها افتراضي. */
+export function parseFeatureFlags(
+  rows: ReadonlyArray<{ key: string; value: unknown }>,
+): FeatureFlags {
+  const flags = defaultFeatureFlags();
+  const raw = rows.find((r) => r.key === FEATURES_KEY)?.value;
+  const stored = z.record(z.string(), z.unknown()).safeParse(raw);
+  if (!stored.success) return flags;
+  for (const f of FEATURE_FLAGS) {
+    const v = stored.data[f.key];
+    if (typeof v === 'boolean') flags[f.key] = v;
+  }
+  return flags;
+}
+
+/** قيم النموذج: مربع اختيار لكل مفتاح (حاضر = مفتوح). */
+export function featureFlagsFromForm(isChecked: (key: FeatureKey) => boolean): FeatureFlags {
+  return Object.fromEntries(FEATURE_FLAGS.map((f) => [f.key, isChecked(f.key)])) as FeatureFlags;
+}
+
+export const FEATURE_CLOSED_MESSAGES: Record<FeatureKey, string> = {
+  'signup.open': 'التسجيل مغلق مؤقتًا. نفتحه قريبًا؛ تابعنا على واتساب.',
+  'enrollment.open': 'الاشتراكات الجديدة مغلقة مؤقتًا. سنعلن عن فتحها قريبًا.',
+  'trainers.applications_open': 'باب التقديم للمدربين مغلق مؤقتًا. سنعلن عن فتحه قريبًا.',
+};
