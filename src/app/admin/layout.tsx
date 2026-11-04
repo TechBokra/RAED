@@ -8,6 +8,7 @@ import { ROLE_LABELS } from '@/lib/labels';
 
 const NAV = [
   { href: '/admin', label: 'نظرة عامة' },
+  { href: '/admin/content', label: 'جاهزية المحتوى' },
   { href: '/admin/curriculum', label: 'المنهج' },
   { href: '/admin/challenges', label: 'التحديات اليومية' },
   { href: '/admin/plans', label: 'الخطط والأسعار' },

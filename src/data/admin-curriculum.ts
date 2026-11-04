@@ -31,9 +31,13 @@ export type PlanRow = {
   approvedInRange: number;
 };
 
+export type ProgramOption = { slug: string; name: string; ageBand: string };
+
 export type CurriculumOverview = {
   programId: string;
   programName: string;
+  programSlug: string;
+  programs: ProgramOption[];
   sessions: CurriculumSessionRow[];
   plans: PlanRow[];
 };
@@ -42,18 +46,21 @@ function asStatus(value: string): 'draft' | 'approved' {
   return value === 'approved' ? 'approved' : 'draft';
 }
 
-/** المنهج والخطط لأول برنامج (برنامج الإطلاق). يرجع null عند فشل القراءة أو غياب البرنامج. */
-export async function getCurriculumOverview(): Promise<CurriculumOverview | null> {
+/**
+ * المنهج والخطط لبرنامج واحد: المطلوب بالـslug، وإلا أول برنامج (الأقدم).
+ * يرجع null عند فشل القراءة أو غياب البرامج.
+ */
+export async function getCurriculumOverview(slug?: string): Promise<CurriculumOverview | null> {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
 
-  const { data: program, error: pErr } = await supabase
+  const { data: all, error: pErr } = await supabase
     .from('programs')
-    .select('id, name')
-    .order('created_at', { ascending: true })
-    .limit(1)
-    .maybeSingle();
-  if (pErr || !program) return null;
+    .select('id, slug, name, age_band')
+    .order('created_at', { ascending: true });
+  if (pErr || all.length === 0) return null;
+  const program = all.find((p) => p.slug === slug) ?? all[0];
+  if (!program) return null;
 
   const [sessionsRes, plansRes] = await Promise.all([
     supabase
@@ -89,7 +96,14 @@ export async function getCurriculumOverview(): Promise<CurriculumOverview | null
     ).length,
   }));
 
-  return { programId: program.id, programName: program.name, sessions, plans };
+  return {
+    programId: program.id,
+    programName: program.name,
+    programSlug: program.slug,
+    programs: all.map((p) => ({ slug: p.slug, name: p.name, ageBand: p.age_band })),
+    sessions,
+    plans,
+  };
 }
 
 export async function getCurriculumSession(id: string): Promise<CurriculumSessionDetail | null> {

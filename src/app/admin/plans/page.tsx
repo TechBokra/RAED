@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { setPlanActiveAction, updatePlanPriceAction } from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { PlanPriceForm } from '@/components/admin/PlanPriceForm';
+import { ProgramPicker } from '@/components/admin/ProgramPicker';
 import { LoadError } from '@/components/ui/PageStates';
 import { getCurriculumOverview } from '@/data/admin-curriculum';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
@@ -10,10 +11,14 @@ import { formatEgp } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'الخطط والأسعار | إدارة رائد' };
 
-export default async function PlansPage() {
+export default async function PlansPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ program?: string }>;
+}) {
   await requirePermission('canManageContent');
   const [data, canWrite] = await Promise.all([
-    getCurriculumOverview(),
+    getCurriculumOverview((await searchParams).program),
     hasPermission('canManageContent'),
   ]);
 
@@ -30,6 +35,8 @@ export default async function PlansPage() {
           تُفعَّل الخطة فقط بعد اعتماد كل جلساتها. التفعيل يفتح الاشتراك لأولياء الأمور.
         </p>
       </div>
+
+      <ProgramPicker basePath="/admin/plans" programs={data.programs} current={data.programSlug} />
 
       <ul className="space-y-4">
         {data.plans.map((p) => {

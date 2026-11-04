@@ -5,6 +5,13 @@ export const sessionStatusSchema = z.object({
   status: z.enum(['approved', 'draft'], 'حالة غير صالحة'),
 });
 
+export const importProgramSchema = z.object({
+  slug: z
+    .string()
+    .trim()
+    .regex(/^[a-z0-9][a-z0-9-]{1,60}$/, 'برنامج غير صالح'),
+});
+
 export const planActiveSchema = z.object({
   planId: z.uuid('معرّف الخطة غير صالح'),
   active: z.enum(['true', 'false']).transform((v) => v === 'true'),
