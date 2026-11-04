@@ -45,6 +45,30 @@ export default async function AccountPage() {
 
       <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
 
+      {data.children.length > 0 ? (
+        <section
+          aria-label="التعريف بأبنائك"
+          className="rounded-2xl border border-raed-green/10 bg-white p-5"
+        >
+          <h2 className="text-lg font-bold">تعريفنا بابنك (مجانًا)</h2>
+          <p className="mt-1 text-sm text-raed-green/70">
+            استبيان قصير وجلسة تعريفية مجانية مع مدرب، ليبدأ المدرب وهو يعرف ابنك.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {data.children.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/account/intake/${c.id}`}
+                  className="inline-block rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+                >
+                  {c.fullName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       {data.reports.length > 0 ? (
         <section aria-label="تقارير الجلسات" className="space-y-4">
           <h2 className="text-lg font-bold">آخر تقارير الجلسات</h2>

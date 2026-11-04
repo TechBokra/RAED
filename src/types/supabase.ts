@@ -362,6 +362,67 @@ export type Database = {
           },
         ];
       };
+      coach_observations: {
+        Row: {
+          child_id: string;
+          created_at: string;
+          id: string;
+          instructor_id: string;
+          intro_session_id: string;
+          ratings: Json;
+          suggested_domain: Database['public']['Enums']['content_domain'] | null;
+          summary: string;
+          updated_at: string;
+          version: string;
+        };
+        Insert: {
+          child_id: string;
+          created_at?: string;
+          id?: string;
+          instructor_id: string;
+          intro_session_id: string;
+          ratings: Json;
+          suggested_domain?: Database['public']['Enums']['content_domain'] | null;
+          summary: string;
+          updated_at?: string;
+          version: string;
+        };
+        Update: {
+          child_id?: string;
+          created_at?: string;
+          id?: string;
+          instructor_id?: string;
+          intro_session_id?: string;
+          ratings?: Json;
+          suggested_domain?: Database['public']['Enums']['content_domain'] | null;
+          summary?: string;
+          updated_at?: string;
+          version?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'coach_observations_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'coach_observations_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'coach_observations_intro_session_id_fkey';
+            columns: ['intro_session_id'];
+            isOneToOne: true;
+            referencedRelation: 'intro_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       data_requests: {
         Row: {
           child_id: string | null;
@@ -666,6 +727,131 @@ export type Database = {
             columns: ['user_id'];
             isOneToOne: true;
             referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      intake_assessments: {
+        Row: {
+          child_id: string;
+          concerns: string | null;
+          created_at: string;
+          goals: string | null;
+          guardian_id: string;
+          id: string;
+          ratings: Json;
+          strengths: string | null;
+          updated_at: string;
+          version: string;
+        };
+        Insert: {
+          child_id: string;
+          concerns?: string | null;
+          created_at?: string;
+          goals?: string | null;
+          guardian_id: string;
+          id?: string;
+          ratings: Json;
+          strengths?: string | null;
+          updated_at?: string;
+          version: string;
+        };
+        Update: {
+          child_id?: string;
+          concerns?: string | null;
+          created_at?: string;
+          goals?: string | null;
+          guardian_id?: string;
+          id?: string;
+          ratings?: Json;
+          strengths?: string | null;
+          updated_at?: string;
+          version?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'intake_assessments_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'intake_assessments_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      intro_sessions: {
+        Row: {
+          child_id: string;
+          created_at: string;
+          guardian_id: string;
+          handled_by: string | null;
+          id: string;
+          instructor_id: string | null;
+          meeting_url: string | null;
+          note: string | null;
+          scheduled_at: string | null;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          child_id: string;
+          created_at?: string;
+          guardian_id: string;
+          handled_by?: string | null;
+          id?: string;
+          instructor_id?: string | null;
+          meeting_url?: string | null;
+          note?: string | null;
+          scheduled_at?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          child_id?: string;
+          created_at?: string;
+          guardian_id?: string;
+          handled_by?: string | null;
+          id?: string;
+          instructor_id?: string | null;
+          meeting_url?: string | null;
+          note?: string | null;
+          scheduled_at?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'intro_sessions_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'intro_sessions_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'intro_sessions_handled_by_fkey';
+            columns: ['handled_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'intro_sessions_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
             referencedColumns: ['id'];
           },
         ];
@@ -1684,6 +1870,16 @@ export type Database = {
         Args: { p_interest: string; p_status: string };
         Returns: undefined;
       };
+      admin_update_intro_session: {
+        Args: {
+          p_at?: string;
+          p_instructor?: string;
+          p_request: string;
+          p_status: string;
+          p_url?: string;
+        };
+        Returns: undefined;
+      };
       age_band_for: {
         Args: { birth: string; on_date?: string };
         Returns: Database['public']['Enums']['age_band'];
@@ -1734,6 +1930,7 @@ export type Database = {
         Args: { p_enrollment: string };
         Returns: boolean;
       };
+      instructor_can_see_intake: { Args: { p_child: string }; Returns: boolean };
       is_admin: { Args: never; Returns: boolean };
       is_super_admin: { Args: never; Returns: boolean };
       my_child_ids: { Args: never; Returns: string[] };
@@ -1787,6 +1984,10 @@ export type Database = {
         Args: { p_child: string; p_kind: string; p_note?: string };
         Returns: string;
       };
+      request_intro_session: {
+        Args: { p_child: string; p_note?: string };
+        Returns: string;
+      };
       request_session_change: {
         Args: { p_proposed_at: string; p_reason: string; p_session: string };
         Returns: string;
@@ -1795,6 +1996,26 @@ export type Database = {
       submit_challenge_answer: {
         Args: { p_assignment: string; p_response: Json; p_time_ms?: number };
         Returns: Json;
+      };
+      submit_coach_observation: {
+        Args: {
+          p_domain?: Database['public']['Enums']['content_domain'];
+          p_intro: string;
+          p_ratings: Json;
+          p_summary: string;
+        };
+        Returns: string;
+      };
+      submit_intake_assessment: {
+        Args: {
+          p_child: string;
+          p_concerns?: string;
+          p_goals?: string;
+          p_ratings: Json;
+          p_strengths?: string;
+          p_version: string;
+        };
+        Returns: string;
       };
       submit_join_request: {
         Args: {

@@ -18,7 +18,15 @@ export default async function InstructorHome() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold">جلساتي</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">جلساتي</h1>
+        <Link
+          href="/instructor/intro"
+          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+        >
+          الجلسات التعريفية
+        </Link>
+      </div>
 
       <section aria-label="تقارير مطلوبة" className="space-y-3">
         <h2 className="text-lg font-bold">تقارير مطلوبة</h2>

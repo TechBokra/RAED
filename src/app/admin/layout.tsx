@@ -20,6 +20,7 @@ const NAV = [
   { href: '/admin/quality', label: 'الجودة والتقييمات' },
   { href: '/admin/activity', label: 'سجل القرارات' },
   { href: '/admin/users', label: 'المستخدمون' },
+  { href: '/admin/intake', label: 'الجلسات التعريفية' },
   { href: '/admin/offerings', label: 'الورش والاستشارات' },
   { href: '/admin/data-requests', label: 'طلبات البيانات' },
   { href: '/admin/students', label: 'الطلاب' },
@@ -28,7 +29,7 @@ const NAV = [
   { href: '/admin/settings', label: 'الإعدادات' },
 ] as const;
 
-const COMING_SOON = ['التقارير الأسبوعية', 'الاستبيان التعريفي'] as const;
+const COMING_SOON = ['التقارير الأسبوعية'] as const;
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const profile = await requireRole(['general_supervisor', 'super_admin']);
