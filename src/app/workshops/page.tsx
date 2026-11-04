@@ -3,12 +3,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { expressInterestAction } from '@/actions/offerings';
-import { OfferingInterestForm } from '@/components/forms/OfferingInterestForm';
+import { OfferingInterestSlot } from '@/components/forms/OfferingInterestSlot';
 import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
 import { LoadError } from '@/components/ui/PageStates';
-import { getOfferingViewer, getPublishedOfferings, type OfferingViewer } from '@/data/offerings';
+import { getPublishedOfferings } from '@/data/offerings';
 import { getSiteSections } from '@/data/site-sections';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import { ageRangeLabel, OFFERING_KIND_LABELS } from '@/lib/offerings/schemas';
@@ -20,8 +19,8 @@ export const metadata: Metadata = {
     'ورش تدريبية قصيرة لكل محور من محاور رائد الخمسة، وخدمات استشارية للأسر والمدارس. سجّل اهتمامك وسنتواصل معك.',
 };
 
-// القائمة المنشورة تتغير من لوحة الإدارة، فلا تُخزَّن الصفحة.
-export const dynamic = 'force-dynamic';
+// الصفحة ساكنة تتجدد كل 5 دقائق، وتُبطَل فورًا عند أي تغيير من لوحة الإدارة (الوسم offerings).
+export const revalidate = 300;
 
 function groupByDomain(items: OfferingCardData[]) {
   const groups = new Map<string, OfferingCardData[]>();
@@ -32,7 +31,7 @@ function groupByDomain(items: OfferingCardData[]) {
   return [...groups.entries()];
 }
 
-function OfferingCard({ o, viewer }: { o: OfferingCardData; viewer: OfferingViewer }) {
+function OfferingCard({ o }: { o: OfferingCardData }) {
   const age = ageRangeLabel(o.ageMin, o.ageMax);
   return (
     <article className="rounded-2xl border border-raed-green/10 bg-white p-6">
@@ -87,29 +86,7 @@ function OfferingCard({ o, viewer }: { o: OfferingCardData; viewer: OfferingView
       ) : null}
 
       <div className="mt-4 border-t border-raed-green/10 pt-4">
-        {viewer.kind === 'guardian' ? (
-          <OfferingInterestForm
-            action={expressInterestAction}
-            offeringId={o.id}
-            kids={viewer.children}
-          />
-        ) : viewer.kind === 'anonymous' ? (
-          <p className="text-sm">
-            <Link
-              href={`/login?next=${encodeURIComponent('/workshops')}`}
-              className="font-bold text-raed-orange hover:underline"
-            >
-              سجّل الدخول
-            </Link>{' '}
-            كولي أمر لتسجيل اهتمامك، أو{' '}
-            <Link href="/signup" className="font-bold text-raed-orange hover:underline">
-              أنشئ حسابًا
-            </Link>
-            .
-          </p>
-        ) : (
-          <p className="text-sm text-raed-green/70">تسجيل الاهتمام متاح لأولياء الأمور.</p>
-        )}
+        <OfferingInterestSlot offeringId={o.id} />
       </div>
     </article>
   );
@@ -117,7 +94,7 @@ function OfferingCard({ o, viewer }: { o: OfferingCardData; viewer: OfferingView
 
 export default async function WorkshopsPage() {
   if (!(await getSiteSections())['page.workshops']) notFound();
-  const [offerings, viewer] = await Promise.all([getPublishedOfferings(), getOfferingViewer()]);
+  const offerings = await getPublishedOfferings();
 
   return (
     <MarketingShell adPage="workshops">
@@ -155,7 +132,7 @@ export default async function WorkshopsPage() {
                 </h2>
                 <div className="grid gap-4 md:grid-cols-2">
                   {items.map((o) => (
-                    <OfferingCard key={o.id} o={o} viewer={viewer} />
+                    <OfferingCard key={o.id} o={o} />
                   ))}
                 </div>
               </div>
