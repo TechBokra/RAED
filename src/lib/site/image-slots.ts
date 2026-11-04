@@ -26,7 +26,7 @@ export type SiteImageSlot = {
   /** العرض المستهدف بالبكسل. */
   width: number;
   fit: SiteImageFit;
-  group: 'brand' | 'home' | 'pillars' | 'pages';
+  group: 'brand' | 'home' | 'pillars' | 'plans' | 'pages';
 };
 
 export const SITE_IMAGE_SLOTS = [
@@ -130,6 +130,36 @@ export const SITE_IMAGE_SLOTS = [
     group: 'pillars',
   },
   {
+    key: 'planShort',
+    label: 'صورة الباقة الأقصر',
+    location: 'كارت أقصر باقة في صفحة الباقات (الأولى بترتيب عدد الجلسات)',
+    hint: '4:3 — 800×600، صورة تعبّر عن «البداية والتجربة»',
+    ratio: '4:3',
+    width: 800,
+    fit: 'fill',
+    group: 'plans',
+  },
+  {
+    key: 'planMid',
+    label: 'صورة الباقة المتوسطة',
+    location: 'كارت الباقة الثانية في صفحة الباقات',
+    hint: '4:3 — 800×600، صورة تعبّر عن «الاستمرار والتقدّم»',
+    ratio: '4:3',
+    width: 800,
+    fit: 'fill',
+    group: 'plans',
+  },
+  {
+    key: 'planLong',
+    label: 'صورة الباقة الأطول',
+    location: 'كارت الباقة الأطول في صفحة الباقات',
+    hint: '4:3 — 800×600، صورة تعبّر عن «الرحلة الكاملة»',
+    ratio: '4:3',
+    width: 800,
+    fit: 'fill',
+    group: 'plans',
+  },
+  {
     key: 'heroAbout',
     label: 'ترويسة «عن رائد»',
     location: 'أعلى صفحة عن رائد',
@@ -197,6 +227,7 @@ export const SITE_IMAGE_GROUP_LABELS: Record<SiteImageSlot['group'], string> = {
   brand: 'الهوية',
   home: 'الصفحة الرئيسية',
   pillars: 'المحاور الخمسة',
+  plans: 'صور الباقات',
   pages: 'ترويسات الصفحات',
 };
 

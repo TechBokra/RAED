@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  bandNote,
+  describePlan,
+  formatMonths,
+  monthlyPrice,
+  type OutlineSession,
+  planCoverage,
+  savingPercent,
+  tierSlotIndex,
+} from './plan-detail';
+
+// منهج اختبار صريح داخل الاختبار فقط: 1–4 نفسي/اجتماعي، 5–6 ديني وصحي.
+const outline: OutlineSession[] = [
+  { position: 1, domain: 'psychological', title: 'أ' },
+  { position: 2, domain: 'social', title: 'ب' },
+  { position: 3, domain: 'psychological', title: 'ج' },
+  { position: 4, domain: 'social', title: 'د' },
+  { position: 5, domain: 'religious', title: 'هـ' },
+  { position: 6, domain: 'health', title: 'و' },
+];
+
+describe('planCoverage', () => {
+  it('أول N جلسة فقط، بترتيب المجالات الثابت وعدّها', () => {
+    const c = planCoverage(outline, 4);
+    expect(c?.domains.map((d) => [d.domain, d.count])).toEqual([
+      ['psychological', 2],
+      ['social', 2],
+    ]);
+    expect(c?.first).toBe('أ');
+    expect(c?.last).toBe('د');
+    expect(c?.coversAll).toBe(false);
+  });
+
+  it('باقة بعدد المنهج كله تغطي الكل', () => {
+    expect(planCoverage(outline, 6)?.coversAll).toBe(true);
+    expect(planCoverage(outline, 99)?.coversAll).toBe(true);
+  });
+
+  it('بلا منهج: null', () => {
+    expect(planCoverage([], 3)).toBeNull();
+  });
+});
+
+describe('describePlan', () => {
+  it('يذكر العدد والمدة والمجالات وأول الجلسات وآخرها من البيانات', () => {
+    const text = describePlan({ sessionsCount: 4, durationMonths: 3 }, planCoverage(outline, 4));
+    expect(text).toContain('جلسة فردية');
+    expect(text).toContain('المجالين النفسي والاجتماعي');
+    expect(text).toContain('«أ»');
+    expect(text).toContain('«د»');
+    expect(text).not.toContain('المنهج كاملًا');
+  });
+
+  it('باقة كاملة: يقول «المنهج كاملًا» مع الخمسة إن وُجدت', () => {
+    const text = describePlan({ sessionsCount: 6, durationMonths: 18 }, planCoverage(outline, 6));
+    expect(text).toContain('المنهج كاملًا');
+  });
+
+  it('بلا تغطية: وصف العدد والمدة فقط، دون ادعاء', () => {
+    const text = describePlan({ sessionsCount: 12, durationMonths: 3 }, null);
+    expect(text).not.toContain('«');
+    expect(text).not.toContain('تغطي');
+  });
+});
+
+describe('formatMonths', () => {
+  it('صيغ العدد العربية', () => {
+    expect(formatMonths(1)).toBe('شهر واحد');
+    expect(formatMonths(2)).toBe('شهران');
+    expect(formatMonths(3)).toContain('أشهر');
+    expect(formatMonths(18)).toContain('شهرًا');
+  });
+});
+
+describe('savingPercent / monthlyPrice', () => {
+  const plans = [
+    { sessionsCount: 12, priceTotal: 7200 },
+    { sessionsCount: 36, priceTotal: 18000 },
+    { sessionsCount: 72, priceTotal: 32400 },
+  ];
+  it('التوفير مقارنة بأقصر باقة، وبلا توفير للأقصر نفسها', () => {
+    expect(savingPercent(plans[0] as (typeof plans)[number], plans)).toBeNull();
+    expect(savingPercent(plans[1] as (typeof plans)[number], plans)).toBe(17);
+    expect(savingPercent(plans[2] as (typeof plans)[number], plans)).toBe(25);
+  });
+  it('لا توفير عند تساوي سعر الجلسة', () => {
+    const same = [
+      { sessionsCount: 10, priceTotal: 1000 },
+      { sessionsCount: 20, priceTotal: 2000 },
+    ];
+    expect(savingPercent(same[1] as (typeof same)[number], same)).toBeNull();
+  });
+  it('المقابل الشهري', () => {
+    expect(monthlyPrice({ priceTotal: 7200, durationMonths: 3 })).toBe(2400);
+    expect(monthlyPrice({ priceTotal: 100, durationMonths: 0 })).toBe(0);
+  });
+});
+
+describe('tierSlotIndex', () => {
+  it('الأولى أقصر والأخيرة أطول والوسطى للثانية', () => {
+    expect([0, 1, 2].map((r) => tierSlotIndex(r, 3))).toEqual([0, 1, 2]);
+    expect([0, 1].map((r) => tierSlotIndex(r, 2))).toEqual([0, 2]);
+    expect(tierSlotIndex(0, 1)).toBe(0);
+    expect(tierSlotIndex(3, 4)).toBe(2);
+  });
+});
+
+describe('bandNote', () => {
+  const plans = [{ sessionsCount: 4 }, { sessionsCount: 6 }];
+  it('تنبّه حين تبدأ مجالات بعد أقصر باقة', () => {
+    const note = bandNote(plans, outline);
+    expect(note).toContain('الديني والصحي');
+  });
+  it('لا ملاحظة حين تغطي الأقصر كل المجالات', () => {
+    expect(bandNote([{ sessionsCount: 6 }, { sessionsCount: 12 }], outline)).toBeNull();
+  });
+  it('لا ملاحظة بلا منهج أو بباقة واحدة', () => {
+    expect(bandNote(plans, [])).toBeNull();
+    expect(bandNote([{ sessionsCount: 4 }], outline)).toBeNull();
+  });
+});

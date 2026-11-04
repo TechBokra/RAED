@@ -12,7 +12,17 @@ type Props = {
   className?: string;
   priority?: boolean;
   sizes?: string;
+  /** لون اللوحة الزخرفية حين لا توجد صورة (لتمييز الباقات مثلًا). */
+  tone?: keyof typeof TONES;
+  /** بلا حدود ولا زوايا ولا ظل: للصورة داخل بطاقة تتولى هي الإطار. */
+  bare?: boolean;
 };
+
+const TONES = {
+  green: 'from-raed-green to-raed-green-light',
+  orange: 'from-raed-orange-deep to-raed-orange',
+  night: 'from-raed-green-dark to-raed-green',
+} as const;
 
 /**
  * صورة مساحة من سجلّ المساحات. إن رفعت الإدارة صورة تُعرض مقصوصة على نسبة المساحة (Cloudinary)،
@@ -25,6 +35,8 @@ export async function SlotImage({
   className = '',
   priority = false,
   sizes,
+  tone = 'green',
+  bare = false,
 }: Props) {
   const def = getImageSlot(slot);
   if (!def) return null;
@@ -34,7 +46,9 @@ export async function SlotImage({
 
   return (
     <div
-      className={`relative isolate overflow-hidden rounded-2xl border border-raed-green/10 shadow-xs ${className}`}
+      className={`relative isolate overflow-hidden ${
+        bare ? '' : 'rounded-2xl border border-raed-green/10 shadow-xs'
+      } ${className}`}
       style={{ aspectRatio: ratio }}
     >
       {image ? (
@@ -54,7 +68,7 @@ export async function SlotImage({
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-raed-green to-raed-green-light text-white"
+          className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${TONES[tone]} text-white`}
         >
           <span className="absolute -top-8 -right-8 h-40 w-40 rounded-full bg-raed-orange/30 blur-2xl" />
           <span className="absolute -bottom-10 -left-6 h-44 w-44 rounded-full bg-white/10 blur-2xl" />

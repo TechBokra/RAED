@@ -1,13 +1,24 @@
-import { ArrowLeft, CreditCard, Receipt, ShieldCheck, Video, Wallet } from 'lucide-react';
+import {
+  ArrowLeft,
+  Compass,
+  CreditCard,
+  Receipt,
+  ShieldCheck,
+  Sprout,
+  Trophy,
+  Video,
+  Wallet,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { AdSlot } from '@/components/ads/AdSlot';
 import { PageHero } from '@/components/marketing/PageHero';
-import { PlanCards } from '@/components/marketing/PlanCards';
+import { PlanExplorer } from '@/components/marketing/PlanExplorer';
 import { MarketingShell } from '@/components/MarketingShell';
+import { SlotImage } from '@/components/site/SlotImage';
 import { LoadError } from '@/components/ui/PageStates';
-import { getPublicPlans } from '@/data/public-plans';
+import { getPlanOutlines, getPublicPlans } from '@/data/public-plans';
 
 export const metadata: Metadata = {
   title: 'الباقات والأسعار | رائد',
@@ -32,7 +43,7 @@ const PAYMENT_STEPS = [
 export const revalidate = 300;
 
 export default async function PricingPage() {
-  const plans = await getPublicPlans();
+  const [plans, outlines] = await Promise.all([getPublicPlans(), getPlanOutlines()]);
 
   return (
     <MarketingShell>
@@ -45,7 +56,7 @@ export default async function PricingPage() {
       />
 
       <section className="py-14 sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {plans === null ? (
             <LoadError what="الباقات" />
           ) : plans.length === 0 ? (
@@ -71,7 +82,36 @@ export default async function PricingPage() {
               </div>
             </div>
           ) : (
-            <PlanCards plans={plans} />
+            <PlanExplorer
+              plans={plans}
+              outlines={outlines}
+              images={[
+                <SlotImage
+                  key="short"
+                  slot="planShort"
+                  bare
+                  tone="green"
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  fallback={<Sprout aria-hidden="true" />}
+                />,
+                <SlotImage
+                  key="mid"
+                  slot="planMid"
+                  bare
+                  tone="night"
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  fallback={<Compass aria-hidden="true" />}
+                />,
+                <SlotImage
+                  key="long"
+                  slot="planLong"
+                  bare
+                  tone="orange"
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  fallback={<Trophy aria-hidden="true" />}
+                />,
+              ]}
+            />
           )}
         </div>
       </section>
