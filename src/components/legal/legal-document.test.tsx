@@ -1,10 +1,16 @@
+import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { LEGAL_ORDER } from '@/lib/legal';
 import { DEFAULT_POLICY } from '@/lib/settings/platform';
 
 import { LegalDocument } from './LegalDocument';
+
+// الإطار يقرأ من القاعدة (الشعار والأقسام والإعلانات) وهو مكوّن خادم غير متزامن؛ المختبَر هنا محتوى الوثيقة.
+vi.mock('@/components/MarketingShell', () => ({
+  MarketingShell: ({ children }: { children: ReactNode }) => <main>{children}</main>,
+}));
 
 describe('LegalDocument', () => {
   it.each(LEGAL_ORDER)('يعرض %s بفهرس وعنوان واحد ووسم المسودة وقناة تواصل', (slug) => {

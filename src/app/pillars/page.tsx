@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { PageHero } from '@/components/marketing/PageHero';
@@ -12,8 +13,10 @@ export const metadata: Metadata = {
 
 export default function PillarsPage() {
   return (
-    <MarketingShell>
+    <MarketingShell adPage="pillars">
       <PageHero
+        slot="heroPillars"
+        icon={<Sparkles aria-hidden="true" />}
         eyebrow="المحاور"
         title="خمسة محاور لشخصية متوازنة"
         lead="اختر أي محور لتتعرف على مهاراته، وكيف تُدرَّب في الجلسة، ومثال على التحدي اليومي."

@@ -5,9 +5,11 @@ import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
 
 interface FooterProps {
   supportEmail: string | null;
+  /** روابط صفحات أوقفتها الإدارة (تُخفى من التذييل). */
+  hiddenHrefs?: readonly string[];
 }
 
-export function Footer({ supportEmail }: FooterProps) {
+export function Footer({ supportEmail, hiddenHrefs = [] }: FooterProps) {
   return (
     <footer id="footer" className="bg-raed-green text-white pt-14 pb-12 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -79,11 +81,16 @@ export function Footer({ supportEmail }: FooterProps) {
                   الباقات والأسعار
                 </Link>
               </li>
-              <li>
-                <Link href="/faq" className="inline-block py-2 hover:text-white transition-colors">
-                  الأسئلة الشائعة
-                </Link>
-              </li>
+              {hiddenHrefs.includes('/faq') ? null : (
+                <li>
+                  <Link
+                    href="/faq"
+                    className="inline-block py-2 hover:text-white transition-colors"
+                  >
+                    الأسئلة الشائعة
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link
                   href="/become-a-trainer"

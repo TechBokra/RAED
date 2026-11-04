@@ -38,6 +38,68 @@ export type Database = {
         };
         Relationships: [];
       };
+      ads: {
+        Row: {
+          advertiser_name: string | null;
+          click_count: number;
+          created_at: string;
+          created_by: string | null;
+          ends_at: string | null;
+          id: string;
+          image_url: string;
+          image_url_mobile: string | null;
+          is_active: boolean;
+          link_url: string | null;
+          placements: string[];
+          sort_order: number;
+          starts_at: string | null;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          advertiser_name?: string | null;
+          click_count?: number;
+          created_at?: string;
+          created_by?: string | null;
+          ends_at?: string | null;
+          id?: string;
+          image_url: string;
+          image_url_mobile?: string | null;
+          is_active?: boolean;
+          link_url?: string | null;
+          placements: string[];
+          sort_order?: number;
+          starts_at?: string | null;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          advertiser_name?: string | null;
+          click_count?: number;
+          created_at?: string;
+          created_by?: string | null;
+          ends_at?: string | null;
+          id?: string;
+          image_url?: string;
+          image_url_mobile?: string | null;
+          is_active?: boolean;
+          link_url?: string | null;
+          placements?: string[];
+          sort_order?: number;
+          starts_at?: string | null;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ads_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       audit_logs: {
         Row: {
           action: string;
@@ -651,6 +713,45 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      faq_items: {
+        Row: {
+          answer: string;
+          category: string;
+          created_at: string;
+          id: string;
+          is_published: boolean;
+          points: string[];
+          question: string;
+          slug: string;
+          sort_order: number;
+          updated_at: string;
+        };
+        Insert: {
+          answer: string;
+          category: string;
+          created_at?: string;
+          id?: string;
+          is_published?: boolean;
+          points?: string[];
+          question: string;
+          slug: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          answer?: string;
+          category?: string;
+          created_at?: string;
+          id?: string;
+          is_published?: boolean;
+          points?: string[];
+          question?: string;
+          slug?: string;
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       guardian_consents: {
         Row: {
@@ -1950,6 +2051,10 @@ export type Database = {
         Args: { p_note?: string; p_request: string; p_status: string };
         Returns: undefined;
       };
+      admin_set_content_setting: {
+        Args: { p_key: string; p_value: Json };
+        Returns: undefined;
+      };
       admin_set_interest_status: {
         Args: { p_interest: string; p_status: string };
         Returns: undefined;
@@ -2061,6 +2166,7 @@ export type Database = {
         Args: { p_version: string };
         Returns: undefined;
       };
+      register_ad_click: { Args: { p_ad: string }; Returns: string };
       report_incident: {
         Args: {
           p_category: Database['public']['Enums']['incident_category'];

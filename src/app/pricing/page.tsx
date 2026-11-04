@@ -1,4 +1,4 @@
-import { ArrowLeft, CreditCard, Receipt, ShieldCheck, Video } from 'lucide-react';
+import { ArrowLeft, CreditCard, Receipt, ShieldCheck, Video, Wallet } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -33,8 +33,10 @@ export default async function PricingPage() {
   const plans = await getPublicPlans();
 
   return (
-    <MarketingShell>
+    <MarketingShell adPage="pricing">
       <PageHero
+        slot="heroPricing"
+        icon={<Wallet aria-hidden="true" />}
         eyebrow="الباقات"
         title="اشتراك واضح، وسعر معلن قبل أي التزام"
         lead="كل الباقات تتضمن جلسات فردية أسبوعية مع مدرب معتمد. تعرض الصفحة السعر الإجمالي وسعر الجلسة كما هي في النظام."

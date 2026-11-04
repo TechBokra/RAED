@@ -51,3 +51,24 @@ export function cairoLocalToIso(local: string): string | null {
   const second = asUtc - offsetAt(first);
   return new Date(second).toISOString();
 }
+
+/** لحظة ISO → قيمة `datetime-local` بتوقيت القاهرة (YYYY-MM-DDTHH:mm)، لتعبئة حقول التعديل. '' إن كانت فارغة أو فاسدة. */
+export function isoToCairoLocal(iso: string | null): string {
+  if (!iso) return '';
+  const at = new Date(iso);
+  if (Number.isNaN(at.getTime())) return '';
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Cairo',
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+      .formatToParts(at)
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}

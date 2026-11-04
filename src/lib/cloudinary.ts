@@ -9,7 +9,12 @@ import { createHash } from 'node:crypto';
  * التوقيع يحتاج السر، فلا تُستدعى `signUpload` إلا من كود خادم يتحقق من الدور أولًا.
  */
 
-export const CLOUDINARY_FOLDERS = ['raed/content', 'raed/trainers', 'raed/site'] as const;
+export const CLOUDINARY_FOLDERS = [
+  'raed/content',
+  'raed/trainers',
+  'raed/site',
+  'raed/ads',
+] as const;
 export type CloudinaryFolder = (typeof CLOUDINARY_FOLDERS)[number];
 
 export type CloudinaryConfig = { cloudName: string; apiKey: string; apiSecret: string };
@@ -26,11 +31,15 @@ export function getCloudinaryConfig(env: Env = process.env): CloudinaryConfig | 
   return { cloudName, apiKey, apiSecret };
 }
 
+/** صيغ الصور المسموحة عند الرفع (موقَّعة ضمن الطلب فلا يستطيع المتصفح تجاوزها). */
+const ALLOWED_IMAGE_FORMATS = 'jpg,jpeg,png,webp,avif';
+
 export type SignedUpload = {
   uploadUrl: string;
   apiKey: string;
   timestamp: number;
   folder: CloudinaryFolder;
+  allowedFormats: string;
   signature: string;
 };
 
@@ -45,7 +54,7 @@ export function signUpload(
   }
   const timestamp = Math.floor(now.getTime() / 1000);
   // المعاملات الموقَّعة مرتبة أبجديًا، ثم يُلحق السر (مواصفة Cloudinary).
-  const toSign = `folder=${folder}&timestamp=${timestamp}`;
+  const toSign = `allowed_formats=${ALLOWED_IMAGE_FORMATS}&folder=${folder}&timestamp=${timestamp}`;
   const signature = createHash('sha1')
     .update(toSign + config.apiSecret)
     .digest('hex');
@@ -54,8 +63,51 @@ export function signUpload(
     apiKey: config.apiKey,
     timestamp,
     folder,
+    allowedFormats: ALLOWED_IMAGE_FORMATS,
     signature,
   };
+}
+
+/**
+ * يقبل رابط صورة رفعناه نحن فقط: سحابتنا + مجلد مسموح + معرّف بسيط.
+ * هذا ما يمنع حفظ رابط خارجي (تتبّع أو محتوى غير لائق) كصورة في موقع للأطفال.
+ */
+export function isOurCloudinaryImage(
+  url: string,
+  cloudName: string,
+  folders: readonly CloudinaryFolder[] = CLOUDINARY_FOLDERS,
+): boolean {
+  if (url.length > 400) return false;
+  const prefix = `https://res.cloudinary.com/${cloudName}/image/upload/`;
+  if (!url.startsWith(prefix)) return false;
+  const rest = url.slice(prefix.length);
+  const m = /^(?:v\d{1,12}\/)?(raed\/[a-z]+)\/[A-Za-z0-9_-]{1,120}(?:\.[a-z0-9]{3,4})?$/.exec(rest);
+  return m !== null && folders.includes(m[1] as CloudinaryFolder);
+}
+
+export type ImageFit = 'fill' | 'contain';
+
+/**
+ * رابط صورة محسَّن لمساحة بعينها. يُدخل التحويل بعد `/image/upload/`:
+ * fill = قصّ ذكي (g_auto) على نسبة المساحة، contain = تصغير كامل دون قص (للشعارات).
+ * رابط غير سحابي يُرجَع كما هو (لا نحوّل ما لا نعرفه).
+ */
+export function transformedImageUrl(
+  url: string,
+  opts: { width: number; ratio?: string | undefined; fit: ImageFit },
+): string {
+  const marker = '/image/upload/';
+  const at = url.indexOf(marker);
+  if (!url.startsWith('https://res.cloudinary.com/') || at === -1) return url;
+  const width = Math.min(2400, Math.max(16, Math.round(opts.width)));
+  const parts = ['f_auto', 'q_auto:good', 'dpr_auto'];
+  if (opts.fit === 'fill') {
+    if (opts.ratio && /^\d{1,3}:\d{1,3}$/.test(opts.ratio)) parts.push(`ar_${opts.ratio}`);
+    parts.push('c_fill', 'g_auto', `w_${width}`);
+  } else {
+    parts.push('c_limit', `w_${width}`);
+  }
+  return `${url.slice(0, at + marker.length)}${parts.join(',')}/${url.slice(at + marker.length)}`;
 }
 
 const PUBLIC_ID = /^[a-zA-Z0-9][a-zA-Z0-9/_-]{0,200}$/;

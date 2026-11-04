@@ -1,0 +1,68 @@
+import Image from 'next/image';
+import type { ReactNode } from 'react';
+
+import { getSiteImages } from '@/data/site-images';
+import { transformedImageUrl } from '@/lib/cloudinary';
+import { getImageSlot, type SiteImageKey } from '@/lib/site/image-slots';
+
+type Props = {
+  slot: SiteImageKey;
+  /** أيقونة اللوحة الزخرفية حين لا توجد صورة مرفوعة (لا صورة وهمية تُعرض كأنها حقيقية). */
+  fallback: ReactNode;
+  className?: string;
+  priority?: boolean;
+  sizes?: string;
+};
+
+/**
+ * صورة مساحة من سجلّ المساحات. إن رفعت الإدارة صورة تُعرض مقصوصة على نسبة المساحة (Cloudinary)،
+ * وإلا تُعرض لوحة زخرفية بهوية رائد بنفس المقاس، فلا فراغ في الصفحة ولا صورة مستعارة من الإنترنت.
+ * المقاس محجوز بنسبة ثابتة (aspect-ratio) فلا يقفز المحتوى عند التحميل.
+ */
+export async function SlotImage({
+  slot,
+  fallback,
+  className = '',
+  priority = false,
+  sizes,
+}: Props) {
+  const def = getImageSlot(slot);
+  if (!def) return null;
+  const images = await getSiteImages();
+  const image = images[slot];
+  const ratio = 'ratio' in def ? def.ratio.replace(':', ' / ') : '3 / 1';
+
+  return (
+    <div
+      className={`relative isolate overflow-hidden rounded-2xl border border-raed-green/10 shadow-xs ${className}`}
+      style={{ aspectRatio: ratio }}
+    >
+      {image ? (
+        <Image
+          src={transformedImageUrl(image.url, {
+            width: def.width,
+            ratio: 'ratio' in def ? def.ratio : undefined,
+            fit: def.fit,
+          })}
+          alt={image.alt}
+          fill
+          unoptimized
+          priority={priority}
+          sizes={sizes ?? '(min-width: 1024px) 40vw, 100vw'}
+          className={def.fit === 'contain' ? 'object-contain p-2' : 'object-cover'}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-raed-green to-raed-green-light text-white"
+        >
+          <span className="absolute -top-8 -right-8 h-40 w-40 rounded-full bg-raed-orange/30 blur-2xl" />
+          <span className="absolute -bottom-10 -left-6 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
+          <span className="relative [&>svg]:h-14 [&>svg]:w-14 [&>svg]:opacity-90 sm:[&>svg]:h-16 sm:[&>svg]:w-16">
+            {fallback}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,5 +1,7 @@
+import { GraduationCap } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 import { expressInterestAction } from '@/actions/offerings';
 import { OfferingInterestForm } from '@/components/forms/OfferingInterestForm';
@@ -7,6 +9,7 @@ import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
 import { LoadError } from '@/components/ui/PageStates';
 import { getOfferingViewer, getPublishedOfferings, type OfferingViewer } from '@/data/offerings';
+import { getSiteSections } from '@/data/site-sections';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import { ageRangeLabel, OFFERING_KIND_LABELS } from '@/lib/offerings/schemas';
 import type { OfferingCardData } from '@/lib/offerings/types';
@@ -113,11 +116,14 @@ function OfferingCard({ o, viewer }: { o: OfferingCardData; viewer: OfferingView
 }
 
 export default async function WorkshopsPage() {
+  if (!(await getSiteSections())['page.workshops']) notFound();
   const [offerings, viewer] = await Promise.all([getPublishedOfferings(), getOfferingViewer()]);
 
   return (
-    <MarketingShell>
+    <MarketingShell adPage="workshops">
       <PageHero
+        slot="heroWorkshops"
+        icon={<GraduationCap aria-hidden="true" />}
         eyebrow="الورش والاستشارات"
         title="ورش قصيرة تُفتح عند وجود طلب"
         lead="إلى جانب الجلسات الفردية الأسبوعية، نقدّم ورشًا تدريبية في المحاور الخمسة وخدمات استشارية للأسر والمدارس. سجّل اهتمامك، وحين يكتمل العدد نتواصل معك بالموعد والتفاصيل."

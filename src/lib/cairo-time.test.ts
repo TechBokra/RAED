@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { cairoLocalToIso, cairoToday } from './cairo-time';
+import { cairoLocalToIso, cairoToday, isoToCairoLocal } from './cairo-time';
 
 describe('cairoLocalToIso', () => {
   it('يحوّل توقيت القاهرة الشتوي (UTC+2)', () => {
@@ -22,5 +22,17 @@ describe('cairoLocalToIso', () => {
 describe('cairoToday', () => {
   it('يعطي تاريخ القاهرة لا UTC (بعد منتصف الليل بتوقيت القاهرة)', () => {
     expect(cairoToday(new Date('2026-11-03T22:30:00Z'))).toBe('2026-11-04');
+  });
+});
+
+describe('isoToCairoLocal', () => {
+  it('يعكس cairoLocalToIso', () => {
+    const iso = cairoLocalToIso('2026-11-10T09:00');
+    expect(iso).not.toBeNull();
+    expect(isoToCairoLocal(iso)).toBe('2026-11-10T09:00');
+  });
+  it('فارغ أو فاسد = نص فارغ', () => {
+    expect(isoToCairoLocal(null)).toBe('');
+    expect(isoToCairoLocal('x')).toBe('');
   });
 });

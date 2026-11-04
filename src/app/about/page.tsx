@@ -1,3 +1,4 @@
+import { Users } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { ExpansionSection } from '@/components/ExpansionSection';
@@ -13,8 +14,10 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <MarketingShell>
+    <MarketingShell adPage="about">
       <PageHero
+        slot="heroAbout"
+        icon={<Users aria-hidden="true" />}
         eyebrow="عن رائد"
         title="من نحن وكيف نعمل"
         lead="رؤيتنا ورسالتنا وقيمنا، ومعايير الجودة التي نلتزم بها في المحتوى والمدربين."

@@ -1,13 +1,21 @@
 'use client';
 
 import { Compass, LogIn, Menu, UserPlus, X } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
-export function Navbar() {
+type NavbarProps = {
+  /** شعار مرفوع من لوحة التحكم؛ بدونه تظهر أيقونة البوصلة. */
+  logoUrl?: string | undefined;
+  /** روابط صفحات أوقفتها الإدارة. */
+  hiddenHrefs?: readonly string[];
+};
+
+export function Navbar({ logoUrl, hiddenHrefs = [] }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const links = [
+  const allLinks = [
     { label: 'الرئيسية', href: '/' },
     { label: 'عن رائد', href: '/about' },
     { label: 'المحاور الخمسة', href: '/pillars' },
@@ -16,15 +24,28 @@ export function Navbar() {
     { label: 'الورش', href: '/workshops' },
     { label: 'الأسئلة الشائعة', href: '/faq' },
   ];
+  const links = allLinks.filter((l) => !hiddenHrefs.includes(l.href));
 
   return (
     <header className="sticky top-0 z-50 border-b border-raed-green/10 bg-raed-cream/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-raed-green text-raed-orange shadow-xs transition-transform duration-300 group-hover:scale-105">
-            <Compass className="h-5 w-5" />
-          </div>
+          {logoUrl ? (
+            <Image
+              src={logoUrl}
+              alt="رائد"
+              width={120}
+              height={40}
+              unoptimized
+              priority
+              className="h-10 w-auto max-w-[8rem] object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-raed-green text-raed-orange shadow-xs transition-transform duration-300 group-hover:scale-105">
+              <Compass className="h-5 w-5" />
+            </div>
+          )}
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl font-bold tracking-tight text-raed-green">رائد</span>
