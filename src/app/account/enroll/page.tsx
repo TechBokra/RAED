@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
+import { hasCurrentConsents } from '@/data/guardian-consents';
 import { getEnrollOptions } from '@/data/guardian-enrollment';
 import { isUuid } from '@/lib/ids';
 import { DOMAIN_LABELS } from '@/lib/labels';
@@ -18,6 +19,7 @@ export default async function EnrollPage({ searchParams }: Props) {
 
   const options = await getEnrollOptions(child);
   if (!options) notFound();
+  const needsConsent = (await hasCurrentConsents()) !== true;
 
   return (
     <div className="mx-auto max-w-lg">
@@ -60,6 +62,7 @@ export default async function EnrollPage({ searchParams }: Props) {
             action={createEnrollmentAction}
             childId={options.child.id}
             plans={options.plans}
+            needsConsent={needsConsent}
           />
         </>
       ) : (

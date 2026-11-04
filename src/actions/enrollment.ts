@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
+import { hasCurrentConsents } from '@/data/guardian-consents';
 import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
@@ -14,6 +15,7 @@ import {
   receiptMethodSchema,
 } from '@/lib/enrollment/schemas';
 import { formString } from '@/lib/forms';
+import { CURRENT_CONSENT_VERSION } from '@/lib/legal/consent';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -37,6 +39,20 @@ export async function createEnrollmentAction(
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  // الموافقات: مرة لكل نسخة من النصوص. إن تعذّر التحقق نطلبها (لا نفترض الموافقة).
+  if ((await hasCurrentConsents()) !== true) {
+    if (formString(formData, 'consent') !== 'on') {
+      return fail('يلزم الموافقة على الشروط والسياسات للمتابعة.', 'consent');
+    }
+    const { error: consentError } = await supabase.rpc('record_guardian_consents', {
+      p_version: CURRENT_CONSENT_VERSION,
+    });
+    if (consentError) {
+      console.error('recordConsents failed', { code: consentError.code });
+      return fail(dbUserMessage(consentError));
+    }
+  }
 
   const { data, error } = await supabase
     .from('enrollments')

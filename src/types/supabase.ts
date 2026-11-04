@@ -362,6 +362,70 @@ export type Database = {
           },
         ];
       };
+      data_requests: {
+        Row: {
+          child_id: string | null;
+          created_at: string;
+          handled_at: string | null;
+          handled_by: string | null;
+          id: string;
+          kind: string;
+          note: string | null;
+          requester_id: string;
+          review_note: string | null;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          child_id?: string | null;
+          created_at?: string;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          kind: string;
+          note?: string | null;
+          requester_id: string;
+          review_note?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          child_id?: string | null;
+          created_at?: string;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          kind?: string;
+          note?: string | null;
+          requester_id?: string;
+          review_note?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'data_requests_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'data_requests_handled_by_fkey';
+            columns: ['handled_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'data_requests_requester_id_fkey';
+            columns: ['requester_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       discount_codes: {
         Row: {
           code: string;
@@ -523,6 +587,38 @@ export type Database = {
             columns: ['preferred_instructor_id'];
             isOneToOne: false;
             referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      guardian_consents: {
+        Row: {
+          accepted_at: string;
+          guardian_id: string;
+          id: string;
+          kind: string;
+          version: string;
+        };
+        Insert: {
+          accepted_at?: string;
+          guardian_id: string;
+          id?: string;
+          kind: string;
+          version: string;
+        };
+        Update: {
+          accepted_at?: string;
+          guardian_id?: string;
+          id?: string;
+          kind?: string;
+          version?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'guardian_consents_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
             referencedColumns: ['id'];
           },
         ];
@@ -1433,6 +1529,10 @@ export type Database = {
         Args: { p_approve: boolean; p_enrollment: string; p_note?: string };
         Returns: undefined;
       };
+      admin_resolve_data_request: {
+        Args: { p_note?: string; p_request: string; p_status: string };
+        Returns: undefined;
+      };
       admin_review_join_request: {
         Args: { p_note?: string; p_request: string; p_status: string };
         Returns: undefined;
@@ -1519,6 +1619,10 @@ export type Database = {
         Args: { p_display_name: string; p_user: string };
         Returns: string;
       };
+      record_guardian_consents: {
+        Args: { p_version: string };
+        Returns: undefined;
+      };
       report_incident: {
         Args: {
           p_category: Database['public']['Enums']['incident_category'];
@@ -1526,6 +1630,10 @@ export type Database = {
           p_session: string;
           p_severity: Database['public']['Enums']['incident_severity'];
         };
+        Returns: string;
+      };
+      request_data_action: {
+        Args: { p_child: string; p_kind: string; p_note?: string };
         Returns: string;
       };
       request_session_change: {

@@ -1,10 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState } from 'react';
 
 import { inputClass } from '@/components/ui/styles';
 import { WEEKDAYS } from '@/lib/enrollment/schemas';
 import { formatEgp } from '@/lib/format';
+import { CONSENT_ITEMS, GUARDIAN_AUTHORITY_TEXT } from '@/lib/legal/consent';
 import type { FormAction } from '@/lib/result';
 
 type Plan = {
@@ -19,9 +21,11 @@ type Props = {
   action: FormAction;
   childId: string;
   plans: Plan[];
+  /** لم يوافق الولي بعد على النسخة الحالية من الشروط والسياسات. */
+  needsConsent?: boolean;
 };
 
-export function EnrollForm({ action, childId, plans }: Props) {
+export function EnrollForm({ action, childId, plans, needsConsent = false }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
   const error = state && !state.success ? state : null;
 
@@ -105,6 +109,34 @@ export function EnrollForm({ action, childId, plans }: Props) {
       <p className="text-xs text-raed-green/70">
         هذا موعد مفضّل. نؤكد الموعد النهائي مع المدرب بعد تأكيد الدفع.
       </p>
+
+      {needsConsent ? (
+        <div className="rounded-xl border border-raed-green/15 bg-white p-4">
+          <label className="flex cursor-pointer items-start gap-3 text-sm">
+            <input type="checkbox" name="consent" required className="mt-1" />
+            <span>
+              قرأتُ ووافقتُ على{' '}
+              {CONSENT_ITEMS.map((c, i) => (
+                <span key={c.kind}>
+                  {i > 0 ? (i === CONSENT_ITEMS.length - 1 ? ' و' : '، ') : ''}
+                  <Link
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="font-semibold underline"
+                  >
+                    {c.label}
+                  </Link>
+                </span>
+              ))}
+              . {GUARDIAN_AUTHORITY_TEXT}
+            </span>
+          </label>
+          {error?.field === 'consent' ? (
+            <p className="mt-2 text-sm text-red-600">{error.error}</p>
+          ) : null}
+        </div>
+      ) : null}
 
       {error && !error.field ? (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">

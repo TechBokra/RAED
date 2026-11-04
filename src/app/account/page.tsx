@@ -149,6 +149,13 @@ export default async function AccountPage() {
           </section>
         ))
       )}
+
+      <p className="text-sm text-raed-green/70">
+        <Link href="/account/privacy" className="font-semibold underline">
+          الخصوصية وبياناتك
+        </Link>{' '}
+        — موافقاتك، وطلب نسخة من بياناتك أو حذفها.
+      </p>
     </div>
   );
 }
