@@ -2,14 +2,22 @@ import type { Metadata } from 'next';
 
 import {
   promoteInstructorAction,
+  recordTrainerStepAction,
   setAccreditationAction,
   setInstructorStatusAction,
 } from '@/actions/admin-instructors';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { PromoteInstructorForm } from '@/components/admin/PromoteInstructorForm';
+import { TrainerStepForm } from '@/components/admin/TrainerStepForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getInstructorsAdmin } from '@/data/admin-instructors';
+import { getInstructorsAdmin, type InstructorRow } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
+import {
+  PASS_SCORE,
+  PIPELINE_STATUS_LABELS,
+  PIPELINE_STEPS,
+  pipelineProgress,
+} from '@/lib/instructor/pipeline';
 import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'المدربون | إدارة رائد' };
@@ -43,8 +51,10 @@ export default async function InstructorsPage() {
       <div>
         <h1 className="text-2xl font-bold">المدربون</h1>
         <p className="mt-2 text-sm text-raed-green/70">
-          المسار: المدرب يسجّل حسابًا عاديًا ← تضيفه هنا ← تعتمده لمجالاته وفئاته ← تفعّله ← تعيّنه
-          على اشتراك من صفحة الاشتراكات. لا يُعيَّن مدرب غير معتمد لمجالات البرنامج.
+          المسار: يقبل طلب الانضمام أو تضيفه هنا ← تسجّل نتائج مراحله الست بالترتيب (اكتمالها يرفعه
+          إلى «بانتظار الاعتماد») ← تعتمده لمجالاته وفئاته ← تفعّله ← تعيّنه على اشتراك من صفحة
+          الاشتراكات. لا اعتماد ولا تفعيل قبل اكتمال المراحل، ولا يُعيَّن مدرب غير معتمد لمجالات
+          البرنامج. حد نجاح الاختبارين {PASS_SCORE}.
         </p>
       </div>
 
@@ -91,6 +101,14 @@ export default async function InstructorsPage() {
                 ) : null}
               </div>
 
+              {i.pipelineExempt ? (
+                <p className="text-xs text-raed-green/70">
+                  مدرب سابق لمسار الاعتماد: لا مراحل عليه.
+                </p>
+              ) : (
+                <PipelineSection instructor={i} canWrite={canWrite} />
+              )}
+
               <div>
                 <h3 className="mb-2 text-sm font-bold">الاعتمادات</h3>
                 <ul className="space-y-2">
@@ -134,5 +152,55 @@ export default async function InstructorsPage() {
         </ul>
       )}
     </div>
+  );
+}
+
+function PipelineSection({
+  instructor: i,
+  canWrite,
+}: {
+  instructor: InstructorRow;
+  canWrite: boolean;
+}) {
+  const progress = pipelineProgress(i.pipeline);
+  return (
+    <details className="rounded-xl border border-raed-green/10 p-3" open={!progress.complete}>
+      <summary className="cursor-pointer text-sm font-bold">
+        مسار الاعتماد:{' '}
+        <span className="tabular-nums">
+          {progress.passed}/{progress.total}
+        </span>
+        {progress.next
+          ? ` · التالي: ${PIPELINE_STEPS.find((s) => s.key === progress.next?.step)?.label}`
+          : ' · اكتمل'}
+      </summary>
+      <ol className="mt-3 space-y-3">
+        {PIPELINE_STEPS.map((def, idx) => {
+          const st = i.pipeline[idx];
+          if (!st) return null;
+          return (
+            <li key={def.key} className="space-y-2 rounded-lg bg-raed-sand/40 p-3">
+              <p className="text-sm">
+                <span className="font-semibold">{def.label}</span> ·{' '}
+                {PIPELINE_STATUS_LABELS[st.status]}
+                {st.score !== null ? ` (${st.score})` : ''}
+                <span className="block text-xs text-raed-green/70">{def.hint}</span>
+                {st.note ? <span className="block text-xs">ملاحظة: {st.note}</span> : null}
+              </p>
+              {canWrite ? (
+                <TrainerStepForm
+                  action={recordTrainerStepAction}
+                  instructorId={i.id}
+                  step={def.key}
+                  label={def.label}
+                  isTest={def.test}
+                  current={{ status: st.status, score: st.score, note: st.note }}
+                />
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+    </details>
   );
 }

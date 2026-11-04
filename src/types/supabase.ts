@@ -454,6 +454,39 @@ export type Database = {
         };
         Relationships: [];
       };
+      trainer_pipeline_steps: {
+        Row: {
+          id: string;
+          instructor_id: string;
+          note: string | null;
+          recorded_at: string;
+          recorded_by: string | null;
+          score: number | null;
+          status: string;
+          step: string;
+        };
+        Insert: {
+          id?: string;
+          instructor_id: string;
+          note?: string | null;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          score?: number | null;
+          status?: string;
+          step: string;
+        };
+        Update: {
+          id?: string;
+          instructor_id?: string;
+          note?: string | null;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          score?: number | null;
+          status?: string;
+          step?: string;
+        };
+        Relationships: [];
+      };
       link_code_attempts: {
         Row: { attempted_at: string; guardian_id: string; id: string };
         Insert: { attempted_at?: string; guardian_id: string; id?: string };
@@ -898,6 +931,7 @@ export type Database = {
           created_at: string;
           display_name: string;
           id: string;
+          pipeline_exempt: boolean;
           specialties: string[];
           status: Database['public']['Enums']['instructor_status'];
           updated_at: string;
@@ -910,6 +944,7 @@ export type Database = {
           created_at?: string;
           display_name: string;
           id?: string;
+          pipeline_exempt?: boolean;
           specialties?: string[];
           status?: Database['public']['Enums']['instructor_status'];
           updated_at?: string;
@@ -922,6 +957,7 @@ export type Database = {
           created_at?: string;
           display_name?: string;
           id?: string;
+          pipeline_exempt?: boolean;
           specialties?: string[];
           status?: Database['public']['Enums']['instructor_status'];
           updated_at?: string;
@@ -2225,6 +2261,16 @@ export type Database = {
       instructor_assigned_to: { Args: { p_enrollment: string }; Returns: boolean };
       start_independent_member: { Args: Record<PropertyKey, never>; Returns: string };
       is_valid_weekly_schedule: { Args: { p: Json }; Returns: boolean };
+      record_trainer_step: {
+        Args: {
+          p_instructor: string;
+          p_step: string;
+          p_status: string;
+          p_score?: number;
+          p_note?: string;
+        };
+        Returns: undefined;
+      };
       suggest_instructors: {
         Args: { p_enrollment: string };
         Returns: Array<{

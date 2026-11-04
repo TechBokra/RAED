@@ -2,6 +2,7 @@ import 'server-only';
 
 import { firstName } from '@/lib/format';
 import { type AvailabilityWindow, parseSchedule } from '@/lib/instructor/availability';
+import { fillPipeline, type PipelineStepState } from '@/lib/instructor/pipeline';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
 
@@ -83,4 +84,38 @@ export async function getMyAvailability(): Promise<AvailabilityWindow[] | null> 
     .maybeSingle();
   if (error || !data) return null;
   return parseSchedule(data.weekly_schedule);
+}
+
+/** مسار اعتمادي: المراحل بترتيبها، أو null للمدرب السابق للمسار (لا يحتاجه). RLS تحصره في صفي. */
+export async function getMyPipeline(): Promise<{
+  exempt: boolean;
+  status: Database['public']['Enums']['instructor_status'];
+  steps: PipelineStepState[];
+} | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return null;
+  const [instRes, stepsRes] = await Promise.all([
+    supabase
+      .from('instructors')
+      .select('id, status, pipeline_exempt')
+      .eq('user_id', auth.user.id)
+      .maybeSingle(),
+    supabase.from('trainer_pipeline_steps').select('step, status, score, note, recorded_at'),
+  ]);
+  if (instRes.error || !instRes.data || stepsRes.error) return null;
+  return {
+    exempt: instRes.data.pipeline_exempt,
+    status: instRes.data.status,
+    steps: fillPipeline(
+      stepsRes.data.map((r) => ({
+        step: r.step,
+        status: r.status,
+        score: r.score,
+        note: r.note,
+        recordedAt: r.recorded_at,
+      })),
+    ),
+  };
 }

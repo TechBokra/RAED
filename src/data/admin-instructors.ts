@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { type InstructorSuggestion, type SlotStatus } from '@/lib/instructor/availability';
+import { fillPipeline, type PipelineStepState } from '@/lib/instructor/pipeline';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
 
@@ -10,6 +11,9 @@ export type InstructorRow = {
   id: string;
   displayName: string;
   status: InstructorStatus;
+  /** سابق لمسار الاعتماد: لا مراحل له ولا بوابة عليه. */
+  pipelineExempt: boolean;
+  pipeline: PipelineStepState[];
   accreditations: Array<{ domain: string; ageBand: string; status: string }>;
 };
 
@@ -23,10 +27,10 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
   const supabase = await createServerSupabase();
   if (!supabase) return null;
 
-  const [instructorsRes, accRes, guardiansRes, childrenRes] = await Promise.all([
+  const [instructorsRes, accRes, guardiansRes, childrenRes, stepsRes] = await Promise.all([
     supabase
       .from('instructors')
-      .select('id, display_name, status')
+      .select('id, display_name, status, pipeline_exempt')
       .order('created_at', { ascending: true }),
     supabase.from('trainer_accreditations').select('instructor_id, domain, age_band, status'),
     supabase
@@ -35,8 +39,19 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
       .eq('role', 'guardian')
       .is('archived_at', null),
     supabase.from('child_profiles').select('guardian_id'),
+    supabase
+      .from('trainer_pipeline_steps')
+      .select('instructor_id, step, status, score, note, recorded_at'),
   ]);
-  if (instructorsRes.error || accRes.error || guardiansRes.error || childrenRes.error) return null;
+  if (
+    instructorsRes.error ||
+    accRes.error ||
+    guardiansRes.error ||
+    childrenRes.error ||
+    stepsRes.error
+  ) {
+    return null;
+  }
 
   const withChildren = new Set(childrenRes.data.map((c) => c.guardian_id));
   return {
@@ -44,6 +59,18 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
       id: i.id,
       displayName: i.display_name,
       status: i.status,
+      pipelineExempt: i.pipeline_exempt,
+      pipeline: fillPipeline(
+        stepsRes.data
+          .filter((r) => r.instructor_id === i.id)
+          .map((r) => ({
+            step: r.step,
+            status: r.status,
+            score: r.score,
+            note: r.note,
+            recordedAt: r.recorded_at,
+          })),
+      ),
       accreditations: accRes.data
         .filter((a) => a.instructor_id === i.id)
         .map((a) => ({ domain: a.domain, ageBand: a.age_band, status: a.status })),

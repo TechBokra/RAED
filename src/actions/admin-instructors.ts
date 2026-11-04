@@ -11,7 +11,8 @@ import {
 import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
-import { formString } from '@/lib/forms';
+import { formOptional, formString } from '@/lib/forms';
+import { trainerStepSchema } from '@/lib/instructor/pipeline';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -133,4 +134,40 @@ export async function assignInstructorAction(
   }
   revalidatePath('/admin/enrollments');
   return ok({ message: 'عُيّن المدرب وأُشعر هو وولي الأمر.' });
+}
+
+/** تسجيل نتيجة مرحلة من مسار اعتماد المدرب. الترتيب وحد النجاح والبوابة تفرضها القاعدة. */
+export async function recordTrainerStepAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canManageInstructors');
+  const parsed = trainerStepSchema.safeParse({
+    instructorId: formString(formData, 'instructorId'),
+    step: formString(formData, 'step'),
+    status: formString(formData, 'status'),
+    score: formOptional(formData, 'score'),
+    note: formOptional(formData, 'note'),
+  });
+  if (!parsed.success) {
+    const { message, field } = firstIssue(parsed.error);
+    return fail(message, field);
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const d = parsed.data;
+  const { error } = await supabase.rpc('record_trainer_step', {
+    p_instructor: d.instructorId,
+    p_step: d.step,
+    p_status: d.status,
+    ...(d.score !== undefined ? { p_score: d.score } : {}),
+    ...(d.note ? { p_note: d.note } : {}),
+  });
+  if (error) {
+    console.error('recordTrainerStep failed', { code: error.code });
+    return fail(dbUserMessage(error));
+  }
+  revalidatePath('/admin/instructors');
+  return ok({ message: 'سُجّلت النتيجة وأُشعر المدرب.' });
 }
