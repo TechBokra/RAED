@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { firstIssue } from '@/lib/auth/schemas';
-import { requirePermission, requireRole } from '@/lib/auth/session';
+import { requireGuardianAccount, requirePermission, requireRole } from '@/lib/auth/session';
 import { cairoLocalToIso } from '@/lib/cairo-time';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString } from '@/lib/forms';
@@ -24,7 +24,7 @@ export async function submitIntakeAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  await requireRole(['guardian']);
+  await requireGuardianAccount();
   const parsed = intakeSchema.safeParse({
     childId: formString(formData, 'childId'),
     ratings: collectRatings(formData, PARENT_ITEM_IDS),
@@ -57,7 +57,7 @@ export async function requestIntroAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  await requireRole(['guardian']);
+  await requireGuardianAccount();
   const parsed = requestIntroSchema.safeParse({
     childId: formString(formData, 'childId'),
     note: formOptional(formData, 'note'),

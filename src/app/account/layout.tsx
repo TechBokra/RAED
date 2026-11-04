@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
 import { AppHeader } from '@/components/ui/AppHeader';
-import { requireRole } from '@/lib/auth/session';
+import { requireGuardianAccount } from '@/lib/auth/session';
 
 export default async function AccountLayout({ children }: { children: ReactNode }) {
-  const profile = await requireRole(['guardian']);
+  const profile = await requireGuardianAccount();
 
   return (
     <div className="min-h-screen bg-raed-cream text-raed-green">

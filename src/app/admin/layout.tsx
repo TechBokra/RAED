@@ -26,6 +26,7 @@ const NAV = [
   { href: '/admin/users', label: 'المستخدمون' },
   { href: '/admin/reports', label: 'التقارير الأسبوعية' },
   { href: '/admin/messages', label: 'الرسائل' },
+  { href: '/admin/members', label: 'المستخدمون 13–18' },
   { href: '/admin/intake', label: 'الجلسات التعريفية' },
   { href: '/admin/offerings', label: 'الورش والاستشارات' },
   { href: '/admin/data-requests', label: 'طلبات البيانات' },

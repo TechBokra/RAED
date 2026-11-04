@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { firstIssue } from '@/lib/auth/schemas';
-import { requirePermission, requireRole } from '@/lib/auth/session';
+import { requireGuardianAccount, requirePermission } from '@/lib/auth/session';
 import { getOfferingsBundle, missingOfferings } from '@/lib/content/offerings-bundle';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString } from '@/lib/forms';
@@ -30,7 +30,7 @@ export async function expressInterestAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  await requireRole(['guardian']);
+  await requireGuardianAccount();
   const parsed = expressInterestSchema.safeParse({
     offeringId: formString(formData, 'offeringId'),
     childId: formOptional(formData, 'childId'),

@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { firstIssue } from '@/lib/auth/schemas';
-import { requirePermission, requireRole } from '@/lib/auth/session';
+import { requireGuardianAccount, requirePermission } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString } from '@/lib/forms';
 import { requestDataSchema, resolveDataRequestSchema } from '@/lib/privacy/schemas';
@@ -17,7 +17,7 @@ export async function requestDataAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  await requireRole(['guardian']);
+  await requireGuardianAccount();
   const parsed = requestDataSchema.safeParse({
     kind: formString(formData, 'kind'),
     childId: formOptional(formData, 'childId'),

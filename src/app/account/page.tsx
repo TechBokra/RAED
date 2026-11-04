@@ -13,11 +13,18 @@ import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
+import { getCurrentProfile } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'لوحة ولي الأمر | رائد' };
 
 export default async function AccountPage() {
-  const [data, flags] = await Promise.all([getGuardianDashboard(), getFeatureFlags()]);
+  const [data, flags, me] = await Promise.all([
+    getGuardianDashboard(),
+    getFeatureFlags(),
+    getCurrentProfile(),
+  ]);
+  // «مستخدم» راشد بمسار مستقل: ملفه ملفه هو، فلا أبناء ولا حسابات دخول ولا ربط.
+  const independent = me?.role === 'member';
 
   if (!data) {
     return <LoadError what="بياناتك" />;
@@ -34,6 +41,14 @@ export default async function AccountPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">أهلًا بك</h1>
+        {independent ? (
+          <Link
+            href="/student"
+            className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+          >
+            لوحة التدريب والتحديات
+          </Link>
+        ) : null}
         {data.enrollments.length > 0 ? (
           <Link
             href="/account/sessions"
@@ -50,7 +65,7 @@ export default async function AccountPage() {
             التواصل مع المدرب
           </Link>
         ) : null}
-        {flags['members.signup_open'] ? (
+        {flags['members.signup_open'] && !independent ? (
           <Link
             href="/account/link"
             className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
@@ -68,14 +83,16 @@ export default async function AccountPage() {
         ) : null}
       </div>
 
-      <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
+      {independent ? null : (
+        <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />
+      )}
 
       {data.enrollments.length > 0 ? (
         <section
-          aria-label="تقدّم أبنائك"
+          aria-label={independent ? 'تقدّمي' : 'تقدّم أبنائك'}
           className="rounded-2xl border border-raed-green/10 bg-white p-5"
         >
-          <h2 className="text-lg font-bold">تقدّم أبنائك</h2>
+          <h2 className="text-lg font-bold">{independent ? 'تقدّمي' : 'تقدّم أبنائك'}</h2>
           <p className="mt-1 text-sm text-raed-green/70">
             الجلسات والتحديات والنقاط والشارات في صفحة واحدة لكل ابن.
           </p>
@@ -98,12 +115,16 @@ export default async function AccountPage() {
 
       {data.children.length > 0 ? (
         <section
-          aria-label="التعريف بأبنائك"
+          aria-label={independent ? 'التعريف بي' : 'التعريف بأبنائك'}
           className="rounded-2xl border border-raed-green/10 bg-white p-5"
         >
-          <h2 className="text-lg font-bold">تعريفنا بابنك (مجانًا)</h2>
+          <h2 className="text-lg font-bold">
+            {independent ? 'تعريفنا بك (مجانًا)' : 'تعريفنا بابنك (مجانًا)'}
+          </h2>
           <p className="mt-1 text-sm text-raed-green/70">
-            استبيان قصير وجلسة تعريفية مجانية مع مدرب، ليبدأ المدرب وهو يعرف ابنك.
+            {independent
+              ? 'استبيان قصير وجلسة تعريفية مجانية مع مدرب، ليبدأ المدرب وهو يعرفك.'
+              : 'استبيان قصير وجلسة تعريفية مجانية مع مدرب، ليبدأ المدرب وهو يعرف ابنك.'}
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {data.children.map((c) => (
@@ -139,7 +160,7 @@ export default async function AccountPage() {
         </section>
       ) : null}
 
-      {data.children.length > 0 ? (
+      {data.children.length > 0 && !independent ? (
         <section aria-label="حسابات دخول الأبناء" className={`space-y-3 ${cardClass}`}>
           <h2 className="font-bold">حسابات دخول الأبناء</h2>
           <p className="text-sm text-raed-green/70">

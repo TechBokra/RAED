@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import { createLinkCodeAction } from '@/actions/member';
+import { createLinkCodeAction, startIndependentAction } from '@/actions/member';
 import { LoadError } from '@/components/ui/PageStates';
-import { primaryButton } from '@/components/ui/styles';
+import { primaryButton, secondaryButton } from '@/components/ui/styles';
 import { getMemberLinkState } from '@/data/member';
 import { formatDayMonth } from '@/lib/format';
 import { formatLinkCode } from '@/lib/members/link-code';
@@ -20,7 +20,7 @@ type Props = { searchParams: Promise<{ e?: string }> };
 export default async function MemberPage({ searchParams }: Props) {
   const [{ e }, state] = await Promise.all([searchParams, getMemberLinkState()]);
   if (!state) return <LoadError what="حسابك" />;
-  if (state.linked) redirect('/student');
+  if (state.linked) redirect(state.selfManaged ? '/account' : '/student');
 
   return (
     <div className="space-y-6">
@@ -62,6 +62,21 @@ export default async function MemberPage({ searchParams }: Props) {
           </button>
         </form>
       </section>
+
+      {state.adult ? (
+        <section className="space-y-3 rounded-2xl border border-raed-green/10 bg-white p-5">
+          <h2 className="text-lg font-bold">أو ابدأ بحسابك المستقل</h2>
+          <p className="text-sm leading-7 text-raed-green/80">
+            بلغتَ 18 سنة، فيمكنك أن تشترك وتدفع وتتابع تقدّمك وتقاريرك بنفسك دون ولي أمر. لا يمكن
+            الجمع بين الاثنين: اختيارك هذا يجعل حسابك مستقلًا.
+          </p>
+          <form action={startIndependentAction}>
+            <button type="submit" className={secondaryButton}>
+              ابدأ بحساب مستقل
+            </button>
+          </form>
+        </section>
+      ) : null}
 
       <p className="text-sm leading-7 text-raed-green/70">
         حفاظًا على سلامتك: التواصل مع المدرب يكون داخل المنصة فقط، ولا نشارك أرقام الهواتف أو حسابات

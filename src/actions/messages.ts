@@ -60,7 +60,7 @@ export async function sendTrainerMessageAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  await requireRole(['guardian', 'instructor']);
+  await requireRole(['guardian', 'member', 'instructor']);
   if (!(await isFeatureEnabled('messages.parent_trainer'))) {
     return fail(FEATURE_CLOSED_MESSAGES['messages.parent_trainer']);
   }
@@ -109,7 +109,7 @@ export async function markCoachMessageReadAction(messageId: string): Promise<voi
 
 /** يُستدعى من العميل عند فتح المحادثة لتعليم رسائل الطرف الآخر مقروءة. */
 export async function markThreadReadAction(enrollmentId: string): Promise<void> {
-  await requireRole(['guardian', 'instructor']);
+  await requireRole(['guardian', 'member', 'instructor']);
   if (!idSchema.safeParse(enrollmentId).success) return;
   const supabase = await createServerSupabase();
   if (!supabase) return;

@@ -2223,6 +2223,12 @@ export type Database = {
       child_progress: { Args: { p_child: string }; Returns: Json };
       contains_contact_info: { Args: { p_text: string }; Returns: boolean };
       instructor_assigned_to: { Args: { p_enrollment: string }; Returns: boolean };
+      start_independent_member: { Args: Record<PropertyKey, never>; Returns: string };
+      admin_unlink_member: { Args: { p_member: string; p_reason: string }; Returns: undefined };
+      acts_as_guardian_role: {
+        Args: { bd: string; r: Database['public']['Enums']['user_role'] };
+        Returns: boolean;
+      };
       create_member_link_code: { Args: Record<PropertyKey, never>; Returns: Json };
       preview_member_link: { Args: { p_code: string }; Returns: Json };
       redeem_member_link: { Args: { p_code: string }; Returns: Json };

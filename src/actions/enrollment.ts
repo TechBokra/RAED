@@ -8,7 +8,7 @@ import { redirect } from 'next/navigation';
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { hasCurrentConsents } from '@/data/guardian-consents';
 import { firstIssue } from '@/lib/auth/schemas';
-import { requireRole } from '@/lib/auth/session';
+import { requireGuardianAccount } from '@/lib/auth/session';
 import { dbUserMessage } from '@/lib/db-errors';
 import {
   checkReceiptFile,
@@ -26,7 +26,7 @@ export async function createEnrollmentAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const profile = await requireRole(['guardian']);
+  const profile = await requireGuardianAccount();
   if (!(await isFeatureEnabled('enrollment.open'))) {
     return fail(FEATURE_CLOSED_MESSAGES['enrollment.open']);
   }
@@ -88,7 +88,7 @@ export async function submitReceiptAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const profile = await requireRole(['guardian']);
+  const profile = await requireGuardianAccount();
   const parsed = receiptMethodSchema.safeParse({
     enrollmentId: formString(formData, 'enrollmentId'),
     method: formString(formData, 'method'),

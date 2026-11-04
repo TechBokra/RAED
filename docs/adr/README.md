@@ -12,3 +12,4 @@
 | [0006](0006-plans-gated-by-curriculum.md) | لا تُفعَّل خطة قبل اكتمال منهجها | معتمد |
 | [0007](0007-storage-split.md) | تقسيم التخزين: الحساس في Supabase والعام في Cloudinary | معتمد |
 | [0008](0008-member-role-and-guardian-link.md) | دور «مستخدم» (13–18) وربطه بولي أمر بكود | معتمد |
+| [0009](0009-independent-member-and-unlink.md) | المسار المستقل لمن بلغ 18 وفك ربط «المستخدم» | معتمد |

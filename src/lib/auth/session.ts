@@ -54,6 +54,24 @@ export async function requireRole(allowed: readonly UserRole[]): Promise<Current
 }
 
 /**
+ * حساب يتصرف كولي أمر: ولي أمر، أو «مستخدم» بدأ مسارًا مستقلًا (18 فأكثر: ملفه تحت إدارته هو).
+ * «المستخدم» غير المستقل يعود لصفحته (كود الربط أو لوحة الطالب). الفرض الحقيقي في القاعدة (acts_as_guardian_role).
+ */
+export async function requireGuardianAccount(): Promise<CurrentProfile> {
+  const profile = await requireRole(['guardian', 'member']);
+  if (profile.role === 'guardian') return profile;
+  const supabase = await createServerSupabase();
+  if (!supabase) redirect('/member');
+  const { data } = await supabase
+    .from('child_profiles')
+    .select('guardian_id, account_profile_id')
+    .is('archived_at', null)
+    .maybeSingle();
+  if (!data || data.guardian_id !== data.account_profile_id) redirect('/member');
+  return profile;
+}
+
+/**
  * إداري يملك صلاحية محددة. السؤال يُطرح على القاعدة (`has_permission`) فهي مصدر الحقيقة،
  * وليس على الدور فقط: المدير العام يملك الكل، والمشرف يملك ما في دوره الإداري.
  * من لا يملكها يعود للوحة الإدارة الرئيسية.
