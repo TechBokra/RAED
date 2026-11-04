@@ -2284,6 +2284,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_data_map_scan: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_set_message_hidden: {
         Args: { p_hidden: boolean; p_id: string; p_kind: string };
         Returns: undefined;

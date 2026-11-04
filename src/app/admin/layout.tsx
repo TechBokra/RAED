@@ -33,6 +33,7 @@ const NAV = [
   { href: '/admin/students', label: 'الطلاب' },
   { href: '/admin/roles', label: 'الأدوار الإدارية' },
   { href: '/admin/discounts', label: 'أكواد الخصم' },
+  { href: '/admin/data-map', label: 'خريطة البيانات' },
   { href: '/admin/settings', label: 'الإعدادات' },
 ] as const;
 
