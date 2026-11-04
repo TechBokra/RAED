@@ -41,6 +41,14 @@ export default async function AccountPage() {
             كل الجلسات: تغيير موعد، تقييم، بلاغ
           </Link>
         ) : null}
+        {data.enrollments.length > 0 ? (
+          <Link
+            href="/account/reports"
+            className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+          >
+            التقارير الأسبوعية
+          </Link>
+        ) : null}
       </div>
 
       <ChildrenList childrenList={data.children} addChildHref="/account/children/new" />

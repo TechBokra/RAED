@@ -21,6 +21,12 @@ export default async function InstructorHome() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">جلساتي</h1>
         <Link
+          href="/instructor/reports"
+          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+        >
+          التقارير الأسبوعية
+        </Link>
+        <Link
           href="/instructor/intro"
           className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
         >

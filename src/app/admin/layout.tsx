@@ -20,6 +20,7 @@ const NAV = [
   { href: '/admin/quality', label: 'الجودة والتقييمات' },
   { href: '/admin/activity', label: 'سجل القرارات' },
   { href: '/admin/users', label: 'المستخدمون' },
+  { href: '/admin/reports', label: 'التقارير الأسبوعية' },
   { href: '/admin/intake', label: 'الجلسات التعريفية' },
   { href: '/admin/offerings', label: 'الورش والاستشارات' },
   { href: '/admin/data-requests', label: 'طلبات البيانات' },
@@ -28,8 +29,6 @@ const NAV = [
   { href: '/admin/discounts', label: 'أكواد الخصم' },
   { href: '/admin/settings', label: 'الإعدادات' },
 ] as const;
-
-const COMING_SOON = ['التقارير الأسبوعية'] as const;
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const profile = await requireRole(['general_supervisor', 'super_admin']);
@@ -56,14 +55,6 @@ export default async function AdminLayout({ children }: { children: ReactNode })
                 </Link>
               ))}
             </nav>
-            <div className="mt-6">
-              <p className="mb-2 px-3 text-xs font-bold text-raed-green/60">قريبًا</p>
-              <ul className="space-y-1.5 px-3 text-xs text-raed-green/60">
-                {COMING_SOON.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
           </CollapsibleNav>
         </aside>
         <main className="min-w-0">{children}</main>

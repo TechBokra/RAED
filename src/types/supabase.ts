@@ -1845,6 +1845,90 @@ export type Database = {
           },
         ];
       };
+      weekly_reports: {
+        Row: {
+          child_id: string;
+          coach_note: string | null;
+          created_at: string;
+          enrollment_id: string;
+          guardian_id: string;
+          id: string;
+          instructor_id: string | null;
+          metrics: Json;
+          published_at: string | null;
+          published_by: string | null;
+          status: string;
+          updated_at: string;
+          week_start: string;
+        };
+        Insert: {
+          child_id: string;
+          coach_note?: string | null;
+          created_at?: string;
+          enrollment_id: string;
+          guardian_id: string;
+          id?: string;
+          instructor_id?: string | null;
+          metrics: Json;
+          published_at?: string | null;
+          published_by?: string | null;
+          status?: string;
+          updated_at?: string;
+          week_start: string;
+        };
+        Update: {
+          child_id?: string;
+          coach_note?: string | null;
+          created_at?: string;
+          enrollment_id?: string;
+          guardian_id?: string;
+          id?: string;
+          instructor_id?: string | null;
+          metrics?: Json;
+          published_at?: string | null;
+          published_by?: string | null;
+          status?: string;
+          updated_at?: string;
+          week_start?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'weekly_reports_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'weekly_reports_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'weekly_reports_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'weekly_reports_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'weekly_reports_published_by_fkey';
+            columns: ['published_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -1894,6 +1978,7 @@ export type Database = {
         Returns: undefined;
       };
       cairo_today: { Args: never; Returns: string };
+      cairo_week_start: { Args: { p_date: string }; Returns: string };
       can_answer_for_child: { Args: { p_child: string }; Returns: boolean };
       cancel_session_change: { Args: { p_request: string }; Returns: undefined };
       child_points: { Args: { p_child: string }; Returns: number };
@@ -1910,6 +1995,7 @@ export type Database = {
         Args: { p_enrollment: string };
         Returns: number;
       };
+      generate_weekly_reports: { Args: { p_week: string }; Returns: number };
       grant_points: {
         Args: {
           p_child: string;
@@ -1966,6 +2052,10 @@ export type Database = {
       promote_to_instructor: {
         Args: { p_display_name: string; p_user: string };
         Returns: string;
+      };
+      publish_weekly_report: {
+        Args: { p_note?: string; p_report: string };
+        Returns: undefined;
       };
       record_guardian_consents: {
         Args: { p_version: string };
@@ -2065,6 +2155,10 @@ export type Database = {
           p_summary?: string;
         };
         Returns: string;
+      };
+      weekly_report_metrics: {
+        Args: { p_child: string; p_enrollment: string; p_week: string };
+        Returns: Json;
       };
     };
     Enums: {
