@@ -13,12 +13,11 @@ import {
   userIdSchema,
 } from '@/lib/admin/user-schemas';
 import { ageBandFor, ageInYears } from '@/lib/age';
-import { firstIssue } from '@/lib/auth/schemas';
 import { hasPermission, isSuperAdminUser, requirePermission } from '@/lib/auth/session';
 import { cairoToday } from '@/lib/cairo-time';
 import { generatePassword } from '@/lib/children/credentials';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formString, parseInput } from '@/lib/forms';
 import {
   type ActionState,
   type AdminPayload,
@@ -54,17 +53,14 @@ export async function createUserAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
-  const parsed = createUserSchema.safeParse({
+  const parsed = parseInput(createUserSchema, {
     fullName: formString(formData, 'fullName'),
     email: formString(formData, 'email'),
     phone: formString(formData, 'phone'),
     role: formString(formData, 'role'),
     adminRoleId: formString(formData, 'adminRoleId') || undefined,
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const d = parsed.data;
 
   if (isPrivileged(d.role) && !(await isSuperAdminUser())) return fail(SUPER_ONLY);
@@ -188,11 +184,11 @@ export async function setUserSuspendedAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
-  const parsed = suspendSchema.safeParse({
+  const parsed = parseInput(suspendSchema, {
     userId: formString(formData, 'userId'),
     suspend: formString(formData, 'suspend'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
   if (parsed.data.userId === actor.id) return fail('لا يمكنك إيقاف حسابك.');
 
   const supabase = await createServerSupabase();
@@ -229,8 +225,8 @@ export async function resetUserPasswordAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
-  const parsed = userIdSchema.safeParse({ userId: formString(formData, 'userId') });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const parsed = parseInput(userIdSchema, { userId: formString(formData, 'userId') });
+  if (!parsed.success) return parsed;
 
   const admin = createAdminSupabase();
   if (!admin) return fail(NO_SERVICE);
@@ -269,16 +265,13 @@ export async function createChildForGuardianAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
-  const parsed = createChildSchema.safeParse({
+  const parsed = parseInput(createChildSchema, {
     guardianId: formString(formData, 'guardianId'),
     fullName: formString(formData, 'fullName'),
     birthDate: formString(formData, 'birthDate'),
     gender: formString(formData, 'gender'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const d = parsed.data;
   const age = ageInYears(d.birthDate, cairoToday());
   if (age === null || age < 6 || age > 18)
@@ -293,10 +286,7 @@ export async function createChildForGuardianAction(
     birth_date: d.birthDate,
     gender: d.gender === 'male' || d.gender === 'female' ? d.gender : null,
   });
-  if (error) {
-    console.error('admin createChild failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('admin createChild failed', error);
   await admin.from('audit_logs').insert({
     actor_id: actor.id,
     action: 'create_child',
@@ -314,8 +304,8 @@ export async function createStudentAccountForChildAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   const actor = await requirePermission('canManageUsers');
-  const parsed = childIdSchema.safeParse({ childId: formString(formData, 'childId') });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const parsed = parseInput(childIdSchema, { childId: formString(formData, 'childId') });
+  if (!parsed.success) return parsed;
 
   const admin = createAdminSupabase();
   if (!admin) return fail(NO_SERVICE);
@@ -365,15 +355,12 @@ export async function saveAdminRoleAction(
   await requirePermission('canManageUsers');
   if (!(await isSuperAdminUser())) return fail(SUPER_ONLY);
 
-  const parsed = adminRoleSchema.safeParse({
+  const parsed = parseInput(adminRoleSchema, {
     roleId: formString(formData, 'roleId') || undefined,
     name: formString(formData, 'name'),
     permissions: formData.getAll('permissions').filter((v): v is string => typeof v === 'string'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -396,8 +383,8 @@ export async function assignAdminRoleAction(
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageUsers');
   if (!(await isSuperAdminUser())) return fail(SUPER_ONLY);
-  const parsed = userIdSchema.safeParse({ userId: formString(formData, 'userId') });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const parsed = parseInput(userIdSchema, { userId: formString(formData, 'userId') });
+  if (!parsed.success) return parsed;
   const roleId = formString(formData, 'adminRoleId');
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 
-import { formOptional, formString } from './forms';
+import { formOptional, formString, parseInput } from './forms';
 
 function fd(entries: Record<string, string | Blob>): FormData {
   const f = new FormData();
@@ -26,5 +27,21 @@ describe('formOptional', () => {
   });
   it('يحافظ على القيمة الأصلية دون قص', () => {
     expect(formOptional(fd({ a: ' x ' }), 'a')).toBe(' x ');
+  });
+});
+
+describe('parseInput', () => {
+  const schema = z.object({ name: z.string().min(2, 'الاسم قصير') });
+
+  it('يُرجع البيانات عند النجاح', () => {
+    expect(parseInput(schema, { name: 'سلمى' })).toEqual({ success: true, data: { name: 'سلمى' } });
+  });
+
+  it('يُرجع فشلًا برسالة الخطأ واسم الحقل', () => {
+    expect(parseInput(schema, { name: 'س' })).toEqual({
+      success: false,
+      error: 'الاسم قصير',
+      field: 'name',
+    });
   });
 });

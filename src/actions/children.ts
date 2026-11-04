@@ -3,10 +3,9 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
 import { addChildSchema } from '@/lib/children/schemas';
-import { formString } from '@/lib/forms';
+import { formString, parseInput } from '@/lib/forms';
 import { type ActionState, fail, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -14,15 +13,12 @@ import { createServerSupabase } from '@/lib/supabase/server';
 export async function addChildAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const profile = await requireRole(['guardian']);
 
-  const parsed = addChildSchema.safeParse({
+  const parsed = parseInput(addChildSchema, {
     fullName: formString(formData, 'fullName'),
     birthDate: formString(formData, 'birthDate'),
     gender: formString(formData, 'gender'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);

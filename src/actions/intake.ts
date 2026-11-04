@@ -2,11 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireGuardianAccount, requirePermission, requireRole } from '@/lib/auth/session';
 import { cairoLocalToIso } from '@/lib/cairo-time';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formOptional, formString, parseInput } from '@/lib/forms';
 import { COACH_ITEM_IDS, INTAKE_VERSION, PARENT_ITEM_IDS } from '@/lib/intake/questionnaire';
 import {
   cancelIntroSchema,
@@ -25,14 +24,14 @@ export async function submitIntakeAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireGuardianAccount();
-  const parsed = intakeSchema.safeParse({
+  const parsed = parseInput(intakeSchema, {
     childId: formString(formData, 'childId'),
     ratings: collectRatings(formData, PARENT_ITEM_IDS),
     goals: formOptional(formData, 'goals'),
     concerns: formOptional(formData, 'concerns'),
     strengths: formOptional(formData, 'strengths'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -44,10 +43,7 @@ export async function submitIntakeAction(
     ...(parsed.data.concerns ? { p_concerns: parsed.data.concerns } : {}),
     ...(parsed.data.strengths ? { p_strengths: parsed.data.strengths } : {}),
   });
-  if (error) {
-    console.error('submitIntake failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('submitIntake failed', error);
   revalidatePath(`/account/intake/${parsed.data.childId}`);
   return ok({ message: 'حفظنا استبيان ابنك. شكرًا لوقتك.' });
 }
@@ -58,11 +54,11 @@ export async function requestIntroAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireGuardianAccount();
-  const parsed = requestIntroSchema.safeParse({
+  const parsed = parseInput(requestIntroSchema, {
     childId: formString(formData, 'childId'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -70,10 +66,7 @@ export async function requestIntroAction(
     p_child: parsed.data.childId,
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
   });
-  if (error) {
-    console.error('requestIntro failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('requestIntro failed', error);
   revalidatePath(`/account/intake/${parsed.data.childId}`);
   revalidatePath('/admin/intake');
   return ok({ message: 'وصل طلبك. سنحدد موعدًا مع مدرب ونبلغك.' });
@@ -87,13 +80,13 @@ export async function scheduleIntroAction(
   await requirePermission('canManageUsers');
   const iso = cairoLocalToIso(formString(formData, 'scheduledLocal'));
   if (!iso) return fail('موعد غير صالح');
-  const parsed = scheduleIntroSchema.safeParse({
+  const parsed = parseInput(scheduleIntroSchema, {
     requestId: formString(formData, 'requestId'),
     instructorId: formString(formData, 'instructorId'),
     scheduledAt: iso,
     meetingUrl: formOptional(formData, 'meetingUrl'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -104,10 +97,7 @@ export async function scheduleIntroAction(
     p_at: parsed.data.scheduledAt,
     ...(parsed.data.meetingUrl ? { p_url: parsed.data.meetingUrl } : {}),
   });
-  if (error) {
-    console.error('scheduleIntro failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('scheduleIntro failed', error);
   revalidatePath('/admin/intake');
   return ok({ message: 'جُدولت الجلسة وأُبلغ ولي الأمر والمدرب.' });
 }
@@ -117,8 +107,8 @@ export async function cancelIntroAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageUsers');
-  const parsed = cancelIntroSchema.safeParse({ requestId: formString(formData, 'requestId') });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const parsed = parseInput(cancelIntroSchema, { requestId: formString(formData, 'requestId') });
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -126,10 +116,7 @@ export async function cancelIntroAction(
     p_request: parsed.data.requestId,
     p_status: 'cancelled',
   });
-  if (error) {
-    console.error('cancelIntro failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('cancelIntro failed', error);
   revalidatePath('/admin/intake');
   return ok({ message: 'أُلغي الطلب.' });
 }
@@ -140,13 +127,13 @@ export async function submitCoachObservationAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireRole(['instructor']);
-  const parsed = coachObservationSchema.safeParse({
+  const parsed = parseInput(coachObservationSchema, {
     introId: formString(formData, 'introId'),
     ratings: collectRatings(formData, COACH_ITEM_IDS),
     summary: formString(formData, 'summary'),
     domain: formOptional(formData, 'domain'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -156,10 +143,7 @@ export async function submitCoachObservationAction(
     p_summary: parsed.data.summary,
     ...(parsed.data.domain ? { p_domain: parsed.data.domain } : {}),
   });
-  if (error) {
-    console.error('submitCoachObservation failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('submitCoachObservation failed', error);
   revalidatePath('/instructor/intro');
   revalidatePath('/admin/intake');
   return ok({ message: 'حفظنا ملاحظاتك. شكرًا.' });

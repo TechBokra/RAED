@@ -3,10 +3,9 @@
 import { revalidatePath } from 'next/cache';
 
 import { createDiscountSchema, setDiscountActiveSchema } from '@/lib/admin/discount-schemas';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { cairoLocalToIso } from '@/lib/cairo-time';
-import { formOptional } from '@/lib/forms';
+import { formOptional, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -16,7 +15,7 @@ export async function createDiscountAction(
   formData: FormData,
 ): Promise<ActionState> {
   const profile = await requirePermission('canManageSettings');
-  const parsed = createDiscountSchema.safeParse({
+  const parsed = parseInput(createDiscountSchema, {
     code: formOptional(formData, 'code'),
     kind: formOptional(formData, 'kind'),
     value: formOptional(formData, 'value'),
@@ -24,10 +23,7 @@ export async function createDiscountAction(
     validUntil: formOptional(formData, 'validUntil'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const d = parsed.data;
 
   // ينتهي الكود في نهاية اليوم المختار بتوقيت القاهرة.
@@ -67,11 +63,11 @@ export async function setDiscountActiveAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageSettings');
-  const parsed = setDiscountActiveSchema.safeParse({
+  const parsed = parseInput(setDiscountActiveSchema, {
     id: formOptional(formData, 'id'),
     active: formOptional(formData, 'active'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);

@@ -6,14 +6,13 @@ import { isFeatureEnabled } from '@/data/feature-flags';
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
 import {
-  firstIssue,
   forgotPasswordSchema,
   memberSignUpSchema,
   resetPasswordSchema,
   signInSchema,
   signUpSchema,
 } from '@/lib/auth/schemas';
-import { formString } from '@/lib/forms';
+import { formString, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -26,15 +25,12 @@ function siteUrl(): string | null {
 /** تسجيل ولي أمر. الدور guardian يفرضه مُشغِّل القاعدة دائمًا، لا يُرسَل من هنا. */
 export async function signUpAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   if (!(await isFeatureEnabled('signup.open'))) return fail(FEATURE_CLOSED_MESSAGES['signup.open']);
-  const parsed = signUpSchema.safeParse({
+  const parsed = parseInput(signUpSchema, {
     fullName: formString(formData, 'fullName'),
     email: formString(formData, 'email'),
     password: formString(formData, 'password'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -66,16 +62,13 @@ export async function signUpMemberAction(
   if (!(await isFeatureEnabled('members.signup_open'))) {
     return fail(FEATURE_CLOSED_MESSAGES['members.signup_open']);
   }
-  const parsed = memberSignUpSchema.safeParse({
+  const parsed = parseInput(memberSignUpSchema, {
     fullName: formString(formData, 'fullName'),
     email: formString(formData, 'email'),
     password: formString(formData, 'password'),
     birthDate: formString(formData, 'birthDate'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -100,14 +93,11 @@ export async function signUpMemberAction(
 }
 
 export async function signInAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
-  const parsed = signInSchema.safeParse({
+  const parsed = parseInput(signInSchema, {
     email: formString(formData, 'email'),
     password: formString(formData, 'password'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -146,11 +136,8 @@ export async function requestPasswordResetAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const parsed = forgotPasswordSchema.safeParse({ email: formString(formData, 'email') });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  const parsed = parseInput(forgotPasswordSchema, { email: formString(formData, 'email') });
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -176,14 +163,11 @@ export async function updatePasswordAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const parsed = resetPasswordSchema.safeParse({
+  const parsed = parseInput(resetPasswordSchema, {
     password: formString(formData, 'password'),
     confirm: formString(formData, 'confirm'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 

@@ -2,10 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formOptional, formString, parseInput } from '@/lib/forms';
 import { buildSchedule } from '@/lib/instructor/availability';
 import { sessionReportSchema } from '@/lib/instructor/schemas';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
@@ -17,7 +16,7 @@ export async function submitSessionReportAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireRole(['instructor']);
-  const parsed = sessionReportSchema.safeParse({
+  const parsed = parseInput(sessionReportSchema, {
     sessionId: formOptional(formData, 'sessionId'),
     attendance: formOptional(formData, 'attendance'),
     participation: formOptional(formData, 'participation'),
@@ -25,10 +24,7 @@ export async function submitSessionReportAction(
     summary: formOptional(formData, 'summary'),
     homeRecommendation: formOptional(formData, 'homeRecommendation'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -41,10 +37,7 @@ export async function submitSessionReportAction(
     ...(d.summary ? { p_summary: d.summary } : {}),
     ...(d.homeRecommendation ? { p_home_recommendation: d.homeRecommendation } : {}),
   });
-  if (error) {
-    console.error('submitSessionReport failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('submitSessionReport failed', error);
 
   revalidatePath('/instructor');
   return ok({ message: 'حُفظ التقرير وأُرسل لولي الأمر.' });
@@ -66,10 +59,7 @@ export async function saveAvailabilityAction(
     .update({ weekly_schedule: built.schedule })
     .eq('user_id', profile.id)
     .select('id');
-  if (error) {
-    console.error('saveAvailability failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('saveAvailability failed', error);
   if (data.length === 0) return fail('تعذّر حفظ أوقاتك. حدّث الصفحة وحاول مرة أخرى.');
 
   revalidatePath('/instructor/availability');

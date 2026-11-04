@@ -4,10 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission, requireRole } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formString, parseInput } from '@/lib/forms';
 import { LINK_STATUS_MESSAGES, linkCodeSchema } from '@/lib/members/link-code';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -39,18 +38,12 @@ export async function previewMemberLinkAction(
   formData: FormData,
 ): Promise<ActionState<LinkPreview>> {
   await requireRole(['guardian']);
-  const parsed = linkCodeSchema.safeParse({ code: formString(formData, 'code') });
-  if (!parsed.success) {
-    const issue = firstIssue(parsed.error);
-    return fail(issue.message, issue.field);
-  }
+  const parsed = parseInput(linkCodeSchema, { code: formString(formData, 'code') });
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { data, error } = await supabase.rpc('preview_member_link', { p_code: parsed.data.code });
-  if (error) {
-    console.error('previewMemberLink failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('previewMemberLink failed', error);
   const r = (data ?? {}) as { status?: string; member_name?: string; age?: number };
   if (r.status !== 'ok') {
     return fail(LINK_STATUS_MESSAGES[r.status ?? ''] ?? UNEXPECTED_ERROR, 'code');
@@ -69,18 +62,12 @@ export async function redeemMemberLinkAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireRole(['guardian']);
-  const parsed = linkCodeSchema.safeParse({ code: formString(formData, 'code') });
-  if (!parsed.success) {
-    const issue = firstIssue(parsed.error);
-    return fail(issue.message, issue.field);
-  }
+  const parsed = parseInput(linkCodeSchema, { code: formString(formData, 'code') });
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { data, error } = await supabase.rpc('redeem_member_link', { p_code: parsed.data.code });
-  if (error) {
-    console.error('redeemMemberLink failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('redeemMemberLink failed', error);
   const r = (data ?? {}) as { status?: string };
   if (r.status !== 'ok') {
     return fail(LINK_STATUS_MESSAGES[r.status ?? ''] ?? UNEXPECTED_ERROR, 'code');
@@ -114,24 +101,18 @@ export async function unlinkMemberAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageUsers');
-  const parsed = unlinkSchema.safeParse({
+  const parsed = parseInput(unlinkSchema, {
     memberId: formString(formData, 'memberId'),
     reason: formString(formData, 'reason'),
   });
-  if (!parsed.success) {
-    const issue = firstIssue(parsed.error);
-    return fail(issue.message, issue.field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.rpc('admin_unlink_member', {
     p_member: parsed.data.memberId,
     p_reason: parsed.data.reason,
   });
-  if (error) {
-    console.error('unlinkMember failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('unlinkMember failed', error);
   revalidatePath('/admin/members');
   return ok({ message: 'تم فك الربط. يستطيع المستخدم توليد كود جديد.' });
 }

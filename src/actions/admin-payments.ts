@@ -3,11 +3,10 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
+import { dbFail } from '@/lib/db-errors';
 import { PAYMENT_SETTING_KEYS, paymentSettingsSchema } from '@/lib/enrollment/schemas';
-import { formString } from '@/lib/forms';
+import { formString, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -23,12 +22,12 @@ export async function decidePaymentAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canConfirmPayments');
-  const parsed = decisionSchema.safeParse({
+  const parsed = parseInput(decisionSchema, {
     enrollmentId: formString(formData, 'enrollmentId'),
     decision: formString(formData, 'decision'),
     note: formString(formData, 'note'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const approve = parsed.data.decision === 'approve';
   if (!approve && !parsed.data.note) return fail('اكتب سبب الرفض ليصل لولي الأمر.', 'note');
@@ -41,10 +40,7 @@ export async function decidePaymentAction(
     p_approve: approve,
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
   });
-  if (error) {
-    console.error('decidePayment failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('decidePayment failed', error);
 
   revalidatePath('/admin/enrollments');
   revalidatePath('/admin');
@@ -59,14 +55,11 @@ export async function updatePaymentSettingsAction(
   formData: FormData,
 ): Promise<ActionState> {
   const profile = await requirePermission('canManageSettings');
-  const parsed = paymentSettingsSchema.safeParse({
+  const parsed = parseInput(paymentSettingsSchema, {
     instapay: formString(formData, 'instapay'),
     vodafoneCash: formString(formData, 'vodafoneCash'),
   });
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    return fail(issue?.message ?? 'بيانات غير صحيحة', String(issue?.path[0] ?? ''));
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);

@@ -2,10 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission, requireRole } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formOptional, formString, parseInput } from '@/lib/forms';
 import { generateWeeklyReports } from '@/lib/jobs/generate-weekly-reports';
 import { publishReportSchema } from '@/lib/reports/weekly';
 import {
@@ -27,11 +26,11 @@ export async function publishWeeklyReportAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireRole(['instructor', 'general_supervisor', 'super_admin']);
-  const parsed = publishReportSchema.safeParse({
+  const parsed = parseInput(publishReportSchema, {
     reportId: formString(formData, 'reportId'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -39,10 +38,7 @@ export async function publishWeeklyReportAction(
     p_report: parsed.data.reportId,
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
   });
-  if (error) {
-    console.error('publishWeeklyReport failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('publishWeeklyReport failed', error);
   revalidatePath('/instructor/reports');
   revalidatePath('/admin/reports');
   revalidatePath('/account/reports');

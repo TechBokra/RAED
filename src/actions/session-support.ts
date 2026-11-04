@@ -3,11 +3,10 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireUser } from '@/lib/auth/session';
 import { cairoLocalToIso } from '@/lib/cairo-time';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formOptional, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { changeRequestSchema, feedbackSchema, incidentSchema } from '@/lib/session-support/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -27,15 +26,12 @@ export async function requestSessionChangeAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireUser();
-  const parsed = changeRequestSchema.safeParse({
+  const parsed = parseInput(changeRequestSchema, {
     sessionId: formOptional(formData, 'sessionId'),
     proposedLocal: formOptional(formData, 'proposedLocal'),
     reason: formOptional(formData, 'reason'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const proposedAt = cairoLocalToIso(parsed.data.proposedLocal);
   if (!proposedAt) return fail('الموعد المقترح غير صالح.', 'proposedLocal');
 
@@ -47,10 +43,7 @@ export async function requestSessionChangeAction(
     p_proposed_at: proposedAt,
     p_reason: parsed.data.reason,
   });
-  if (error) {
-    console.error('requestSessionChange failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('requestSessionChange failed', error);
   refresh(parsed.data.sessionId);
   return ok({ message: 'أُرسل طلب تغيير الموعد. ستصلك نتيجة القرار.' });
 }
@@ -62,11 +55,11 @@ export async function cancelSessionChangeAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireUser();
-  const parsed = cancelSchema.safeParse({
+  const parsed = parseInput(cancelSchema, {
     requestId: formOptional(formData, 'requestId'),
     sessionId: formOptional(formData, 'sessionId'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -74,10 +67,7 @@ export async function cancelSessionChangeAction(
   const { error } = await supabase.rpc('cancel_session_change', {
     p_request: parsed.data.requestId,
   });
-  if (error) {
-    console.error('cancelSessionChange failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('cancelSessionChange failed', error);
   refresh(parsed.data.sessionId);
   return ok({ message: 'أُلغي الطلب.' });
 }
@@ -91,16 +81,13 @@ export async function reportIncidentAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireUser();
-  const parsed = incidentSchema.safeParse({
+  const parsed = parseInput(incidentSchema, {
     sessionId: formOptional(formData, 'sessionId'),
     category: formOptional(formData, 'category'),
     severity: formOptional(formData, 'severity') ?? 'normal',
     description: formOptional(formData, 'description'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -112,10 +99,7 @@ export async function reportIncidentAction(
     p_severity: d.severity,
     p_description: d.description,
   });
-  if (error) {
-    console.error('reportIncident failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('reportIncident failed', error);
   refresh(d.sessionId);
   const urgent = d.category === 'child_safety' || d.category === 'wellbeing_concern';
   return ok({
@@ -131,17 +115,14 @@ export async function submitFeedbackAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireUser();
-  const parsed = feedbackSchema.safeParse({
+  const parsed = parseInput(feedbackSchema, {
     sessionId: formOptional(formData, 'sessionId'),
     understanding: formOptional(formData, 'understanding'),
     comfort: formOptional(formData, 'comfort'),
     wantsToContinue: formOptional(formData, 'wantsToContinue'),
     comment: formOptional(formData, 'comment'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -154,10 +135,7 @@ export async function submitFeedbackAction(
     p_wants_to_continue: d.wantsToContinue === 'yes',
     ...(d.comment ? { p_comment: d.comment } : {}),
   });
-  if (error) {
-    console.error('submitFeedback failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('submitFeedback failed', error);
   refresh(d.sessionId);
   return ok({ message: 'شكرًا لتقييمك. يساعدنا على تحسين الجلسات.' });
 }

@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { cairoToday } from '@/lib/cairo-time';
 
+import { firstIssue } from '../forms';
 import { authErrorMessage } from './errors';
-import { firstIssue, memberSignUpSchema, signInSchema, signUpSchema } from './schemas';
+import { memberSignUpSchema, signInSchema, signUpSchema } from './schemas';
 
 describe('signUpSchema', () => {
   it('يقبل بيانات صحيحة ويطبّع البريد', () => {

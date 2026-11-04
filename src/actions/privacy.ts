@@ -2,10 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireGuardianAccount, requirePermission } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formOptional, formString, parseInput } from '@/lib/forms';
 import { requestDataSchema, resolveDataRequestSchema } from '@/lib/privacy/schemas';
 import { type ActionState, type AdminPayload, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -18,15 +17,12 @@ export async function requestDataAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireGuardianAccount();
-  const parsed = requestDataSchema.safeParse({
+  const parsed = parseInput(requestDataSchema, {
     kind: formString(formData, 'kind'),
     childId: formOptional(formData, 'childId'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -36,10 +32,7 @@ export async function requestDataAction(
     p_child: parsed.data.childId ?? NIL_UUID,
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
   });
-  if (error) {
-    console.error('requestData failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('requestData failed', error);
   revalidatePath('/account/privacy');
   revalidatePath('/admin/data-requests');
   return ok({ message: 'وصلنا طلبك. سنراجعه ونبلغك بالنتيجة هنا وعبر الإشعارات.' });
@@ -51,15 +44,12 @@ export async function resolveDataRequestAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageUsers');
-  const parsed = resolveDataRequestSchema.safeParse({
+  const parsed = parseInput(resolveDataRequestSchema, {
     requestId: formString(formData, 'requestId'),
     status: formString(formData, 'status'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -68,10 +58,7 @@ export async function resolveDataRequestAction(
     p_status: parsed.data.status,
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
   });
-  if (error) {
-    console.error('resolveDataRequest failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('resolveDataRequest failed', error);
   revalidatePath('/admin/data-requests');
   revalidatePath('/admin');
   return ok({ message: 'سُجّل القرار وأُبلغ ولي الأمر.' });

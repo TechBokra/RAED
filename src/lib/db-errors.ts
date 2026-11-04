@@ -1,4 +1,4 @@
-import { UNEXPECTED_ERROR } from './result';
+import { fail, type Result, UNEXPECTED_ERROR } from './result';
 
 const ARABIC = /[؀-ۿ]/;
 
@@ -12,4 +12,13 @@ const ARABIC = /[؀-ۿ]/;
 export function dbUserMessage(error: { code?: string | undefined; message: string }): string {
   const intended = error.code === '23514' || error.code === '42501';
   return intended && ARABIC.test(error.message) ? error.message : UNEXPECTED_ERROR;
+}
+
+/** يسجّل خطأ القاعدة على الخادم (الرمز فقط، بلا تفاصيل) ويُرجع فشلًا برسالة آمنة للمستخدم. */
+export function dbFail(
+  label: string,
+  error: { code?: string | undefined; message: string },
+): Result<never> {
+  console.error(label, { code: error.code });
+  return fail(dbUserMessage(error));
 }

@@ -7,15 +7,14 @@ import { redirect } from 'next/navigation';
 
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { hasCurrentConsents } from '@/data/guardian-consents';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireGuardianAccount } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
+import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import {
   checkReceiptFile,
   createEnrollmentSchema,
   receiptMethodSchema,
 } from '@/lib/enrollment/schemas';
-import { formString } from '@/lib/forms';
+import { formString, parseInput } from '@/lib/forms';
 import { CURRENT_CONSENT_VERSION } from '@/lib/legal/consent';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
@@ -30,17 +29,14 @@ export async function createEnrollmentAction(
   if (!(await isFeatureEnabled('enrollment.open'))) {
     return fail(FEATURE_CLOSED_MESSAGES['enrollment.open']);
   }
-  const parsed = createEnrollmentSchema.safeParse({
+  const parsed = parseInput(createEnrollmentSchema, {
     childId: formString(formData, 'childId'),
     planId: formString(formData, 'planId'),
     day: formString(formData, 'day'),
     time: formString(formData, 'time'),
     discountCode: formString(formData, 'discountCode').trim() || undefined,
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -53,10 +49,7 @@ export async function createEnrollmentAction(
     const { error: consentError } = await supabase.rpc('record_guardian_consents', {
       p_version: CURRENT_CONSENT_VERSION,
     });
-    if (consentError) {
-      console.error('recordConsents failed', { code: consentError.code });
-      return fail(dbUserMessage(consentError));
-    }
+    if (consentError) return dbFail('recordConsents failed', consentError);
   }
 
   const { data, error } = await supabase
@@ -89,14 +82,11 @@ export async function submitReceiptAction(
   formData: FormData,
 ): Promise<ActionState> {
   const profile = await requireGuardianAccount();
-  const parsed = receiptMethodSchema.safeParse({
+  const parsed = parseInput(receiptMethodSchema, {
     enrollmentId: formString(formData, 'enrollmentId'),
     method: formString(formData, 'method'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const raw = formData.get('receipt');
   const file = raw instanceof File ? raw : null;
@@ -121,10 +111,7 @@ export async function submitReceiptAction(
     p_method: parsed.data.method,
     p_path: path,
   });
-  if (error) {
-    console.error('submitReceipt failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('submitReceipt failed', error);
 
   revalidatePath(`/account/enrollments/${parsed.data.enrollmentId}`);
   revalidatePath('/account');

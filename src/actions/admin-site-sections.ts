@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { requirePermission } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
+import { dbFail } from '@/lib/db-errors';
 import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { SITE_SECTIONS, SITE_SECTIONS_KEY } from '@/lib/site/sections';
@@ -23,10 +23,7 @@ export async function saveSiteSectionsAction(
     p_key: SITE_SECTIONS_KEY,
     p_value: value,
   });
-  if (error) {
-    console.error('saveSiteSections failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('saveSiteSections failed', error);
   invalidatePublic(PUBLIC_TAGS.siteSections, PUBLIC_TAGS.ads);
   for (const path of [
     '/',

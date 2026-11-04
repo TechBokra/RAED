@@ -2,11 +2,10 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireGuardianAccount, requirePermission } from '@/lib/auth/session';
 import { getOfferingsBundle, missingOfferings } from '@/lib/content/offerings-bundle';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString } from '@/lib/forms';
+import { dbFail, dbUserMessage } from '@/lib/db-errors';
+import { formOptional, formString, parseInput } from '@/lib/forms';
 import {
   expressInterestSchema,
   setInterestStatusSchema,
@@ -31,15 +30,12 @@ export async function expressInterestAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requireGuardianAccount();
-  const parsed = expressInterestSchema.safeParse({
+  const parsed = parseInput(expressInterestSchema, {
     offeringId: formString(formData, 'offeringId'),
     childId: formOptional(formData, 'childId'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -48,10 +44,7 @@ export async function expressInterestAction(
     ...(parsed.data.childId ? { p_child: parsed.data.childId } : {}),
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
   });
-  if (error) {
-    console.error('expressInterest failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('expressInterest failed', error);
   revalidatePath('/admin/offerings');
   return ok({ message: 'سجّلنا اهتمامك. سنتواصل معك قريبًا.' });
 }
@@ -62,11 +55,11 @@ export async function setOfferingStatusAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageContent');
-  const parsed = setOfferingStatusSchema.safeParse({
+  const parsed = parseInput(setOfferingStatusSchema, {
     offeringId: formString(formData, 'offeringId'),
     status: formString(formData, 'status'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -75,10 +68,7 @@ export async function setOfferingStatusAction(
     .update({ status: parsed.data.status })
     .eq('id', parsed.data.offeringId)
     .select('id');
-  if (error) {
-    console.error('setOfferingStatus failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setOfferingStatus failed', error);
   if (data.length === 0) return fail('العرض غير موجود أو لا تملك صلاحية تعديله.');
   revalidateOfferings();
   return ok({ message: parsed.data.status === 'published' ? 'نُشر العرض.' : 'أُرجع إلى مسودة.' });
@@ -125,10 +115,7 @@ export async function importOfferingsAction(
     const { error } = await supabase
       .from('offerings')
       .upsert(rows, { onConflict: 'slug', ignoreDuplicates: true });
-    if (error) {
-      console.error('importOfferings: insert failed', { code: error.code });
-      return fail(dbUserMessage(error));
-    }
+    if (error) return dbFail('importOfferings: insert failed', error);
   }
   revalidateOfferings();
   return ok({ message: `أُضيف ${todo.length} عنصرًا كمسودات. انشر منها ما تريد.` });
@@ -140,11 +127,11 @@ export async function setInterestStatusAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageUsers');
-  const parsed = setInterestStatusSchema.safeParse({
+  const parsed = parseInput(setInterestStatusSchema, {
     interestId: formString(formData, 'interestId'),
     status: formString(formData, 'status'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -152,10 +139,7 @@ export async function setInterestStatusAction(
     p_interest: parsed.data.interestId,
     p_status: parsed.data.status,
   });
-  if (error) {
-    console.error('setInterestStatus failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setInterestStatus failed', error);
   revalidateOfferings();
   return ok({ message: parsed.data.status === 'closed' ? 'أُغلق الطلب.' : 'سُجّل التواصل.' });
 }

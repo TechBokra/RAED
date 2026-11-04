@@ -3,11 +3,10 @@
 import { revalidatePath } from 'next/cache';
 
 import { isFeatureEnabled } from '@/data/feature-flags';
-import { firstIssue } from '@/lib/auth/schemas';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { generatePassword } from '@/lib/children/credentials';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString, formStrings } from '@/lib/forms';
+import { dbFail, dbUserMessage } from '@/lib/db-errors';
+import { formOptional, formString, formStrings, parseInput } from '@/lib/forms';
 import {
   acceptJoinRequestSchema,
   joinRequestSchema,
@@ -42,7 +41,7 @@ export async function submitJoinRequestAction(
     return fail(FEATURE_CLOSED_MESSAGES['trainers.applications_open']);
   }
 
-  const parsed = joinRequestSchema.safeParse({
+  const parsed = parseInput(joinRequestSchema, {
     fullName: formString(formData, 'fullName'),
     phone: formString(formData, 'phone'),
     email: formString(formData, 'email'),
@@ -63,10 +62,7 @@ export async function submitJoinRequestAction(
     signatureName: formString(formData, 'signatureName'),
     confirmed: formOptional(formData, 'confirmed'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const d = parsed.data;
 
   const supabase = await createServerSupabase();
@@ -93,10 +89,7 @@ export async function submitJoinRequestAction(
     p_signature_name: d.signatureName,
     p_confirmed: true,
   });
-  if (error) {
-    console.error('submitJoinRequest failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('submitJoinRequest failed', error);
   return ok({ message: RECEIVED });
 }
 
@@ -112,15 +105,12 @@ export async function reviewJoinRequestAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageInstructors');
-  const parsed = reviewJoinRequestSchema.safeParse({
+  const parsed = parseInput(reviewJoinRequestSchema, {
     requestId: formString(formData, 'requestId'),
     status: formString(formData, 'status'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -129,10 +119,7 @@ export async function reviewJoinRequestAction(
     p_status: parsed.data.status,
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
   });
-  if (error) {
-    console.error('reviewJoinRequest failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('reviewJoinRequest failed', error);
   revalidateAdmin();
   return ok({
     message: parsed.data.status === 'rejected' ? 'رُفض الطلب.' : 'نُقل الطلب إلى قيد المراجعة.',
@@ -152,10 +139,10 @@ export async function acceptJoinRequestAction(
   if (!(await hasPermission('canManageUsers'))) {
     return fail('قبول المدرب وإنشاء حسابه يحتاج أيضًا صلاحية إدارة المستخدمين.');
   }
-  const parsed = acceptJoinRequestSchema.safeParse({
+  const parsed = parseInput(acceptJoinRequestSchema, {
     requestId: formString(formData, 'requestId'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   const admin = createAdminSupabase();

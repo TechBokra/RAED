@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { dbUserMessage } from './db-errors';
+import { dbFail, dbUserMessage } from './db-errors';
 import { UNEXPECTED_ERROR } from './result';
 
 describe('dbUserMessage', () => {
@@ -23,5 +23,15 @@ describe('dbUserMessage', () => {
     );
     expect(dbUserMessage({ code: '23505', message: 'مكرر' })).toBe(UNEXPECTED_ERROR);
     expect(dbUserMessage({ message: 'مشكلة' })).toBe(UNEXPECTED_ERROR);
+  });
+});
+
+describe('dbFail', () => {
+  it('يسجّل الرمز فقط ويُرجع رسالة آمنة', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const r = dbFail('x failed', { code: '42P01', message: 'relation "t" does not exist' });
+    expect(spy).toHaveBeenCalledWith('x failed', { code: '42P01' });
+    expect(r).toEqual({ success: false, error: UNEXPECTED_ERROR });
+    spy.mockRestore();
   });
 });

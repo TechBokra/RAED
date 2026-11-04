@@ -3,11 +3,10 @@
 import { revalidatePath } from 'next/cache';
 
 import { adFormSchema } from '@/lib/ads/placements';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { getCloudinaryConfig, isOurCloudinaryImage } from '@/lib/cloudinary';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString, formStrings } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formOptional, formString, formStrings, parseInput } from '@/lib/forms';
 import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -37,7 +36,7 @@ export async function saveAdAction(_prev: ActionState, formData: FormData): Prom
   const id = formOptional(formData, 'id');
   if (id && !UUID.test(id)) return fail('إعلان غير صالح.');
 
-  const parsed = adFormSchema.safeParse({
+  const parsed = parseInput(adFormSchema, {
     title: formString(formData, 'title'),
     advertiserName: formString(formData, 'advertiserName'),
     imageUrl: formString(formData, 'imageUrl'),
@@ -47,10 +46,7 @@ export async function saveAdAction(_prev: ActionState, formData: FormData): Prom
     startsAt: formString(formData, 'startsAt'),
     endsAt: formString(formData, 'endsAt'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const d = parsed.data;
 
   const config = getCloudinaryConfig();
@@ -79,10 +75,7 @@ export async function saveAdAction(_prev: ActionState, formData: FormData): Prom
   const { error } = id
     ? await supabase.from('ads').update(row).eq('id', id)
     : await supabase.from('ads').insert({ ...row, created_by: profile.id });
-  if (error) {
-    console.error('saveAd failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('saveAd failed', error);
   revalidateAds();
   return ok({
     message: id ? 'حُفظ التعديل.' : 'أُنشئ الإعلان موقوفًا. فعّله من القائمة حين تريد ظهوره.',
@@ -101,10 +94,7 @@ export async function setAdActiveAction(
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.from('ads').update({ is_active: active }).eq('id', id);
-  if (error) {
-    console.error('setAdActive failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setAdActive failed', error);
   revalidateAds();
   return ok({ message: active ? 'فُعِّل الإعلان.' : 'أُوقف الإعلان.' });
 }
@@ -116,10 +106,7 @@ export async function deleteAdAction(_prev: ActionState, formData: FormData): Pr
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.from('ads').delete().eq('id', id);
-  if (error) {
-    console.error('deleteAd failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('deleteAd failed', error);
   revalidateAds();
   return ok({ message: 'حُذف الإعلان.' });
 }

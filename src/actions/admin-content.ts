@@ -3,11 +3,10 @@
 import { revalidatePath } from 'next/cache';
 
 import { importProgramSchema } from '@/lib/admin/schemas';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { findBundleProgram, planProgramImport } from '@/lib/content/curriculum-bundle';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formString } from '@/lib/forms';
+import { dbFail, dbUserMessage } from '@/lib/db-errors';
+import { formString, parseInput } from '@/lib/forms';
 import { type ActionState, type AdminPayload, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -23,8 +22,8 @@ export async function importProgramAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageContent');
-  const parsed = importProgramSchema.safeParse({ slug: formString(formData, 'slug') });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const parsed = parseInput(importProgramSchema, { slug: formString(formData, 'slug') });
+  if (!parsed.success) return parsed;
 
   const program = findBundleProgram(parsed.data.slug);
   if (!program) return fail('هذا البرنامج غير موجود في حزمة المنهج.');
@@ -94,10 +93,7 @@ export async function importProgramAction(
     const { error } = await supabase
       .from('program_sessions')
       .upsert(rows, { onConflict: 'program_id,position', ignoreDuplicates: true });
-    if (error) {
-      console.error('importProgram: insert sessions failed', { code: error.code });
-      return fail(dbUserMessage(error));
-    }
+    if (error) return dbFail('importProgram: insert sessions failed', error);
   }
 
   // 4) الخطط (غير مفعّلة)
@@ -113,10 +109,7 @@ export async function importProgramAction(
       })),
       { onConflict: 'program_id,sessions_count', ignoreDuplicates: true },
     );
-    if (error) {
-      console.error('importProgram: insert plans failed', { code: error.code });
-      return fail(dbUserMessage(error));
-    }
+    if (error) return dbFail('importProgram: insert plans failed', error);
   }
 
   revalidatePath('/admin/content');

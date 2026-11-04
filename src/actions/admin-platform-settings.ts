@@ -2,9 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { formString } from '@/lib/forms';
+import { formString, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { CONTACT_KEY, platformSettingsFormSchema, POLICY_KEY } from '@/lib/settings/platform';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -25,13 +24,11 @@ export async function updatePlatformSettingsAction(
   formData: FormData,
 ): Promise<ActionState> {
   const profile = await requirePermission('canManageSettings');
-  const parsed = platformSettingsFormSchema.safeParse(
+  const parsed = parseInput(
+    platformSettingsFormSchema,
     Object.fromEntries(FIELDS.map((f) => [f, formString(formData, f)])),
   );
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const { whatsapp, ...policy } = parsed.data;
 
   const supabase = await createServerSupabase();

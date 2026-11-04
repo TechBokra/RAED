@@ -2,10 +2,9 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formOptional, formString, parseInput } from '@/lib/forms';
 import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { faqFormSchema, newFaqSlug } from '@/lib/site/faq';
@@ -21,7 +20,7 @@ function revalidateFaq() {
 /** يضيف سؤالًا (يبدأ منشورًا) أو يعدّل سؤالًا قائمًا. */
 export async function saveFaqAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requirePermission('canManageContent');
-  const parsed = faqFormSchema.safeParse({
+  const parsed = parseInput(faqFormSchema, {
     id: formOptional(formData, 'id'),
     category: formString(formData, 'category'),
     question: formString(formData, 'question'),
@@ -29,10 +28,7 @@ export async function saveFaqAction(_prev: ActionState, formData: FormData): Pro
     points: formString(formData, 'points'),
     sortOrder: formString(formData, 'sortOrder') || '0',
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const { id, category, question, answer, points, sortOrder } = parsed.data;
 
   const supabase = await createServerSupabase();
@@ -45,10 +41,7 @@ export async function saveFaqAction(_prev: ActionState, formData: FormData): Pro
     : await supabase
         .from('faq_items')
         .insert({ slug: newFaqSlug(), category, question, answer, points, sort_order: sortOrder });
-  if (error) {
-    console.error('saveFaq failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('saveFaq failed', error);
   revalidateFaq();
   return ok({ message: id ? 'حُفظ التعديل.' : 'أُضيف السؤال وهو منشور الآن.' });
 }
@@ -65,10 +58,7 @@ export async function setFaqPublishedAction(
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.from('faq_items').update({ is_published: publish }).eq('id', id);
-  if (error) {
-    console.error('setFaqPublished failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setFaqPublished failed', error);
   revalidateFaq();
   return ok({ message: publish ? 'السؤال منشور.' : 'السؤال مخفي عن الزوار.' });
 }
@@ -83,10 +73,7 @@ export async function deleteFaqAction(
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.from('faq_items').delete().eq('id', id);
-  if (error) {
-    console.error('deleteFaq failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('deleteFaq failed', error);
   revalidateFaq();
   return ok({ message: 'حُذف السؤال.' });
 }

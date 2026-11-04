@@ -4,11 +4,10 @@ import { z } from 'zod';
 
 import { provisionStudentAccount } from '@/lib/admin/provision';
 import { ageBandFor } from '@/lib/age';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requireRole } from '@/lib/auth/session';
 import { cairoToday } from '@/lib/cairo-time';
 import { generatePassword } from '@/lib/children/credentials';
-import { formString } from '@/lib/forms';
+import { formString, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -42,8 +41,8 @@ export async function createStudentAccountAction(
   formData: FormData,
 ): Promise<ActionState<StudentCredentials>> {
   const profile = await requireRole(['guardian']);
-  const parsed = childIdSchema.safeParse({ childId: formString(formData, 'childId') });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const parsed = parseInput(childIdSchema, { childId: formString(formData, 'childId') });
+  if (!parsed.success) return parsed;
 
   const loaded = await loadOwnChild(parsed.data.childId);
   if (!loaded.child) return fail(loaded.error ?? UNEXPECTED_ERROR);
@@ -83,8 +82,8 @@ export async function resetStudentPasswordAction(
   formData: FormData,
 ): Promise<ActionState<StudentCredentials>> {
   const profile = await requireRole(['guardian']);
-  const parsed = childIdSchema.safeParse({ childId: formString(formData, 'childId') });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  const parsed = parseInput(childIdSchema, { childId: formString(formData, 'childId') });
+  if (!parsed.success) return parsed;
 
   const loaded = await loadOwnChild(parsed.data.childId);
   if (!loaded.child) return fail(loaded.error ?? UNEXPECTED_ERROR);

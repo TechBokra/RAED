@@ -8,10 +8,9 @@ import {
   instructorStatusSchema,
   promoteInstructorSchema,
 } from '@/lib/admin/schemas';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formOptional, formString } from '@/lib/forms';
+import { dbFail, dbUserMessage } from '@/lib/db-errors';
+import { formOptional, formString, parseInput } from '@/lib/forms';
 import { trainerStepSchema } from '@/lib/instructor/pipeline';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -21,14 +20,11 @@ export async function promoteInstructorAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageInstructors');
-  const parsed = promoteInstructorSchema.safeParse({
+  const parsed = parseInput(promoteInstructorSchema, {
     userId: formString(formData, 'userId'),
     displayName: formString(formData, 'displayName'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -54,11 +50,11 @@ export async function setInstructorStatusAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageInstructors');
-  const parsed = instructorStatusSchema.safeParse({
+  const parsed = parseInput(instructorStatusSchema, {
     instructorId: formString(formData, 'instructorId'),
     status: formString(formData, 'status'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -67,10 +63,7 @@ export async function setInstructorStatusAction(
     .update({ status: parsed.data.status })
     .eq('id', parsed.data.instructorId)
     .select('id');
-  if (error) {
-    console.error('setInstructorStatus failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setInstructorStatus failed', error);
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذا المدرب.');
   revalidatePath('/admin/instructors');
   return ok({ message: 'حُدِّثت حالة المدرب.' });
@@ -82,13 +75,13 @@ export async function setAccreditationAction(
   formData: FormData,
 ): Promise<ActionState> {
   const profile = await requirePermission('canManageInstructors');
-  const parsed = accreditationSchema.safeParse({
+  const parsed = parseInput(accreditationSchema, {
     instructorId: formString(formData, 'instructorId'),
     domain: formString(formData, 'domain'),
     ageBand: formString(formData, 'ageBand'),
     approve: formString(formData, 'approve'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -103,10 +96,7 @@ export async function setAccreditationAction(
     },
     { onConflict: 'instructor_id,domain,age_band' },
   );
-  if (error) {
-    console.error('setAccreditation failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setAccreditation failed', error);
   revalidatePath('/admin/instructors');
   return ok({ message: parsed.data.approve ? 'تم الاعتماد.' : 'سُحب الاعتماد.' });
 }
@@ -116,11 +106,11 @@ export async function assignInstructorAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageEnrollments');
-  const parsed = assignInstructorSchema.safeParse({
+  const parsed = parseInput(assignInstructorSchema, {
     enrollmentId: formString(formData, 'enrollmentId'),
     instructorId: formString(formData, 'instructorId'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -128,10 +118,7 @@ export async function assignInstructorAction(
     p_enrollment: parsed.data.enrollmentId,
     p_instructor: parsed.data.instructorId,
   });
-  if (error) {
-    console.error('assignInstructor failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('assignInstructor failed', error);
   revalidatePath('/admin/enrollments');
   return ok({ message: 'عُيّن المدرب وأُشعر هو وولي الأمر.' });
 }
@@ -142,17 +129,14 @@ export async function recordTrainerStepAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageInstructors');
-  const parsed = trainerStepSchema.safeParse({
+  const parsed = parseInput(trainerStepSchema, {
     instructorId: formString(formData, 'instructorId'),
     step: formString(formData, 'step'),
     status: formString(formData, 'status'),
     score: formOptional(formData, 'score'),
     note: formOptional(formData, 'note'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -164,10 +148,7 @@ export async function recordTrainerStepAction(
     ...(d.score !== undefined ? { p_score: d.score } : {}),
     ...(d.note ? { p_note: d.note } : {}),
   });
-  if (error) {
-    console.error('recordTrainerStep failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('recordTrainerStep failed', error);
   revalidatePath('/admin/instructors');
   return ok({ message: 'سُجّلت النتيجة وأُشعر المدرب.' });
 }

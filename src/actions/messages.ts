@@ -4,10 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
 import { isFeatureEnabled } from '@/data/feature-flags';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission, requireRole } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formString, parseInput } from '@/lib/forms';
 import {
   coachMessageSchema,
   hideMessageSchema,
@@ -31,24 +30,18 @@ export async function sendCoachMessageAction(
   if (!(await isFeatureEnabled('messages.coach'))) {
     return fail(FEATURE_CLOSED_MESSAGES['messages.coach']);
   }
-  const parsed = coachMessageSchema.safeParse({
+  const parsed = parseInput(coachMessageSchema, {
     enrollmentId: formString(formData, 'enrollmentId'),
     body: formString(formData, 'body'),
   });
-  if (!parsed.success) {
-    const issue = firstIssue(parsed.error);
-    return fail(issue.message, issue.field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.rpc('send_coach_message', {
     p_enrollment: parsed.data.enrollmentId,
     p_body: parsed.data.body,
   });
-  if (error) {
-    console.error('sendCoachMessage failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('sendCoachMessage failed', error);
   revalidatePath('/instructor/messages');
   revalidatePath('/student/message');
   revalidatePath('/student');
@@ -64,15 +57,12 @@ export async function sendTrainerMessageAction(
   if (!(await isFeatureEnabled('messages.parent_trainer'))) {
     return fail(FEATURE_CLOSED_MESSAGES['messages.parent_trainer']);
   }
-  const parsed = trainerMessageSchema.safeParse({
+  const parsed = parseInput(trainerMessageSchema, {
     enrollmentId: formString(formData, 'enrollmentId'),
     body: formString(formData, 'body'),
     kind: formString(formData, 'kind'),
   });
-  if (!parsed.success) {
-    const issue = firstIssue(parsed.error);
-    return fail(issue.message, issue.field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.rpc('send_trainer_message', {
@@ -80,10 +70,7 @@ export async function sendTrainerMessageAction(
     p_body: parsed.data.body,
     p_kind: parsed.data.kind,
   });
-  if (error) {
-    console.error('sendTrainerMessage failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('sendTrainerMessage failed', error);
   const id = parsed.data.enrollmentId;
   revalidatePath(`/account/messages/${id}`);
   revalidatePath(`/instructor/messages/${id}`);
@@ -123,12 +110,12 @@ export async function setMessageHiddenAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageUsers');
-  const parsed = hideMessageSchema.safeParse({
+  const parsed = parseInput(hideMessageSchema, {
     kind: formString(formData, 'kind'),
     id: formString(formData, 'id'),
     hidden: formString(formData, 'hidden') === 'true',
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.rpc('admin_set_message_hidden', {
@@ -136,10 +123,7 @@ export async function setMessageHiddenAction(
     p_id: parsed.data.id,
     p_hidden: parsed.data.hidden,
   });
-  if (error) {
-    console.error('setMessageHidden failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setMessageHidden failed', error);
   revalidatePath('/admin/messages');
   revalidatePath('/student/message');
   revalidatePath('/account/messages');

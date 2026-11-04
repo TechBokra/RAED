@@ -74,9 +74,3 @@ export const resetPasswordSchema = z
 export type SignUpInput = z.infer<typeof signUpSchema>;
 export type MemberSignUpInput = z.infer<typeof memberSignUpSchema>;
 export type SignInInput = z.infer<typeof signInSchema>;
-
-/** يحوّل أول خطأ Zod إلى (رسالة، حقل) ليعرضه النموذج عند الخانة المعنية. */
-export function firstIssue(error: z.ZodError): { message: string; field: string } {
-  const issue = error.issues[0];
-  return { message: issue?.message ?? 'بيانات غير صحيحة', field: String(issue?.path[0] ?? '') };
-}

@@ -2,9 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { formOptional } from '@/lib/forms';
+import { formOptional, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { qaReviewSchema } from '@/lib/session-support/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -15,15 +14,12 @@ export async function addQaReviewAction(
   formData: FormData,
 ): Promise<ActionState> {
   const profile = await requirePermission('canReviewQuality');
-  const parsed = qaReviewSchema.safeParse({
+  const parsed = parseInput(qaReviewSchema, {
     sessionId: formOptional(formData, 'sessionId'),
     score: formOptional(formData, 'score'),
     notes: formOptional(formData, 'notes'),
   });
-  if (!parsed.success) {
-    const { message, field } = firstIssue(parsed.error);
-    return fail(message, field);
-  }
+  if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 

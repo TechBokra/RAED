@@ -8,10 +8,9 @@ import {
   planPriceSchema,
   sessionStatusSchema,
 } from '@/lib/admin/schemas';
-import { firstIssue } from '@/lib/auth/schemas';
 import { requirePermission } from '@/lib/auth/session';
-import { dbUserMessage } from '@/lib/db-errors';
-import { formString } from '@/lib/forms';
+import { dbFail } from '@/lib/db-errors';
+import { formString, parseInput } from '@/lib/forms';
 import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, type AdminPayload, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -22,11 +21,11 @@ export async function setSessionStatusAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   const profile = await requirePermission('canManageContent');
-  const parsed = sessionStatusSchema.safeParse({
+  const parsed = parseInput(sessionStatusSchema, {
     sessionId: formString(formData, 'sessionId'),
     status: formString(formData, 'status'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -41,10 +40,7 @@ export async function setSessionStatusAction(
     )
     .eq('id', parsed.data.sessionId)
     .select('id');
-  if (error) {
-    console.error('setSessionStatus failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setSessionStatus failed', error);
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الجلسة.');
 
   revalidatePath('/admin/curriculum');
@@ -59,11 +55,11 @@ export async function setPlanActiveAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageContent');
-  const parsed = planActiveSchema.safeParse({
+  const parsed = parseInput(planActiveSchema, {
     planId: formString(formData, 'planId'),
     active: formString(formData, 'active'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -73,10 +69,7 @@ export async function setPlanActiveAction(
     .update({ is_active: parsed.data.active })
     .eq('id', parsed.data.planId)
     .select('id');
-  if (error) {
-    console.error('setPlanActive failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setPlanActive failed', error);
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الخطة.');
 
   invalidatePublic(PUBLIC_TAGS.plans);
@@ -90,11 +83,11 @@ export async function updatePlanPriceAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   await requirePermission('canManageContent');
-  const parsed = planPriceSchema.safeParse({
+  const parsed = parseInput(planPriceSchema, {
     planId: formString(formData, 'planId'),
     price: formString(formData, 'price'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message, 'price');
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -104,10 +97,7 @@ export async function updatePlanPriceAction(
     .update({ price_total: parsed.data.price })
     .eq('id', parsed.data.planId)
     .select('id');
-  if (error) {
-    console.error('updatePlanPrice failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('updatePlanPrice failed', error);
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذه الخطة.');
 
   invalidatePublic(PUBLIC_TAGS.plans);
@@ -121,12 +111,12 @@ export async function setChallengeStatusAction(
   formData: FormData,
 ): Promise<ActionState<AdminPayload>> {
   const profile = await requirePermission('canManageContent');
-  const parsed = challengeStatusSchema.safeParse({
+  const parsed = parseInput(challengeStatusSchema, {
     itemId: formString(formData, 'itemId') || undefined,
     sessionId: formString(formData, 'sessionId') || undefined,
     status: formString(formData, 'status'),
   });
-  if (!parsed.success) return fail(firstIssue(parsed.error).message);
+  if (!parsed.success) return parsed;
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
@@ -148,10 +138,7 @@ export async function setChallengeStatusAction(
         .eq('status', publishing ? 'draft' : 'published');
   const { data, error } = await query.select('id');
 
-  if (error) {
-    console.error('setChallengeStatus failed', { code: error.code });
-    return fail(dbUserMessage(error));
-  }
+  if (error) return dbFail('setChallengeStatus failed', error);
   if (data.length === 0) return fail('لا شيء لتحديثه، أو لا تملك الصلاحية.');
 
   revalidatePath('/admin/challenges');
