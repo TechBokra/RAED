@@ -2350,6 +2350,7 @@ export type Database = {
         Args: { p_approve: boolean; p_enrollment: string; p_note?: string };
         Returns: undefined;
       };
+      admin_kpis: { Args: never; Returns: Json };
       admin_resolve_data_request: {
         Args: { p_note?: string; p_request: string; p_status: string };
         Returns: undefined;
