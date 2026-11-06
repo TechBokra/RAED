@@ -8,36 +8,6 @@ export type Database = {
   };
   public: {
     Tables: {
-      admin_roles: {
-        Row: {
-          created_at: string;
-          id: string;
-          is_default: boolean;
-          name: string;
-          permissions: string[];
-          updated_at: string;
-          updated_by: string | null;
-        };
-        Insert: {
-          created_at?: string;
-          id?: string;
-          is_default?: boolean;
-          name: string;
-          permissions?: string[];
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Update: {
-          created_at?: string;
-          id?: string;
-          is_default?: boolean;
-          name?: string;
-          permissions?: string[];
-          updated_at?: string;
-          updated_by?: string | null;
-        };
-        Relationships: [];
-      };
       ad_stats_daily: {
         Row: {
           ad_id: string;
@@ -69,6 +39,36 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      admin_roles: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_default: boolean;
+          name: string;
+          permissions: string[];
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_default?: boolean;
+          name: string;
+          permissions?: string[];
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_default?: boolean;
+          name?: string;
+          permissions?: string[];
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [];
       };
       ads: {
         Row: {
@@ -455,75 +455,6 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
-      };
-      member_link_codes: {
-        Row: {
-          code: string;
-          created_at: string;
-          expires_at: string;
-          id: string;
-          member_id: string;
-          used_at: string | null;
-          used_by: string | null;
-        };
-        Insert: {
-          code: string;
-          created_at?: string;
-          expires_at: string;
-          id?: string;
-          member_id: string;
-          used_at?: string | null;
-          used_by?: string | null;
-        };
-        Update: {
-          code?: string;
-          created_at?: string;
-          expires_at?: string;
-          id?: string;
-          member_id?: string;
-          used_at?: string | null;
-          used_by?: string | null;
-        };
-        Relationships: [];
-      };
-      trainer_pipeline_steps: {
-        Row: {
-          id: string;
-          instructor_id: string;
-          note: string | null;
-          recorded_at: string;
-          recorded_by: string | null;
-          score: number | null;
-          status: string;
-          step: string;
-        };
-        Insert: {
-          id?: string;
-          instructor_id: string;
-          note?: string | null;
-          recorded_at?: string;
-          recorded_by?: string | null;
-          score?: number | null;
-          status?: string;
-          step: string;
-        };
-        Update: {
-          id?: string;
-          instructor_id?: string;
-          note?: string | null;
-          recorded_at?: string;
-          recorded_by?: string | null;
-          score?: number | null;
-          status?: string;
-          step?: string;
-        };
-        Relationships: [];
-      };
-      link_code_attempts: {
-        Row: { attempted_at: string; guardian_id: string; id: string };
-        Insert: { attempted_at?: string; guardian_id: string; id?: string };
-        Update: { attempted_at?: string; guardian_id?: string; id?: string };
-        Relationships: [];
       };
       coach_messages: {
         Row: {
@@ -1234,6 +1165,77 @@ export type Database = {
           },
         ];
       };
+      link_code_attempts: {
+        Row: {
+          attempted_at: string;
+          guardian_id: string;
+          id: string;
+        };
+        Insert: {
+          attempted_at?: string;
+          guardian_id: string;
+          id?: string;
+        };
+        Update: {
+          attempted_at?: string;
+          guardian_id?: string;
+          id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'link_code_attempts_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      member_link_codes: {
+        Row: {
+          code: string;
+          created_at: string;
+          expires_at: string;
+          id: string;
+          member_id: string;
+          used_at: string | null;
+          used_by: string | null;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          expires_at: string;
+          id?: string;
+          member_id: string;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          member_id?: string;
+          used_at?: string | null;
+          used_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'member_link_codes_member_id_fkey';
+            columns: ['member_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'member_link_codes_used_by_fkey';
+            columns: ['used_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       notifications: {
         Row: {
           created_at: string;
@@ -1933,6 +1935,7 @@ export type Database = {
           meeting_url: string | null;
           position: number;
           program_session_id: string | null;
+          reminder_sent_at: string | null;
           room_name: string | null;
           room_url: string | null;
           scheduled_at: string | null;
@@ -1947,6 +1950,7 @@ export type Database = {
           meeting_url?: string | null;
           position: number;
           program_session_id?: string | null;
+          reminder_sent_at?: string | null;
           room_name?: string | null;
           room_url?: string | null;
           scheduled_at?: string | null;
@@ -1961,6 +1965,7 @@ export type Database = {
           meeting_url?: string | null;
           position?: number;
           program_session_id?: string | null;
+          reminder_sent_at?: string | null;
           room_name?: string | null;
           room_url?: string | null;
           scheduled_at?: string | null;
@@ -2142,6 +2147,54 @@ export type Database = {
           },
         ];
       };
+      trainer_pipeline_steps: {
+        Row: {
+          id: string;
+          instructor_id: string;
+          note: string | null;
+          recorded_at: string;
+          recorded_by: string | null;
+          score: number | null;
+          status: string;
+          step: string;
+        };
+        Insert: {
+          id?: string;
+          instructor_id: string;
+          note?: string | null;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          score?: number | null;
+          status?: string;
+          step: string;
+        };
+        Update: {
+          id?: string;
+          instructor_id?: string;
+          note?: string | null;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          score?: number | null;
+          status?: string;
+          step?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'trainer_pipeline_steps_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'trainer_pipeline_steps_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_profiles: {
         Row: {
           admin_role_id: string | null;
@@ -2284,56 +2337,15 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      admin_data_map_scan: { Args: Record<PropertyKey, never>; Returns: Json };
-      admin_set_message_hidden: {
-        Args: { p_hidden: boolean; p_id: string; p_kind: string };
-        Returns: undefined;
-      };
-      child_progress: { Args: { p_child: string }; Returns: Json };
-      contains_contact_info: { Args: { p_text: string }; Returns: boolean };
-      instructor_assigned_to: { Args: { p_enrollment: string }; Returns: boolean };
-      start_independent_member: { Args: Record<PropertyKey, never>; Returns: string };
-      is_valid_weekly_schedule: { Args: { p: Json }; Returns: boolean };
-      record_trainer_step: {
-        Args: {
-          p_instructor: string;
-          p_step: string;
-          p_status: string;
-          p_score?: number;
-          p_note?: string;
-        };
-        Returns: undefined;
-      };
-      suggest_instructors: {
-        Args: { p_enrollment: string };
-        Returns: Array<{
-          instructor_id: string;
-          display_name: string;
-          slot_status: string;
-          has_conflict: boolean;
-          month_load: number;
-          load_ok: boolean;
-        }>;
-      };
-      admin_unlink_member: { Args: { p_member: string; p_reason: string }; Returns: undefined };
       acts_as_guardian_role: {
         Args: { bd: string; r: Database['public']['Enums']['user_role'] };
         Returns: boolean;
-      };
-      create_member_link_code: { Args: Record<PropertyKey, never>; Returns: Json };
-      preview_member_link: { Args: { p_code: string }; Returns: Json };
-      redeem_member_link: { Args: { p_code: string }; Returns: Json };
-      mark_coach_message_read: { Args: { p_message: string }; Returns: undefined };
-      mark_trainer_thread_read: { Args: { p_enrollment: string }; Returns: undefined };
-      send_coach_message: { Args: { p_body: string; p_enrollment: string }; Returns: string };
-      send_trainer_message: {
-        Args: { p_body: string; p_enrollment: string; p_kind?: string };
-        Returns: string;
       };
       admin_accept_join_request: {
         Args: { p_request: string; p_user: string };
         Returns: string;
       };
+      admin_data_map_scan: { Args: never; Returns: Json };
       admin_decide_payment: {
         Args: { p_approve: boolean; p_enrollment: string; p_note?: string };
         Returns: undefined;
@@ -2352,6 +2364,14 @@ export type Database = {
       };
       admin_set_interest_status: {
         Args: { p_interest: string; p_status: string };
+        Returns: undefined;
+      };
+      admin_set_message_hidden: {
+        Args: { p_hidden: boolean; p_id: string; p_kind: string };
+        Returns: undefined;
+      };
+      admin_unlink_member: {
+        Args: { p_member: string; p_reason: string };
         Returns: undefined;
       };
       admin_update_intro_session: {
@@ -2377,11 +2397,18 @@ export type Database = {
         Args: { p_enrollment: string; p_instructor: string };
         Returns: undefined;
       };
+      balance_program_session_order: {
+        Args: { p_program: string };
+        Returns: undefined;
+      };
       cairo_today: { Args: never; Returns: string };
       cairo_week_start: { Args: { p_date: string }; Returns: string };
       can_answer_for_child: { Args: { p_child: string }; Returns: boolean };
       cancel_session_change: { Args: { p_request: string }; Returns: undefined };
       child_points: { Args: { p_child: string }; Returns: number };
+      child_progress: { Args: { p_child: string }; Returns: Json };
+      contains_contact_info: { Args: { p_text: string }; Returns: boolean };
+      create_member_link_code: { Args: never; Returns: Json };
       decide_session_change: {
         Args: { p_approve: boolean; p_note?: string; p_request: string };
         Returns: undefined;
@@ -2411,6 +2438,10 @@ export type Database = {
         Args: { p_instructor: string; p_plan: string };
         Returns: boolean;
       };
+      instructor_assigned_to: {
+        Args: { p_enrollment: string };
+        Returns: boolean;
+      };
       instructor_can_see_child: { Args: { p_child: string }; Returns: boolean };
       instructor_can_see_enrollment: {
         Args: { p_enrollment: string };
@@ -2419,6 +2450,15 @@ export type Database = {
       instructor_can_see_intake: { Args: { p_child: string }; Returns: boolean };
       is_admin: { Args: never; Returns: boolean };
       is_super_admin: { Args: never; Returns: boolean };
+      is_valid_weekly_schedule: { Args: { p: Json }; Returns: boolean };
+      mark_coach_message_read: {
+        Args: { p_message: string };
+        Returns: undefined;
+      };
+      mark_trainer_thread_read: {
+        Args: { p_enrollment: string };
+        Returns: undefined;
+      };
       my_child_ids: { Args: never; Returns: string[] };
       my_enrollment_ids: { Args: never; Returns: string[] };
       my_instructor_id: { Args: never; Returns: string };
@@ -2440,6 +2480,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      preview_member_link: { Args: { p_code: string }; Returns: Json };
       program_outline: {
         Args: { p_program: string };
         Returns: {
@@ -2461,8 +2502,25 @@ export type Database = {
         Args: { p_version: string };
         Returns: undefined;
       };
-      register_ad_click: { Args: { p_ad: string; p_placement?: string }; Returns: string };
-      register_ad_view: { Args: { p_ad: string; p_placement: string }; Returns: undefined };
+      record_trainer_step: {
+        Args: {
+          p_instructor: string;
+          p_note?: string;
+          p_score?: number;
+          p_status: string;
+          p_step: string;
+        };
+        Returns: undefined;
+      };
+      redeem_member_link: { Args: { p_code: string }; Returns: Json };
+      register_ad_click: {
+        Args: { p_ad: string; p_placement?: string };
+        Returns: string;
+      };
+      register_ad_view: {
+        Args: { p_ad: string; p_placement: string };
+        Returns: undefined;
+      };
       report_incident: {
         Args: {
           p_category: Database['public']['Enums']['incident_category'];
@@ -2484,7 +2542,18 @@ export type Database = {
         Args: { p_proposed_at: string; p_reason: string; p_session: string };
         Returns: string;
       };
+      resolve_member_link_code: { Args: { p_code: string }; Returns: Json };
+      send_coach_message: {
+        Args: { p_body: string; p_enrollment: string };
+        Returns: string;
+      };
+      send_session_reminders: { Args: { p_window?: string }; Returns: number };
+      send_trainer_message: {
+        Args: { p_body: string; p_enrollment: string; p_kind?: string };
+        Returns: string;
+      };
       session_party_role: { Args: { p_session: string }; Returns: string };
+      start_independent_member: { Args: never; Returns: string };
       submit_challenge_answer: {
         Args: { p_assignment: string; p_response: Json; p_time_ms?: number };
         Returns: Json;
@@ -2557,6 +2626,21 @@ export type Database = {
           p_summary?: string;
         };
         Returns: string;
+      };
+      suggest_instructors: {
+        Args: { p_enrollment: string };
+        Returns: {
+          display_name: string;
+          has_conflict: boolean;
+          instructor_id: string;
+          load_ok: boolean;
+          month_load: number;
+          slot_status: string;
+        }[];
+      };
+      trainer_pipeline_complete: {
+        Args: { p_instructor: string };
+        Returns: boolean;
       };
       weekly_report_metrics: {
         Args: { p_child: string; p_enrollment: string; p_week: string };
