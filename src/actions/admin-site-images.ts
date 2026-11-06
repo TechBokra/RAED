@@ -24,6 +24,7 @@ const PUBLIC_PAGES = [
   '/how-it-works',
   '/pricing',
   '/workshops',
+  '/trainers',
   '/faq',
   '/admin/images',
 ] as const;

@@ -221,6 +221,16 @@ export const SITE_IMAGE_SLOTS = [
     group: 'pages',
   },
   {
+    key: 'heroTrainers',
+    label: 'ترويسة «مدربو رائد»',
+    location: 'أعلى صفحة اعتماد المدربين',
+    hint: '16:9 — 1000×563',
+    ratio: '16:9',
+    width: 1000,
+    fit: 'fill',
+    group: 'pages',
+  },
+  {
     key: 'heroFaq',
     label: 'ترويسة الأسئلة الشائعة',
     location: 'أعلى صفحة الأسئلة الشائعة',

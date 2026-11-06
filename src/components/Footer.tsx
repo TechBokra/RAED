@@ -97,6 +97,14 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
               )}
               <li>
                 <Link
+                  href="/trainers"
+                  className="inline-block py-2 hover:text-white transition-colors"
+                >
+                  مدربو رائد
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/become-a-trainer"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
