@@ -16,6 +16,7 @@ export const PUBLIC_TAGS = {
   plans: 'public:plans',
   offerings: 'public:offerings',
   ads: 'public:ads',
+  contact: 'public:contact',
 } as const;
 
 export type PublicTag = (typeof PUBLIC_TAGS)[keyof typeof PUBLIC_TAGS];

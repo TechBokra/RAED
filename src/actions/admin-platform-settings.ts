@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 
 import { requirePermission } from '@/lib/auth/session';
 import { formString, parseInput } from '@/lib/forms';
+import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { CONTACT_KEY, platformSettingsFormSchema, POLICY_KEY } from '@/lib/settings/platform';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -53,6 +54,7 @@ export async function updatePlatformSettingsAction(
     return fail(UNEXPECTED_ERROR);
   }
 
+  invalidatePublic(PUBLIC_TAGS.contact);
   for (const path of ['/admin/settings', '/privacy', '/terms', '/refund', '/child-protection']) {
     revalidatePath(path);
   }

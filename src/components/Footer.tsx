@@ -1,15 +1,19 @@
-import { Compass, Mail, Shield } from 'lucide-react';
+import { Compass, Mail, MessageCircle, Shield } from 'lucide-react';
 import Link from 'next/link';
 
 import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
+import { formatInternational } from '@/lib/settings/platform';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 interface FooterProps {
   supportEmail: string | null;
+  /** رقم واتساب المنصة (أرقام فقط) إن ضُبط من الإعدادات. */
+  whatsapp?: string | null;
   /** روابط صفحات أوقفتها الإدارة (تُخفى من التذييل). */
   hiddenHrefs?: readonly string[];
 }
 
-export function Footer({ supportEmail, hiddenHrefs = [] }: FooterProps) {
+export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: FooterProps) {
   return (
     <footer id="footer" className="bg-raed-green text-white pt-14 pb-12 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -110,15 +114,30 @@ export function Footer({ supportEmail, hiddenHrefs = [] }: FooterProps) {
               والمراكز التربوية.
             </p>
 
-            {supportEmail ? (
-              <div className="pt-2">
-                <a
-                  href={`mailto:${supportEmail}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-all border border-white/15"
-                >
-                  <Mail className="h-4 w-4 text-raed-orange" />
-                  <span>تواصل عبر البريد: {supportEmail}</span>
-                </a>
+            {whatsapp || supportEmail ? (
+              <div className="flex flex-col items-start gap-2 pt-2">
+                {whatsapp ? (
+                  <a
+                    href={buildWhatsAppLink(whatsapp, 'السلام عليكم، لدي استفسار بخصوص منصة رائد')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-all border border-white/15"
+                  >
+                    <MessageCircle className="h-4 w-4 text-raed-orange" />
+                    <span>
+                      واتساب: <span dir="ltr">{formatInternational(whatsapp)}</span>
+                    </span>
+                  </a>
+                ) : null}
+                {supportEmail ? (
+                  <a
+                    href={`mailto:${supportEmail}`}
+                    className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-all border border-white/15"
+                  >
+                    <Mail className="h-4 w-4 text-raed-orange" />
+                    <span>تواصل عبر البريد: {supportEmail}</span>
+                  </a>
+                ) : null}
               </div>
             ) : (
               <div className="pt-2">

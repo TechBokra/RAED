@@ -276,7 +276,7 @@ export default async function BecomeATrainerPage() {
         </section>
       </main>
 
-      <Footer supportEmail={supportEmail} />
+      <Footer supportEmail={supportEmail} whatsapp={settings.whatsapp} />
     </div>
   );
 }

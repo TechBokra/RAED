@@ -155,8 +155,8 @@ export function DualInteractionSection() {
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
                     <span className="font-bold text-[#0f3d2e]">تعزيز التعلم:</span> تحديات يومية
-                    قصيرة تظهر للطفل داخل المنصة مع تنبيه بالبريد لولي الأمر، تعزز ما تدرب عليه في
-                    الجلسة وتطبق المفاهيم في حياته الواقعية.
+                    قصيرة تظهر للطفل داخل المنصة مع إشعار داخل المنصة لولي الأمر، تعزز ما تدرب عليه
+                    في الجلسة وتطبق المفاهيم في حياته الواقعية.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">

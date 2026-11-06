@@ -7,7 +7,7 @@ const HIGHLIGHTS = [
   {
     icon: Target,
     title: '٥ محاور تكاملية',
-    text: 'تنمية متوازنة تشمل كافة جوانب الشخصية',
+    text: 'نفسي واجتماعي وديني وصحي وشخصي',
     tone: 'bg-raed-green/10 text-raed-green',
   },
   {
@@ -18,8 +18,8 @@ const HIGHLIGHTS = [
   },
   {
     icon: Award,
-    title: 'مسار مخصص ومرن',
-    text: 'يستثمر نقاط قوة الطفل واهتماماته',
+    title: 'منهج منظم يُكيَّف لطفلك',
+    text: 'يراعي نقاط قوة الطفل واهتماماته',
     tone: 'bg-raed-green/10 text-raed-green',
   },
 ] as const;
