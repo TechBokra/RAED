@@ -38,6 +38,14 @@ describe('log', () => {
     expect(JSON.parse(line).ctx).toMatchObject({ code: '42501', status: 500 });
   });
 
+  it('يسجّل اسم الخطأ ورسالته بدل {} الفارغة، ولا يحجب مفتاح التخزين المؤقت', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    log.error('cache failed', { key: 'site/images', error: new TypeError('boom') });
+    const ctx = JSON.parse(String(spy.mock.calls[0]?.[0])).ctx;
+    expect(ctx.key).toBe('site/images');
+    expect(ctx.error).toEqual({ name: 'TypeError', message: 'boom' });
+  });
+
   it('بلا سياق: لا مفتاح ctx', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     log.error('plain');

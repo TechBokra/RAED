@@ -1,7 +1,12 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
-  "entry": ["src/**/*.test.{ts,tsx}", "tests/**/*.test.ts"],
-  "project": ["src/**/*.{ts,tsx}", "tests/**/*.ts"],
+  "entry": [
+    "src/**/*.test.{ts,tsx}",
+    "tests/**/*.test.ts",
+    "e2e/**/*.spec.ts",
+    "playwright.config.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "tests/**/*.ts", "e2e/**/*.ts"],
   "ignore": ["src/types/supabase.ts"],
   "rules": {
     "types": "off"

@@ -16,6 +16,15 @@ jobs:
       - run: bun run test
       - run: bun run knip
       - run: bunx next build
+  e2e:
+    # اختبارات دخانية على بناء الإنتاج (الصفحات العامة، التحويل إلى الدخول، رؤوس الأمان، حماية cron).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx next build
+      - run: CHROME_PATH="$(which google-chrome)" bunx playwright test
   db:
     # اختبارات قاعدة البيانات (RLS والمُشغِّلات والدوال) على Postgres حقيقي.
     runs-on: ubuntu-latest

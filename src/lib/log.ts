@@ -9,13 +9,15 @@ type LogLevel = 'warn' | 'error';
 export type LogContext = Record<string, unknown>;
 
 const SENSITIVE_KEY =
-  /pass(word)?|secret|token|authorization|cookie|email|phone|mobile|whatsapp|name|birth|address|receipt|key/i;
+  /pass(word)?|secret|token|authorization|cookie|email|phone|mobile|whatsapp|name|birth|address|receipt|api.?key|service.?role/i;
 const REDACTED = '[محجوب]';
 
 function redact(context: LogContext): LogContext {
   const safe: LogContext = {};
   for (const [key, value] of Object.entries(context)) {
-    safe[key] = SENSITIVE_KEY.test(key) ? REDACTED : value;
+    if (SENSITIVE_KEY.test(key)) safe[key] = REDACTED;
+    else if (value instanceof Error) safe[key] = { name: value.name, message: value.message };
+    else safe[key] = value;
   }
   return safe;
 }

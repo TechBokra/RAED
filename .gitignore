@@ -17,3 +17,7 @@ supabase/.temp/
 
 # ملفات أدوات AI Studio
 .aistudio/
+
+# Playwright
+/test-results/
+/playwright-report/
