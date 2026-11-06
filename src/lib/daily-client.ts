@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { buildRoomRequest, buildTokenRequest } from '@/lib/daily';
+import { log } from '@/lib/log';
 
 const API = 'https://api.daily.co/v1';
 
@@ -40,7 +41,7 @@ export async function ensureRoom(
   // موجودة مسبقًا: نقرأها.
   const existing = await dailyFetch(`/rooms/${encodeURIComponent(req.name)}`, { method: 'GET' });
   if (!existing?.ok) {
-    console.error('daily ensureRoom failed', { status: created.status });
+    log.error('daily ensureRoom failed', { status: created.status });
     return null;
   }
   const j = (await existing.json()) as { name?: string; url?: string };
@@ -55,7 +56,7 @@ export async function createMeetingToken(
     body: JSON.stringify(buildTokenRequest(params)),
   });
   if (!res?.ok) {
-    console.error('daily createMeetingToken failed', { status: res?.status });
+    log.error('daily createMeetingToken failed', { status: res?.status });
     return null;
   }
   const j = (await res.json()) as { token?: string };

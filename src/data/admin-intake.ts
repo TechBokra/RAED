@@ -1,6 +1,7 @@
 import 'server-only';
 
 import type { IntroStatus } from '@/lib/intake/schemas';
+import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type AdminIntro = {
@@ -45,7 +46,7 @@ export async function getIntakeAdminData(): Promise<IntakeAdminData | null> {
     supabase.from('coach_observations').select('intro_session_id'),
   ]);
   if (intros.error || instructors.error || assessments.error || observations.error) {
-    console.error('getIntakeAdminData failed', {
+    log.error('getIntakeAdminData failed', {
       code:
         intros.error?.code ??
         instructors.error?.code ??

@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { requirePermission } from '@/lib/auth/session';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { FEATURE_FLAGS, featureFlagsFromForm, FEATURES_KEY } from '@/lib/settings/features';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -28,7 +29,7 @@ export async function updateFeatureFlagsAction(
     { onConflict: 'key' },
   );
   if (error) {
-    console.error('updateFeatureFlags failed', { code: error.code });
+    log.error('updateFeatureFlags failed', { code: error.code });
     return fail(UNEXPECTED_ERROR);
   }
 

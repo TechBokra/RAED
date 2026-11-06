@@ -33,7 +33,8 @@ export default defineConfig([
       '@typescript-eslint/no-non-null-assertion': 'error',
       // نمط عام
       eqeqeq: ['error', 'always'],
-      'no-console': ['error', { allow: ['warn', 'error'] }],
+      // كل التسجيل عبر @/lib/log (سطر JSON منظّم)؛ console مسموح في ذلك الملف وحده
+      'no-console': 'error',
     },
   },
   {
@@ -55,7 +56,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['**/*.test.ts', 'tests/**/*.ts'],
+    files: ['**/*.test.ts', 'tests/**/*.ts', 'src/lib/log.ts'],
     rules: { 'no-console': 'off' },
   },
 ]);

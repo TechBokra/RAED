@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { log } from '@/lib/log';
 import {
   CONTACT_KEY,
   parsePlatformSettings,
@@ -20,7 +21,7 @@ export async function getPlatformSettings(): Promise<PlatformSettings> {
     .select('key, value')
     .in('key', [CONTACT_KEY, POLICY_KEY]);
   if (error) {
-    console.error('getPlatformSettings failed', { code: error.code });
+    log.error('getPlatformSettings failed', { code: error.code });
     return parsePlatformSettings([]);
   }
   return parsePlatformSettings(data);

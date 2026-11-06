@@ -12,6 +12,7 @@ import {
   joinRequestSchema,
   reviewJoinRequestSchema,
 } from '@/lib/join-requests/schemas';
+import { log } from '@/lib/log';
 import {
   type ActionState,
   type AdminPayload,
@@ -157,7 +158,7 @@ export async function acceptJoinRequestAction(
     .eq('id', parsed.data.requestId)
     .maybeSingle();
   if (readError) {
-    console.error('read join request failed', { code: readError.code });
+    log.error('read join request failed', { code: readError.code });
     return fail(UNEXPECTED_ERROR);
   }
   if (!req) return fail('الطلب غير موجود.');
@@ -176,7 +177,7 @@ export async function acceptJoinRequestAction(
         'هذا البريد مسجّل كحساب بالفعل. إن كان صاحبه ولي أمر بلا أبناء فرقّه من صفحة «المدربون» ثم ارفض هذا الطلب.',
       );
     }
-    console.error('create applicant account failed', { status: createError?.status });
+    log.error('create applicant account failed', { status: createError?.status });
     return fail(UNEXPECTED_ERROR);
   }
 
@@ -185,7 +186,7 @@ export async function acceptJoinRequestAction(
     p_user: created.user.id,
   });
   if (error) {
-    console.error('acceptJoinRequest failed', { code: error.code });
+    log.error('acceptJoinRequest failed', { code: error.code });
     await admin.auth.admin.deleteUser(created.user.id);
     return fail(dbUserMessage(error));
   }

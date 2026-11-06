@@ -2,6 +2,7 @@ import 'server-only';
 
 import { ageInYears } from '@/lib/age';
 import { cairoToday } from '@/lib/cairo-time';
+import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type AdminMember = {
@@ -28,7 +29,7 @@ export async function getAdminMembers(): Promise<AdminMember[] | null> {
     .order('created_at', { ascending: false })
     .limit(200);
   if (error) {
-    console.error('getAdminMembers failed', { code: error.code });
+    log.error('getAdminMembers failed', { code: error.code });
     return null;
   }
   if (members.length === 0) return [];
@@ -44,7 +45,7 @@ export async function getAdminMembers(): Promise<AdminMember[] | null> {
     )
     .is('archived_at', null);
   if (childError) {
-    console.error('getAdminMembers children failed', { code: childError.code });
+    log.error('getAdminMembers children failed', { code: childError.code });
     return null;
   }
   const byAccount = new Map(children.map((c) => [c.account_profile_id, c]));

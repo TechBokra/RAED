@@ -7,6 +7,7 @@ import { isFeatureEnabled } from '@/data/feature-flags';
 import { requirePermission, requireRole } from '@/lib/auth/session';
 import { dbFail } from '@/lib/db-errors';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import {
   coachMessageSchema,
   hideMessageSchema,
@@ -91,7 +92,7 @@ export async function markCoachMessageReadAction(messageId: string): Promise<voi
   const supabase = await createServerSupabase();
   if (!supabase) return;
   const { error } = await supabase.rpc('mark_coach_message_read', { p_message: messageId });
-  if (error) console.error('markCoachMessageRead failed', { code: error.code });
+  if (error) log.error('markCoachMessageRead failed', { code: error.code });
 }
 
 /** يُستدعى من العميل عند فتح المحادثة لتعليم رسائل الطرف الآخر مقروءة. */
@@ -101,7 +102,7 @@ export async function markThreadReadAction(enrollmentId: string): Promise<void> 
   const supabase = await createServerSupabase();
   if (!supabase) return;
   const { error } = await supabase.rpc('mark_trainer_thread_read', { p_enrollment: enrollmentId });
-  if (error) console.error('markThreadRead failed', { code: error.code });
+  if (error) log.error('markThreadRead failed', { code: error.code });
 }
 
 /** إخفاء/إظهار رسالة (الإدارة). يُسجَّل في سجل التدقيق من القاعدة. */

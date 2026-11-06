@@ -3,6 +3,7 @@ import 'server-only';
 import { cache } from 'react';
 
 import { getCurrentProfile } from '@/lib/auth/session';
+import { log } from '@/lib/log';
 import type { OfferingCardData } from '@/lib/offerings/types';
 import { cachedPublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { createPublicSupabase } from '@/lib/supabase/public';
@@ -64,7 +65,7 @@ export async function getOfferingViewer(): Promise<OfferingViewer> {
     .is('archived_at', null)
     .order('full_name');
   if (error) {
-    console.error('getOfferingViewer failed', { code: error.code });
+    log.error('getOfferingViewer failed', { code: error.code });
     return { kind: 'guardian', children: [] };
   }
   return { kind: 'guardian', children: data.map((c) => ({ id: c.id, fullName: c.full_name })) };

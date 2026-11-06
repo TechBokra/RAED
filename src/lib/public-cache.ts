@@ -2,6 +2,8 @@ import 'server-only';
 
 import { unstable_cache, updateTag } from 'next/cache';
 
+import { log } from '@/lib/log';
+
 /**
  * تخزين مؤقت لمحتوى الصفحات العامة (يُشارَك بين كل الزوار ويقلّل الاستعلامات والحمل).
  *
@@ -38,7 +40,7 @@ export function cachedPublic<T>(
     try {
       return await cached();
     } catch (error) {
-      console.error('public cache load failed', { key: keyParts.join('/'), error });
+      log.error('public cache load failed', { key: keyParts.join('/'), error });
       return fallback;
     }
   };

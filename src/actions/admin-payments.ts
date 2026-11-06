@@ -7,6 +7,7 @@ import { requirePermission } from '@/lib/auth/session';
 import { dbFail } from '@/lib/db-errors';
 import { PAYMENT_SETTING_KEYS, paymentSettingsSchema } from '@/lib/enrollment/schemas';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -76,7 +77,7 @@ export async function updatePaymentSettingsAction(
 
   const { error } = await supabase.from('site_settings').upsert(rows, { onConflict: 'key' });
   if (error) {
-    console.error('updatePaymentSettings failed', { code: error.code });
+    log.error('updatePaymentSettings failed', { code: error.code });
     return fail(UNEXPECTED_ERROR);
   }
 

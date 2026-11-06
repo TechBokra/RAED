@@ -4,6 +4,7 @@ import { cache } from 'react';
 
 import { type AdStatus, adStatus } from '@/lib/ads/placements';
 import { type AdStatRow, type AdTotals, summarizeAdStats } from '@/lib/ads/stats';
+import { log } from '@/lib/log';
 import { cachedPublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { createPublicSupabase } from '@/lib/supabase/public';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -83,7 +84,7 @@ export async function getAdminAds(now: Date): Promise<AdminAd[] | null> {
     .select('*')
     .order('created_at', { ascending: false });
   if (error) {
-    console.error('getAdminAds failed', { code: error.code });
+    log.error('getAdminAds failed', { code: error.code });
     return null;
   }
   return data.map((a) => ({
@@ -115,7 +116,7 @@ export async function registerAdClick(id: string, placement?: string): Promise<s
     ...(placement ? { p_placement: placement } : {}),
   });
   if (error) {
-    console.error('register_ad_click failed', { code: error.code });
+    log.error('register_ad_click failed', { code: error.code });
     return null;
   }
   return typeof data === 'string' && data.trim() !== '' ? data.trim() : null;
@@ -129,7 +130,7 @@ export async function registerAdView(id: string, placement: string): Promise<voi
   const supabase = await createServerSupabase();
   if (!supabase) return;
   const { error } = await supabase.rpc('register_ad_view', { p_ad: id, p_placement: placement });
-  if (error) console.error('register_ad_view failed', { code: error.code });
+  if (error) log.error('register_ad_view failed', { code: error.code });
 }
 
 const STATS_DAYS = 30;
@@ -145,7 +146,7 @@ export async function getAdStats(now: Date): Promise<Map<string, AdTotals> | nul
     .gte('day', since)
     .limit(5000);
   if (error) {
-    console.error('getAdStats failed', { code: error.code });
+    log.error('getAdStats failed', { code: error.code });
     return null;
   }
   const rows: AdStatRow[] = data.map((r) => ({

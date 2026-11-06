@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { log } from '@/lib/log';
 import type { InterestStatus } from '@/lib/offerings/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -60,7 +61,7 @@ export async function getOfferingsAdminData(): Promise<OfferingsAdminData | null
       .limit(300),
   ]);
   if (offerings.error || interests.error) {
-    console.error('getOfferingsAdminData failed', {
+    log.error('getOfferingsAdminData failed', {
       code: offerings.error?.code ?? interests.error?.code,
     });
     return null;

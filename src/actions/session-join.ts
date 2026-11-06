@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { getSessionJoinView } from '@/data/session-join';
 import { requireUser } from '@/lib/auth/session';
 import { createMeetingToken, ensureRoom } from '@/lib/daily-client';
+import { log } from '@/lib/log';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 
 const idSchema = z.object({ sessionId: z.uuid() });
@@ -35,7 +36,7 @@ export async function joinSessionAction(formData: FormData): Promise<void> {
       .from('sessions')
       .update({ room_name: room.name, room_url: room.url })
       .eq('id', sessionId);
-    if (error) console.error('save session room failed', { code: error.code });
+    if (error) log.error('save session room failed', { code: error.code });
   }
 
   const token = await createMeetingToken({

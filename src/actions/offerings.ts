@@ -6,6 +6,7 @@ import { requireGuardianAccount, requirePermission } from '@/lib/auth/session';
 import { getOfferingsBundle, missingOfferings } from '@/lib/content/offerings-bundle';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import {
   expressInterestSchema,
   setInterestStatusSchema,
@@ -85,7 +86,7 @@ export async function importOfferingsAction(
 
   const existing = await supabase.from('offerings').select('slug');
   if (existing.error) {
-    console.error('importOfferings: read failed', { code: existing.error.code });
+    log.error('importOfferings: read failed', { code: existing.error.code });
     return fail(dbUserMessage(existing.error));
   }
   const todo = missingOfferings(getOfferingsBundle(), new Set(existing.data.map((o) => o.slug)));

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { INTAKE_VERSION } from '@/lib/intake/questionnaire';
 import type { IntroStatus } from '@/lib/intake/schemas';
+import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type InstructorIntro = {
@@ -45,7 +46,7 @@ export async function getInstructorIntros(): Promise<InstructorIntro[] | null> {
     .order('scheduled_at', { ascending: false })
     .limit(100);
   if (error) {
-    console.error('getInstructorIntros failed', { code: error.code });
+    log.error('getInstructorIntros failed', { code: error.code });
     return null;
   }
   if (data.length === 0) return [];
@@ -66,7 +67,7 @@ export async function getInstructorIntros(): Promise<InstructorIntro[] | null> {
       ),
   ]);
   if (assessments.error || observations.error) {
-    console.error('getInstructorIntros: details failed', {
+    log.error('getInstructorIntros: details failed', {
       code: assessments.error?.code ?? observations.error?.code,
     });
     return null;

@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
 import { requireUser } from '@/lib/auth/session';
+import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /** نكتب read_at فقط؛ سياسة القاعدة ومُشغِّلها يمنعان أي تعديل آخر أو تعديل إشعار غيرك. */
@@ -18,7 +19,7 @@ export async function markNotificationReadAction(formData: FormData): Promise<vo
     .update({ read_at: new Date().toISOString() })
     .eq('id', id.data)
     .is('read_at', null);
-  if (error) console.error('markNotificationRead failed', { code: error.code });
+  if (error) log.error('markNotificationRead failed', { code: error.code });
   revalidatePath('/notifications');
 }
 
@@ -31,6 +32,6 @@ export async function markAllNotificationsReadAction(): Promise<void> {
     .update({ read_at: new Date().toISOString() })
     .eq('recipient_id', profile.id)
     .is('read_at', null);
-  if (error) console.error('markAllNotificationsRead failed', { code: error.code });
+  if (error) log.error('markAllNotificationsRead failed', { code: error.code });
   revalidatePath('/notifications');
 }

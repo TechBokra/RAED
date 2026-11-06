@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { requireRole } from '@/lib/auth/session';
 import { addChildSchema } from '@/lib/children/schemas';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { type ActionState, fail, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -31,7 +32,7 @@ export async function addChildAction(_prev: ActionState, formData: FormData): Pr
       parsed.data.gender === 'male' || parsed.data.gender === 'female' ? parsed.data.gender : null,
   });
   if (error) {
-    console.error('addChild failed', { code: error.code }); // بلا بيانات الطفل في السجلات
+    log.error('addChild failed', { code: error.code }); // بلا بيانات الطفل في السجلات
     return fail(UNEXPECTED_ERROR);
   }
 

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { cache } from 'react';
 
+import { log } from '@/lib/log';
 import { cachedPublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { createPublicSupabase } from '@/lib/supabase/public';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -29,7 +30,7 @@ async function readFaq(supabase: Client, publishedOnly: boolean): Promise<FaqEnt
   if (publishedOnly) query = query.eq('is_published', true);
   const { data, error } = await query;
   if (error) {
-    console.error('readFaq failed', { code: error.code });
+    log.error('readFaq failed', { code: error.code });
     return null;
   }
   return data.map((r) => ({

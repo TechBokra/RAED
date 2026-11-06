@@ -2,6 +2,7 @@ import 'server-only';
 
 import { INTAKE_VERSION } from '@/lib/intake/questionnaire';
 import type { IntroStatus } from '@/lib/intake/schemas';
+import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type ChildIntake = {
@@ -57,7 +58,7 @@ export async function getChildIntake(childId: string): Promise<ChildIntake | nul
       .maybeSingle(),
   ]);
   if (child.error || assessment.error || intro.error) {
-    console.error('getChildIntake failed', {
+    log.error('getChildIntake failed', {
       code: child.error?.code ?? assessment.error?.code ?? intro.error?.code,
     });
     return null;

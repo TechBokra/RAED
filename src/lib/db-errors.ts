@@ -1,3 +1,4 @@
+import { log } from './log';
 import { fail, type Result, UNEXPECTED_ERROR } from './result';
 
 const ARABIC = /[؀-ۿ]/;
@@ -19,6 +20,6 @@ export function dbFail(
   label: string,
   error: { code?: string | undefined; message: string },
 ): Result<never> {
-  console.error(label, { code: error.code });
+  log.error(label, { code: error.code });
   return fail(dbUserMessage(error));
 }

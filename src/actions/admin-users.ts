@@ -18,6 +18,7 @@ import { cairoToday } from '@/lib/cairo-time';
 import { generatePassword } from '@/lib/children/credentials';
 import { dbFail } from '@/lib/db-errors';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import {
   type ActionState,
   type AdminPayload,
@@ -80,7 +81,7 @@ export async function createUserAction(
   });
   if (error || !created.user) {
     if (error?.status === 422) return fail('هذا البريد مسجّل بالفعل.', 'email');
-    console.error('createUser failed', { status: error?.status });
+    log.error('createUser failed', { status: error?.status });
     return fail(UNEXPECTED_ERROR);
   }
   const userId = created.user.id;
@@ -98,7 +99,7 @@ export async function createUserAction(
       })
       .eq('id', userId);
     if (upd.error) {
-      console.error('set role failed', { code: upd.error.code });
+      log.error('set role failed', { code: upd.error.code });
       await rollback();
       return fail(UNEXPECTED_ERROR);
     }
@@ -108,7 +109,7 @@ export async function createUserAction(
       .from('instructors')
       .insert({ user_id: userId, display_name: d.fullName, status: 'pending_training' });
     if (ins.error) {
-      console.error('create instructor failed', { code: ins.error.code });
+      log.error('create instructor failed', { code: ins.error.code });
       await rollback();
       return fail(UNEXPECTED_ERROR);
     }
@@ -211,7 +212,7 @@ export async function setUserSuspendedAction(
     .eq('id', parsed.data.userId)
     .select('id');
   if (error) {
-    console.error('suspend failed', { code: error.code });
+    log.error('suspend failed', { code: error.code });
     return fail(UNEXPECTED_ERROR);
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذا الحساب.');
@@ -238,7 +239,7 @@ export async function resetUserPasswordAction(
   const { data, error } = await admin.auth.admin.updateUserById(parsed.data.userId, { password });
   const email = data.user?.email;
   if (error || !email) {
-    console.error('reset password failed', { status: error?.status });
+    log.error('reset password failed', { status: error?.status });
     return fail(UNEXPECTED_ERROR);
   }
   await admin.from('audit_logs').insert({
@@ -369,7 +370,7 @@ export async function saveAdminRoleAction(
     ? await supabase.from('admin_roles').update({ name, permissions }).eq('id', roleId)
     : await supabase.from('admin_roles').insert({ name, permissions });
   if (error) {
-    console.error('saveAdminRole failed', { code: error.code });
+    log.error('saveAdminRole failed', { code: error.code });
     return fail(UNEXPECTED_ERROR);
   }
   revalidatePath('/admin/roles');
@@ -395,7 +396,7 @@ export async function assignAdminRoleAction(
     .eq('role', 'general_supervisor')
     .select('id');
   if (error) {
-    console.error('assignAdminRole failed', { code: error.code });
+    log.error('assignAdminRole failed', { code: error.code });
     return fail(UNEXPECTED_ERROR);
   }
   if (data.length === 0) return fail('هذا المستخدم ليس مشرفًا.');

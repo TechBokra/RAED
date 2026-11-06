@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { cairoToday } from '@/lib/cairo-time';
+import { log } from '@/lib/log';
 import { previousWeekStart } from '@/lib/reports/weekly';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 
@@ -16,7 +17,7 @@ export async function generateWeeklyReports(week?: string): Promise<WeeklyReport
   if (!target) return { ok: false, reason: 'failed' };
   const { data, error } = await admin.rpc('generate_weekly_reports', { p_week: target });
   if (error) {
-    console.error('generate_weekly_reports failed', { code: error.code });
+    log.error('generate_weekly_reports failed', { code: error.code });
     return { ok: false, reason: 'failed' };
   }
   return { ok: true, week: target, generated: typeof data === 'number' ? data : 0 };

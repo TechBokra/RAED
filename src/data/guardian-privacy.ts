@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { log } from '@/lib/log';
 import type { DataRequestKind, DataRequestStatus } from '@/lib/privacy/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -44,7 +45,7 @@ export async function getPrivacyOverview(): Promise<PrivacyOverview | null> {
       .order('full_name'),
   ]);
   if (consents.error || requests.error || kids.error) {
-    console.error('getPrivacyOverview failed', {
+    log.error('getPrivacyOverview failed', {
       code: consents.error?.code ?? requests.error?.code ?? kids.error?.code,
     });
     return null;

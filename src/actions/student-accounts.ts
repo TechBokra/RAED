@@ -8,6 +8,7 @@ import { requireRole } from '@/lib/auth/session';
 import { cairoToday } from '@/lib/cairo-time';
 import { generatePassword } from '@/lib/children/credentials';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -107,7 +108,7 @@ export async function resetStudentPasswordAction(
   const { data, error } = await admin.auth.admin.updateUserById(accountId, { password });
   const email = data.user?.email;
   if (error || !email) {
-    console.error('resetStudentPassword failed', { status: error?.status });
+    log.error('resetStudentPassword failed', { status: error?.status });
     return fail(UNEXPECTED_ERROR);
   }
 

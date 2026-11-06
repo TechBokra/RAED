@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { log } from '@/lib/log';
 import { type ChildProgress, parseChildProgress } from '@/lib/progress/child-progress';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -13,7 +14,7 @@ export async function getChildProgress(childId: string): Promise<ChildProgress |
   if (!supabase) return null;
   const { data, error } = await supabase.rpc('child_progress', { p_child: childId });
   if (error) {
-    console.error('getChildProgress failed', { code: error.code });
+    log.error('getChildProgress failed', { code: error.code });
     return null;
   }
   return parseChildProgress(data);

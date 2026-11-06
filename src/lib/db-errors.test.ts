@@ -30,7 +30,8 @@ describe('dbFail', () => {
   it('يسجّل الرمز فقط ويُرجع رسالة آمنة', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const r = dbFail('x failed', { code: '42P01', message: 'relation "t" does not exist' });
-    expect(spy).toHaveBeenCalledWith('x failed', { code: '42P01' });
+    const entry = JSON.parse(String(spy.mock.calls[0]?.[0])) as { msg: string; ctx: unknown };
+    expect(entry).toMatchObject({ msg: 'x failed', ctx: { code: '42P01' } });
     expect(r).toEqual({ success: false, error: UNEXPECTED_ERROR });
     spy.mockRestore();
   });

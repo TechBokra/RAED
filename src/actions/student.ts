@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 
 import { requireRole } from '@/lib/auth/session';
+import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 const answerSchema = z.object({
@@ -33,7 +34,7 @@ export async function submitChallengeAnswerAction(formData: FormData): Promise<v
     p_response: { choice: parsed.data.choice },
   });
   if (error) {
-    console.error('submitChallengeAnswer failed', { code: error.code });
+    log.error('submitChallengeAnswer failed', { code: error.code });
     redirect('/student?e=failed');
   }
 

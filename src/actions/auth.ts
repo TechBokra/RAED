@@ -13,6 +13,7 @@ import {
   signUpSchema,
 } from '@/lib/auth/schemas';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -152,7 +153,7 @@ export async function requestPasswordResetAction(
   ) {
     return fail(authErrorMessage(error.code));
   }
-  if (error) console.error('requestPasswordReset failed', { code: error.code });
+  if (error) log.error('requestPasswordReset failed', { code: error.code });
   return ok({
     message: 'إن كان البريد مسجّلًا لدينا فقد أرسلنا إليه رابط إعادة تعيين كلمة المرور.',
   });

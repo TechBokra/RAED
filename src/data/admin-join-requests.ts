@@ -1,6 +1,7 @@
 import 'server-only';
 
 import type { RequestStatus } from '@/lib/join-requests/schemas';
+import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type JoinRequestRow = {
@@ -39,7 +40,7 @@ export async function getJoinRequests(): Promise<JoinRequestRow[] | null> {
     .order('created_at', { ascending: false })
     .limit(200);
   if (error) {
-    console.error('getJoinRequests failed', { code: error.code });
+    log.error('getJoinRequests failed', { code: error.code });
     return null;
   }
   return data.map((r) => ({

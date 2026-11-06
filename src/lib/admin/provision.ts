@@ -3,6 +3,7 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { generatePassword, generateUsername, studentEmail } from '@/lib/children/credentials';
+import { log } from '@/lib/log';
 import { fail, ok, type Result, UNEXPECTED_ERROR } from '@/lib/result';
 import type { Database } from '@/types/supabase';
 
@@ -28,7 +29,7 @@ export async function provisionStudentAccount(
     });
     if (data.user) created = { id: data.user.id, username };
     else if (error && error.status !== 422) {
-      console.error('createStudentUser failed', { status: error.status });
+      log.error('createStudentUser failed', { status: error.status });
       return fail(UNEXPECTED_ERROR);
     }
   }
@@ -41,7 +42,7 @@ export async function provisionStudentAccount(
 
   const roleRes = await admin.from('user_profiles').update({ role: 'student' }).eq('id', userId);
   if (roleRes.error) {
-    console.error('promote student failed', { code: roleRes.error.code });
+    log.error('promote student failed', { code: roleRes.error.code });
     await rollback();
     return fail(UNEXPECTED_ERROR);
   }
@@ -53,7 +54,7 @@ export async function provisionStudentAccount(
     .is('account_profile_id', null)
     .select('id');
   if (linkRes.error || linkRes.data.length === 0) {
-    console.error('link student failed', { code: linkRes.error?.code });
+    log.error('link student failed', { code: linkRes.error?.code });
     await rollback();
     return fail(UNEXPECTED_ERROR);
   }

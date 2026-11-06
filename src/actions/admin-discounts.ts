@@ -6,6 +6,7 @@ import { createDiscountSchema, setDiscountActiveSchema } from '@/lib/admin/disco
 import { requirePermission } from '@/lib/auth/session';
 import { cairoLocalToIso } from '@/lib/cairo-time';
 import { formOptional, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -47,7 +48,7 @@ export async function createDiscountAction(
   });
   if (error) {
     if (error.code === '23505') return fail('هذا الكود موجود بالفعل. اختر اسمًا آخر.', 'code');
-    console.error('createDiscount failed', { code: error.code });
+    log.error('createDiscount failed', { code: error.code });
     return fail(
       error.code === '23514' || error.code === '42501'
         ? 'بيانات الكود غير مقبولة.'
@@ -78,7 +79,7 @@ export async function setDiscountActiveAction(
     .eq('id', parsed.data.id)
     .select('id');
   if (error) {
-    console.error('setDiscountActive failed', { code: error.code });
+    log.error('setDiscountActive failed', { code: error.code });
     return fail(UNEXPECTED_ERROR);
   }
   if (data.length === 0) return fail('الكود غير موجود.');

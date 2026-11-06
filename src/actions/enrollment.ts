@@ -16,6 +16,7 @@ import {
 } from '@/lib/enrollment/schemas';
 import { formString, parseInput } from '@/lib/forms';
 import { CURRENT_CONSENT_VERSION } from '@/lib/legal/consent';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -67,7 +68,7 @@ export async function createEnrollmentAction(
   if (error) {
     // 23505: لدى الطفل اشتراك مفتوح في هذه الخطة (فهرس فريد جزئي).
     if (error.code === '23505') return fail('لدى هذا الابن اشتراك مفتوح في هذه الخطة بالفعل.');
-    console.error('createEnrollment failed', { code: error.code });
+    log.error('createEnrollment failed', { code: error.code });
     const message = dbUserMessage(error);
     return fail(message, message.includes('كود الخصم') ? 'discountCode' : undefined);
   }
@@ -102,7 +103,7 @@ export async function submitReceiptAction(
     .from('receipts')
     .upload(path, file, { contentType: file.type, upsert: false });
   if (upload.error) {
-    console.error('receipt upload failed');
+    log.error('receipt upload failed');
     return fail('تعذّر رفع الملف. حاول مرة أخرى.');
   }
 

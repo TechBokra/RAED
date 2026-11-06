@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { log } from '@/lib/log';
 import { parseMetrics, type WeeklyMetrics } from '@/lib/reports/weekly';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -33,7 +34,7 @@ export async function getWeeklyReports(scope: Scope): Promise<WeeklyReportRow[] 
   if (scope === 'guardian') query = query.eq('status', 'published');
   const { data, error } = await query.limit(120);
   if (error) {
-    console.error('getWeeklyReports failed', { code: error.code });
+    log.error('getWeeklyReports failed', { code: error.code });
     return null;
   }
 

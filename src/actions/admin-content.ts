@@ -7,6 +7,7 @@ import { requirePermission } from '@/lib/auth/session';
 import { findBundleProgram, planProgramImport } from '@/lib/content/curriculum-bundle';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { type ActionState, type AdminPayload, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -34,7 +35,7 @@ export async function importProgramAction(
   // 1) البرنامج
   const found = await supabase.from('programs').select('id').eq('slug', program.slug).maybeSingle();
   if (found.error) {
-    console.error('importProgram: read program failed', { code: found.error.code });
+    log.error('importProgram: read program failed', { code: found.error.code });
     return fail(dbUserMessage(found.error));
   }
   let programId = found.data?.id;
@@ -52,7 +53,7 @@ export async function importProgramAction(
       .select('id')
       .single();
     if (created.error) {
-      console.error('importProgram: create program failed', { code: created.error.code });
+      log.error('importProgram: create program failed', { code: created.error.code });
       return fail(dbUserMessage(created.error));
     }
     programId = created.data.id;
@@ -64,7 +65,7 @@ export async function importProgramAction(
     supabase.from('program_plans').select('sessions_count').eq('program_id', programId),
   ]);
   if (sessionsRes.error || plansRes.error) {
-    console.error('importProgram: read existing failed', {
+    log.error('importProgram: read existing failed', {
       code: (sessionsRes.error ?? plansRes.error)?.code,
     });
     return fail(dbUserMessage((sessionsRes.error ?? plansRes.error) as { message: string }));

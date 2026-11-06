@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 
 import { requirePermission } from '@/lib/auth/session';
 import { formOptional, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { qaReviewSchema } from '@/lib/session-support/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -30,7 +31,7 @@ export async function addQaReviewAction(
     notes: parsed.data.notes ?? null,
   });
   if (error) {
-    console.error('addQaReview failed', { code: error.code });
+    log.error('addQaReview failed', { code: error.code });
     return fail(error.code === '42501' ? 'ليست لديك صلاحية على هذه الجلسة.' : UNEXPECTED_ERROR);
   }
   revalidatePath('/admin/quality');

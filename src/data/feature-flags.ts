@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { log } from '@/lib/log';
 import {
   type FeatureFlags,
   type FeatureKey,
@@ -17,7 +18,7 @@ export async function getFeatureFlags(): Promise<FeatureFlags> {
     .select('key, value')
     .eq('key', FEATURES_KEY);
   if (error) {
-    console.error('getFeatureFlags failed', { code: error.code });
+    log.error('getFeatureFlags failed', { code: error.code });
     return parseFeatureFlags([]);
   }
   return parseFeatureFlags(data);

@@ -12,6 +12,7 @@ import { requirePermission } from '@/lib/auth/session';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { trainerStepSchema } from '@/lib/instructor/pipeline';
+import { log } from '@/lib/log';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -33,7 +34,7 @@ export async function promoteInstructorAction(
     p_display_name: parsed.data.displayName,
   });
   if (error) {
-    console.error('promoteInstructor failed', { code: error.code });
+    log.error('promoteInstructor failed', { code: error.code });
     return fail(
       error.code === '42501'
         ? 'تحتاج صلاحيتي إدارة المستخدمين والمدربين معًا.'

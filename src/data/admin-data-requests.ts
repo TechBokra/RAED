@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { log } from '@/lib/log';
 import type { DataRequestKind, DataRequestStatus } from '@/lib/privacy/schemas';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -28,7 +29,7 @@ export async function getDataRequests(): Promise<AdminDataRequest[] | null> {
     .order('created_at', { ascending: false })
     .limit(200);
   if (error) {
-    console.error('getDataRequests failed', { code: error.code });
+    log.error('getDataRequests failed', { code: error.code });
     return null;
   }
   const rows = data.map((r) => ({

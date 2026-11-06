@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { requirePermission, requireRole } from '@/lib/auth/session';
 import { dbFail } from '@/lib/db-errors';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { LINK_STATUS_MESSAGES, linkCodeSchema } from '@/lib/members/link-code';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -23,7 +24,7 @@ export async function createLinkCodeAction(): Promise<void> {
   if (!supabase) redirect('/member?e=service');
   const { error } = await supabase.rpc('create_member_link_code');
   if (error) {
-    console.error('createLinkCode failed', { code: error.code });
+    log.error('createLinkCode failed', { code: error.code });
     redirect('/member?e=failed');
   }
   revalidatePath('/member');
@@ -83,7 +84,7 @@ export async function startIndependentAction(): Promise<void> {
   if (!supabase) redirect('/member?e=service');
   const { error } = await supabase.rpc('start_independent_member');
   if (error) {
-    console.error('startIndependent failed', { code: error.code });
+    log.error('startIndependent failed', { code: error.code });
     redirect('/member?e=failed');
   }
   revalidatePath('/member');

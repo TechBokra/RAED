@@ -2,6 +2,7 @@ import 'server-only';
 
 import { cairoToday } from '@/lib/cairo-time';
 import { firstName } from '@/lib/format';
+import { log } from '@/lib/log';
 import type { MessageKind } from '@/lib/messages/schemas';
 import { weekStartFor } from '@/lib/reports/weekly';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -34,7 +35,7 @@ export async function getCoachMessages(
   if (options.childId) q = q.eq('child_id', options.childId);
   const { data, error } = await q;
   if (error) {
-    console.error('getCoachMessages failed', { code: error.code });
+    log.error('getCoachMessages failed', { code: error.code });
     return null;
   }
   return data.map((m) => ({
@@ -78,7 +79,7 @@ export async function getThreadSummaries(role: ThreadRole): Promise<ThreadSummar
       .limit(500),
   ]);
   if (enrRes.error || msgRes.error) {
-    console.error('getThreadSummaries failed', { code: enrRes.error?.code ?? msgRes.error?.code });
+    log.error('getThreadSummaries failed', { code: enrRes.error?.code ?? msgRes.error?.code });
     return null;
   }
 
@@ -185,7 +186,7 @@ export async function getCoachBoard(): Promise<CoachBoardRow[] | null> {
     supabase.from('coach_messages').select('enrollment_id, body').eq('week_start', week),
   ]);
   if (enrRes.error || msgRes.error) {
-    console.error('getCoachBoard failed', { code: enrRes.error?.code ?? msgRes.error?.code });
+    log.error('getCoachBoard failed', { code: enrRes.error?.code ?? msgRes.error?.code });
     return null;
   }
   const current = new Map(msgRes.data.map((m) => [m.enrollment_id, m.body]));
@@ -225,7 +226,7 @@ export async function getAdminMessages(): Promise<AdminMessageRow[] | null> {
       .limit(60),
   ]);
   if (coachRes.error || trainerRes.error) {
-    console.error('getAdminMessages failed', {
+    log.error('getAdminMessages failed', {
       code: coachRes.error?.code ?? trainerRes.error?.code,
     });
     return null;

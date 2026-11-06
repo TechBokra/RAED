@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 
 import { requirePermission } from '@/lib/auth/session';
 import { formString, parseInput } from '@/lib/forms';
+import { log } from '@/lib/log';
 import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { CONTACT_KEY, platformSettingsFormSchema, POLICY_KEY } from '@/lib/settings/platform';
@@ -50,7 +51,7 @@ export async function updatePlatformSettingsAction(
     { onConflict: 'key' },
   );
   if (error) {
-    console.error('updatePlatformSettings failed', { code: error.code });
+    log.error('updatePlatformSettings failed', { code: error.code });
     return fail(UNEXPECTED_ERROR);
   }
 
