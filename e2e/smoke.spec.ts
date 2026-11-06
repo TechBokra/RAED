@@ -45,6 +45,21 @@ test.describe('الصفحات العامة', () => {
   });
 });
 
+test('بيان التطبيق متاح للزائر بهوية رائد وأيقونة صالحة', async ({ request }) => {
+  const response = await request.get('/manifest.webmanifest');
+  expect(response.status()).toBe(200);
+  const manifest = (await response.json()) as {
+    short_name: string;
+    dir: string;
+    icons: { src: string }[];
+  };
+  expect(manifest.short_name).toBe('رائد');
+  expect(manifest.dir).toBe('rtl');
+  const icon = await request.get(manifest.icons[0]?.src ?? '/icon.png');
+  expect(icon.status()).toBe(200);
+  expect(icon.headers()['content-type']).toContain('image/png');
+});
+
 test.describe('الحماية', () => {
   for (const path of ['/account', '/student', '/instructor', '/admin', '/member']) {
     test(`${path} يحوّل غير المسجّل إلى الدخول`, async ({ page }) => {

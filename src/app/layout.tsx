@@ -1,12 +1,14 @@
 import './globals.css';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 export const metadata: Metadata = {
   title: 'رائد | منهجية رائد للتدريب والتنمية — بناء جيل واعٍ، قوي، ومُلهم',
   description:
     'منظومة تربوية متكاملة للتنمية الشاملة والمتوازنة للأطفال والمراهقين في العالم العربي.',
 };
+
+export const viewport: Viewport = { themeColor: '#0f3d2e' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
