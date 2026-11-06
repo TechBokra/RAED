@@ -28,6 +28,15 @@ describe('حزمة المنهج المرفقة', () => {
     }
   });
 
+  it('كل باقة (أول 12 وأول 36 جلسة) تغطي المحاور الخمسة', () => {
+    for (const p of bundle) {
+      for (const n of [12, 36]) {
+        const domains = new Set(p.sessions.filter((s) => s.position <= n).map((s) => s.domain));
+        expect(domains.size, `${p.ageBand} أول ${n}`).toBe(5);
+      }
+    }
+  });
+
   it('لا عناوين مكررة داخل البرنامج', () => {
     for (const p of bundle) {
       const titles = p.sessions.map((s) => s.title);
