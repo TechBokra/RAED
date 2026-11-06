@@ -197,7 +197,7 @@ export function WorkshopCatalog({ offerings, headerImages }: Props) {
           <label className="relative sm:w-64">
             <span className="sr-only">ابحث بعنوان الورشة</span>
             <Search
-              className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-raed-green/50"
+              className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-raed-green/70"
               aria-hidden="true"
             />
             <input
@@ -286,7 +286,7 @@ export function WorkshopCatalog({ offerings, headerImages }: Props) {
             <section key={g.key} aria-labelledby={`grp-${g.key}`} className="space-y-4">
               <h2 id={`grp-${g.key}`} className="text-xl font-extrabold sm:text-2xl">
                 {g.title}{' '}
-                <span className="text-sm font-semibold text-raed-green/60">
+                <span className="text-sm font-semibold text-raed-green/70">
                   {num(g.items.length)}
                 </span>
               </h2>

@@ -159,7 +159,7 @@ export function ProgressView({ progress, audience }: Props) {
                   role="img"
                   aria-label={`أسبوع ${formatDayMonth(w.week_start)}: ${w.answered} تحدٍّ و${w.points} نقطة`}
                 />
-                <span className="text-[10px] text-raed-green/60">
+                <span className="text-[10px] text-raed-green/70">
                   {formatDayMonth(w.week_start)}
                 </span>
               </li>

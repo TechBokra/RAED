@@ -35,7 +35,7 @@ export function Field({
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
         {label}
-        {optional ? <span className="font-normal text-raed-green/60"> (اختياري)</span> : null}
+        {optional ? <span className="font-normal text-raed-green/70"> (اختياري)</span> : null}
       </label>
       {children}
       {hint ? <p className="mt-1.5 text-xs text-raed-green/70">{hint}</p> : null}

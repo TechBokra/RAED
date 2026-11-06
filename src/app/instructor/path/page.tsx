@@ -67,7 +67,7 @@ export default async function InstructorPathPage() {
                   <p className="text-sm text-raed-green/70">{def.hint}</p>
                   {st.note ? <p className="text-sm">ملاحظة الإدارة: {st.note}</p> : null}
                   {st.recordedAt ? (
-                    <p className="text-xs text-raed-green/60">
+                    <p className="text-xs text-raed-green/70">
                       {formatCairoDateTime(st.recordedAt)}
                     </p>
                   ) : null}

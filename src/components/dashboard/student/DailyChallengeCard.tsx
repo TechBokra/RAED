@@ -54,7 +54,7 @@ export function DailyChallengeCard({
         </div>
         <div className="text-xs text-raed-green/70">
           <span>تطبيق عملي</span>
-          <span className="mx-1.5 text-raed-green/40" aria-hidden="true">
+          <span className="mx-1.5 text-raed-green/70" aria-hidden="true">
             ·
           </span>
           <span>نقاط عند الإتمام</span>

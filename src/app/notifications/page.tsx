@@ -63,7 +63,7 @@ export default async function NotificationsPage() {
                     {n.read ? null : <span className="sr-only">جديد: </span>}
                     {n.title}
                   </p>
-                  <p className="text-xs text-raed-green/60">{formatCairoDateTime(n.createdAt)}</p>
+                  <p className="text-xs text-raed-green/70">{formatCairoDateTime(n.createdAt)}</p>
                 </div>
                 <p className="text-sm">{n.message}</p>
                 <div className="flex flex-wrap gap-3 text-sm">

@@ -71,7 +71,7 @@ export default async function ChallengesPage() {
               <ul className="space-y-3">
                 {g.items.map((i) => (
                   <li key={i.id} className="space-y-2 rounded-xl bg-raed-cream/60 p-4 text-sm">
-                    <p className="text-xs text-raed-green/60">
+                    <p className="text-xs text-raed-green/70">
                       {TYPE_LABELS[i.type] ?? i.type} ·{' '}
                       {i.status === 'published' ? 'منشور' : 'مسودة'}
                     </p>

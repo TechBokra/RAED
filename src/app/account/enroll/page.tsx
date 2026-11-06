@@ -47,7 +47,7 @@ export default async function EnrollPage({ searchParams }: Props) {
                   <li key={s.position}>
                     <p className="font-semibold">
                       <span className="tabular-nums">{s.position}</span> · {s.title}
-                      <span className="text-raed-green/60">
+                      <span className="text-raed-green/70">
                         {' '}
                         · {DOMAIN_LABELS[s.domain] ?? s.domain}
                       </span>

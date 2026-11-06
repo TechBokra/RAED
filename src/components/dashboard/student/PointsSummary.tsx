@@ -23,7 +23,7 @@ export function PointsSummary({ points = 0, badgesCount = 0 }: PointsSummaryProp
 
         <div className="flex items-center gap-4 text-xs text-raed-green/80">
           <span>نقاط التحديات المستمرة</span>
-          <span className="text-raed-green/40" aria-hidden="true">
+          <span className="text-raed-green/70" aria-hidden="true">
             ·
           </span>
           <span>شارات الإتقان</span>

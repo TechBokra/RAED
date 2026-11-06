@@ -28,14 +28,14 @@ function Scale({
     <fieldset className="space-y-2">
       <legend className="mb-1 text-sm font-semibold">{legend}</legend>
       <div className="flex flex-wrap items-center gap-4">
-        <span className="text-xs text-raed-green/60">{low}</span>
+        <span className="text-xs text-raed-green/70">{low}</span>
         {SCALE.map((n) => (
           <label key={n} className="flex items-center gap-1.5 text-sm">
             <input type="radio" name={name} value={n} required />
             <span className="tabular-nums">{n}</span>
           </label>
         ))}
-        <span className="text-xs text-raed-green/60">{high}</span>
+        <span className="text-xs text-raed-green/70">{high}</span>
       </div>
       <FieldError id={name} error={error} />
     </fieldset>

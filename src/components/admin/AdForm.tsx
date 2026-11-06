@@ -96,7 +96,7 @@ export function AdForm({ action, initial }: { action: FormAction; initial: AdFor
       <div>
         <p className="mb-1.5 text-sm font-semibold">
           صورة الجوال{' '}
-          <span className="font-normal text-raed-green/60">(اختياري، 3:1، مثال 900×300)</span>
+          <span className="font-normal text-raed-green/70">(اختياري، 3:1، مثال 900×300)</span>
         </p>
         <ImageUploader
           folder="raed/ads"

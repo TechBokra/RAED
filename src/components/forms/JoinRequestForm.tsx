@@ -34,7 +34,7 @@ function CheckGroup({
     <fieldset aria-describedby={error ? `${name}-error` : undefined}>
       <legend className="mb-2 text-sm font-semibold">
         {legend}
-        {optional ? <span className="font-normal text-raed-green/60"> (اختياري)</span> : null}
+        {optional ? <span className="font-normal text-raed-green/70"> (اختياري)</span> : null}
       </legend>
       <div className="grid gap-2 sm:grid-cols-2">
         {options.map((o) => (

@@ -69,10 +69,10 @@ export function UpcomingSessionCard({
           </h2>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-raed-green/80">
             <span className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-raed-green/60" aria-hidden="true" />
+              <Clock className="h-4 w-4 text-raed-green/70" aria-hidden="true" />
               <span className="tabular-nums">{formattedDate}</span>
             </span>
-            <span className="text-raed-green/40" aria-hidden="true">
+            <span className="text-raed-green/70" aria-hidden="true">
               ·
             </span>
             <span className="text-xs text-raed-green/70">بتوقيت القاهرة</span>

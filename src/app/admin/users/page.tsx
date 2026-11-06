@@ -87,7 +87,7 @@ export default async function UsersPage() {
                       }
                     />
                   ) : (
-                    <span className="text-xs text-raed-green/60">حسابك</span>
+                    <span className="text-xs text-raed-green/70">حسابك</span>
                   )}
                   {superAdmin && u.role === 'general_supervisor' ? (
                     <AssignAdminRoleForm

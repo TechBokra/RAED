@@ -213,7 +213,7 @@ export function DataMapExplorer({ scan, findings }: Props) {
               );
             })}
           </svg>
-          <p className="mt-2 px-2 text-xs text-raed-green/60">
+          <p className="mt-2 px-2 text-xs text-raed-green/70">
             اضغط أي عقدة لترى ما يتصل بها، أو اختر رحلة من الأعلى. العقد البرتقالية والصفراء فيها ما
             يستحق نظرك. الأرقام داخل الجداول صفوف فعلية الآن.
           </p>
@@ -223,7 +223,7 @@ export function DataMapExplorer({ scan, findings }: Props) {
           aria-label="نتيجة الفحص"
           className="order-first space-y-3 rounded-2xl border border-raed-green/10 bg-white p-5 lg:order-last"
         >
-          <p className="text-xs text-raed-green/60">نتيجة الفحص</p>
+          <p className="text-xs text-raed-green/70">نتيجة الفحص</p>
           <h2 className="text-xl font-bold">
             {warnCount > 0 ? `${formatCount(warnCount)} نقطة تحتاج انتباه` : 'لا شيء عاجل الآن'}
           </h2>

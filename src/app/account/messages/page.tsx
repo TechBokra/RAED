@@ -55,7 +55,7 @@ export default async function GuardianMessagesPage() {
                   {t.lastBody ?? 'لا رسائل بعد'}
                 </p>
                 {t.lastAt ? (
-                  <p className="mt-1 text-xs text-raed-green/50">{formatCairoDateTime(t.lastAt)}</p>
+                  <p className="mt-1 text-xs text-raed-green/70">{formatCairoDateTime(t.lastAt)}</p>
                 ) : null}
               </Link>
             </li>

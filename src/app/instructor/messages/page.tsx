@@ -84,7 +84,7 @@ export default async function InstructorMessagesPage() {
                       {t.lastBody ?? 'لا رسائل بعد'}
                     </p>
                     {t.lastAt ? (
-                      <p className="mt-1 text-xs text-raed-green/50">
+                      <p className="mt-1 text-xs text-raed-green/70">
                         {formatCairoDateTime(t.lastAt)}
                       </p>
                     ) : null}

@@ -45,7 +45,7 @@ export default async function AdminIntakePage() {
                   {i.hasAssessment ? 'الاستبيان مُرسل' : 'لا استبيان بعد'}
                   {i.hasObservation ? ' · ملاحظات المدرب مسجّلة' : ''}
                 </span>
-                <time className="ms-auto text-xs text-raed-green/60" dateTime={i.createdAt}>
+                <time className="ms-auto text-xs text-raed-green/70" dateTime={i.createdAt}>
                   {formatCairoDateTime(i.createdAt)}
                 </time>
               </div>

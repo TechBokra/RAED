@@ -59,7 +59,7 @@ export default async function DiscountsPage() {
                       : 'بلا تاريخ انتهاء'}{' '}
                     · {d.isActive ? 'مفعّل' : 'موقوف'}
                   </p>
-                  {d.note ? <p className="text-xs text-raed-green/60">{d.note}</p> : null}
+                  {d.note ? <p className="text-xs text-raed-green/70">{d.note}</p> : null}
                 </div>
                 <AdminActionForm
                   action={setDiscountActiveAction}

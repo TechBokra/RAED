@@ -55,7 +55,7 @@ export function LegalDocument({
           <p className="text-xs font-bold text-raed-orange-deep">{PLATFORM_NAME}</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{doc.title}</h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-raed-green/75">{doc.summary}</p>
-          <p className="mt-4 text-xs text-raed-green/60">
+          <p className="mt-4 text-xs text-raed-green/70">
             النسخة {VERSION} · آخر تحديث{' '}
             <time dateTime={UPDATED_AT}>{dateFormat.format(new Date(UPDATED_AT))}</time>
           </p>

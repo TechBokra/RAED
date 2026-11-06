@@ -42,7 +42,7 @@ export default async function DataRequestsPage() {
                 <span className="rounded-full bg-raed-sand px-2.5 py-0.5 text-xs font-bold">
                   {DATA_REQUEST_STATUS_LABELS[r.status]}
                 </span>
-                <time className="ms-auto text-xs text-raed-green/60" dateTime={r.createdAt}>
+                <time className="ms-auto text-xs text-raed-green/70" dateTime={r.createdAt}>
                   {formatCairoDate(r.createdAt)}
                 </time>
               </div>

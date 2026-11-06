@@ -62,7 +62,7 @@ export default async function AdminOfferingsPage() {
                 <span className="rounded-full bg-raed-sand px-2.5 py-0.5 text-xs font-bold">
                   {INTEREST_STATUS_LABELS[i.status]}
                 </span>
-                <time className="ms-auto text-xs text-raed-green/60" dateTime={i.createdAt}>
+                <time className="ms-auto text-xs text-raed-green/70" dateTime={i.createdAt}>
                   {formatCairoDate(i.createdAt)}
                 </time>
               </div>
@@ -140,7 +140,7 @@ export default async function AdminOfferingsPage() {
                 {o.priceNote ? (
                   <p className="text-xs text-raed-green/70">للإدارة فقط — السعر: {o.priceNote}</p>
                 ) : null}
-                <p className="text-xs text-raed-green/50">المصدر: {o.source}</p>
+                <p className="text-xs text-raed-green/70">المصدر: {o.source}</p>
                 <AdminActionForm
                   action={setOfferingStatusAction}
                   hidden={{ offeringId: o.id, status: isPublished ? 'draft' : 'published' }}

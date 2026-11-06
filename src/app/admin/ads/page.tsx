@@ -117,7 +117,7 @@ export default async function AdminAdsPage() {
                   <p className="text-xs text-raed-green/70">
                     {ad.placements.map((p) => PLACEMENT_LABELS.get(p) ?? p).join('، ')}
                   </p>
-                  <p className="text-xs text-raed-green/60">
+                  <p className="text-xs text-raed-green/70">
                     {ad.startsAt ? `من ${formatCairoDateTime(ad.startsAt)}` : 'يبدأ فورًا'} ·{' '}
                     {ad.endsAt ? `إلى ${formatCairoDateTime(ad.endsAt)}` : 'بلا نهاية'}
                   </p>
@@ -234,7 +234,7 @@ function AdPerformance({ totals, lifetimeClicks }: { totals: AdTotals; lifetimeC
           </div>
         </details>
       ) : (
-        <p className="mt-1 text-raed-green/60">لا أرقام بعد: تظهر بعد أول زيارة ترى الإعلان.</p>
+        <p className="mt-1 text-raed-green/70">لا أرقام بعد: تظهر بعد أول زيارة ترى الإعلان.</p>
       )}
     </div>
   );

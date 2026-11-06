@@ -59,7 +59,7 @@ export default async function GuardianChildProgressPage({
           <ul className="space-y-3">
             {coachMessages.map((m) => (
               <li key={m.id} className="rounded-2xl border border-raed-green/10 bg-white p-4">
-                <p className="text-xs text-raed-green/60">أسبوع {formatDayMonth(m.weekStart)}</p>
+                <p className="text-xs text-raed-green/70">أسبوع {formatDayMonth(m.weekStart)}</p>
                 <p className="mt-1 whitespace-pre-wrap break-words">{m.body}</p>
               </li>
             ))}

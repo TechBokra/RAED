@@ -30,7 +30,7 @@ export default async function DataMapPage() {
             فاحص حي: كل ما تفتح الصفحة أو تضغط «افحص تاني»، يقرأ أرقام القاعدة الفعلية ويظلّل نقاط
             الانتباه على مسار البيانات. لا يقرأ بيانات شخصية: أعدادًا وأحجامًا وأعمار طلبات فقط.
           </p>
-          <p className="text-xs text-raed-green/60">
+          <p className="text-xs text-raed-green/70">
             آخر فحص: {formatCairoDateTime(scan.scanned_at)}
           </p>
         </div>
@@ -58,7 +58,7 @@ export default async function DataMapPage() {
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[22rem] text-start text-sm">
-            <thead className="text-raed-green/60">
+            <thead className="text-raed-green/70">
               <tr>
                 <th scope="col" className="py-2 text-start font-semibold">
                   الجدول

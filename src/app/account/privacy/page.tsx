@@ -76,7 +76,7 @@ export default async function PrivacyPage() {
                   {DATA_REQUEST_STATUS_LABELS[r.status]}
                 </span>
               </div>
-              <p className="mt-1 text-xs text-raed-green/60">{formatCairoDate(r.createdAt)}</p>
+              <p className="mt-1 text-xs text-raed-green/70">{formatCairoDate(r.createdAt)}</p>
               {r.note ? <p className="mt-2 text-sm">ملاحظتك: {r.note}</p> : null}
               {r.reviewNote ? (
                 <p className="mt-2 text-sm text-raed-green/80">رد الإدارة: {r.reviewNote}</p>

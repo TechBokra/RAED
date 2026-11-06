@@ -34,7 +34,7 @@ export function MessageThread({ messages, viewer }: Props) {
                 </span>
               ) : null}
               <p className="whitespace-pre-wrap break-words">{m.body}</p>
-              <p className={`mt-1 text-xs ${mine ? 'text-white/70' : 'text-raed-green/60'}`}>
+              <p className={`mt-1 text-xs ${mine ? 'text-white/70' : 'text-raed-green/70'}`}>
                 {formatCairoDateTime(m.createdAt)}
               </p>
             </div>

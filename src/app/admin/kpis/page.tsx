@@ -38,7 +38,7 @@ export default async function KpisPage() {
           أرقام حية من القاعدة لحظة فتح الصفحة: أعداد ومتوسطات مجمّعة فقط، بلا أسماء ولا بيانات
           شخصية. النسب تظهر «—» حين لا توجد بيانات كافية بدل رقم مضلِّل.
         </p>
-        <p className="text-xs text-raed-green/60">
+        <p className="text-xs text-raed-green/70">
           آخر قياس: {formatCairoDateTime(k.generated_at)}
         </p>
       </header>
@@ -70,7 +70,7 @@ export default async function KpisPage() {
                 <span className="tabular-nums">
                   <strong className="text-lg">{num(s.value)}</strong>
                   {s.fromPrevious !== null ? (
-                    <span className="ms-2 text-raed-green/60">
+                    <span className="ms-2 text-raed-green/70">
                       {pct(s.fromPrevious)} من الخطوة السابقة
                     </span>
                   ) : null}
@@ -98,7 +98,7 @@ export default async function KpisPage() {
             note="لم يُحتسب في الإيراد بعد"
           />
         </div>
-        <p className="text-xs text-raed-green/60">
+        <p className="text-xs text-raed-green/70">
           الإيراد = مبالغ اشتراكات فعّالة أو موقوفة أو مكتملة بعد الخصم، بتاريخ بدء الاشتراك.
         </p>
       </section>

@@ -92,7 +92,7 @@ export default async function CurriculumPage({
                       />
                     )
                   ) : (
-                    <span className="text-xs text-raed-green/60">للعرض فقط</span>
+                    <span className="text-xs text-raed-green/70">للعرض فقط</span>
                   )}
                 </td>
               </tr>

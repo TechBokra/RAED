@@ -71,7 +71,7 @@ export default async function ContentReadinessPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-lg font-bold">{p.name}</h2>
-                <p className="mt-1 text-xs text-raed-green/60">
+                <p className="mt-1 text-xs text-raed-green/70">
                   {p.isActive ? 'مفعّل للأسر' : 'غير مفعّل بعد'}
                 </p>
               </div>
@@ -90,7 +90,7 @@ export default async function ContentReadinessPage() {
               <Meter label="الخطط المفعّلة" value={p.plansActive} total={p.bundlePlans} />
             </div>
             {p.challenges === 0 ? (
-              <p className="text-xs text-raed-green/60">
+              <p className="text-xs text-raed-green/70">
                 لا تحديات لهذا البرنامج بعد؛ الجلسات تعمل بدونها لكن التحدي اليومي لن يجد ما يعرضه.
               </p>
             ) : null}

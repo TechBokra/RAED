@@ -46,7 +46,7 @@ export function SiteImageForm({ action, slot, current }: Props) {
             className={slot.fit === 'contain' ? 'object-contain p-2' : 'object-cover'}
           />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-xs text-raed-green/60">
+          <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-xs text-raed-green/70">
             لا صورة بعد
           </span>
         )}
@@ -55,7 +55,7 @@ export function SiteImageForm({ action, slot, current }: Props) {
         <div>
           <p className="font-bold">{slot.label}</p>
           <p className="text-xs text-raed-green/70">{slot.location}</p>
-          <p className="text-xs text-raed-green/60">{slot.hint}</p>
+          <p className="text-xs text-raed-green/70">{slot.hint}</p>
         </div>
         <ImageUploader
           folder="raed/site"
