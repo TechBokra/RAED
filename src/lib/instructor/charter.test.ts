@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -8,8 +8,14 @@ import { CHARTER_CLAUSES, CHARTER_VERSION, isCharterCurrent, safeguardingReady }
 describe('ميثاق المدرب', () => {
   it('رقم النسخة في الشيفرة يطابق القاعدة', () => {
     const dir = join(process.cwd(), 'supabase/migrations');
-    const sql = readFileSync(join(dir, '20261107240000_trainer_charter.sql'), 'utf8');
-    expect(sql).toContain(`select '${CHARTER_VERSION}'::text`);
+    // آخر ترحيل يعيد تعريف الدالة هو المرجع (يرتَّب بالاسم = بالتاريخ).
+    const latest = readdirSync(dir)
+      .filter((f) => f.endsWith('.sql'))
+      .sort()
+      .map((f) => readFileSync(join(dir, f), 'utf8'))
+      .filter((sql) => /function public\.current_charter_version\(\)/.test(sql))
+      .at(-1);
+    expect(latest).toContain(`select '${CHARTER_VERSION}'::text`);
   });
 
   it('يغطي الحدود المهنية المعتمدة', () => {
@@ -19,6 +25,8 @@ describe('ميثاق المدرب', () => {
     expect(all).toContain('أسجّل');
     expect(all).toContain('على انفراد');
     expect(all).toContain('بلاغ');
+    expect(all).toContain('حضور ولي الأمر');
+    expect(all).toContain('مشرفي الجودة');
   });
 
   it('الجاهزية تتطلب النسخة الحالية والوحدة معًا', () => {

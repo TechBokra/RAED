@@ -89,7 +89,7 @@ export function describePlan(
   plan: { sessionsCount: number; durationMonths: number },
   coverage: PlanCoverage | null,
 ): string {
-  const base = `${num(plan.sessionsCount)} جلسة فردية، مدة كل جلسة ${num(SESSION_MINUTES)} دقيقة وبواقع جلسة كل أسبوع، على مدى ${formatMonths(plan.durationMonths)} (تشمل المدة الإجازات وتعويض ما يفوت من الجلسات).`;
+  const base = `${num(plan.sessionsCount)} جلسة، مدة كل جلسة ${num(SESSION_MINUTES)} دقيقة وبواقع جلسة كل أسبوع، على مدى ${formatMonths(plan.durationMonths)} (تشمل المدة الإجازات وتعويض ما يفوت من الجلسات).`;
   if (!coverage) return base;
   const scope = coverage.coversAll
     ? `تشمل المنهج كاملًا: ${domainsPhrase(coverage.domains)}`

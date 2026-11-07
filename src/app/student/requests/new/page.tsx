@@ -57,7 +57,7 @@ export default async function NewRequestPage({ searchParams }: Props) {
     summary = {
       title: match.name,
       lines: [
-        `${match.sessionsCount} جلسة فردية على مدى ${match.durationMonths} أشهر تقريبًا`,
+        `${match.sessionsCount} جلسة على مدى ${match.durationMonths} أشهر تقريبًا`,
         `السعر ${formatEgp(match.priceTotal)}`,
       ],
       kind: 'plan',

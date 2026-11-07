@@ -162,7 +162,7 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
                 <ul className="mt-5 space-y-2 text-sm">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-raed-orange" />
-                    جلسة فيديو فردية {num(SESSION_MINUTES)} دقيقة أسبوعيًا
+                    جلسة فيديو {num(SESSION_MINUTES)} دقيقة أسبوعيًا
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-raed-orange" />

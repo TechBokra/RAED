@@ -44,7 +44,7 @@ export default async function WorkshopsPage() {
         icon={<GraduationCap aria-hidden="true" />}
         eyebrow="الورش والاستشارات"
         title="ورش قصيرة بمواعيد معلنة ومقاعد محدودة"
-        lead="إلى جانب الجلسات الفردية الأسبوعية، نقدّم ورشًا تدريبية في المحاور الخمسة وخدمات استشارية للأسر والمدارس. احجز مقعدك في الموعد المعلن، أو سجّل اهتمامك بورشة لم يُحدَّد موعدها بعد."
+        lead="إلى جانب الجلسات الأسبوعية، نقدّم ورشًا تدريبية في المحاور الخمسة وخدمات استشارية للأسر والمدارس. احجز مقعدك في الموعد المعلن، أو سجّل اهتمامك بورشة لم يُحدَّد موعدها بعد."
       />
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -54,7 +54,7 @@ export default async function WorkshopsPage() {
             <div className="rounded-3xl border border-raed-green/15 bg-white p-8 text-center sm:p-12">
               <h2 className="text-xl font-extrabold sm:text-2xl">الورش تُعلن قريبًا</h2>
               <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-raed-green/75">
-                نجهّز أولى الورش. يمكنك في الأثناء البدء بالجلسات الفردية الأسبوعية.
+                نجهّز أولى الورش. يمكنك في الأثناء البدء بالجلسات الأسبوعية.
               </p>
               <Link
                 href="/pricing"

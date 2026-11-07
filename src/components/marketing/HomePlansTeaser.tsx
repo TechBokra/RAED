@@ -15,8 +15,8 @@ export function HomePlansTeaser({ plans }: { plans: PublicPlan[] | null }) {
         <h2 className="text-2xl font-extrabold sm:text-3xl">الباقات</h2>
         {lowest !== null ? (
           <p className="mt-4 text-base leading-relaxed text-raed-green/80">
-            للجلسة الفردية الواحدة <strong className="text-raed-orange">{formatEgp(lowest)}</strong>{' '}
-            في الباقة الأطول، وأعلى قليلًا في الباقات الأقصر. السعر الإجمالي معلن قبل أي التزام.
+            للجلسة الواحدة <strong className="text-raed-orange">{formatEgp(lowest)}</strong> في
+            الباقة الأطول، وأعلى قليلًا في الباقات الأقصر. السعر الإجمالي معلن قبل أي التزام.
           </p>
         ) : plans !== null ? (
           <p className="mt-4 text-base leading-relaxed text-raed-green/80">

@@ -20,6 +20,17 @@ const ERRORS: Record<string, string> = {
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string }> };
 
+const PRESENCE_NOTES = {
+  guardian: 'يحق لك الحضور مع طفلك متى شعرت بالحاجة، وعلى المدرب قبول ذلك ومراعاته.',
+  student: 'قد ينضم إليك ولي أمرك في أي وقت، وقد يحضر مشرف من رائد لبعض الوقت لأغراض الجودة.',
+  instructor:
+    'لولي الأمر حق الحضور مع الطفل متى شاء، ولمشرفي الجودة والإدارة حق الحضور ولو لبعض الوقت. رحّب بذلك وراعِه.',
+} as const;
+
+function presenceNote(role: keyof typeof PRESENCE_NOTES): string {
+  return PRESENCE_NOTES[role];
+}
+
 export default async function SessionPage({ params, searchParams }: Props) {
   const profile = await requireUser();
   const [{ id }, { e }] = await Promise.all([params, searchParams]);
@@ -75,6 +86,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
                   : 'الغرفة خاصة، والجلسة غير مسجّلة.'}{' '}
                 لا تشارك رابط الدخول مع أحد.
               </p>
+              <p className="mt-2 text-xs text-raed-green/70">{presenceNote(view.role)}</p>
             </form>
           ) : (
             <p role="status" className="rounded-2xl bg-white px-5 py-4">

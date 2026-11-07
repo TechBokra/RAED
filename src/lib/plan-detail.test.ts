@@ -46,7 +46,7 @@ describe('planCoverage', () => {
 describe('describePlan', () => {
   it('يذكر العدد والمدة والمجالات من البيانات، ولا يذكر عناوين جلسات', () => {
     const text = describePlan({ sessionsCount: 4, durationMonths: 3 }, planCoverage(outline, 4));
-    expect(text).toContain('جلسة فردية');
+    expect(text).toContain('جلسة، مدة كل جلسة');
     expect(text).toContain('المجالين النفسي والاجتماعي');
     expect(text).not.toContain('«');
     expect(text).not.toContain('المنهج كاملًا');

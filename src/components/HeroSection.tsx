@@ -12,7 +12,7 @@ const HIGHLIGHTS = [
   },
   {
     icon: Users,
-    title: 'جلسة فردية أسبوعية',
+    title: 'جلسة أسبوعية',
     text: 'مع مدرب معتمد، وتحدٍّ يومي داخل المنصة',
     tone: 'bg-raed-orange/15 text-raed-orange',
   },

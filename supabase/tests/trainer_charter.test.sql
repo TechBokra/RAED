@@ -33,15 +33,15 @@ select t.denied($$select public.record_trainer_step('22222222-dddd-0000-0000-000
 
 -- ٣) التوقيع: المدرب نفسه فقط، والنسخة الحالية فقط
 select t.as_user('11111111-dddd-0000-0000-000000000002');
-select t.denied($$select public.accept_trainer_charter('1.0')$$, 'غير المدرب لا يوقّع');
+select t.denied($$select public.accept_trainer_charter('1.1')$$, 'غير المدرب لا يوقّع');
 select t.as_user('11111111-dddd-0000-0000-000000000003');
 select t.denied($$select public.accept_trainer_charter('0.9')$$, 'نسخة قديمة مرفوضة');
 select t.denied($$select public.record_child_protection_module('22222222-dddd-0000-0000-000000000001', false)$$, 'المدرب لا يسجّل وحدته');
-select public.accept_trainer_charter('1.0');
-select t.denied($$insert into public.trainer_safeguarding (instructor_id, charter_version, charter_accepted_at) values ('22222222-dddd-0000-0000-000000000002', '1.0', now())$$, 'لا كتابة مباشرة');
+select public.accept_trainer_charter('1.1');
+select t.denied($$insert into public.trainer_safeguarding (instructor_id, charter_version, charter_accepted_at) values ('22222222-dddd-0000-0000-000000000002', '1.1', now())$$, 'لا كتابة مباشرة');
 update public.trainer_safeguarding set charter_version = '9.9', module_completed_at = now();
 select t.as_service();
-select t.ok((select charter_version from public.trainer_safeguarding where instructor_id = '22222222-dddd-0000-0000-000000000001') = '1.0' and (select module_completed_at from public.trainer_safeguarding where instructor_id = '22222222-dddd-0000-0000-000000000001') is not null, 'التعديل المباشر لا يمس شيئًا');
+select t.ok((select charter_version from public.trainer_safeguarding where instructor_id = '22222222-dddd-0000-0000-000000000001') = '1.1' and (select module_completed_at from public.trainer_safeguarding where instructor_id = '22222222-dddd-0000-0000-000000000001') is not null, 'التعديل المباشر لا يمس شيئًا');
 select t.as_user('11111111-dddd-0000-0000-000000000003');
 
 -- ٤) الميثاق وحده لا يكفي، والاثنان معًا يكفيان
@@ -58,9 +58,9 @@ select t.ok((select count(*) from public.notifications where recipient_id = '111
 
 -- ٥) المعفى يوقّع بلا بوابة
 select t.as_user('11111111-dddd-0000-0000-000000000005');
-select public.accept_trainer_charter('1.0');
+select public.accept_trainer_charter('1.1');
 select t.as_service();
-select t.ok((select charter_version from public.trainer_safeguarding where instructor_id = '22222222-dddd-0000-0000-000000000003') = '1.0', 'المدرب السابق يوقّع الميثاق أيضًا');
+select t.ok((select charter_version from public.trainer_safeguarding where instructor_id = '22222222-dddd-0000-0000-000000000003') = '1.1', 'المدرب السابق يوقّع الميثاق أيضًا');
 
 -- ٦) الخصوصية
 select t.as_user('11111111-dddd-0000-0000-000000000003');
