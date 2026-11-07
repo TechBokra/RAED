@@ -1,15 +1,9 @@
-import { BarChart3, MessageCircleHeart, ShieldCheck } from 'lucide-react';
+import { MessageCircleHeart } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { submitChallengeAnswerAction } from '@/actions/student';
-import {
-  BadgeGallery,
-  DailyChallengeCard,
-  NextSessionCard,
-  PointsSummary,
-} from '@/components/dashboard/student';
-import { MeasurementCard } from '@/components/measurement/MeasurementCard';
+import { DailyChallengeCard, NextSessionCard, PointsSummary } from '@/components/dashboard/student';
 import { LoadError } from '@/components/ui/PageStates';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getCoachMessages } from '@/data/messages';
@@ -49,39 +43,15 @@ export default async function StudentPage({ searchParams }: Props) {
           {ERRORS[e]}
         </p>
       ) : null}
-      {data.enrollmentIds.map((id) => (
-        <MeasurementCard key={id} enrollmentId={id} />
-      ))}
-      <nav aria-label="اختصارات" className="grid gap-3 sm:grid-cols-2">
-        {flags['messages.coach'] ? (
-          <Link
-            href="/student/message"
-            className="flex items-center gap-3 rounded-2xl border border-raed-green/10 bg-white p-4 font-bold transition hover:border-raed-orange"
-          >
-            <MessageCircleHeart className="h-6 w-6 text-raed-orange" aria-hidden="true" />
-            رسالتي من المدرب
-            {latestMessage && !latestMessage.read ? (
-              <span className="rounded-full bg-raed-orange px-2 py-0.5 text-xs text-white">
-                جديدة
-              </span>
-            ) : null}
-          </Link>
-        ) : null}
+      {latestMessage && !latestMessage.read ? (
         <Link
-          href="/student/progress"
-          className="flex items-center gap-3 rounded-2xl border border-raed-green/10 bg-white p-4 font-bold transition hover:border-raed-orange"
+          href="/student/message"
+          className="flex items-center gap-3 rounded-2xl border border-raed-orange/40 bg-white p-4 font-bold transition hover:border-raed-orange"
         >
-          <BarChart3 className="h-6 w-6 text-raed-orange" aria-hidden="true" />
-          تقدّمي
+          <MessageCircleHeart className="h-6 w-6 text-raed-orange" aria-hidden="true" />
+          عندك رسالة جديدة من مدربك
         </Link>
-        <Link
-          href="/student/privacy"
-          className="flex items-center gap-3 rounded-2xl border border-raed-green/10 bg-white p-4 font-bold transition hover:border-raed-orange"
-        >
-          <ShieldCheck className="h-6 w-6 text-raed-orange" aria-hidden="true" />
-          ما الذي يراه ولي أمري؟
-        </Link>
-      </nav>
+      ) : null}
       <PointsSummary points={data.points} badgesCount={earnedCount} />
       <DailyChallengeCard
         {...(data.challenge
@@ -102,7 +72,6 @@ export default async function StudentPage({ searchParams }: Props) {
         }
         {...(data.nextSessionId ? { sessionHref: `/session/${data.nextSessionId}` } : {})}
       />
-      <BadgeGallery badges={data.badges} />
     </div>
   );
 }

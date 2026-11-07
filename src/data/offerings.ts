@@ -2,6 +2,7 @@ import 'server-only';
 
 import { cache } from 'react';
 
+import { homePathForRole } from '@/lib/auth/roles';
 import { getCurrentProfile } from '@/lib/auth/session';
 import { log } from '@/lib/log';
 import type { OfferingCardData } from '@/lib/offerings/types';
@@ -49,16 +50,21 @@ export const getPublishedOfferings = cache(loadPublished);
 
 export type OfferingViewer =
   | { kind: 'anonymous' }
-  | { kind: 'other' }
-  | { kind: 'guardian'; children: { id: string; fullName: string }[] };
+  /** إدارة أو مدرب أو مستخدم مستقل: لا شراء من الموقع، ولهم لوحتهم. */
+  | { kind: 'other'; home: string }
+  /** حساب ابن (طالب أو مستخدم مرتبط): يطلب من ولي أمره ولا يشتري. */
+  | { kind: 'student'; home: string }
+  | { kind: 'guardian'; home: string; children: { id: string; fullName: string }[] };
 
-/** من يشاهد الصفحة: زائر، أو ولي أمر (مع أبنائه ليختار منهم)، أو دور آخر. */
+/** من يشاهد الصفحة: زائر، أو ولي أمر (مع أبنائه ليختار منهم)، أو طالب، أو دور آخر؛ مع وجهة لوحته. */
 export async function getOfferingViewer(): Promise<OfferingViewer> {
   const profile = await getCurrentProfile();
   if (!profile) return { kind: 'anonymous' };
-  if (profile.role !== 'guardian') return { kind: 'other' };
+  const home = homePathForRole(profile.role);
+  if (profile.role === 'student') return { kind: 'student', home };
+  if (profile.role !== 'guardian') return { kind: 'other', home };
   const supabase = await createServerSupabase();
-  if (!supabase) return { kind: 'guardian', children: [] };
+  if (!supabase) return { kind: 'guardian', home, children: [] };
   const { data, error } = await supabase
     .from('child_profiles')
     .select('id, full_name')
@@ -66,7 +72,11 @@ export async function getOfferingViewer(): Promise<OfferingViewer> {
     .order('full_name');
   if (error) {
     log.error('getOfferingViewer failed', { code: error.code });
-    return { kind: 'guardian', children: [] };
+    return { kind: 'guardian', home, children: [] };
   }
-  return { kind: 'guardian', children: data.map((c) => ({ id: c.id, fullName: c.full_name })) };
+  return {
+    kind: 'guardian',
+    home,
+    children: data.map((c) => ({ id: c.id, fullName: c.full_name })),
+  };
 }

@@ -23,6 +23,8 @@ type Props = {
   action: FormAction;
   childId: string;
   plans: Plan[];
+  /** خطة محددة مسبقًا (من رابط الباقات أو موافقة على طلب ابن). */
+  defaultPlanId?: string | undefined;
   /** نماذج الأقساط المتاحة الآن (فارغة = الدفع الكامل فقط). */
   schemes?: InstallmentScheme[];
   /** لم يوافق الولي بعد على النسخة الحالية من الشروط والسياسات. */
@@ -35,6 +37,7 @@ export function EnrollForm({
   action,
   childId,
   plans,
+  defaultPlanId,
   schemes = [],
   needsConsent = false,
   recordingDays = null,
@@ -53,7 +56,14 @@ export function EnrollForm({
             key={p.id}
             className="flex cursor-pointer items-start gap-3 rounded-xl border border-raed-green/15 bg-white p-4 hover:border-raed-orange/40"
           >
-            <input type="radio" name="planId" value={p.id} className="mt-1" required />
+            <input
+              type="radio"
+              name="planId"
+              value={p.id}
+              defaultChecked={p.id === defaultPlanId}
+              className="mt-1"
+              required
+            />
             <span>
               <span className="block font-bold">{p.name}</span>
               <span className="block text-sm text-raed-green/70">

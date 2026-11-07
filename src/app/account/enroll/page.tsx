@@ -8,17 +8,19 @@ import { isFeatureEnabled } from '@/data/feature-flags';
 import { getAvailableSchemes } from '@/data/finance';
 import { hasCurrentConsents } from '@/data/guardian-consents';
 import { getEnrollOptions } from '@/data/guardian-enrollment';
+import { getPublicPlans } from '@/data/public-plans';
 import { getRecordingConfig } from '@/data/recording';
 import { isUuid } from '@/lib/ids';
-import { DOMAIN_LABELS } from '@/lib/labels';
+import { planBenefits, planCoverage } from '@/lib/plan-detail';
+import { matchEquivalentPlan } from '@/lib/plan-match';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 
 export const metadata: Metadata = { title: 'اشتراك جديد | رائد' };
 
-type Props = { searchParams: Promise<{ child?: string }> };
+type Props = { searchParams: Promise<{ child?: string; plan?: string }> };
 
 export default async function EnrollPage({ searchParams }: Props) {
-  const { child } = await searchParams;
+  const { child, plan } = await searchParams;
   if (!child || !isUuid(child)) notFound();
 
   const options = await getEnrollOptions(child);
@@ -26,6 +28,14 @@ export default async function EnrollPage({ searchParams }: Props) {
   const needsConsent = (await hasCurrentConsents()) !== true;
   const enrollmentOpen = await isFeatureEnabled('enrollment.open');
   const recording = await getRecordingConfig();
+  // رابط الباقة من الموقع قد يحمل معرّف باقة فئة أخرى (تُعرض مدموجة): نختار المكافئة لفئة الابن.
+  const wantedId = plan && isUuid(plan) ? plan : undefined;
+  const wanted = wantedId ? (await getPublicPlans())?.find((p) => p.id === wantedId) : undefined;
+  const defaultPlanId = wantedId
+    ? (options.plans.find((p) => p.id === wantedId) ?? matchEquivalentPlan(options.plans, wanted))
+        ?.id
+    : undefined;
+  const learning = planBenefits(planCoverage(options.outline, options.outline.length));
   const schemes = enrollmentOpen && options.reason === 'ok' ? await getAvailableSchemes() : [];
 
   return (
@@ -41,25 +51,16 @@ export default async function EnrollPage({ searchParams }: Props) {
           <p className="mb-8 text-raed-green/70">
             اختر الخطة والموعد المفضل، ثم أكمل الدفع بالتحويل.
           </p>
-          {options.outline.length > 0 ? (
-            <details className="mb-8 rounded-2xl border border-raed-green/10 bg-white p-5">
+          {learning.length > 0 ? (
+            <details className="mb-6 rounded-2xl border border-raed-green/10 bg-white p-4 text-sm">
               <summary className="cursor-pointer font-bold">
-                ماذا سيتعلم {options.child.fullName}؟
+                ماذا سيستفيد {options.child.fullName}؟
               </summary>
-              <ol className="mt-4 space-y-3 text-sm">
-                {options.outline.map((s) => (
-                  <li key={s.position}>
-                    <p className="font-semibold">
-                      <span className="tabular-nums">{s.position}</span> · {s.title}
-                      <span className="text-raed-green/70">
-                        {' '}
-                        · {DOMAIN_LABELS[s.domain] ?? s.domain}
-                      </span>
-                    </p>
-                    <p className="text-raed-green/70">{s.mainGoal}</p>
-                  </li>
+              <ul className="mt-3 list-disc space-y-1.5 ps-5 text-raed-green/80">
+                {learning.map((line) => (
+                  <li key={line}>{line}</li>
                 ))}
-              </ol>
+              </ul>
             </details>
           ) : null}
           <p className="mb-4 text-xs text-raed-green/70">
@@ -73,6 +74,7 @@ export default async function EnrollPage({ searchParams }: Props) {
             action={createEnrollmentAction}
             childId={options.child.id}
             plans={options.plans}
+            defaultPlanId={defaultPlanId}
             schemes={schemes}
             needsConsent={needsConsent}
             recordingDays={recording.enabled ? recording.retentionDays : null}

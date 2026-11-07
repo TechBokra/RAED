@@ -159,6 +159,13 @@ function SessionRow({
               احجز مقعدًا
             </button>
           )
+        ) : viewer.kind === 'student' ? (
+          <Link
+            href={`/student/requests/new?kind=workshop&session=${session.id}`}
+            className="rounded-lg bg-raed-orange px-4 py-1.5 text-xs font-bold text-white transition hover:bg-raed-orange-hover"
+          >
+            اطلبها من ولي أمرك
+          </Link>
         ) : viewer.kind === 'other' ? (
           <span className="text-xs text-raed-green/70">الحجز لأولياء الأمور.</span>
         ) : (

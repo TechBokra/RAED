@@ -1,9 +1,9 @@
 'use client';
 
 import { CheckCircle2, Sparkles } from 'lucide-react';
-import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 
+import { PlanCta } from '@/components/marketing/PlanCta';
 import type { PublicPlan } from '@/data/public-plans';
 import { AUDIENCE_LABELS, type AudienceGroup, audienceGroupOfBand } from '@/lib/age';
 import { formatEgp } from '@/lib/format';
@@ -193,12 +193,7 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
                 ) : null}
 
                 <div className="mt-auto pt-6">
-                  <Link
-                    href="/signup"
-                    className="block rounded-xl bg-raed-orange px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-raed-orange-hover"
-                  >
-                    ابدأ الاشتراك
-                  </Link>
+                  <PlanCta planId={plan.id} />
                 </div>
               </div>
             </article>

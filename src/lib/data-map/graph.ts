@@ -58,6 +58,7 @@ export const TABLE_GROUPS = {
     tables: [
       'enrollments',
       'sessions',
+      'purchase_requests',
       'session_change_requests',
       'session_swap_requests',
       'session_incidents',

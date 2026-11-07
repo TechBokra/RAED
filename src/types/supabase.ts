@@ -3069,6 +3069,53 @@ export type Database = {
         }[];
       };
       book_workshop: { Args: { p_child?: string; p_session: string }; Returns: string };
+      request_purchase: {
+        Args: { p_kind: string; p_note?: string; p_plan?: string; p_session?: string };
+        Returns: string;
+      };
+      cancel_purchase_request: { Args: { p_id: string }; Returns: undefined };
+      decide_purchase_request: {
+        Args: { p_approve: boolean; p_id: string; p_note?: string };
+        Returns: undefined;
+      };
+      pending_purchase_requests_count: { Args: never; Returns: number };
+      my_purchase_requests: {
+        Args: never;
+        Returns: {
+          created_at: string;
+          decided_at: string | null;
+          decision_note: string | null;
+          kind: string;
+          note: string | null;
+          request_id: string;
+          sessions_count: number | null;
+          starts_at: string | null;
+          status: string;
+          target_name: string | null;
+        }[];
+      };
+      guardian_purchase_requests: {
+        Args: never;
+        Returns: {
+          available: boolean;
+          child_id: string;
+          child_name: string;
+          created_at: string;
+          decided_at: string | null;
+          decision_note: string | null;
+          fulfilled: boolean;
+          kind: string;
+          note: string | null;
+          plan_id: string | null;
+          price: number | null;
+          request_id: string;
+          session_id: string | null;
+          sessions_count: number | null;
+          starts_at: string | null;
+          status: string;
+          target_name: string | null;
+        }[];
+      };
       cancel_workshop_booking: { Args: { p_booking: string }; Returns: undefined };
       my_workshop_bookings: {
         Args: never;

@@ -3,6 +3,7 @@ import 'server-only';
 import { ageBandFor } from '@/lib/age';
 import { cairoToday } from '@/lib/cairo-time';
 import { PAYMENT_SETTING_KEYS } from '@/lib/enrollment/schemas';
+import type { OutlineSession } from '@/lib/plan-detail';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
 
@@ -15,12 +16,10 @@ export type EnrollablePlan = {
   priceTotal: number;
 };
 
-export type OutlineSession = { position: number; domain: string; title: string; mainGoal: string };
-
 export type EnrollOptions = {
   child: { id: string; fullName: string };
   plans: EnrollablePlan[];
-  /** عناوين الجلسات المعتمدة وأهدافها (دون أنشطتها) ليعرف ولي الأمر ما سيتعلمه ابنه. */
+  /** ترتيب الجلسات المعتمدة ومجالها فقط (بلا عناوين) لتلخيص ما سيتعلمه الابن. */
   outline: OutlineSession[];
   /** لا خطط لأن عمر الطفل خارج الفئات المتاحة أو لأن لا خطة مفعّلة بعد. */
   reason: 'ok' | 'age' | 'none_active';
@@ -74,8 +73,6 @@ export async function getEnrollOptions(childId: string): Promise<EnrollOptions |
     outline = (rows ?? []).map((r) => ({
       position: r.session_position,
       domain: r.domain,
-      title: r.title,
-      mainGoal: r.main_goal,
     }));
   }
   return {

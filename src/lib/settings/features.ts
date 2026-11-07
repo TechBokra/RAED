@@ -53,6 +53,13 @@ export const FEATURE_FLAGS = [
       'رسائل وطلبات لقاء بين ولي الأمر ومدرب اشتراكه الفعّال، داخل المنصة فقط ودون بيانات تواصل خارجية، بحدّ يومي ومراجعة للإدارة.',
     default: false,
   },
+  {
+    key: 'requests.student_open',
+    label: 'طلبات الطالب إلى ولي أمره',
+    description:
+      'يطلب الطالب باقة أو موعد ورشة ويرسله لولي أمره، فيوافق أو يعتذر قبل أي دفع. الاشتراك والدفع يبقيان بيد ولي الأمر دائمًا.',
+    default: false,
+  },
 ] as const;
 
 export type FeatureKey = (typeof FEATURE_FLAGS)[number]['key'];
@@ -90,4 +97,5 @@ export const FEATURE_CLOSED_MESSAGES: Record<FeatureKey, string> = {
   'trainers.applications_open': 'باب التقديم للمدربين مغلق مؤقتًا. سنعلن عن فتحه قريبًا.',
   'messages.coach': 'رسائل المدرب الأسبوعية غير متاحة حاليًا. ستظهر هنا حين تُفعَّل.',
   'messages.parent_trainer': 'المراسلة مع المدرب غير متاحة حاليًا. سنعلن عن فتحها قريبًا.',
+  'requests.student_open': 'إرسال الطلبات إلى ولي الأمر غير متاح حاليًا. سنعلن عن فتحه قريبًا.',
 };

@@ -22,7 +22,7 @@ export function OfferingInterestSlot({ offeringId }: { offeringId: string }) {
       />
     );
   }
-  if (viewer.kind === 'other') {
+  if (viewer.kind === 'other' || viewer.kind === 'student') {
     return <p className="text-sm text-raed-green/70">تسجيل الاهتمام متاح لأولياء الأمور.</p>;
   }
   return (
