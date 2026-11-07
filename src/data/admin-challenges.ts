@@ -1,6 +1,10 @@
 import 'server-only';
 
 import { createServerSupabase } from '@/lib/supabase/server';
+import type { Database } from '@/types/supabase';
+
+type Band = Database['public']['Enums']['age_band'];
+type Domain = Database['public']['Enums']['content_domain'];
 
 export type ChallengeOptionView = { id: string; label: string };
 
@@ -32,17 +36,53 @@ function toOptions(raw: unknown): ChallengeOptionView[] {
   });
 }
 
-/** بنك التحديات مجمّعًا حسب الجلسة. مفاتيح الإجابة تُقرأ بصلاحية canManageContent (RLS) فلا تصل لغيرهم. */
-export async function getChallengeBank(): Promise<ChallengeSessionGroup[] | null> {
+export type ChallengeCell = { band: Band; domain: Domain; published: number; total: number };
+
+const PAGE = 1000;
+
+/** عدّادات التقدّم: منشور/كل التحديات لكل فئة × محور. تُقرأ على صفحات لأن حد الاستجابة 1000 صف. */
+export async function getChallengeMatrix(): Promise<ChallengeCell[] | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const cells = new Map<string, ChallengeCell>();
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from('challenge_items')
+      .select('domain, age_band, status')
+      .order('id')
+      .range(from, from + PAGE - 1);
+    if (error) return null;
+    for (const r of data) {
+      const k = `${r.age_band}|${r.domain}`;
+      const c = cells.get(k) ?? { band: r.age_band, domain: r.domain, published: 0, total: 0 };
+      c.total += 1;
+      if (r.status === 'published') c.published += 1;
+      cells.set(k, c);
+    }
+    if (data.length < PAGE) break;
+  }
+  return [...cells.values()];
+}
+
+/**
+ * بنك التحديات لفئة عمرية (ومحور اختياريًا) مجمّعًا حسب الجلسة. التصفية في الاستعلام لتبقى النتيجة تحت حد 1000 صف.
+ * مفاتيح الإجابة تُقرأ بصلاحية canManageContent (RLS) فلا تصل لغيرهم.
+ */
+export async function getChallengeBank(filter: {
+  band: Band;
+  domain?: Domain;
+}): Promise<ChallengeSessionGroup[] | null> {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
 
-  const { data, error } = await supabase
+  let query = supabase
     .from('challenge_items')
     .select(
       'id, type, prompt, options, status, program_sessions(id, position, title), challenge_answer_keys(correct, explanation)',
     )
-    .order('created_at', { ascending: true });
+    .eq('age_band', filter.band);
+  if (filter.domain) query = query.eq('domain', filter.domain);
+  const { data, error } = await query.order('created_at', { ascending: true }).limit(PAGE);
   if (error) return null;
 
   const groups = new Map<string, ChallengeSessionGroup>();

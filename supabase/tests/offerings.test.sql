@@ -19,7 +19,8 @@ select t.ok((select count(*) from public.offerings) = 77, '77 عنصرًا (72 �
 select t.ok((select count(*) from public.offerings where kind = 'workshop') = 72, '72 ورشة');
 select t.ok((select count(*) from public.offerings where kind = 'consultation') = 5, '5 خدمات استشارية');
 select t.ok((select count(*) from public.offerings where status <> 'draft') = 0, 'كلها مسودات (لا نشر تلقائي)');
-select t.ok((select count(*) from public.offerings where kind = 'workshop' and domain = 'religious') = 12, '12 ورشة دينية (3 لكل فئة)');
+select t.ok((select count(*) from public.offerings where kind = 'workshop' and domain = 'religious') = 13, '13 ورشة دينية (3 لكل فئة + «أنا القيم» المُسنَدة)');
+select t.ok((select count(*) from public.offerings where kind = 'workshop' and domain is null) = 0, 'كل الورش لها محور (الست العامة أُسندت)');
 select t.ok((select count(*) from public.offerings where kind = 'workshop' and domain is not null and source like '%الورش التدريبية%') = 60, '60 ورشة من وثائق المجالات الخمسة');
 select t.ok((select count(*) from public.offerings where kind = 'consultation' and age_min is not null) = 0, 'الاستشارات بلا فئة عمرية');
 select t.ok((select bool_and(source <> '') from public.offerings), 'كل عنصر له مصدر من ملفات المشروع');

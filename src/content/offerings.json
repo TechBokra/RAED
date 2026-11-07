@@ -1641,7 +1641,7 @@
   {
    "slug": "ws-guide-7",
    "kind": "workshop",
-   "domain": null,
+   "domain": "religious",
    "category": "ورش العمل القيمية والدينية والثقافية",
    "title": "أنا القيم (سلسلة مكارم الأخلاق)",
    "ageMin": 8,
@@ -1660,7 +1660,7 @@
   {
    "slug": "ws-guide-8",
    "kind": "workshop",
-   "domain": null,
+   "domain": "social",
    "category": "ورش العمل القيمية والدينية والثقافية",
    "title": "آداب التعامل",
    "ageMin": 9,
@@ -1679,7 +1679,7 @@
   {
    "slug": "ws-guide-9",
    "kind": "workshop",
-   "domain": null,
+   "domain": "personal",
    "category": "ورش العمل القيمية والدينية والثقافية",
    "title": "اكتشف العالم في 5 أيام",
    "ageMin": 10,
@@ -1698,7 +1698,7 @@
   {
    "slug": "ws-guide-10",
    "kind": "workshop",
-   "domain": null,
+   "domain": "psychological",
    "category": "ورش تخصصية للمراهقين (مستوحاة من «تمتين»)",
    "title": "كيف أكتشف شغفي؟",
    "ageMin": 13,
@@ -1717,7 +1717,7 @@
   {
    "slug": "ws-guide-11",
    "kind": "workshop",
-   "domain": null,
+   "domain": "personal",
    "category": "ورش تخصصية للمراهقين (مستوحاة من «تمتين»)",
    "title": "مشروع صغير من بيتك",
    "ageMin": 13,
@@ -1736,7 +1736,7 @@
   {
    "slug": "ws-guide-12",
    "kind": "workshop",
-   "domain": null,
+   "domain": "personal",
    "category": "ورش تخصصية للمراهقين (مستوحاة من «تمتين»)",
    "title": "إعلانك الأول",
    "ageMin": 12,

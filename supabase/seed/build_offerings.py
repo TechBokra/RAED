@@ -21,6 +21,15 @@ OUT_SQL = HERE / 'offerings.sql'
 
 DOMAINS = {'psychological', 'social', 'religious', 'personal', 'health'}
 # ترتيب الملفات = ترتيب العرض.
+# إسناد «الورش العامة» الست إلى محاورها (قرار المالك 7 نوفمبر). الـslug يبقى ws-guide-N.
+GUIDE_DOMAIN = {
+    'آداب التعامل': 'social',
+    'أنا القيم (سلسلة مكارم الأخلاق)': 'religious',
+    'كيف أكتشف شغفي؟': 'psychological',
+    'إعلانك الأول': 'personal',
+    'مشروع صغير من بيتك': 'personal',
+    'اكتشف العالم في 5 أيام': 'personal',
+}
 ORDER = ['psychological', 'social', 'religious', 'personal', 'health', 'guide', 'consultations']
 
 
@@ -92,6 +101,7 @@ def build():
         for it in parse(SRC / f'{name}.txt'):
             if name == 'guide':
                 guide_n += 1
+                it['domain'] = GUIDE_DOMAIN.get(it['title'], it['domain'])
                 slug = f'ws-guide-{guide_n}'
             elif name == 'consultations':
                 svc_n += 1
