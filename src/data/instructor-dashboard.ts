@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { ageInYears } from '@/lib/age';
+import { cairoToday } from '@/lib/cairo-time';
 import { firstName } from '@/lib/format';
 import { type AvailabilityWindow, parseSchedule } from '@/lib/instructor/availability';
 import { fillPipeline, type PipelineStepState } from '@/lib/instructor/pipeline';
@@ -14,6 +16,9 @@ export type InstructorSession = {
   status: Database['public']['Enums']['session_status'];
   /** الاسم الأول فقط: لا نعرض الاسم الكامل للمدرب (تقليل بيانات الطفل). */
   childFirstName: string;
+  childId: string;
+  /** عمر الطفل بالسنوات (من تاريخ الميلاد، دون عرض التاريخ نفسه). */
+  childAge: number | null;
   hasReport: boolean;
 };
 
@@ -26,7 +31,7 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
   const { data, error } = await supabase
     .from('sessions')
     .select(
-      'id, position, status, scheduled_at, program_sessions(title), enrollments(child_profiles(full_name)), session_reports(id)',
+      'id, position, status, scheduled_at, program_sessions(title), enrollments(child_id, child_profiles(full_name, birth_date)), session_reports(id)',
     )
     .not('scheduled_at', 'is', null)
     .neq('status', 'cancelled')
@@ -37,6 +42,7 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
   return data.flatMap((s) => {
     if (!s.scheduled_at) return [];
     const fullName = s.enrollments?.child_profiles?.full_name ?? '';
+    const birthDate = s.enrollments?.child_profiles?.birth_date ?? null;
     return [
       {
         id: s.id,
@@ -45,6 +51,8 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
         scheduledAt: s.scheduled_at,
         status: s.status,
         childFirstName: firstName(fullName),
+        childId: s.enrollments?.child_id ?? '',
+        childAge: birthDate ? ageInYears(birthDate, cairoToday()) : null,
         hasReport: Array.isArray(s.session_reports)
           ? s.session_reports.length > 0
           : Boolean(s.session_reports),

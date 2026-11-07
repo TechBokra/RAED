@@ -36,3 +36,11 @@ export function suggestStartDomains(scores: readonly DomainScore[], count = 2): 
     .slice(0, count)
     .map((s) => s.domain);
 }
+
+/** يستخرج التقديرات الرقمية فقط من قيمة jsonb مجهولة الشكل (أي شكل آخر يعطي {}). */
+export function toRatings(value: unknown): Record<string, number> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return {};
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(value)) if (typeof v === 'number') out[k] = v;
+  return out;
+}

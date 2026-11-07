@@ -14,7 +14,7 @@ import {
   requestIntroSchema,
   scheduleIntroSchema,
 } from './schemas';
-import { scoreParentRatings, suggestStartDomains } from './scoring';
+import { scoreParentRatings, suggestStartDomains, toRatings } from './scoring';
 
 const uuid = '3f1c2d4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f';
 const all = (ids: readonly string[], v: number) => Object.fromEntries(ids.map((id) => [id, v]));
@@ -106,5 +106,14 @@ describe('المخططات', () => {
     fd.set('r_psy3', 'x');
     fd.set('other', '4');
     expect(collectRatings(fd, PARENT_ITEM_IDS)).toEqual({ psy1: 3 });
+  });
+});
+
+describe('toRatings', () => {
+  it('يحتفظ بالأرقام فقط ويتجاهل أي شكل آخر', () => {
+    expect(toRatings({ a: 3, b: 'x', c: null, d: 1 })).toEqual({ a: 3, d: 1 });
+    expect(toRatings(null)).toEqual({});
+    expect(toRatings([1, 2])).toEqual({});
+    expect(toRatings('x')).toEqual({});
   });
 });

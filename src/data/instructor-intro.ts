@@ -2,6 +2,7 @@ import 'server-only';
 
 import { INTAKE_VERSION } from '@/lib/intake/questionnaire';
 import type { IntroStatus } from '@/lib/intake/schemas';
+import { toRatings } from '@/lib/intake/scoring';
 import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -26,13 +27,6 @@ export type InstructorIntro = {
     suggestedDomain: string | null;
   } | null;
 };
-
-function toRatings(value: unknown): Record<string, number> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return {};
-  const out: Record<string, number> = {};
-  for (const [k, v] of Object.entries(value)) if (typeof v === 'number') out[k] = v;
-  return out;
-}
 
 /** الجلسات التعريفية المسندة للمدرب مع استبيان ولي الأمر وملاحظاته السابقة. */
 export async function getInstructorIntros(): Promise<InstructorIntro[] | null> {

@@ -3,10 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { reportIncidentAction, requestSessionChangeAction } from '@/actions/session-support';
+import { IntakeSummary } from '@/components/intake/IntakeSummary';
 import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
+import { LoadError } from '@/components/ui/PageStates';
 import { secondaryButton } from '@/components/ui/styles';
 import { cardClass } from '@/components/ui/styles';
+import { getChildIntakeForInstructor } from '@/data/instructor-child';
 import { getSessionForReport } from '@/data/instructor-dashboard';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
@@ -22,6 +25,7 @@ export default async function InstructorSessionPage({ params }: Props) {
   if (!isUuid(id)) notFound();
   const s = await getSessionForReport(id);
   if (!s) notFound();
+  const intake = s.childId ? await getChildIntakeForInstructor(s.childId) : null;
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
@@ -49,6 +53,19 @@ export default async function InstructorSessionPage({ params }: Props) {
           </Link>
         </div>
       </header>
+
+      <section aria-label="ملف الطفل" className={card}>
+        <h2 className="font-bold">ملف الطفل</h2>
+        <p className="text-sm text-raed-green/70">
+          {s.childAge !== null ? `العمر: ${s.childAge} سنوات. ` : ''}
+          من استبيان ولي الأمر؛ اقتراحات تعينك على التحضير ولا تحدّد المسار ولا تُعدّ تشخيصًا.
+        </p>
+        {intake ? (
+          <IntakeSummary assessment={intake.assessment} />
+        ) : (
+          <LoadError what="استبيان ولي الأمر" />
+        )}
+      </section>
 
       <section aria-label="طلب تغيير الموعد" className={card}>
         <h2 className="font-bold">طلب تغيير الموعد</h2>
