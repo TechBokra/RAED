@@ -1,4 +1,4 @@
-import { BarChart3, MessageCircleHeart } from 'lucide-react';
+import { BarChart3, MessageCircleHeart, ShieldCheck } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -69,6 +69,13 @@ export default async function StudentPage({ searchParams }: Props) {
         >
           <BarChart3 className="h-6 w-6 text-raed-orange" aria-hidden="true" />
           تقدّمي
+        </Link>
+        <Link
+          href="/student/privacy"
+          className="flex items-center gap-3 rounded-2xl border border-raed-green/10 bg-white p-4 font-bold transition hover:border-raed-orange"
+        >
+          <ShieldCheck className="h-6 w-6 text-raed-orange" aria-hidden="true" />
+          ما الذي يراه ولي أمري؟
         </Link>
       </nav>
       <PointsSummary points={data.points} badgesCount={earnedCount} />

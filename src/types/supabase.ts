@@ -1980,7 +1980,11 @@ export type Database = {
           created_at: string;
           description: string;
           enrollment_id: string;
+          guardian_informed_at: string | null;
+          handler_id: string | null;
           id: string;
+          referral_level: Database['public']['Enums']['referral_level'] | null;
+          referral_note: string | null;
           reporter_id: string;
           reporter_role: string;
           resolution_note: string | null;
@@ -1989,6 +1993,8 @@ export type Database = {
           session_id: string;
           severity: Database['public']['Enums']['incident_severity'];
           status: Database['public']['Enums']['incident_status'];
+          triaged_at: string | null;
+          triaged_by: string | null;
           updated_at: string;
         };
         Insert: {
@@ -1997,7 +2003,11 @@ export type Database = {
           created_at?: string;
           description: string;
           enrollment_id: string;
+          guardian_informed_at?: string | null;
+          handler_id?: string | null;
           id?: string;
+          referral_level?: Database['public']['Enums']['referral_level'] | null;
+          referral_note?: string | null;
           reporter_id: string;
           reporter_role: string;
           resolution_note?: string | null;
@@ -2006,6 +2016,8 @@ export type Database = {
           session_id: string;
           severity?: Database['public']['Enums']['incident_severity'];
           status?: Database['public']['Enums']['incident_status'];
+          triaged_at?: string | null;
+          triaged_by?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -2014,7 +2026,11 @@ export type Database = {
           created_at?: string;
           description?: string;
           enrollment_id?: string;
+          guardian_informed_at?: string | null;
+          handler_id?: string | null;
           id?: string;
+          referral_level?: Database['public']['Enums']['referral_level'] | null;
+          referral_note?: string | null;
           reporter_id?: string;
           reporter_role?: string;
           resolution_note?: string | null;
@@ -2023,6 +2039,8 @@ export type Database = {
           session_id?: string;
           severity?: Database['public']['Enums']['incident_severity'];
           status?: Database['public']['Enums']['incident_status'];
+          triaged_at?: string | null;
+          triaged_by?: string | null;
           updated_at?: string;
         };
         Relationships: [
@@ -2041,6 +2059,13 @@ export type Database = {
             referencedColumns: ['id'];
           },
           {
+            foreignKeyName: 'session_incidents_handler_id_fkey';
+            columns: ['handler_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
             foreignKeyName: 'session_incidents_reporter_id_fkey';
             columns: ['reporter_id'];
             isOneToOne: false;
@@ -2050,6 +2075,13 @@ export type Database = {
           {
             foreignKeyName: 'session_incidents_resolved_by_fkey';
             columns: ['resolved_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_incidents_triaged_by_fkey';
+            columns: ['triaged_by'];
             isOneToOne: false;
             referencedRelation: 'user_profiles';
             referencedColumns: ['id'];
@@ -2616,6 +2648,10 @@ export type Database = {
         Args: { p_key: string; p_value: Json };
         Returns: undefined;
       };
+      admin_set_safeguarding_setting: {
+        Args: { p_value: Json };
+        Returns: undefined;
+      };
       admin_unlink_member: {
         Args: { p_member: string; p_reason: string };
         Returns: undefined;
@@ -2956,6 +2992,15 @@ export type Database = {
           slot_status: string;
         }[];
       };
+      triage_incident: {
+        Args: {
+          p_incident: string;
+          p_inform_guardian?: boolean;
+          p_level: Database['public']['Enums']['referral_level'];
+          p_note: string;
+        };
+        Returns: undefined;
+      };
       trainer_pipeline_complete: {
         Args: { p_instructor: string };
         Returns: boolean;
@@ -2990,6 +3035,7 @@ export type Database = {
       incident_severity: 'normal' | 'urgent';
       incident_status: 'open' | 'in_progress' | 'resolved';
       instructor_status: 'pending_training' | 'pending_approval' | 'active' | 'suspended';
+      referral_level: 'pedagogical' | 'psychological' | 'imminent';
       session_status:
         | 'unscheduled'
         | 'pending'
@@ -3147,6 +3193,7 @@ export const Constants = {
       incident_severity: ['normal', 'urgent'],
       incident_status: ['open', 'in_progress', 'resolved'],
       instructor_status: ['pending_training', 'pending_approval', 'active', 'suspended'],
+      referral_level: ['pedagogical', 'psychological', 'imminent'],
       session_status: [
         'unscheduled',
         'pending',

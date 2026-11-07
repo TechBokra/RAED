@@ -23,6 +23,7 @@ const NAV = [
   { href: '/admin/join-requests', label: 'طلبات المدربين' },
   { href: '/admin/incidents', label: 'البلاغات' },
   { href: '/admin/recordings', label: 'تسجيل الجلسات' },
+  { href: '/admin/safeguarding', label: 'الحماية والخصوصية' },
   { href: '/admin/session-changes', label: 'طلبات تغيير المواعيد' },
   { href: '/admin/quality', label: 'الجودة والتقييمات' },
   { href: '/admin/activity', label: 'سجل القرارات' },

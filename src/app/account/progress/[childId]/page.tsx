@@ -7,8 +7,10 @@ import { LoadError } from '@/components/ui/PageStates';
 import { getChildName, getChildProgress } from '@/data/child-progress';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getCoachMessages } from '@/data/messages';
+import { getChildAge, getTeenPrivacyConfig } from '@/data/teen-privacy';
 import { formatDayMonth } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
+import { teenNoticeForGuardian, teenPrivacyApplies } from '@/lib/privacy/teen-policy';
 
 export const metadata: Metadata = { title: 'تقدّم الطفل | رائد' };
 
@@ -20,10 +22,12 @@ export default async function GuardianChildProgressPage({
   const { childId } = await params;
   if (!isUuid(childId)) notFound();
 
-  const [name, progress, flags] = await Promise.all([
+  const [name, progress, flags, teenConfig, age] = await Promise.all([
     getChildName(childId),
     getChildProgress(childId),
     getFeatureFlags(),
+    getTeenPrivacyConfig(),
+    getChildAge(childId),
   ]);
   if (!name) notFound();
   if (!progress) return <LoadError what="تقدّم الطفل" />;
@@ -50,6 +54,10 @@ export default async function GuardianChildProgressPage({
           .
         </p>
       </div>
+
+      {teenPrivacyApplies(teenConfig, age) ? (
+        <p className="rounded-xl bg-white px-4 py-3 text-sm">{teenNoticeForGuardian(teenConfig)}</p>
+      ) : null}
 
       <ProgressView progress={progress} audience="adult" />
 
