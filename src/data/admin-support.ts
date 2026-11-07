@@ -117,31 +117,3 @@ export async function getAdminIncidents(limit = 200): Promise<AdminIncident[] | 
     })),
   );
 }
-
-export type SupportCounts = {
-  pendingChanges: number;
-  openIncidents: number;
-  urgentIncidents: number;
-};
-
-/** أعداد للوحة النظرة العامة. null عند أي فشل (لا نعرض عدّادًا ناقصًا). */
-export async function getSupportCounts(): Promise<SupportCounts | null> {
-  const supabase = await createServerSupabase();
-  if (!supabase) return null;
-  const head = { count: 'exact', head: true } as const;
-  const [changes, open, urgent] = await Promise.all([
-    supabase.from('session_change_requests').select('id', head).eq('status', 'pending'),
-    supabase.from('session_incidents').select('id', head).neq('status', 'resolved'),
-    supabase
-      .from('session_incidents')
-      .select('id', head)
-      .neq('status', 'resolved')
-      .eq('severity', 'urgent'),
-  ]);
-  if (changes.error || open.error || urgent.error) return null;
-  return {
-    pendingChanges: changes.count ?? 0,
-    openIncidents: open.count ?? 0,
-    urgentIncidents: urgent.count ?? 0,
-  };
-}
