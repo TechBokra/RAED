@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation';
 
 import { submitReceiptAction } from '@/actions/enrollment';
 import { ReceiptForm } from '@/components/forms/ReceiptForm';
+import { TrainerProfileCard } from '@/components/trainer/TrainerProfileCard';
 import { cardClass } from '@/components/ui/styles';
-import { getEnrollmentView } from '@/data/guardian-enrollment';
+import { getEnrollmentTrainer, getEnrollmentView } from '@/data/guardian-enrollment';
 import { formatEgp } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
@@ -19,6 +20,7 @@ export default async function EnrollmentPage({ params }: Props) {
   if (!isUuid(id)) notFound();
   const e = await getEnrollmentView(id);
   if (!e) notFound();
+  const trainer = e.status === 'active' ? await getEnrollmentTrainer(id) : null;
 
   const hasInstructions = Boolean(e.instructions.instapay || e.instructions.vodafoneCash);
 
@@ -90,6 +92,13 @@ export default async function EnrollmentPage({ params }: Props) {
         <p role="status" className="rounded-2xl bg-white px-6 py-5">
           اشتراكك نشط. تجد مواعيد جلساتك في لوحتك.
         </p>
+      ) : null}
+
+      {trainer ? (
+        <section aria-label="مدرب طفلك" className={`space-y-3 ${cardClass}`}>
+          <h2 className="font-bold">مدرب {e.childName}</h2>
+          <TrainerProfileCard trainer={trainer} />
+        </section>
       ) : null}
 
       <p className="text-sm">

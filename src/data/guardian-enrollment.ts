@@ -147,3 +147,38 @@ export async function getEnrollmentView(id: string): Promise<EnrollmentView | nu
     },
   };
 }
+
+export type EnrollmentTrainer = {
+  displayName: string;
+  bio: string;
+  specialties: string[];
+  yearsExperience: number | null;
+  avatarUrl: string;
+};
+
+/**
+ * مدرب الاشتراك بملفه المعتمد فقط (يظهر لولي الأمر حين يُسنَد مدرب مفعّل ملفه معتمد).
+ * نختار أعمدة الملف العام بالاسم فلا يتسرب جدول الأوقات. null = لا مدرب بعد أو لا ملف معتمد.
+ */
+export async function getEnrollmentTrainer(
+  enrollmentId: string,
+): Promise<EnrollmentTrainer | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('enrollments')
+    .select(
+      'instructors!enrollments_instructor_id_fkey(display_name, bio, specialties, years_experience, avatar_url, profile_approved_at)',
+    )
+    .eq('id', enrollmentId)
+    .maybeSingle();
+  const t = data?.instructors;
+  if (error || !t || !t.profile_approved_at || !t.bio || !t.avatar_url) return null;
+  return {
+    displayName: t.display_name,
+    bio: t.bio,
+    specialties: t.specialties,
+    yearsExperience: t.years_experience,
+    avatarUrl: t.avatar_url,
+  };
+}

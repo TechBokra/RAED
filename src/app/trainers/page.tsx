@@ -8,15 +8,13 @@ import {
   Video,
 } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
+import { TrainerProfileCard } from '@/components/trainer/TrainerProfileCard';
 import { getPublicTrainers } from '@/data/public-trainers';
-import { transformedImageUrl } from '@/lib/cloudinary';
-import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = {
   title: 'مدربو رائد: كيف نختارهم ونعتمدهم | رائد',
@@ -91,49 +89,9 @@ export default async function TrainersPage() {
                 {trainers.map((t) => (
                   <li
                     key={`${t.displayName}-${t.avatarUrl}`}
-                    className="flex gap-4 rounded-2xl border border-raed-green/10 bg-white p-5"
+                    className="rounded-2xl border border-raed-green/10 bg-white p-5"
                   >
-                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-raed-sand">
-                      <Image
-                        src={transformedImageUrl(t.avatarUrl, {
-                          width: 240,
-                          ratio: '1:1',
-                          fit: 'fill',
-                        })}
-                        alt={`صورة المدرب ${t.displayName}`}
-                        fill
-                        unoptimized
-                        sizes="5rem"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0 space-y-2">
-                      <h3 className="text-base font-extrabold">{t.displayName}</h3>
-                      {t.yearsExperience !== null ? (
-                        <p className="text-xs text-raed-green/75">
-                          خبرة {new Intl.NumberFormat('ar-EG').format(t.yearsExperience)} سنة مع
-                          الأطفال
-                        </p>
-                      ) : null}
-                      <p className="whitespace-pre-line text-sm leading-relaxed text-raed-green/85">
-                        {t.bio}
-                      </p>
-                      <ul className="flex flex-wrap gap-1.5" aria-label="التخصصات">
-                        {t.specialties.map((s) => (
-                          <li
-                            key={s}
-                            className="rounded-full bg-raed-sand px-2.5 py-0.5 text-xs font-semibold"
-                          >
-                            {s}
-                          </li>
-                        ))}
-                      </ul>
-                      {t.domains.length > 0 ? (
-                        <p className="text-xs text-raed-green/75">
-                          معتمد في: {t.domains.map((d) => DOMAIN_LABELS[d] ?? d).join('، ')}
-                        </p>
-                      ) : null}
-                    </div>
+                    <TrainerProfileCard trainer={t} />
                   </li>
                 ))}
               </ul>
