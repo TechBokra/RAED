@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import {
   promoteInstructorAction,
@@ -9,6 +10,8 @@ import {
   setAccreditationAction,
   setInstructorStatusAction,
 } from '@/actions/admin-instructors';
+import { createUserAction } from '@/actions/admin-users';
+import { AddInstructorForm } from '@/components/admin/AddInstructorForm';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { DecisionForm } from '@/components/admin/DecisionForm';
 import { PromoteInstructorForm } from '@/components/admin/PromoteInstructorForm';
@@ -70,9 +73,44 @@ export default async function InstructorsPage() {
       </div>
 
       {canWrite ? (
-        <section className="space-y-3 rounded-2xl border border-raed-green/10 bg-white p-5">
+        <section className="space-y-4 rounded-2xl border border-raed-green/10 bg-white p-5">
           <h2 className="font-bold">إضافة مدرب</h2>
-          <PromoteInstructorForm action={promoteInstructorAction} candidates={data.candidates} />
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold">١) مدرب جديد (ننشئ له حسابًا الآن)</h3>
+            <AddInstructorForm action={createUserAction} />
+          </div>
+          <div className="space-y-2 border-t border-raed-green/10 pt-4">
+            <h3 className="text-sm font-bold">٢) من تقدّم بنفسه</h3>
+            <p className="text-sm text-raed-green/80">
+              رابط التقديم العام:{' '}
+              <a
+                href="/become-a-trainer"
+                className="font-bold text-raed-orange hover:underline"
+                dir="ltr"
+              >
+                /become-a-trainer
+              </a>{' '}
+              (موجود في تذييل الموقع). طلباته تصلك في{' '}
+              <Link
+                href="/admin/join-requests"
+                className="font-bold text-raed-orange hover:underline"
+              >
+                طلبات المدربين
+              </Link>{' '}
+              لتقبلها فيُنشأ حسابه تلقائيًا.
+            </p>
+          </div>
+          <details className="border-t border-raed-green/10 pt-4">
+            <summary className="cursor-pointer text-sm font-bold">
+              ٣) ترقية حساب ولي أمر موجود (بلا أبناء)
+            </summary>
+            <div className="mt-3">
+              <PromoteInstructorForm
+                action={promoteInstructorAction}
+                candidates={data.candidates}
+              />
+            </div>
+          </details>
         </section>
       ) : null}
 
