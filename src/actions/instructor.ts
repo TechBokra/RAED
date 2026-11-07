@@ -13,8 +13,10 @@ import {
 import { dbFail } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { buildSchedule } from '@/lib/instructor/availability';
+import { CHARTER_VERSION } from '@/lib/instructor/charter';
 import { profileRequestSchema } from '@/lib/instructor/profile';
 import { sessionReportSchema } from '@/lib/instructor/schemas';
+import { cancelSessionSchema } from '@/lib/quality/supervision';
 import { type ActionState, fail, ok, type Result, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -49,6 +51,58 @@ export async function submitSessionReportAction(
 
   revalidatePath('/instructor');
   return ok({ message: 'حُفظ التقرير وأُرسل لولي الأمر.' });
+}
+
+/** المدرب يوقّع ميثاق السلوك المهني بنسخته الحالية. القاعدة تتحقق أنه مدرب وأن النسخة حالية وتسجّل التاريخ. */
+export async function acceptCharterAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireRole(['instructor']);
+  if (formString(formData, 'agree') !== 'on') {
+    return fail('أقرّ بقراءة الميثاق والالتزام به قبل التوقيع.', 'agree');
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const { error } = await supabase.rpc('accept_trainer_charter', { p_version: CHARTER_VERSION });
+  if (error) return dbFail('acceptCharter failed', error);
+
+  revalidatePath('/instructor/path');
+  return ok({ message: 'سُجّل توقيعك على الميثاق. شكرًا لالتزامك.' });
+}
+
+/**
+ * المدرب يلغي جلسته. بإخطار 24 ساعة فأكثر يُعدّ مبرَّرًا؛ ودونه يُقبل لكنه يُسجَّل غيابًا غير مبرَّر.
+ * في الحالتين تُؤجَّل الجلسة وما بعدها فلا يخسر الطفل جلسة، وتُشعَر الأسرة.
+ */
+export async function cancelSessionByInstructorAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireRole(['instructor']);
+  const parsed = parseInput(cancelSessionSchema, {
+    sessionId: formString(formData, 'sessionId'),
+    reason: formString(formData, 'reason'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const { data, error } = await supabase.rpc('instructor_cancel_session', {
+    p_session: parsed.data.sessionId,
+    p_reason: parsed.data.reason,
+  });
+  if (error) return dbFail('cancelSessionByInstructor failed', error);
+
+  revalidatePath('/instructor');
+  revalidatePath(`/instructor/sessions/${parsed.data.sessionId}`);
+  return ok({
+    message:
+      data === 'late'
+        ? 'أُلغيت الجلسة وأُجّلت مع ما بعدها وأُشعرت الأسرة. الإلغاء قبل أقل من 24 ساعة يُسجَّل غيابًا غير مبرَّر.'
+        : 'أُلغيت الجلسة وأُجّلت مع ما بعدها وأُشعرت الأسرة. شكرًا لإخطارك المبكر.',
+  });
 }
 
 /** المدرب يحفظ أوقاته الأسبوعية المتاحة. القالب يُتحقق منه هنا وتعيد القاعدة التحقق (instructors_guard). */

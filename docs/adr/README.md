@@ -19,3 +19,4 @@
 | [0013](0013-installments-finance-xpay-prep.md) | الأقساط وإعدادات المال من اللوحة وتهيئة XPay (مغلقة) | معتمد |
 | [0014](0014-session-recording-and-member-min-age.md) | تسجيل الجلسات بمدة حفظ من الإعدادات وسن التسجيل الذاتي 15 | معتمد |
 | [0015](0015-teen-confidentiality-and-referral-protocol.md) | سرية المراهق وبروتوكول الإحالة لمتخصص (يُضبطان من اللوحة) | معتمد |
+| [0016](0016-trainer-safeguarding-supervision-absence.md) | حماية الطفل في اعتماد المدرب، الإشراف، وغياب المدرب بتعويض تلقائي | معتمد |

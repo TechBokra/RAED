@@ -120,3 +120,9 @@ export const trainerStepSchema = z
       });
     }
   });
+
+/** تسجيل (أو إلغاء) إتمام وحدة حماية الطفل. */
+export const moduleSchema = z.object({
+  instructorId: z.uuid('مدرب غير صالح'),
+  done: z.enum(['true', 'false'], 'قيمة غير صالحة'),
+});

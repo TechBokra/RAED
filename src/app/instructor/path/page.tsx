@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { acceptCharterAction } from '@/actions/instructor';
+import { CharterSignForm } from '@/components/trainer/CharterSignForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getMyPipeline } from '@/data/instructor-dashboard';
 import { formatCairoDateTime } from '@/lib/format';
+import { CHARTER_CLAUSES, CHARTER_VERSION, isCharterCurrent } from '@/lib/instructor/charter';
 import {
   PIPELINE_STATUS_LABELS,
   PIPELINE_STEPS,
@@ -39,6 +42,38 @@ export default async function InstructorPathPage() {
           المراحل تقرر الإدارة اعتمادك لمجالاتك وفئاتك.
         </p>
       </div>
+
+      <section aria-label="ميثاق السلوك المهني" className="space-y-3 rounded-2xl bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold">ميثاق السلوك المهني وحماية الطفل</h2>
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-bold ${
+              isCharterCurrent(data.charter) ? TONE.passed : TONE.pending
+            }`}
+          >
+            {isCharterCurrent(data.charter) && data.charter.signedAt
+              ? `وُقّع في ${formatCairoDateTime(data.charter.signedAt)}`
+              : 'لم يُوقَّع بعد'}
+          </span>
+        </div>
+        <ol className="list-decimal space-y-2 ps-5 text-sm">
+          {CHARTER_CLAUSES.map((c) => (
+            <li key={c.title}>
+              <span className="font-semibold">{c.title}: </span>
+              {c.text}
+            </li>
+          ))}
+        </ol>
+        <p className="text-xs text-raed-green/70">
+          نسخة الميثاق {CHARTER_VERSION}. وحدة حماية الطفل تُقدَّم ضمن التدريب المشترك وتسجّل
+          الإدارة إتمامها
+          {data.charter.moduleCompletedAt
+            ? ` (أُتمّت ${formatCairoDateTime(data.charter.moduleCompletedAt)}).`
+            : ' (لم تُسجَّل بعد).'}{' '}
+          {data.exempt ? '' : 'لا تُجتاز مرحلة «التدريب المشترك» قبل التوقيع وإتمام الوحدة.'}
+        </p>
+        {isCharterCurrent(data.charter) ? null : <CharterSignForm action={acceptCharterAction} />}
+      </section>
 
       {data.exempt ? (
         <EmptyState align="start">أنت معتمد من قبل ولا تحتاج مراحل المسار.</EmptyState>

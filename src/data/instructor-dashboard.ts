@@ -4,6 +4,7 @@ import { ageInYears } from '@/lib/age';
 import { cairoToday } from '@/lib/cairo-time';
 import { firstName } from '@/lib/format';
 import { type AvailabilityWindow, parseSchedule } from '@/lib/instructor/availability';
+import type { CharterStatus } from '@/lib/instructor/charter';
 import { fillPipeline, type PipelineStepState } from '@/lib/instructor/pipeline';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
@@ -70,6 +71,20 @@ export async function getSessionForReport(id: string): Promise<InstructorSession
   return all?.find((s) => s.id === id) ?? null;
 }
 
+/**
+ * هل يملك المدرب إلغاء هذه الجلسة؟ null: لا (مضت أو أُغلقت)؛ 'notice': قبل 24 ساعة فأكثر؛ 'late': أقل من 24 ساعة.
+ * نفس عتبة instructor_cancel_session في القاعدة.
+ */
+export function cancelMode(
+  s: Pick<InstructorSession, 'status' | 'scheduledAt'>,
+  now: number = Date.now(),
+): 'notice' | 'late' | null {
+  if (!OPEN.includes(s.status)) return null;
+  const left = new Date(s.scheduledAt).getTime() - now;
+  if (left <= 0) return null;
+  return left >= 24 * 60 * 60 * 1000 ? 'notice' : 'late';
+}
+
 /** تقسيم الجلسات: تقارير مطلوبة (مضى موعدها بلا تقرير) والقادمة. الوقت يُؤخذ هنا لا في المكوّن. */
 export function partitionSessions(sessions: InstructorSession[], now: number = Date.now()) {
   const pendingReports = sessions.filter((s) => needsReport(s, now));
@@ -99,23 +114,33 @@ export async function getMyPipeline(): Promise<{
   exempt: boolean;
   status: Database['public']['Enums']['instructor_status'];
   steps: PipelineStepState[];
+  charter: CharterStatus;
 } | null> {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return null;
-  const [instRes, stepsRes] = await Promise.all([
+  const [instRes, stepsRes, sgRes] = await Promise.all([
     supabase
       .from('instructors')
       .select('id, status, pipeline_exempt')
       .eq('user_id', auth.user.id)
       .maybeSingle(),
     supabase.from('trainer_pipeline_steps').select('step, status, score, note, recorded_at'),
+    supabase
+      .from('trainer_safeguarding')
+      .select('charter_version, charter_accepted_at, module_completed_at')
+      .maybeSingle(),
   ]);
-  if (instRes.error || !instRes.data || stepsRes.error) return null;
+  if (instRes.error || !instRes.data || stepsRes.error || sgRes.error) return null;
   return {
     exempt: instRes.data.pipeline_exempt,
     status: instRes.data.status,
+    charter: {
+      signedVersion: sgRes.data?.charter_version ?? null,
+      signedAt: sgRes.data?.charter_accepted_at ?? null,
+      moduleCompletedAt: sgRes.data?.module_completed_at ?? null,
+    },
     steps: fillPipeline(
       stepsRes.data.map((r) => ({
         step: r.step,

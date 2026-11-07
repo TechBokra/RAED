@@ -1,6 +1,11 @@
 import 'server-only';
 
 import { firstName } from '@/lib/format';
+import {
+  type AbsenceKind,
+  parseSupervisionOverview,
+  type SupervisionOverview,
+} from '@/lib/quality/supervision';
 import { type FeedbackSummary, percent, summarizeFeedback } from '@/lib/session-support/stats';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -138,5 +143,89 @@ export async function getQualityOverview(): Promise<QualityOverview | null> {
       notes: r.notes,
       createdAt: r.created_at,
     })),
+  };
+}
+
+export type AbsenceRow = {
+  id: string;
+  instructorName: string;
+  kind: AbsenceKind;
+  justified: boolean;
+  reason: string;
+  originalScheduledAt: string;
+  createdAt: string;
+};
+
+export type OverdueSession = {
+  id: string;
+  position: number;
+  scheduledAt: string;
+  instructorName: string;
+  childFirstName: string;
+};
+
+export type SupervisionData = {
+  overview: SupervisionOverview;
+  absences: AbsenceRow[];
+  /** جلسات فات موعدها دون تقرير ولا تسجيل غياب: قد تحتاج تسجيل عدم حضور المدرب. */
+  overdue: OverdueSession[];
+};
+
+const KINDS = new Set<string>(['notice', 'late', 'no_show']);
+
+/** مؤشرات الإشراف وسجل الغياب والجلسات الفائتة. null عند أي فشل. */
+export async function getSupervisionData(): Promise<SupervisionData | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const cutoff = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const [ovRes, absRes, overdueRes] = await Promise.all([
+    supabase.rpc('quality_supervision_overview'),
+    supabase
+      .from('instructor_absences')
+      .select(
+        'id, kind, justified, reason, original_scheduled_at, created_at, instructors(display_name)',
+      )
+      .order('created_at', { ascending: false })
+      .limit(20),
+    supabase
+      .from('sessions')
+      .select(
+        'id, position, scheduled_at, instructors(display_name), enrollments(child_profiles(full_name))',
+      )
+      .in('status', ['pending', 'scheduled', 'confirmed'])
+      .not('instructor_id', 'is', null)
+      .lt('scheduled_at', cutoff)
+      .order('scheduled_at', { ascending: false })
+      .limit(20),
+  ]);
+  if (ovRes.error || absRes.error || overdueRes.error) return null;
+  const overview = parseSupervisionOverview(ovRes.data);
+  if (!overview) return null;
+  return {
+    overview,
+    absences: absRes.data
+      .filter((a) => KINDS.has(a.kind))
+      .map((a) => ({
+        id: a.id,
+        instructorName: a.instructors?.display_name ?? 'مدرب',
+        kind: a.kind as AbsenceKind,
+        justified: a.justified,
+        reason: a.reason,
+        originalScheduledAt: a.original_scheduled_at,
+        createdAt: a.created_at,
+      })),
+    overdue: overdueRes.data.flatMap((s) =>
+      s.scheduled_at
+        ? [
+            {
+              id: s.id,
+              position: s.position,
+              scheduledAt: s.scheduled_at,
+              instructorName: s.instructors?.display_name ?? 'مدرب',
+              childFirstName: firstName(s.enrollments?.child_profiles?.full_name),
+            },
+          ]
+        : [],
+    ),
   };
 }

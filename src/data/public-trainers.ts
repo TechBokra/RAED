@@ -11,7 +11,7 @@ export type PublicTrainer = {
   bio: string;
   specialties: string[];
   yearsExperience: number | null;
-  avatarUrl: string;
+  avatarUrl: string | null;
   /** مجالات معتمد فيها فعلًا (من اعتمادات approved). */
   domains: string[];
 };
@@ -35,7 +35,7 @@ const load = cachedPublic<PublicTrainer[] | null>(
     const rows: PublicTrainer[] = [];
     for (const r of data) {
       // القاعدة تضمن اكتمال الملف؛ هذا فحص نوع لا تصفية أمان.
-      if (r.bio && r.avatar_url) {
+      if (r.bio) {
         rows.push({
           displayName: r.display_name,
           bio: r.bio,

@@ -1,3 +1,4 @@
+import { Compass } from 'lucide-react';
 import Image from 'next/image';
 
 import { transformedImageUrl } from '@/lib/cloudinary';
@@ -8,7 +9,8 @@ export type TrainerCardData = {
   bio: string;
   specialties: string[];
   yearsExperience: number | null;
-  avatarUrl: string;
+  /** بلا صورة معتمدة يظهر أفاتار رائد (قرار المالك: الصورة الحقيقية اختيارية بموافقة الإدارة). */
+  avatarUrl: string | null;
   /** مجالات الاعتماد (اختياري: يظهر في الصفحة العامة فقط). */
   domains?: string[];
 };
@@ -18,14 +20,24 @@ export function TrainerProfileCard({ trainer: t }: { trainer: TrainerCardData })
   return (
     <div className="flex gap-4">
       <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-raed-sand">
-        <Image
-          src={transformedImageUrl(t.avatarUrl, { width: 240, ratio: '1:1', fit: 'fill' })}
-          alt={`صورة المدرب ${t.displayName}`}
-          fill
-          unoptimized
-          sizes="5rem"
-          className="object-cover"
-        />
+        {t.avatarUrl ? (
+          <Image
+            src={transformedImageUrl(t.avatarUrl, { width: 240, ratio: '1:1', fit: 'fill' })}
+            alt={`صورة المدرب ${t.displayName}`}
+            fill
+            unoptimized
+            sizes="5rem"
+            className="object-cover"
+          />
+        ) : (
+          <span
+            role="img"
+            aria-label="أفاتار رائد"
+            className="absolute inset-0 flex items-center justify-center bg-raed-green text-raed-orange"
+          >
+            <Compass className="h-8 w-8" aria-hidden="true" />
+          </span>
+        )}
       </div>
       <div className="min-w-0 space-y-2">
         <h3 className="text-base font-extrabold">{t.displayName}</h3>

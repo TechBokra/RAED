@@ -53,6 +53,11 @@ select t.as_user('11111111-cccc-0000-0000-000000000001');
 select public.record_trainer_step('22222222-cccc-0000-0000-000000000001', 'documents', 'passed');
 select public.record_trainer_step('22222222-cccc-0000-0000-000000000001', 'interview', 'passed', null, 'ممتاز');
 select t.denied($$select public.record_trainer_step('22222222-cccc-0000-0000-000000000001', 'final_test', 'passed', 90)$$, 'لا اختبار نهائي قبل التدريب');
+-- بوابة التدريب (الميثاق ووحدة حماية الطفل) تُختبر في trainer_charter.test.sql؛ هنا نستوفيها مباشرة.
+select t.as_service();
+insert into public.trainer_safeguarding (instructor_id, charter_version, charter_accepted_at, module_completed_at)
+values ('22222222-cccc-0000-0000-000000000001', '1.0', now(), now());
+select t.as_user('11111111-cccc-0000-0000-000000000001');
 select public.record_trainer_step('22222222-cccc-0000-0000-000000000001', 'training', 'passed');
 select public.record_trainer_step('22222222-cccc-0000-0000-000000000001', 'final_test', 'passed', 70);
 select t.as_service();

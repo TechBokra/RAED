@@ -156,7 +156,7 @@ export type EnrollmentTrainer = {
   bio: string;
   specialties: string[];
   yearsExperience: number | null;
-  avatarUrl: string;
+  avatarUrl: string | null;
 };
 
 /**
@@ -176,7 +176,7 @@ export async function getEnrollmentTrainer(
     .eq('id', enrollmentId)
     .maybeSingle();
   const t = data?.instructors;
-  if (error || !t || !t.profile_approved_at || !t.bio || !t.avatar_url) return null;
+  if (error || !t || !t.profile_approved_at || !t.bio) return null;
   return {
     displayName: t.display_name,
     bio: t.bio,

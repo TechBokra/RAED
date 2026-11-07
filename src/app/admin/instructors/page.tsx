@@ -3,6 +3,7 @@ import Image from 'next/image';
 
 import {
   promoteInstructorAction,
+  recordChildProtectionModuleAction,
   recordTrainerStepAction,
   reviewProfileRequestAction,
   setAccreditationAction,
@@ -21,6 +22,7 @@ import {
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { transformedImageUrl } from '@/lib/cloudinary';
 import { formatCairoDateTime } from '@/lib/format';
+import { isCharterCurrent } from '@/lib/instructor/charter';
 import {
   PASS_SCORE,
   PIPELINE_STATUS_LABELS,
@@ -117,7 +119,8 @@ export default async function InstructorsPage() {
 
               {i.pipelineExempt ? (
                 <p className="text-xs text-raed-green/70">
-                  مدرب سابق لمسار الاعتماد: لا مراحل عليه.
+                  مدرب سابق لمسار الاعتماد: لا مراحل عليه. ميثاق السلوك:{' '}
+                  {isCharterCurrent(i.charter) ? 'موقّع' : 'لم يوقّع بعد'}.
                 </p>
               ) : (
                 <PipelineSection instructor={i} canWrite={canWrite} />
@@ -188,6 +191,29 @@ function PipelineSection({
           ? ` · التالي: ${PIPELINE_STEPS.find((s) => s.key === progress.next?.step)?.label}`
           : ' · اكتمل'}
       </summary>
+      <div className="mt-3 space-y-2 rounded-lg bg-raed-sand/40 p-3 text-sm">
+        <p className="font-semibold">حماية الطفل (شرط اجتياز التدريب المشترك)</p>
+        <p>
+          ميثاق السلوك:{' '}
+          {isCharterCurrent(i.charter) && i.charter.signedAt
+            ? `موقّع ${formatCairoDateTime(i.charter.signedAt)}`
+            : 'لم يوقّع'}
+        </p>
+        <p>
+          وحدة حماية الطفل:{' '}
+          {i.charter.moduleCompletedAt
+            ? `أُتمّت ${formatCairoDateTime(i.charter.moduleCompletedAt)}`
+            : 'لم تُسجَّل'}
+        </p>
+        {canWrite && !i.pipelineExempt ? (
+          <AdminActionForm
+            action={recordChildProtectionModuleAction}
+            hidden={{ instructorId: i.id, done: i.charter.moduleCompletedAt ? 'false' : 'true' }}
+            label={i.charter.moduleCompletedAt ? 'إلغاء تسجيل الوحدة' : 'تسجيل إتمام الوحدة'}
+            tone={i.charter.moduleCompletedAt ? 'neutral' : 'primary'}
+          />
+        ) : null}
+      </div>
       <ol className="mt-3 space-y-3">
         {PIPELINE_STEPS.map((def, idx) => {
           const st = i.pipeline[idx];

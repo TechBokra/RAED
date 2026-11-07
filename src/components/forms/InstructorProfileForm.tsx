@@ -46,7 +46,7 @@ export function InstructorProfileForm({ action, initial }: Props) {
             />
           ) : (
             <span className="absolute inset-0 flex items-center justify-center p-2 text-center text-xs text-raed-green/70">
-              لا صورة بعد
+              أفاتار رائد
             </span>
           )}
         </div>
@@ -57,7 +57,8 @@ export function InstructorProfileForm({ action, initial }: Props) {
             label={avatar ? 'استبدال الصورة' : 'رفع صورة شخصية'}
           />
           <p className="text-xs text-raed-green/70">
-            صورة واضحة لوجهك بزي لائق، JPG أو PNG أو WebP حتى 5 ميجابايت.
+            الصورة اختيارية وتُراجَعها الإدارة قبل ظهورها. بلا صورة يظهر أفاتار رائد. صورة واضحة
+            لوجهك بزي لائق، JPG أو PNG أو WebP حتى 5 ميجابايت.
           </p>
           {err('avatarUrl') ? (
             <p role="alert" className="text-xs text-red-600">

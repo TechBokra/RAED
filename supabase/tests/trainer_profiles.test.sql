@@ -31,7 +31,6 @@ select t.ok((select weekly_schedule -> 0 ->> 'day' from public.instructors where
 -- تحقق الإرسال
 select t.denied($$select public.submit_profile_request('قصيرة', array['تربية'], 3, null)$$, 'نبذة قصيرة');
 select t.denied($$select public.submit_profile_request(repeat('ن', 60), array[]::text[], 3, 'https://res.cloudinary.com/demo/image/upload/a.jpg')$$, 'بلا تخصص');
-select t.denied($$select public.submit_profile_request(repeat('ن', 60), array['تربية'], 3, null)$$, 'أول ملف بلا صورة مرفوض');
 select t.denied($$select public.submit_profile_request(repeat('ن', 60), array['تربية'], 3, 'https://evil.example/a.jpg')$$, 'صورة من مصدر غير Cloudinary');
 select t.denied($$select public.submit_profile_request(repeat('ن', 60), array['تربية'], 99, 'https://res.cloudinary.com/demo/image/upload/a.jpg')$$, 'خبرة خارج النطاق');
 
@@ -85,3 +84,14 @@ update public.instructors set status = 'suspended' where id = '00000000-0000-000
 select t.as_anon();
 select t.ok((select count(*) from public.public_trainers()) = 0, 'الموقوف لا يظهر');
 select t.as_service();
+
+-- الصورة اختيارية: ملف بلا صورة يُعتمد ويظهر بلا رابط صورة (الواجهة تعرض أفاتار رائد)
+select t.as_user('00000000-0000-0000-0000-00000000f003');
+select public.submit_profile_request(repeat('ص', 60), array['تفكير'], 4, null);
+select t.as_user('00000000-0000-0000-0000-00000000f001');
+select public.review_profile_request((select id from public.instructor_profile_requests where instructor_id = '00000000-0000-0000-0000-00000000a002' and status = 'pending'), true, null);
+select t.as_anon();
+select t.ok((select count(*) from public.public_trainers()) = 1, 'مدرب بلا صورة يظهر بعد الاعتماد');
+select t.ok((select avatar_url is null from public.public_trainers()), 'بلا رابط صورة');
+select t.as_service();
+select t.ok((select avatar_url is null from public.instructors where id = '00000000-0000-0000-0000-00000000a002'), 'لم تُخترع صورة');

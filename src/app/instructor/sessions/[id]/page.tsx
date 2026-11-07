@@ -2,15 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { cancelSessionByInstructorAction } from '@/actions/instructor';
 import { reportIncidentAction, requestSessionChangeAction } from '@/actions/session-support';
 import { IntakeSummary } from '@/components/intake/IntakeSummary';
 import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
+import { CancelSessionForm } from '@/components/trainer/CancelSessionForm';
 import { LoadError } from '@/components/ui/PageStates';
 import { secondaryButton } from '@/components/ui/styles';
 import { cardClass } from '@/components/ui/styles';
 import { getChildIntakeForInstructor } from '@/data/instructor-child';
-import { getSessionForReport } from '@/data/instructor-dashboard';
+import { cancelMode, getSessionForReport } from '@/data/instructor-dashboard';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 
@@ -25,6 +27,7 @@ export default async function InstructorSessionPage({ params }: Props) {
   if (!isUuid(id)) notFound();
   const s = await getSessionForReport(id);
   if (!s) notFound();
+  const cancel = cancelMode(s);
   const intake = s.childId ? await getChildIntakeForInstructor(s.childId) : null;
 
   return (
@@ -74,6 +77,22 @@ export default async function InstructorSessionPage({ params }: Props) {
         </p>
         <ChangeRequestForm action={requestSessionChangeAction} sessionId={s.id} />
       </section>
+
+      {cancel ? (
+        <section aria-label="إلغاء الجلسة" className={card}>
+          <h2 className="font-bold">إلغاء الجلسة</h2>
+          <p className="text-sm text-raed-green/70">
+            للظرف الذي يمنعك من الحضور. الإلغاء قبل 24 ساعة على الأقل مبرَّر. وفي الحالتين تُؤجَّل
+            الجلسة وما بعدها فلا يخسر الطفل شيئًا وتُشعَر أسرته. غيابان غير مبرَّرين في الشهر
+            يستدعيان مراجعة المشرف.
+          </p>
+          <CancelSessionForm
+            action={cancelSessionByInstructorAction}
+            sessionId={s.id}
+            lateWarning={cancel === 'late'}
+          />
+        </section>
+      ) : null}
 
       <section aria-label="إبلاغ عن مشكلة" className={card}>
         <h2 className="font-bold">الإبلاغ عن مشكلة</h2>

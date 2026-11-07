@@ -12,7 +12,7 @@ import {
 import { requirePermission } from '@/lib/auth/session';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
-import { trainerStepSchema } from '@/lib/instructor/pipeline';
+import { moduleSchema, trainerStepSchema } from '@/lib/instructor/pipeline';
 import { log } from '@/lib/log';
 import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
@@ -154,6 +154,31 @@ export async function recordTrainerStepAction(
   if (error) return dbFail('recordTrainerStep failed', error);
   revalidatePath('/admin/instructors');
   return ok({ message: 'سُجّلت النتيجة وأُشعر المدرب.' });
+}
+
+/** تسجيل إتمام المدرب وحدة حماية الطفل (أو التراجع). شرط لاجتياز التدريب المشترك مع توقيع الميثاق. */
+export async function recordChildProtectionModuleAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canManageInstructors');
+  const parsed = parseInput(moduleSchema, {
+    instructorId: formString(formData, 'instructorId'),
+    done: formString(formData, 'done'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const { error } = await supabase.rpc('record_child_protection_module', {
+    p_instructor: parsed.data.instructorId,
+    p_done: parsed.data.done === 'true',
+  });
+  if (error) return dbFail('recordChildProtectionModule failed', error);
+  revalidatePath('/admin/instructors');
+  return ok({
+    message: parsed.data.done === 'true' ? 'سُجّل إتمام الوحدة.' : 'أُلغي تسجيل الوحدة.',
+  });
 }
 
 /** مراجعة طلب ملف عام: اعتماد (يظهر للزائر فورًا إن كان المدرب مفعّلًا) أو رفض بسبب إلزامي. */

@@ -1020,6 +1020,64 @@ export type Database = {
           },
         ];
       };
+      instructor_absences: {
+        Row: {
+          created_at: string;
+          id: string;
+          instructor_id: string;
+          justified: boolean;
+          kind: string;
+          original_scheduled_at: string;
+          reason: string;
+          recorded_by: string | null;
+          session_id: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          instructor_id: string;
+          justified: boolean;
+          kind: string;
+          original_scheduled_at: string;
+          reason: string;
+          recorded_by?: string | null;
+          session_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          instructor_id?: string;
+          justified?: boolean;
+          kind?: string;
+          original_scheduled_at?: string;
+          reason?: string;
+          recorded_by?: string | null;
+          session_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'instructor_absences_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'instructor_absences_recorded_by_fkey';
+            columns: ['recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'instructor_absences_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       instructor_profile_requests: {
         Row: {
           admin_feedback: string | null;
@@ -2460,6 +2518,48 @@ export type Database = {
           },
         ];
       };
+      trainer_safeguarding: {
+        Row: {
+          charter_accepted_at: string | null;
+          charter_version: string | null;
+          instructor_id: string;
+          module_completed_at: string | null;
+          module_recorded_by: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          charter_accepted_at?: string | null;
+          charter_version?: string | null;
+          instructor_id: string;
+          module_completed_at?: string | null;
+          module_recorded_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          charter_accepted_at?: string | null;
+          charter_version?: string | null;
+          instructor_id?: string;
+          module_completed_at?: string | null;
+          module_recorded_by?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'trainer_safeguarding_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: true;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'trainer_safeguarding_module_recorded_by_fkey';
+            columns: ['module_recorded_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       user_profiles: {
         Row: {
           admin_role_id: string | null;
@@ -2602,6 +2702,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_trainer_charter: { Args: { p_version: string }; Returns: undefined };
       acts_as_guardian_role: {
         Args: { bd: string; r: Database['public']['Enums']['user_role'] };
         Returns: boolean;
@@ -2620,12 +2721,20 @@ export type Database = {
         Returns: undefined;
       };
       admin_kpis: { Args: never; Returns: Json };
+      admin_record_instructor_no_show: {
+        Args: { p_note: string; p_session: string };
+        Returns: undefined;
+      };
       admin_resolve_data_request: {
         Args: { p_note?: string; p_request: string; p_status: string };
         Returns: undefined;
       };
       admin_review_join_request: {
         Args: { p_note?: string; p_request: string; p_status: string };
+        Returns: undefined;
+      };
+      admin_set_absence_justified: {
+        Args: { p_absence: string; p_justified: boolean; p_note?: string };
         Returns: undefined;
       };
       admin_set_content_setting: {
@@ -2645,6 +2754,10 @@ export type Database = {
         Returns: undefined;
       };
       admin_set_policy_setting: {
+        Args: { p_key: string; p_value: Json };
+        Returns: undefined;
+      };
+      admin_set_quality_setting: {
         Args: { p_key: string; p_value: Json };
         Returns: undefined;
       };
@@ -2669,6 +2782,10 @@ export type Database = {
       age_band_for: {
         Args: { birth: string; on_date?: string };
         Returns: Database['public']['Enums']['age_band'];
+      };
+      apply_instructor_absence: {
+        Args: { p_kind: string; p_reason: string; p_session: string };
+        Returns: undefined;
       };
       assign_daily_challenge: {
         Args: { p_date: string; p_enrollment: string };
@@ -2704,6 +2821,7 @@ export type Database = {
       child_progress: { Args: { p_child: string }; Returns: Json };
       contains_contact_info: { Args: { p_text: string }; Returns: boolean };
       create_member_link_code: { Args: never; Returns: Json };
+      current_charter_version: { Args: never; Returns: string };
       decide_session_change: {
         Args: { p_approve: boolean; p_note?: string; p_request: string };
         Returns: undefined;
@@ -2745,6 +2863,10 @@ export type Database = {
         Returns: boolean;
       };
       instructor_can_see_intake: { Args: { p_child: string }; Returns: boolean };
+      instructor_cancel_session: {
+        Args: { p_reason: string; p_session: string };
+        Returns: string;
+      };
       is_admin: { Args: never; Returns: boolean };
       is_super_admin: { Args: never; Returns: boolean };
       is_valid_weekly_schedule: { Args: { p: Json }; Returns: boolean };
@@ -2805,6 +2927,11 @@ export type Database = {
       };
       publish_weekly_report: {
         Args: { p_note?: string; p_report: string };
+        Returns: undefined;
+      };
+      quality_supervision_overview: { Args: never; Returns: Json };
+      record_child_protection_module: {
+        Args: { p_done: boolean; p_instructor: string };
         Returns: undefined;
       };
       record_gateway_installment_payment: {

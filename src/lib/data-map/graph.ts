@@ -105,6 +105,8 @@ export const TABLE_GROUPS = {
       'instructor_profile_requests',
       'trainer_accreditations',
       'trainer_pipeline_steps',
+      'trainer_safeguarding',
+      'instructor_absences',
       'join_requests',
     ],
   },

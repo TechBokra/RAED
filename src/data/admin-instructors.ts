@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { type InstructorSuggestion, type SlotStatus } from '@/lib/instructor/availability';
+import type { CharterStatus } from '@/lib/instructor/charter';
 import { fillPipeline, type PipelineStepState } from '@/lib/instructor/pipeline';
 import { createServerSupabase } from '@/lib/supabase/server';
 import type { Database } from '@/types/supabase';
@@ -16,6 +17,7 @@ export type InstructorRow = {
   /** ملفه العام معتمد (شرط ظهوره للزوار مع التفعيل). */
   profileApproved: boolean;
   pipeline: PipelineStepState[];
+  charter: CharterStatus;
   accreditations: Array<{ domain: string; ageBand: string; status: string }>;
 };
 
@@ -44,34 +46,39 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
   const supabase = await createServerSupabase();
   if (!supabase) return null;
 
-  const [instructorsRes, accRes, guardiansRes, childrenRes, stepsRes, reqRes] = await Promise.all([
-    supabase
-      .from('instructors')
-      .select('id, display_name, status, pipeline_exempt, avatar_url, profile_approved_at')
-      .order('created_at', { ascending: true }),
-    supabase.from('trainer_accreditations').select('instructor_id, domain, age_band, status'),
-    supabase
-      .from('user_profiles')
-      .select('id, full_name')
-      .eq('role', 'guardian')
-      .is('archived_at', null),
-    supabase.from('child_profiles').select('guardian_id'),
-    supabase
-      .from('trainer_pipeline_steps')
-      .select('instructor_id, step, status, score, note, recorded_at'),
-    supabase
-      .from('instructor_profile_requests')
-      .select('id, instructor_id, bio, specialties, years_experience, avatar_url, created_at')
-      .eq('status', 'pending')
-      .order('created_at', { ascending: true }),
-  ]);
+  const [instructorsRes, accRes, guardiansRes, childrenRes, stepsRes, reqRes, sgRes] =
+    await Promise.all([
+      supabase
+        .from('instructors')
+        .select('id, display_name, status, pipeline_exempt, avatar_url, profile_approved_at')
+        .order('created_at', { ascending: true }),
+      supabase.from('trainer_accreditations').select('instructor_id, domain, age_band, status'),
+      supabase
+        .from('user_profiles')
+        .select('id, full_name')
+        .eq('role', 'guardian')
+        .is('archived_at', null),
+      supabase.from('child_profiles').select('guardian_id'),
+      supabase
+        .from('trainer_pipeline_steps')
+        .select('instructor_id, step, status, score, note, recorded_at'),
+      supabase
+        .from('instructor_profile_requests')
+        .select('id, instructor_id, bio, specialties, years_experience, avatar_url, created_at')
+        .eq('status', 'pending')
+        .order('created_at', { ascending: true }),
+      supabase
+        .from('trainer_safeguarding')
+        .select('instructor_id, charter_version, charter_accepted_at, module_completed_at'),
+    ]);
   if (
     instructorsRes.error ||
     accRes.error ||
     guardiansRes.error ||
     childrenRes.error ||
     stepsRes.error ||
-    reqRes.error
+    reqRes.error ||
+    sgRes.error
   ) {
     return null;
   }
@@ -98,7 +105,7 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
       displayName: i.display_name,
       status: i.status,
       pipelineExempt: i.pipeline_exempt,
-      profileApproved: i.profile_approved_at !== null && i.avatar_url !== null,
+      profileApproved: i.profile_approved_at !== null,
       pipeline: fillPipeline(
         stepsRes.data
           .filter((r) => r.instructor_id === i.id)
@@ -110,6 +117,14 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
             recordedAt: r.recorded_at,
           })),
       ),
+      charter: (() => {
+        const sg = sgRes.data.find((r) => r.instructor_id === i.id);
+        return {
+          signedVersion: sg?.charter_version ?? null,
+          signedAt: sg?.charter_accepted_at ?? null,
+          moduleCompletedAt: sg?.module_completed_at ?? null,
+        };
+      })(),
       accreditations: accRes.data
         .filter((a) => a.instructor_id === i.id)
         .map((a) => ({ domain: a.domain, ageBand: a.age_band, status: a.status })),
