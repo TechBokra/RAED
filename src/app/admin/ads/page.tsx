@@ -12,7 +12,7 @@ import { AD_PLACEMENTS, AD_STATUS_LABELS, placementPageLabel } from '@/lib/ads/p
 import { type AdTotals, clickRate, NO_STATS } from '@/lib/ads/stats';
 import { requirePermission } from '@/lib/auth/session';
 import { isoToCairoLocal } from '@/lib/cairo-time';
-import { transformedImageUrl } from '@/lib/cloudinary';
+import { transformedImageUrl } from '@/lib/cloudinary-url';
 import { formatCairoDateTime } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'الإعلانات | إدارة رائد' };

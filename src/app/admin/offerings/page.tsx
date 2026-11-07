@@ -34,11 +34,8 @@ import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { isoToCairoLocal } from '@/lib/cairo-time';
 import { formatCairoDate, formatCairoDateTime, formatEgp } from '@/lib/format';
 import { DOMAIN_LABELS } from '@/lib/labels';
-import {
-  ageRangeLabel,
-  INTEREST_STATUS_LABELS,
-  OFFERING_KIND_LABELS,
-} from '@/lib/offerings/schemas';
+import { OFFERING_KIND_LABELS } from '@/lib/offerings/kind-labels';
+import { ageRangeLabel, INTEREST_STATUS_LABELS } from '@/lib/offerings/schemas';
 import {
   type CatalogFilter,
   pageCatalog,

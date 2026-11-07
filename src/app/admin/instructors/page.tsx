@@ -23,7 +23,7 @@ import {
   type ProfileRequestRow,
 } from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
-import { transformedImageUrl } from '@/lib/cloudinary';
+import { transformedImageUrl } from '@/lib/cloudinary-url';
 import { formatCairoDateTime } from '@/lib/format';
 import { isCharterCurrent } from '@/lib/instructor/charter';
 import {
