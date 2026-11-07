@@ -2,18 +2,24 @@ import type { Metadata } from 'next';
 
 import {
   addQaReviewAction,
+  decideSessionSwapAction,
   recordNoShowAction,
+  saveAdaptationSettingAction,
   saveSupervisionAction,
   setAbsenceJustifiedAction,
 } from '@/actions/admin-quality';
+import { AdaptationSettingForm } from '@/components/admin/AdaptationSettingForm';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { NoShowForm } from '@/components/admin/NoShowForm';
 import { QaReviewForm } from '@/components/admin/QaReviewForm';
 import { StatCard } from '@/components/admin/StatCard';
 import { SupervisionForm } from '@/components/admin/SupervisionForm';
+import { SwapDecisionForm } from '@/components/admin/SwapDecisionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getQualityOverview, getSupervisionData } from '@/data/admin-quality';
+import { getAdaptationMaxPercent, getPendingSwaps } from '@/data/session-adaptation';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
+import { SWAP_KIND_LABELS } from '@/lib/curriculum/adaptation';
 import { formatCairoDateTime } from '@/lib/format';
 import { OBJECTIVES_LABELS, PARTICIPATION_LABELS } from '@/lib/instructor/schemas';
 import { ROLE_BY_PARTY } from '@/lib/labels';
@@ -26,9 +32,11 @@ const fmt = (n: number | null, suffix = '') => (n === null ? dash : `${n}${suffi
 
 export default async function QualityPage() {
   await requirePermission('canReviewQuality');
-  const [q, sup, canSettings, canInstructors] = await Promise.all([
+  const [q, sup, swaps, maxPercent, canSettings, canInstructors] = await Promise.all([
     getQualityOverview(),
     getSupervisionData(),
+    getPendingSwaps(),
+    getAdaptationMaxPercent(),
     hasPermission('canManageSettings'),
     hasPermission('canManageInstructors'),
   ]);
@@ -145,6 +153,57 @@ export default async function QualityPage() {
         ) : (
           <LoadError what="مؤشرات الإشراف" />
         )}
+      </section>
+
+      <section aria-label="تكييف الجلسات" className="space-y-4">
+        <h2 className="text-lg font-bold">اقتراحات تكييف الجلسات</h2>
+        <p className="text-sm text-raed-green/70">
+          يقترح المدرب جلسة أنسب للطفل من المحور نفسه (استبدال أو تبديل موضع). الاعتماد يطبّق
+          التغيير فورًا ويُشعر المدرب والأسرة؛ والرفض يحتاج سببًا يصل المدرب. السقف الحالي{' '}
+          {maxPercent}% من جلسات الخطة.
+        </p>
+        {swaps === null ? <LoadError what="اقتراحات التكييف" /> : null}
+        {swaps && swaps.length === 0 ? (
+          <EmptyState align="start">لا اقتراحات تكييف معلّقة.</EmptyState>
+        ) : null}
+        {swaps && swaps.length > 0 ? (
+          <ul className="space-y-3">
+            {swaps.map((w) => (
+              <li
+                key={w.id}
+                className="space-y-2 rounded-2xl border border-raed-green/10 bg-white p-5 text-sm"
+              >
+                <p className="font-semibold">
+                  {w.instructorName} · الجلسة <span className="tabular-nums">{w.position}</span>
+                  {w.planName ? ` · ${w.planName}` : ''} · {SWAP_KIND_LABELS[w.kind]}
+                </p>
+                <p>
+                  من «{w.fromTitle}» إلى «{w.toTitle}».
+                </p>
+                <p className="text-raed-green/80">
+                  هدف الحالية: {w.fromGoal}
+                  <br />
+                  هدف البديلة: {w.toGoal}
+                </p>
+                <p className="whitespace-pre-wrap">
+                  <span className="font-semibold">السبب: </span>
+                  {w.reason}
+                </p>
+                <p className="text-xs text-raed-green/70">
+                  رصيد تكييف الخطة: <span className="tabular-nums">{w.used}</span> من{' '}
+                  <span className="tabular-nums">{w.cap}</span> · {formatCairoDateTime(w.createdAt)}
+                </p>
+                <SwapDecisionForm action={decideSessionSwapAction} requestId={w.id} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {canSettings ? (
+          <div className="rounded-2xl border border-raed-green/10 bg-white p-5">
+            <h3 className="mb-3 font-bold">ضبط نسبة التكييف</h3>
+            <AdaptationSettingForm action={saveAdaptationSettingAction} value={maxPercent} />
+          </div>
+        ) : null}
       </section>
 
       <section aria-label="غياب المدربين" className="space-y-4">

@@ -90,6 +90,28 @@ export function SessionReportForm({ action, sessionId }: Props) {
         ) : null}
       </div>
 
+      {attendance === 'present' ? (
+        <div>
+          <label htmlFor="adaptationNote" className="mb-1.5 block text-sm font-semibold">
+            كيف كيّفتَ الجلسة لهذا الطفل؟ (اختياري)
+          </label>
+          <textarea
+            id="adaptationNote"
+            name="adaptationNote"
+            rows={3}
+            maxLength={1000}
+            className={inputClass}
+          />
+          <p className="mt-1 text-xs text-raed-green/70">
+            هدف الجلسة ونشاطها الأساسي ثابتان، ولك أن تكيّف الأمثلة والنقاش لما يناسب الطفل. اكتب ما
+            غيّرتَه وسببه بلغة تربوية بسيطة؛ يراه ولي الأمر مع التقرير.
+          </p>
+          {fieldError('adaptationNote') ? (
+            <p className="text-sm text-red-600">{fieldError('adaptationNote')}</p>
+          ) : null}
+        </div>
+      ) : null}
+
       <div>
         <label htmlFor="homeRecommendation" className="mb-1.5 block text-sm font-semibold">
           توصية للمنزل

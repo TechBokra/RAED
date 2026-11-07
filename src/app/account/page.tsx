@@ -154,6 +154,8 @@ export default async function AccountPage() {
                 skillLearned: r.skill,
                 summary: r.summary,
                 homeRecommendation: r.homeRecommendation,
+                adaptationNote: r.adaptationNote,
+                adaptationReason: r.adaptationReason,
               }}
             />
           ))}

@@ -2197,6 +2197,7 @@ export type Database = {
       };
       session_reports: {
         Row: {
+          adaptation_note: string | null;
           attendance: string;
           created_at: string;
           home_recommendation: string | null;
@@ -2209,6 +2210,7 @@ export type Database = {
           updated_at: string;
         };
         Insert: {
+          adaptation_note?: string | null;
           attendance: string;
           created_at?: string;
           home_recommendation?: string | null;
@@ -2221,6 +2223,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          adaptation_note?: string | null;
           attendance?: string;
           created_at?: string;
           home_recommendation?: string | null;
@@ -2245,6 +2248,107 @@ export type Database = {
             columns: ['session_id'];
             isOneToOne: true;
             referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      session_swap_requests: {
+        Row: {
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          decision_note: string | null;
+          enrollment_id: string;
+          from_program_session_id: string | null;
+          id: string;
+          instructor_id: string;
+          kind: string;
+          partner_session_id: string | null;
+          reason: string;
+          session_id: string;
+          status: string;
+          to_program_session_id: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          decision_note?: string | null;
+          enrollment_id: string;
+          from_program_session_id?: string | null;
+          id?: string;
+          instructor_id: string;
+          kind: string;
+          partner_session_id?: string | null;
+          reason: string;
+          session_id: string;
+          status?: string;
+          to_program_session_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          decision_note?: string | null;
+          enrollment_id?: string;
+          from_program_session_id?: string | null;
+          id?: string;
+          instructor_id?: string;
+          kind?: string;
+          partner_session_id?: string | null;
+          reason?: string;
+          session_id?: string;
+          status?: string;
+          to_program_session_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'session_swap_requests_decided_by_fkey';
+            columns: ['decided_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_swap_requests_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_swap_requests_from_program_session_id_fkey';
+            columns: ['from_program_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'program_sessions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_swap_requests_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_swap_requests_partner_session_id_fkey';
+            columns: ['partner_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_swap_requests_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'sessions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'session_swap_requests_to_program_session_id_fkey';
+            columns: ['to_program_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'program_sessions';
             referencedColumns: ['id'];
           },
         ];
@@ -2753,6 +2857,10 @@ export type Database = {
         Args: { p_hidden: boolean; p_id: string; p_kind: string };
         Returns: undefined;
       };
+      admin_set_curriculum_setting: {
+        Args: { p_key: string; p_value: Json };
+        Returns: undefined;
+      };
       admin_set_policy_setting: {
         Args: { p_key: string; p_value: Json };
         Returns: undefined;
@@ -2817,12 +2925,18 @@ export type Database = {
       cairo_week_start: { Args: { p_date: string }; Returns: string };
       can_answer_for_child: { Args: { p_child: string }; Returns: boolean };
       cancel_session_change: { Args: { p_request: string }; Returns: undefined };
+      cancel_session_swap: { Args: { p_request: string }; Returns: undefined };
       child_points: { Args: { p_child: string }; Returns: number };
       child_progress: { Args: { p_child: string }; Returns: Json };
       contains_contact_info: { Args: { p_text: string }; Returns: boolean };
       create_member_link_code: { Args: never; Returns: Json };
       current_charter_version: { Args: never; Returns: string };
+      curriculum_adaptation_max_percent: { Args: never; Returns: number };
       decide_session_change: {
+        Args: { p_approve: boolean; p_note?: string; p_request: string };
+        Returns: undefined;
+      };
+      decide_session_swap: {
         Args: { p_approve: boolean; p_note?: string; p_request: string };
         Returns: undefined;
       };
@@ -2856,6 +2970,15 @@ export type Database = {
       instructor_assigned_to: {
         Args: { p_enrollment: string };
         Returns: boolean;
+      };
+      guardian_session_view: {
+        Args: { p_sessions: string[] };
+        Returns: {
+          adaptation_reason: string;
+          adapted: boolean;
+          session_id: string;
+          title: string;
+        }[];
       };
       instructor_can_see_child: { Args: { p_child: string }; Returns: boolean };
       instructor_can_see_enrollment: {
@@ -2989,10 +3112,18 @@ export type Database = {
         Args: { p_proposed_at: string; p_reason: string; p_session: string };
         Returns: string;
       };
+      request_session_swap: {
+        Args: { p_reason: string; p_session: string; p_target: string };
+        Returns: string;
+      };
       resolve_member_link_code: { Args: { p_code: string }; Returns: Json };
       review_profile_request: {
         Args: { p_approve: boolean; p_feedback?: string; p_request: string };
         Returns: undefined;
+      };
+      session_adaptation_usage: {
+        Args: { p_session: string };
+        Returns: { cap: number; used: number }[];
       };
       send_coach_message: {
         Args: { p_body: string; p_enrollment: string };
@@ -3099,6 +3230,7 @@ export type Database = {
       };
       submit_session_report: {
         Args: {
+          p_adaptation_note?: string;
           p_attendance: string;
           p_home_recommendation?: string;
           p_objectives_met?: string;
@@ -3107,6 +3239,10 @@ export type Database = {
           p_summary?: string;
         };
         Returns: string;
+      };
+      swap_projected_changes: {
+        Args: { p_a: string; p_a_new: string; p_b: string; p_b_new: string; p_enrollment: string };
+        Returns: number;
       };
       suggest_instructors: {
         Args: { p_enrollment: string };

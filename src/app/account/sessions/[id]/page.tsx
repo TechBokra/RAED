@@ -58,6 +58,16 @@ export default async function GuardianSessionPage({ params }: Props) {
         ) : null}
       </header>
 
+      {s.adapted ? (
+        <section aria-label="تكييف الجلسة" className={card}>
+          <h2 className="font-bold">كُيِّفت هذه الجلسة لطفلك</h2>
+          <p className="text-sm text-raed-green/70">
+            اختار المدرب مع مشرف الجودة موضوعًا يناسب طفلك الآن أكثر ضمن المنهج نفسه.
+            {s.adaptationReason ? ` السبب: ${s.adaptationReason}` : ''}
+          </p>
+        </section>
+      ) : null}
+
       {s.canGiveFeedback ? (
         <section aria-label="تقييم الجلسة" className={card}>
           <h2 className="font-bold">كيف كانت الجلسة؟</h2>

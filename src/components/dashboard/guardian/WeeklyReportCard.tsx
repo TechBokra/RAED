@@ -97,6 +97,24 @@ export function WeeklyReportCard({ report }: WeeklyReportCardProps) {
           </div>
         ) : null}
 
+        {report.adaptationNote || report.adaptationReason ? (
+          <div className="rounded-xl bg-raed-sand/50 p-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-raed-green/70">
+              كُيِّفت الجلسة لطفلك
+            </h3>
+            {report.adaptationReason ? (
+              <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-raed-green/85">
+                {report.adaptationReason}
+              </p>
+            ) : null}
+            {report.adaptationNote ? (
+              <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-raed-green/85">
+                {report.adaptationNote}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
         {report.homeRecommendation ? (
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-raed-green/70">

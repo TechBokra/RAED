@@ -34,4 +34,8 @@ export interface WeeklyReportData {
   /** ملخص المدرب للأسرة (اختياري). */
   summary?: string;
   homeRecommendation: string;
+  /** ما كيّفه المدرب داخل الجلسة (اختياري). */
+  adaptationNote?: string;
+  /** سبب استبدال/تبديل اعتمده المشرف (اختياري). */
+  adaptationReason?: string;
 }

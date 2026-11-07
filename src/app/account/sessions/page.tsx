@@ -25,6 +25,11 @@ function SessionList({ title, rows }: { title: string; rows: GuardianSessionRow[
                 <p className="font-semibold">
                   {s.childName} · الجلسة <span className="tabular-nums">{s.position}</span> ·{' '}
                   {s.title}
+                  {s.adapted ? (
+                    <span className="ms-2 rounded-full bg-raed-sand px-2 py-0.5 text-xs font-bold">
+                      كُيِّفت لطفلك
+                    </span>
+                  ) : null}
                 </p>
                 <p className="text-sm text-raed-green/70">
                   {s.scheduledAt ? formatCairoDateTime(s.scheduledAt) : ''} ·{' '}

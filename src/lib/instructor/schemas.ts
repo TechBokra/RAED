@@ -13,6 +13,11 @@ export const sessionReportSchema = z
       .trim()
       .max(2000, 'التوصية طويلة جدًا (2000 حرف كحد أقصى)')
       .optional(),
+    adaptationNote: z
+      .string()
+      .trim()
+      .max(1000, 'ملاحظة التكييف طويلة جدًا (1000 حرف كحد أقصى)')
+      .optional(),
   })
   .superRefine((v, ctx) => {
     if (v.attendance === 'present') {

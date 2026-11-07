@@ -13,6 +13,9 @@ export type GuardianSessionRow = {
   childName: string;
   scheduledAt: string | null;
   status: SessionStatus;
+  /** الجلسة كُيِّفت لطفلك (استبدال/تبديل بموافقة المشرف) مع سبب تربوي. */
+  adapted: boolean;
+  adaptationReason: string | null;
 };
 
 export type PendingChange = { id: string; proposedAt: string; reason: string };
@@ -37,41 +40,40 @@ type RawSession = {
   enrollments: {
     id: string;
     child_profiles: { full_name: string } | null;
-    program_plans: { program_id: string } | null;
   } | null;
 };
 
-const SELECT =
-  'id, position, status, scheduled_at, enrollments(id, child_profiles(full_name), program_plans(program_id))';
+const SELECT = 'id, position, status, scheduled_at, enrollments(id, child_profiles(full_name))';
 
-/** عناوين الجلسات من العرض المختصر المعتمد (ولي الأمر لا يقرأ جدول المنهج الكامل). */
-async function titlesFor(
+type SessionView = { title: string; adapted: boolean; reason: string | null };
+
+/** عنوان كل جلسة الفعلي (يتبع المحتوى المُكيَّف) وسبب التكييف، من دالة تحصر النتائج في أسرتي. */
+async function viewsFor(
   supabase: NonNullable<Awaited<ReturnType<typeof createServerSupabase>>>,
   raws: RawSession[],
-): Promise<Map<string, Map<number, string>>> {
-  const programIds = new Set(
-    raws.flatMap((r) =>
-      r.enrollments?.program_plans?.program_id ? [r.enrollments.program_plans.program_id] : [],
-    ),
-  );
-  const cache = new Map<string, Map<number, string>>();
-  for (const programId of programIds) {
-    const { data } = await supabase.rpc('program_outline', { p_program: programId });
-    cache.set(programId, new Map((data ?? []).map((r) => [r.session_position, r.title])));
+): Promise<Map<string, SessionView>> {
+  const views = new Map<string, SessionView>();
+  if (raws.length === 0) return views;
+  const { data } = await supabase.rpc('guardian_session_view', {
+    p_sessions: raws.map((r) => r.id),
+  });
+  for (const v of data ?? []) {
+    views.set(v.session_id, { title: v.title, adapted: v.adapted, reason: v.adaptation_reason });
   }
-  return cache;
+  return views;
 }
 
-function toRow(r: RawSession, titles: Map<string, Map<number, string>>): GuardianSessionRow {
-  const programId = r.enrollments?.program_plans?.program_id;
+function toRow(r: RawSession, views: Map<string, SessionView>): GuardianSessionRow {
+  const v = views.get(r.id);
   return {
     id: r.id,
     position: r.position,
-    title:
-      (programId ? titles.get(programId)?.get(r.position) : undefined) ?? `الجلسة ${r.position}`,
+    title: v?.title || `الجلسة ${r.position}`,
     childName: r.enrollments?.child_profiles?.full_name ?? '',
     scheduledAt: r.scheduled_at,
     status: r.status,
+    adapted: v?.adapted ?? false,
+    adaptationReason: v?.reason ?? null,
   };
 }
 
@@ -88,8 +90,8 @@ export async function getGuardianSessions(): Promise<GuardianSessionRow[] | null
     .limit(300);
   if (error) return null;
 
-  const titles = await titlesFor(supabase, data);
-  return data.map((r) => toRow(r, titles));
+  const views = await viewsFor(supabase, data);
+  return data.map((r) => toRow(r, views));
 }
 
 export async function getGuardianSession(id: string): Promise<GuardianSessionDetail | null> {
@@ -101,8 +103,8 @@ export async function getGuardianSession(id: string): Promise<GuardianSessionDet
   const enrollmentId = data.enrollments?.id;
   if (!enrollmentId) return null;
 
-  const titles = await titlesFor(supabase, [data]);
-  const row = toRow(data, titles);
+  const views = await viewsFor(supabase, [data]);
+  const row = toRow(data, views);
 
   const [pendingRes, usedRes, feedbackRes] = await Promise.all([
     supabase

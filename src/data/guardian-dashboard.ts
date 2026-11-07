@@ -35,6 +35,9 @@ export type GuardianReport = {
   skill: string;
   summary: string;
   homeRecommendation: string;
+  /** ما كيّفه المدرب داخل الجلسة، وسبب أي استبدال اعتمده المشرف (يظهران لولي الأمر بشفافية). */
+  adaptationNote: string;
+  adaptationReason: string;
 };
 
 export type GuardianDashboard = {
@@ -122,43 +125,35 @@ export async function getGuardianDashboard(): Promise<GuardianDashboard | null> 
   const reportsRes = await supabase
     .from('session_reports')
     .select(
-      'id, attendance, summary, home_recommendation, sessions(position, scheduled_at, enrollment_id)',
+      'id, attendance, summary, home_recommendation, adaptation_note, sessions(id, position, scheduled_at, enrollment_id)',
     )
     .order('created_at', { ascending: false })
     .limit(3);
   if (reportsRes.error) return null;
 
-  const programByEnrollment = new Map<string, string>();
-  const planIds = new Set<string>();
-  for (const e of enrollmentsRes.data) planIds.add(e.id);
-  const outlineCache = new Map<string, Map<number, string>>();
-  if (reportsRes.data.length > 0) {
-    const { data: plans } = await supabase
-      .from('enrollments')
-      .select('id, program_plans(program_id)')
-      .in('id', [...planIds]);
-    plans?.forEach((p) => {
-      if (p.program_plans?.program_id) programByEnrollment.set(p.id, p.program_plans.program_id);
-    });
-    for (const programId of new Set(programByEnrollment.values())) {
-      const { data: rows } = await supabase.rpc('program_outline', { p_program: programId });
-      outlineCache.set(programId, new Map((rows ?? []).map((r) => [r.session_position, r.title])));
-    }
+  // عنوان الجلسة الفعلي وسبب التكييف من دالة تحصر النتائج في أسرتي (العنوان يتبع المحتوى بعد الاستبدال).
+  const sessionIds = reportsRes.data.flatMap((r) => (r.sessions ? [r.sessions.id] : []));
+  const views = new Map<string, { title: string; reason: string | null }>();
+  if (sessionIds.length > 0) {
+    const { data: rows } = await supabase.rpc('guardian_session_view', { p_sessions: sessionIds });
+    for (const v of rows ?? [])
+      views.set(v.session_id, { title: v.title, reason: v.adaptation_reason });
   }
 
   const reports: GuardianReport[] = reportsRes.data.flatMap((r) => {
     const s = r.sessions;
     if (!s?.scheduled_at) return [];
-    const programId = programByEnrollment.get(s.enrollment_id);
-    const title = programId ? outlineCache.get(programId)?.get(s.position) : undefined;
+    const view = views.get(s.id);
     return [
       {
         id: r.id,
         sessionDate: s.scheduled_at,
         attended: r.attendance === 'present',
-        skill: title ?? `الجلسة ${s.position}`,
+        skill: view?.title || `الجلسة ${s.position}`,
         summary: r.summary ?? '',
         homeRecommendation: r.home_recommendation ?? '',
+        adaptationNote: r.adaptation_note ?? '',
+        adaptationReason: view?.reason ?? '',
       },
     ];
   });

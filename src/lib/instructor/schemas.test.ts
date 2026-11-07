@@ -40,4 +40,20 @@ describe('sessionReportSchema', () => {
       }).success,
     ).toBe(false);
   });
+  it('ملاحظة التكييف اختيارية وحدها 1000 حرف', () => {
+    expect(
+      sessionReportSchema.safeParse({
+        sessionId: id,
+        attendance: 'absent',
+        adaptationNote: 'استبدلتُ المثال بقصة من حياة الطفل',
+      }).success,
+    ).toBe(true);
+    expect(
+      sessionReportSchema.safeParse({
+        sessionId: id,
+        attendance: 'absent',
+        adaptationNote: 'x'.repeat(1001),
+      }).success,
+    ).toBe(false);
+  });
 });

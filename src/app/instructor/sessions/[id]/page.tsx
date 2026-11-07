@@ -2,17 +2,25 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { cancelSessionByInstructorAction } from '@/actions/instructor';
+import {
+  cancelSessionByInstructorAction,
+  cancelSessionSwapAction,
+  requestSessionSwapAction,
+} from '@/actions/instructor';
 import { reportIncidentAction, requestSessionChangeAction } from '@/actions/session-support';
 import { IntakeSummary } from '@/components/intake/IntakeSummary';
 import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
 import { CancelSessionForm } from '@/components/trainer/CancelSessionForm';
+import { CancelSwapForm } from '@/components/trainer/CancelSwapForm';
+import { SwapRequestForm } from '@/components/trainer/SwapRequestForm';
 import { LoadError } from '@/components/ui/PageStates';
 import { secondaryButton } from '@/components/ui/styles';
 import { cardClass } from '@/components/ui/styles';
 import { getChildIntakeForInstructor } from '@/data/instructor-child';
 import { cancelMode, getSessionForReport } from '@/data/instructor-dashboard';
+import { getSwapPanel } from '@/data/session-adaptation';
+import { SWAP_KIND_LABELS, SWAP_STATUS_LABELS } from '@/lib/curriculum/adaptation';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 
@@ -28,7 +36,10 @@ export default async function InstructorSessionPage({ params }: Props) {
   const s = await getSessionForReport(id);
   if (!s) notFound();
   const cancel = cancelMode(s);
-  const intake = s.childId ? await getChildIntakeForInstructor(s.childId) : null;
+  const [intake, swap] = await Promise.all([
+    s.childId ? getChildIntakeForInstructor(s.childId) : null,
+    getSwapPanel(s.id),
+  ]);
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
@@ -67,6 +78,60 @@ export default async function InstructorSessionPage({ params }: Props) {
           <IntakeSummary assessment={intake.assessment} />
         ) : (
           <LoadError what="استبيان ولي الأمر" />
+        )}
+      </section>
+
+      <section aria-label="تكييف الجلسة" className={card}>
+        <h2 className="font-bold">تكييف الجلسة لهذا الطفل</h2>
+        <p className="text-sm text-raed-green/70">
+          هدف الجلسة ونشاطها الأساسي ثابتان، ولك أن تكيّف الأمثلة والنقاش داخلها وتسجّل ذلك في
+          التقرير. وإن رأيت أن جلسة أخرى من المحور نفسه أنسب للطفل الآن فاقترحها هنا؛ تنفذ بموافقة
+          مشرف الجودة، ويرى ولي الأمر السبب.
+        </p>
+        {swap ? (
+          <>
+            <p className="text-sm">
+              رصيد تكييف الخطة:{' '}
+              <span className="font-bold tabular-nums">
+                {swap.used} من {swap.cap}
+              </span>
+            </p>
+            {swap.requests.length > 0 ? (
+              <ul className="space-y-2">
+                {swap.requests.map((r) => (
+                  <li key={r.id} className="space-y-1 rounded-xl bg-raed-sand/40 px-3 py-2 text-sm">
+                    <p>
+                      <span className="font-semibold">{SWAP_STATUS_LABELS[r.status]}</span> ·{' '}
+                      {SWAP_KIND_LABELS[r.kind]} ← «{r.toTitle}» ·{' '}
+                      {formatCairoDateTime(r.createdAt)}
+                    </p>
+                    <p className="whitespace-pre-wrap text-raed-green/80">{r.reason}</p>
+                    {r.decisionNote ? (
+                      <p className="whitespace-pre-wrap text-raed-green/80">
+                        ملاحظة المشرف: {r.decisionNote}
+                      </p>
+                    ) : null}
+                    {r.status === 'pending' ? (
+                      <CancelSwapForm action={cancelSessionSwapAction} requestId={r.id} />
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {swap.canRequest && !swap.requests.some((r) => r.status === 'pending') ? (
+              swap.cap === 0 ? (
+                <p className="text-sm text-raed-green/70">استبدال الجلسات غير متاح لهذه الخطة.</p>
+              ) : (
+                <SwapRequestForm
+                  action={requestSessionSwapAction}
+                  sessionId={s.id}
+                  options={swap.options}
+                />
+              )
+            ) : null}
+          </>
+        ) : (
+          <LoadError what="بدائل الجلسة" />
         )}
       </section>
 

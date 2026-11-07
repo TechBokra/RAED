@@ -10,6 +10,7 @@ import {
   type SignedUpload,
   signUpload,
 } from '@/lib/cloudinary';
+import { cancelSwapSchema, swapRequestSchema } from '@/lib/curriculum/adaptation';
 import { dbFail } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { buildSchedule } from '@/lib/instructor/availability';
@@ -33,6 +34,7 @@ export async function submitSessionReportAction(
     objectivesMet: formOptional(formData, 'objectivesMet'),
     summary: formOptional(formData, 'summary'),
     homeRecommendation: formOptional(formData, 'homeRecommendation'),
+    adaptationNote: formOptional(formData, 'adaptationNote'),
   });
   if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
@@ -46,6 +48,9 @@ export async function submitSessionReportAction(
     ...(d.attendance === 'present' && d.participation ? { p_participation: d.participation } : {}),
     ...(d.summary ? { p_summary: d.summary } : {}),
     ...(d.homeRecommendation ? { p_home_recommendation: d.homeRecommendation } : {}),
+    ...(d.attendance === 'present' && d.adaptationNote
+      ? { p_adaptation_note: d.adaptationNote }
+      : {}),
   });
   if (error) return dbFail('submitSessionReport failed', error);
 
@@ -177,4 +182,48 @@ export async function signTrainerPhotoUploadAction(): Promise<Result<SignedUploa
   const config = getCloudinaryConfig();
   if (!config) return fail('رفع الصور غير مهيأ بعد. تواصل مع الإدارة.');
   return ok(signUpload(folder, config));
+}
+
+/** المدرب يقترح استبدال جلسة أو تبديل موضعها ببديل من المنهج نفسه. القاعدة تتحقق من المحور والسقف والملكية وتُشعر المشرف. */
+export async function requestSessionSwapAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireRole(['instructor']);
+  const parsed = parseInput(swapRequestSchema, {
+    sessionId: formString(formData, 'sessionId'),
+    targetId: formString(formData, 'targetId'),
+    reason: formString(formData, 'reason'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const { error } = await supabase.rpc('request_session_swap', {
+    p_session: parsed.data.sessionId,
+    p_target: parsed.data.targetId,
+    p_reason: parsed.data.reason,
+  });
+  if (error) return dbFail('requestSessionSwap failed', error);
+
+  revalidatePath(`/instructor/sessions/${parsed.data.sessionId}`);
+  return ok({ message: 'أُرسل اقتراحك لمشرف الجودة. ستصلك نتيجة المراجعة في الإشعارات.' });
+}
+
+/** المدرب يسحب اقتراحًا معلّقًا. */
+export async function cancelSessionSwapAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireRole(['instructor']);
+  const parsed = parseInput(cancelSwapSchema, { requestId: formString(formData, 'requestId') });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const { error } = await supabase.rpc('cancel_session_swap', { p_request: parsed.data.requestId });
+  if (error) return dbFail('cancelSessionSwap failed', error);
+
+  revalidatePath('/instructor');
+  return ok({ message: 'سُحب الاقتراح.' });
 }

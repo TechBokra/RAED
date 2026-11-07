@@ -3,6 +3,11 @@
 import { revalidatePath } from 'next/cache';
 
 import { requirePermission } from '@/lib/auth/session';
+import {
+  ADAPTATION_KEY,
+  adaptationSettingSchema,
+  decideSwapSchema,
+} from '@/lib/curriculum/adaptation';
 import { dbFail } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { log } from '@/lib/log';
@@ -110,4 +115,54 @@ export async function setAbsenceJustifiedAction(
   if (error) return dbFail('setAbsenceJustified failed', error);
   revalidatePath('/admin/quality');
   return ok({ message: parsed.data.justified === 'true' ? 'بُرّر الغياب.' : 'سُحب التبرير.' });
+}
+
+/** قرار مشرف الجودة في اقتراح تكييف جلسة: الموافقة تطبّق التغيير وتُشعر المدرب والأسرة، والرفض يحتاج سببًا. */
+export async function decideSessionSwapAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canReviewQuality');
+  const parsed = parseInput(decideSwapSchema, {
+    requestId: formString(formData, 'requestId'),
+    decision: formString(formData, 'decision'),
+    note: formOptional(formData, 'note'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+  const approve = parsed.data.decision === 'approve';
+  const { error } = await supabase.rpc('decide_session_swap', {
+    p_request: parsed.data.requestId,
+    p_approve: approve,
+    ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
+  });
+  if (error) return dbFail('decideSessionSwap failed', error);
+  revalidatePath('/admin/quality');
+  return ok({
+    message: approve
+      ? 'اعتُمد التكييف وأُشعر المدرب والأسرة.'
+      : 'رُفض الاقتراح وأُعلم المدرب بالسبب.',
+  });
+}
+
+/** نسبة التكييف الأقصى من الخطة. القاعدة تتحقق وتدقّق. */
+export async function saveAdaptationSettingAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canManageSettings');
+  const parsed = parseInput(adaptationSettingSchema, {
+    maxPercent: formString(formData, 'maxPercent'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+  const { error } = await supabase.rpc('admin_set_curriculum_setting', {
+    p_key: ADAPTATION_KEY,
+    p_value: parsed.data,
+  });
+  if (error) return dbFail('saveAdaptationSetting failed', error);
+  revalidatePath('/admin/quality');
+  return ok({ message: 'حُفظت نسبة التكييف.' });
 }
