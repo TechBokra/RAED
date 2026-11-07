@@ -8,6 +8,7 @@ import { WEEKDAYS } from '@/lib/enrollment/schemas';
 import type { InstallmentScheme } from '@/lib/finance/model';
 import { formatEgp } from '@/lib/format';
 import { CONSENT_ITEMS, GUARDIAN_AUTHORITY_TEXT } from '@/lib/legal/consent';
+import { consentLabel } from '@/lib/recording/policy';
 import type { FormAction } from '@/lib/result';
 
 type Plan = {
@@ -26,9 +27,18 @@ type Props = {
   schemes?: InstallmentScheme[];
   /** لم يوافق الولي بعد على النسخة الحالية من الشروط والسياسات. */
   needsConsent?: boolean;
+  /** تسجيل الجلسات مفتوح: مدة الحفظ بالأيام، فيظهر مربع الموافقة. null = مغلق. */
+  recordingDays?: number | null;
 };
 
-export function EnrollForm({ action, childId, plans, schemes = [], needsConsent = false }: Props) {
+export function EnrollForm({
+  action,
+  childId,
+  plans,
+  schemes = [],
+  needsConsent = false,
+  recordingDays = null,
+}: Props) {
   const [state, formAction, pending] = useActionState(action, null);
   const error = state && !state.success ? state : null;
 
@@ -164,6 +174,18 @@ export function EnrollForm({ action, childId, plans, schemes = [], needsConsent 
             </span>
           </label>
           {error?.field === 'consent' ? (
+            <p className="mt-2 text-sm text-red-600">{error.error}</p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {recordingDays ? (
+        <div className="rounded-xl border border-raed-green/15 bg-white p-4">
+          <label className="flex cursor-pointer items-start gap-3 text-sm">
+            <input type="checkbox" name="recordingConsent" required className="mt-1" />
+            <span>{consentLabel(recordingDays)}</span>
+          </label>
+          {error?.field === 'recordingConsent' ? (
             <p className="mt-2 text-sm text-red-600">{error.error}</p>
           ) : null}
         </div>

@@ -1,10 +1,10 @@
--- يختبر: تسجيل «مستخدم» 13–18، كود الربط، ربط ولي الأمر، حدّ المحاولات، وحراس الأعمدة.
+-- يختبر: تسجيل «مستخدم» 15–18، كود الربط، ربط ولي الأمر، حدّ المحاولات، وحراس الأعمدة.
 \set ON_ERROR_STOP on
 \set QUIET on
 
 select t.as_service();
 
--- ١) التسجيل: الدور من بيانات التسجيل فقط حين signup_kind = member وعمر 13–18
+-- ١) التسجيل: الدور من بيانات التسجيل فقط حين signup_kind = member وعمر 15–18
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000a0001', 'teen@example.test',
    jsonb_build_object('full_name', 'مراهق', 'signup_kind', 'member', 'birth_date', (current_date - interval '15 years')::date)),
@@ -20,6 +20,8 @@ insert into auth.users (id, email, raw_user_meta_data) values
    jsonb_build_object('full_name', 'متحايل', 'signup_kind', 'super_admin', 'role', 'super_admin', 'birth_date', (current_date - interval '15 years')::date)),
   ('00000000-0000-0000-0000-0000000a0007', 'adult18@example.test',
    jsonb_build_object('full_name', 'ثمانية عشر', 'signup_kind', 'member', 'birth_date', (current_date - interval '19 years' - interval '1 day')::date)),
+  ('00000000-0000-0000-0000-0000000a0009', 'teen14@example.test',
+   jsonb_build_object('full_name', 'أربعة عشر', 'signup_kind', 'member', 'birth_date', (current_date - interval '14 years')::date)),
   ('00000000-0000-0000-0000-0000000b0a01', 'g1@example.test', '{"full_name":"ولي أمر ١"}'),
   ('00000000-0000-0000-0000-0000000b0a02', 'g2@example.test', '{"full_name":"ولي أمر ٢"}'),
   ('00000000-0000-0000-0000-0000000b0a03', 'boss@example.test', '{}');
@@ -33,6 +35,8 @@ select t.ok((select role from public.user_profiles where id = '00000000-0000-000
 select t.ok((select role from public.user_profiles where id = '00000000-0000-0000-0000-0000000a0005') = 'guardian', 'بلا signup_kind = ولي أمر');
 select t.ok((select role from public.user_profiles where id = '00000000-0000-0000-0000-0000000a0006') = 'guardian', 'لا تصعيد عبر بيانات التسجيل');
 select t.ok((select role from public.user_profiles where id = '00000000-0000-0000-0000-0000000a0007') = 'guardian', 'عمر 19 فأكثر = خارج النطاق');
+select t.ok((select role from public.user_profiles where id = '00000000-0000-0000-0000-0000000a0009') = 'guardian', 'عمر 14 لا يصير مستخدمًا (يضيفه ولي أمره)');
+select t.ok((select birth_date is null from public.user_profiles where id = '00000000-0000-0000-0000-0000000a0009'), 'ولا يُحفظ تاريخ ميلاده');
 
 -- ٢) حراس الأعمدة: لا يغيّر المستخدم عمره ولا دوره
 select t.as_user('00000000-0000-0000-0000-0000000a0001');
@@ -111,7 +115,7 @@ select t.ok((public.preview_member_link('ABCDEFGH') ->> 'status') = 'invalid', '
 select t.as_service();
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000a0008', 'teen2@example.test',
-   jsonb_build_object('full_name', 'مراهقة', 'signup_kind', 'member', 'birth_date', (current_date - interval '14 years')::date));
+   jsonb_build_object('full_name', 'مراهقة', 'signup_kind', 'member', 'birth_date', (current_date - interval '16 years')::date));
 select t.as_user('00000000-0000-0000-0000-0000000a0008');
 insert into codes select 3, public.create_member_link_code() ->> 'code';
 select t.as_service();

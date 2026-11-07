@@ -8,6 +8,7 @@ import { redirect } from 'next/navigation';
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { getGatewayAvailability } from '@/data/finance';
 import { hasCurrentConsents } from '@/data/guardian-consents';
+import { getRecordingConfig } from '@/data/recording';
 import { requireGuardianAccount } from '@/lib/auth/session';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import {
@@ -17,6 +18,7 @@ import {
   receiptMethodSchema,
 } from '@/lib/enrollment/schemas';
 import { formString, parseInput } from '@/lib/forms';
+import { isUuid } from '@/lib/ids';
 import { CURRENT_CONSENT_VERSION } from '@/lib/legal/consent';
 import { log } from '@/lib/log';
 import { createCheckoutSession } from '@/lib/payments/xpay-client';
@@ -58,6 +60,12 @@ export async function createEnrollmentAction(
     if (consentError) return dbFail('recordConsents failed', consentError);
   }
 
+  // تسجيل الجلسات: إن كان مفتوحًا يلزم قبول ولي الأمر قبل الاشتراك (يمكنه سحبه لاحقًا من صفحة الاشتراك).
+  const recording = await getRecordingConfig();
+  if (recording.enabled && formString(formData, 'recordingConsent') !== 'on') {
+    return fail('يلزم الموافقة على تسجيل الجلسات للمتابعة.', 'recordingConsent');
+  }
+
   const { data, error } = await supabase
     .from('enrollments')
     .insert({
@@ -79,8 +87,44 @@ export async function createEnrollmentAction(
     return fail(message, message.includes('كود الخصم') ? 'discountCode' : undefined);
   }
 
+  if (recording.enabled) {
+    // فشل تسجيل الموافقة لا يُفشل الاشتراك: تبقى الجلسات بلا تسجيل ويمنحها الولي من صفحة الاشتراك.
+    const { error: consentError } = await supabase.rpc('set_recording_consent', {
+      p_enrollment: data.id,
+      p_grant: true,
+    });
+    if (consentError) log.error('set_recording_consent failed', { code: consentError.code });
+  }
+
   revalidatePath('/account');
   redirect(`/account/enrollments/${data.id}`);
+}
+
+/** منح موافقة تسجيل الجلسات أو سحبها لاشتراك. القاعدة تتحقق أن المنفِّذ ولي الاشتراك وأن الإعداد مفتوح للمنح. */
+export async function setRecordingConsentAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireGuardianAccount();
+  const enrollmentId = formString(formData, 'enrollmentId');
+  const grant = formString(formData, 'grant');
+  if (!isUuid(enrollmentId) || (grant !== 'true' && grant !== 'false')) {
+    return fail('طلب غير صالح.');
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+  const { error } = await supabase.rpc('set_recording_consent', {
+    p_enrollment: enrollmentId,
+    p_grant: grant === 'true',
+  });
+  if (error) return dbFail('setRecordingConsent failed', error);
+  revalidatePath(`/account/enrollments/${enrollmentId}`);
+  return ok({
+    message:
+      grant === 'true'
+        ? 'سُجّلت موافقتك على تسجيل الجلسات.'
+        : 'سُحبت موافقتك. لن تُسجَّل جلسات هذا الاشتراك بعد الآن.',
+  });
 }
 
 /** رفع إيصال الدفع: الملف في مجلد الولي (سياسة التخزين تفرض ذلك) ثم تسليمه عبر دالة القاعدة. */

@@ -68,20 +68,28 @@ function yearsAgo(years: number): string {
 describe('memberSignUpSchema', () => {
   const base = { fullName: 'سارة أحمد', email: 'sara@example.com', password: 'secret-pass-1' };
 
-  it('يقبل 13 و15 و18 سنة', () => {
-    for (const age of [13, 15, 18]) {
+  it('يقبل 15 و17 و18 سنة', () => {
+    for (const age of [15, 17, 18]) {
       expect(memberSignUpSchema.safeParse({ ...base, birthDate: yearsAgo(age) }).success).toBe(
         true,
       );
     }
   });
 
-  it('يرفض الأصغر من 13 برسالة توجّه لولي الأمر', () => {
+  it('يرفض الأصغر من 15 (ومنهم 13 و14) برسالة توجّه لولي الأمر', () => {
     const r = memberSignUpSchema.safeParse({ ...base, birthDate: yearsAgo(12) });
     expect(r.success).toBe(false);
     if (!r.success) {
       expect(firstIssue(r.error).field).toBe('birthDate');
       expect(r.error.issues[0]?.message).toContain('ولي أمرك');
+    }
+  });
+
+  it('يرفض 13 و14 سنة (يضيفهم ولي الأمر)', () => {
+    for (const age of [13, 14]) {
+      expect(memberSignUpSchema.safeParse({ ...base, birthDate: yearsAgo(age) }).success).toBe(
+        false,
+      );
     }
   });
 

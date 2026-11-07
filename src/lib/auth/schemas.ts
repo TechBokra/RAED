@@ -26,24 +26,27 @@ export const signUpSchema = z.object({
   password,
 });
 
-/** تسجيل «مستخدم»: من 13 إلى 18 سنة (مطابق لقيد القاعدة)، بتاريخ ميلاد صحيح. */
+/** أصغر عمر لإنشاء حساب «مستخدم» بنفسه (قرار 7 نوفمبر؛ دونه يضيفه ولي أمره). */
+const MEMBER_MIN_AGE = 15;
+
+/** تسجيل «مستخدم»: من 15 إلى 18 سنة (مطابق لقيد القاعدة)، بتاريخ ميلاد صحيح. */
 export const memberSignUpSchema = signUpSchema
   .extend({ birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'اختر تاريخ ميلادك') })
   .superRefine((v, ctx) => {
     const age = ageInYears(v.birthDate, cairoToday());
     if (age === null) {
       ctx.addIssue({ code: 'custom', path: ['birthDate'], message: 'تاريخ الميلاد غير صحيح' });
-    } else if (age < 13) {
+    } else if (age < MEMBER_MIN_AGE) {
       ctx.addIssue({
         code: 'custom',
         path: ['birthDate'],
-        message: 'حساب «مستخدم» لمن عمره 13 سنة فأكثر. يسجّل ولي أمرك ويضيفك من حسابه.',
+        message: 'حساب «مستخدم» لمن عمره 15 سنة فأكثر. يسجّل ولي أمرك ويضيفك من حسابه.',
       });
     } else if (age > 18) {
       ctx.addIssue({
         code: 'custom',
         path: ['birthDate'],
-        message: 'البرامج الحالية لأعمار من 13 إلى 18 سنة.',
+        message: 'البرامج الحالية لأعمار من 15 إلى 18 سنة.',
       });
     }
   });

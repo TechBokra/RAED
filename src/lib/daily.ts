@@ -3,7 +3,8 @@
  *
  * قواعد حماية الطفل (AI-BRIEF):
  *  - غرفة خاصة بتذاكر دخول شخصية قصيرة العمر؛ لا رابط عام يُتداول.
- *  - التسجيل غير مفعّل: لا نضبط خصائص التسجيل أبدًا.
+ *  - التسجيل مغلق افتراضيًا: لا تُضبط خصائصه إلا حين يطلبه المستدعي صراحةً
+ *    (الإعداد مفتوح وولي الأمر وافق، والقرار في `actions/session-join.ts`).
  *  - عدد الحضور محدود (طفل + مدرب + ولي الأمر).
  */
 
@@ -29,7 +30,7 @@ export function roomNameFor(sessionId: string): string {
   return `raed-${sessionId}`;
 }
 
-export function buildRoomRequest(sessionId: string, scheduledAtIso: string) {
+export function buildRoomRequest(sessionId: string, scheduledAtIso: string, recording = false) {
   const exp = Math.floor((new Date(scheduledAtIso).getTime() + CLOSES_AFTER_MS) / 1000);
   return {
     name: roomNameFor(sessionId),
@@ -40,6 +41,8 @@ export function buildRoomRequest(sessionId: string, scheduledAtIso: string) {
       max_participants: 3,
       enable_chat: false,
       enable_screenshare: false,
+      // خاصية الغرفة تُكتب عند إنشائها ولا تتغير: لا تسجيل لغرفة أُنشئت بدونه ولو فُتح الإعداد بعدها.
+      ...(recording ? { enable_recording: 'cloud' as const } : {}),
     },
   };
 }
@@ -49,6 +52,8 @@ export function buildTokenRequest(params: {
   userName: string;
   isOwner: boolean;
   expiresAt: Date;
+  /** يبدأ التسجيل السحابي بدخول هذا المشارك (المدرب المالك فقط، والغرفة مهيّأة للتسجيل). */
+  startRecording?: boolean;
 }) {
   return {
     properties: {
@@ -56,6 +61,7 @@ export function buildTokenRequest(params: {
       user_name: params.userName.slice(0, 40),
       is_owner: params.isOwner,
       exp: Math.floor(params.expiresAt.getTime() / 1000),
+      ...(params.startRecording && params.isOwner ? { start_cloud_recording: true } : {}),
     },
   };
 }

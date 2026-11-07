@@ -39,7 +39,7 @@ export function AuthForm({ mode, action, next }: Props) {
         <Field
           id="birthDate"
           label="تاريخ ميلادك"
-          hint="من 13 إلى 18 سنة. نستخدمه لتحديد برنامجك المناسب لعمرك."
+          hint="من 15 إلى 18 سنة. نستخدمه لتحديد برنامجك المناسب لعمرك."
           error={err('birthDate')}
         >
           <input

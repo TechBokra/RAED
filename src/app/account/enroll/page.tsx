@@ -8,6 +8,7 @@ import { isFeatureEnabled } from '@/data/feature-flags';
 import { getAvailableSchemes } from '@/data/finance';
 import { hasCurrentConsents } from '@/data/guardian-consents';
 import { getEnrollOptions } from '@/data/guardian-enrollment';
+import { getRecordingConfig } from '@/data/recording';
 import { isUuid } from '@/lib/ids';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
@@ -24,6 +25,7 @@ export default async function EnrollPage({ searchParams }: Props) {
   if (!options) notFound();
   const needsConsent = (await hasCurrentConsents()) !== true;
   const enrollmentOpen = await isFeatureEnabled('enrollment.open');
+  const recording = await getRecordingConfig();
   const schemes = enrollmentOpen && options.reason === 'ok' ? await getAvailableSchemes() : [];
 
   return (
@@ -73,6 +75,7 @@ export default async function EnrollPage({ searchParams }: Props) {
             plans={options.plans}
             schemes={schemes}
             needsConsent={needsConsent}
+            recordingDays={recording.enabled ? recording.retentionDays : null}
           />
         </>
       ) : (

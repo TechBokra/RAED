@@ -2612,6 +2612,10 @@ export type Database = {
         Args: { p_hidden: boolean; p_id: string; p_kind: string };
         Returns: undefined;
       };
+      admin_set_policy_setting: {
+        Args: { p_key: string; p_value: Json };
+        Returns: undefined;
+      };
       admin_unlink_member: {
         Args: { p_member: string; p_reason: string };
         Returns: undefined;
@@ -2637,6 +2641,10 @@ export type Database = {
       assign_daily_challenges: { Args: { p_date?: string }; Returns: number };
       assign_instructor: {
         Args: { p_enrollment: string; p_instructor: string };
+        Returns: undefined;
+      };
+      audit_recording_event: {
+        Args: { p_action: string; p_recording: string; p_session: string };
         Returns: undefined;
       };
       available_installment_schemes: {
@@ -2845,6 +2853,10 @@ export type Database = {
           due_on: string;
           seq: number;
         }[];
+      };
+      set_recording_consent: {
+        Args: { p_enrollment: string; p_grant: boolean };
+        Returns: undefined;
       };
       start_independent_member: { Args: never; Returns: string };
       submit_challenge_answer: {

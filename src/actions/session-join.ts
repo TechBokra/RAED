@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 
+import { getSessionRecordingState } from '@/data/recording';
 import { getSessionJoinView } from '@/data/session-join';
 import { requireUser } from '@/lib/auth/session';
 import { createMeetingToken, ensureRoom } from '@/lib/daily-client';
@@ -26,7 +27,9 @@ export async function joinSessionAction(formData: FormData): Promise<void> {
   if (!view) redirect('/');
   if (view.window.state !== 'open') redirect(`${back}?e=window`);
 
-  const room = await ensureRoom(sessionId, view.scheduledAt);
+  // التسجيل: الإعداد مفتوح ووافق ولي الأمر. الغرفة تُهيّأ عند إنشائها، والتذكرة تبدأه للمدرب فقط.
+  const { recorded: wantRecording } = await getSessionRecordingState(sessionId);
+  const room = await ensureRoom(sessionId, view.scheduledAt, wantRecording);
   if (!room) redirect(`${back}?e=room`);
 
   // نحفظ اسم الغرفة ورابطها على الجلسة (الكتابة للخادم فقط). فشل الحفظ لا يمنع الدخول.
@@ -44,6 +47,8 @@ export async function joinSessionAction(formData: FormData): Promise<void> {
     userName: profile.fullName.split(' ')[0] ?? 'مشارك',
     isOwner: view.role === 'instructor',
     expiresAt: view.window.expiresAt,
+    // لا يبدأ إلا لغرفة مهيّأة فعلًا ولاشتراك موافِق (سُحبت الموافقة بعد إنشاء الغرفة = لا تسجيل).
+    startRecording: wantRecording && room.recording,
   });
   if (!token) redirect(`${back}?e=room`);
 

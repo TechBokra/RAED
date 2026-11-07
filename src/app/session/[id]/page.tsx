@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { joinSessionAction } from '@/actions/session-join';
+import { getSessionRecordingState } from '@/data/recording';
 import { getSessionJoinView, isDailyConfigured } from '@/data/session-join';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
+import { recordingNotice } from '@/lib/recording/policy';
 
 export const metadata: Metadata = { title: 'الجلسة | رائد' };
 
@@ -26,6 +28,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
   if (!view) notFound();
 
   const home = homePathForRole(profile.role);
+  const { config: recCfg, recorded } = await getSessionRecordingState(view.id);
 
   return (
     <div className="min-h-screen bg-raed-cream text-raed-green">
@@ -67,7 +70,10 @@ export default async function SessionPage({ params, searchParams }: Props) {
                 {view.role === 'instructor' ? 'بدء الجلسة' : 'انضمام للجلسة'}
               </button>
               <p className="mt-3 text-xs text-raed-green/70">
-                الغرفة خاصة، والجلسة غير مسجّلة. لا تشارك رابط الدخول مع أحد.
+                {recorded
+                  ? `الغرفة خاصة. ${recordingNotice(recCfg.retentionDays)}`
+                  : 'الغرفة خاصة، والجلسة غير مسجّلة.'}{' '}
+                لا تشارك رابط الدخول مع أحد.
               </p>
             </form>
           ) : (

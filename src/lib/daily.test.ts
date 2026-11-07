@@ -33,6 +33,20 @@ describe('طلبات Daily', () => {
     expect(JSON.stringify(r)).not.toMatch(/record/i);
     expect(r.properties.exp).toBe(Math.floor(at('2026-11-10T16:00:00Z').getTime() / 1000));
   });
+  it('الغرفة تُهيّأ للتسجيل السحابي حين يُطلب فقط', () => {
+    const r = buildRoomRequest('abc', start, true);
+    expect(r.properties).toMatchObject({ enable_recording: 'cloud', max_participants: 3 });
+    expect(r.properties.enable_screenshare).toBe(false);
+  });
+  it('التذكرة تبدأ التسجيل للمالك فقط وبطلب صريح', () => {
+    const base = { sessionId: 'abc', userName: 'م', expiresAt: at('2026-11-10T16:00:00Z') };
+    const owner = buildTokenRequest({ ...base, isOwner: true, startRecording: true });
+    expect(owner.properties).toMatchObject({ start_cloud_recording: true });
+    const guest = buildTokenRequest({ ...base, isOwner: false, startRecording: true });
+    expect(JSON.stringify(guest)).not.toMatch(/record/i);
+    const plain = buildTokenRequest({ ...base, isOwner: true });
+    expect(JSON.stringify(plain)).not.toMatch(/record/i);
+  });
   it('التذكرة باسم الشخص وللغرفة نفسها، والمالك المدرب فقط', () => {
     const t = buildTokenRequest({
       sessionId: 'abc',

@@ -3,16 +3,19 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import {
+  setRecordingConsentAction,
   startGatewayPaymentAction,
   submitInstallmentReceiptAction,
   submitReceiptAction,
 } from '@/actions/enrollment';
 import { GatewayPayButton } from '@/components/forms/GatewayPayButton';
 import { ReceiptForm } from '@/components/forms/ReceiptForm';
+import { RecordingConsentCard } from '@/components/forms/RecordingConsentCard';
 import { TrainerProfileCard } from '@/components/trainer/TrainerProfileCard';
 import { cardClass } from '@/components/ui/styles';
 import { getEnrollmentInstallments, getGatewayAvailability } from '@/data/finance';
 import { getEnrollmentTrainer, getEnrollmentView } from '@/data/guardian-enrollment';
+import { getRecordingConfig } from '@/data/recording';
 import { cairoToday } from '@/lib/cairo-time';
 import { INSTALLMENT_STATUS_LABELS, isOverdue } from '@/lib/finance/model';
 import { formatCairoDate, formatEgp } from '@/lib/format';
@@ -32,10 +35,11 @@ export default async function EnrollmentPage({ params, searchParams }: Props) {
   if (!isUuid(id)) notFound();
   const e = await getEnrollmentView(id);
   if (!e) notFound();
-  const [trainer, installments, gateway] = await Promise.all([
+  const [trainer, installments, gateway, recording] = await Promise.all([
     e.status === 'active' ? getEnrollmentTrainer(id) : null,
     getEnrollmentInstallments(id),
     getGatewayAvailability(),
+    getRecordingConfig(),
   ]);
   const multi = (installments?.length ?? 0) > 1;
   const first = installments?.find((i) => i.seq === 1);
@@ -132,6 +136,15 @@ export default async function EnrollmentPage({ params, searchParams }: Props) {
         <p role="status" className="rounded-2xl bg-white px-6 py-5">
           اشتراكك نشط. تجد مواعيد جلساتك في لوحتك.
         </p>
+      ) : null}
+
+      {recording.enabled && e.status !== 'cancelled' ? (
+        <RecordingConsentCard
+          action={setRecordingConsentAction}
+          enrollmentId={e.id}
+          retentionDays={recording.retentionDays}
+          consented={Boolean(e.recordingConsentAt)}
+        />
       ) : null}
 
       {multi && installments ? (

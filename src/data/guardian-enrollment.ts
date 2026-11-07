@@ -102,6 +102,8 @@ export type EnrollmentView = {
   discountAmount: number;
   reference: string;
   paymentMethod: string | null;
+  /** وقت موافقة ولي الأمر على تسجيل الجلسات، أو null (لم يوافق أو سحب). */
+  recordingConsentAt: string | null;
   instructions: PaymentInstructions;
 };
 
@@ -118,7 +120,7 @@ export async function getEnrollmentView(id: string): Promise<EnrollmentView | nu
   const { data: e, error } = await supabase
     .from('enrollments')
     .select(
-      'id, status, amount, discount_amount, payment_reference, payment_method, child_profiles(full_name), program_plans(name, sessions_count, price_total)',
+      'id, status, amount, discount_amount, payment_reference, payment_method, recording_consent_at, child_profiles(full_name), program_plans(name, sessions_count, price_total)',
     )
     .eq('id', id)
     .maybeSingle();
@@ -141,6 +143,7 @@ export async function getEnrollmentView(id: string): Promise<EnrollmentView | nu
     discountAmount: Number(e.discount_amount),
     reference: e.payment_reference,
     paymentMethod: e.payment_method,
+    recordingConsentAt: e.recording_consent_at,
     instructions: {
       instapay: settingText(rows, PAYMENT_SETTING_KEYS.instapay),
       vodafoneCash: settingText(rows, PAYMENT_SETTING_KEYS.vodafoneCash),

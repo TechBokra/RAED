@@ -21,11 +21,11 @@ export default async function MemberSignUpPage() {
       <main className="mx-auto w-full max-w-md flex-1 px-4 py-12">
         <h1 className="mb-2 text-3xl font-bold">إنشاء حساب مستخدم</h1>
         <p className="mb-4 leading-7 text-raed-green/70">
-          لمن عمره من 13 إلى 18 سنة. بعد التسجيل تحصل على كود تعطيه لولي أمرك ليربط حسابك بحسابه؛ هو
+          لمن عمره من 15 إلى 18 سنة. بعد التسجيل تحصل على كود تعطيه لولي أمرك ليربط حسابك بحسابه؛ هو
           من يشترك ويدفع ويتابع تقدّمك، وأنت تتدرّب وتحلّ تحدياتك.
         </p>
         <p className="mb-8 text-sm text-raed-green/70">
-          أقل من 13 سنة؟ يسجّل ولي أمرك من{' '}
+          أقل من 15 سنة؟ يسجّل ولي أمرك من{' '}
           <Link href="/signup" className="font-semibold underline">
             حساب ولي الأمر
           </Link>{' '}
