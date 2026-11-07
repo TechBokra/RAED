@@ -6,6 +6,7 @@ import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
 import { LoadError } from '@/components/ui/PageStates';
 import { getPublishedFaq } from '@/data/faq';
+import { getPublicWhatsapp } from '@/data/site-contact';
 import { getSiteSections } from '@/data/site-sections';
 import { getSupportEmail } from '@/lib/support';
 
@@ -21,7 +22,7 @@ export const revalidate = 300;
 
 export default async function FaqPage() {
   if (!(await getSiteSections())['page.faq']) notFound();
-  const items = await getPublishedFaq();
+  const [items, whatsapp] = await Promise.all([getPublishedFaq(), getPublicWhatsapp()]);
 
   return (
     <MarketingShell>
@@ -37,7 +38,7 @@ export default async function FaqPage() {
           <LoadError what="الأسئلة الشائعة" />
         </div>
       ) : (
-        <FaqClient items={items} supportEmail={getSupportEmail()} />
+        <FaqClient items={items} supportEmail={getSupportEmail()} whatsapp={whatsapp} />
       )}
     </MarketingShell>
   );

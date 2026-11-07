@@ -1,10 +1,11 @@
 'use client';
 
-import { ChevronDown, ChevronUp, Mail } from 'lucide-react';
+import { ChevronDown, ChevronUp, Mail, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 
 import type { FaqEntry } from '@/data/faq';
 import { FAQ_CATEGORIES } from '@/lib/site/faq';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 const CATEGORIES = [{ id: 'all', label: 'جميع الأسئلة' }, ...FAQ_CATEGORIES];
 
@@ -12,9 +13,11 @@ const CATEGORIES = [{ id: 'all', label: 'جميع الأسئلة' }, ...FAQ_CATE
 export function FaqClient({
   items,
   supportEmail,
+  whatsapp,
 }: {
   items: readonly FaqEntry[];
   supportEmail: string | null;
+  whatsapp: string | null;
 }) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
@@ -104,15 +107,28 @@ export function FaqClient({
               يسعدنا دائماً استقبال استفساراتك وسؤالك المباشر، وسنرد عليك بكل عناية.
             </p>
 
-            {supportEmail ? (
-              <div className="mt-6">
-                <a
-                  href={`mailto:${supportEmail}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-raed-green px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-raed-green-light transition-all"
-                >
-                  <Mail className="h-4 w-4 text-raed-orange" />
-                  <span>تواصل معنا عبر البريد: {supportEmail}</span>
-                </a>
+            {whatsapp || supportEmail ? (
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                {whatsapp ? (
+                  <a
+                    href={buildWhatsAppLink(whatsapp, 'السلام عليكم، لدي استفسار بخصوص منصة رائد')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-raed-green px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-raed-green-light transition-all"
+                  >
+                    <MessageCircle className="h-4 w-4 text-raed-orange" aria-hidden="true" />
+                    <span>تواصل معنا عبر واتساب</span>
+                  </a>
+                ) : null}
+                {supportEmail ? (
+                  <a
+                    href={`mailto:${supportEmail}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-raed-green/30 px-5 py-3 text-xs sm:text-sm font-bold text-raed-green hover:bg-raed-sand/50 transition-all"
+                  >
+                    <Mail className="h-4 w-4 text-raed-orange" aria-hidden="true" />
+                    <span>أو عبر البريد: {supportEmail}</span>
+                  </a>
+                ) : null}
               </div>
             ) : (
               <div className="mt-6 text-xs text-raed-green/70">
