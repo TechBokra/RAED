@@ -888,13 +888,72 @@ export type Database = {
           },
         ];
       };
+      instructor_profile_requests: {
+        Row: {
+          admin_feedback: string | null;
+          avatar_url: string | null;
+          bio: string;
+          created_at: string;
+          id: string;
+          instructor_id: string;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          specialties: string[];
+          status: string;
+          years_experience: number;
+        };
+        Insert: {
+          admin_feedback?: string | null;
+          avatar_url?: string | null;
+          bio: string;
+          created_at?: string;
+          id?: string;
+          instructor_id: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          specialties: string[];
+          status?: string;
+          years_experience: number;
+        };
+        Update: {
+          admin_feedback?: string | null;
+          avatar_url?: string | null;
+          bio?: string;
+          created_at?: string;
+          id?: string;
+          instructor_id?: string;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          specialties?: string[];
+          status?: string;
+          years_experience?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'instructor_profile_requests_instructor_id_fkey';
+            columns: ['instructor_id'];
+            isOneToOne: false;
+            referencedRelation: 'instructors';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'instructor_profile_requests_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       instructors: {
         Row: {
+          avatar_url: string | null;
           bio: string | null;
           created_at: string;
           display_name: string;
           id: string;
           pipeline_exempt: boolean;
+          profile_approved_at: string | null;
           specialties: string[];
           status: Database['public']['Enums']['instructor_status'];
           updated_at: string;
@@ -903,11 +962,13 @@ export type Database = {
           years_experience: number | null;
         };
         Insert: {
+          avatar_url?: string | null;
           bio?: string | null;
           created_at?: string;
           display_name: string;
           id?: string;
           pipeline_exempt?: boolean;
+          profile_approved_at?: string | null;
           specialties?: string[];
           status?: Database['public']['Enums']['instructor_status'];
           updated_at?: string;
@@ -916,11 +977,13 @@ export type Database = {
           years_experience?: number | null;
         };
         Update: {
+          avatar_url?: string | null;
           bio?: string | null;
           created_at?: string;
           display_name?: string;
           id?: string;
           pipeline_exempt?: boolean;
+          profile_approved_at?: string | null;
           specialties?: string[];
           status?: Database['public']['Enums']['instructor_status'];
           updated_at?: string;
@@ -2495,6 +2558,17 @@ export type Database = {
         Args: { p_display_name: string; p_user: string };
         Returns: string;
       };
+      public_trainers: {
+        Args: never;
+        Returns: {
+          avatar_url: string;
+          bio: string;
+          display_name: string;
+          domains: string[];
+          specialties: string[];
+          years_experience: number;
+        }[];
+      };
       publish_weekly_report: {
         Args: { p_note?: string; p_report: string };
         Returns: undefined;
@@ -2544,6 +2618,10 @@ export type Database = {
         Returns: string;
       };
       resolve_member_link_code: { Args: { p_code: string }; Returns: Json };
+      review_profile_request: {
+        Args: { p_approve: boolean; p_feedback?: string; p_request: string };
+        Returns: undefined;
+      };
       send_coach_message: {
         Args: { p_body: string; p_enrollment: string };
         Returns: string;
@@ -2606,6 +2684,15 @@ export type Database = {
       submit_payment_receipt: {
         Args: { p_enrollment: string; p_method: string; p_path: string };
         Returns: undefined;
+      };
+      submit_profile_request: {
+        Args: {
+          p_avatar_url?: string;
+          p_bio: string;
+          p_specialties: string[];
+          p_years: number;
+        };
+        Returns: string;
       };
       submit_session_feedback: {
         Args: {

@@ -13,12 +13,29 @@ export type InstructorRow = {
   status: InstructorStatus;
   /** سابق لمسار الاعتماد: لا مراحل له ولا بوابة عليه. */
   pipelineExempt: boolean;
+  /** ملفه العام معتمد (شرط ظهوره للزوار مع التفعيل). */
+  profileApproved: boolean;
   pipeline: PipelineStepState[];
   accreditations: Array<{ domain: string; ageBand: string; status: string }>;
 };
 
+export type ProfileRequestRow = {
+  id: string;
+  instructorName: string;
+  bio: string;
+  specialties: string[];
+  yearsExperience: number;
+  avatarUrl: string | null;
+  /** صورة معتمدة حاليًا، للمقارنة. */
+  currentAvatarUrl: string | null;
+  isFirstProfile: boolean;
+  createdAt: string;
+};
+
 export type InstructorsAdminData = {
   instructors: InstructorRow[];
+  /** طلبات ملفات عامة بانتظار المراجعة. */
+  profileRequests: ProfileRequestRow[];
   /** حسابات أولياء أمور بلا أبناء: يمكن ترقيتها إلى مدربين. */
   candidates: Array<{ id: string; fullName: string }>;
 };
@@ -27,10 +44,10 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
   const supabase = await createServerSupabase();
   if (!supabase) return null;
 
-  const [instructorsRes, accRes, guardiansRes, childrenRes, stepsRes] = await Promise.all([
+  const [instructorsRes, accRes, guardiansRes, childrenRes, stepsRes, reqRes] = await Promise.all([
     supabase
       .from('instructors')
-      .select('id, display_name, status, pipeline_exempt')
+      .select('id, display_name, status, pipeline_exempt, avatar_url, profile_approved_at')
       .order('created_at', { ascending: true }),
     supabase.from('trainer_accreditations').select('instructor_id, domain, age_band, status'),
     supabase
@@ -42,24 +59,46 @@ export async function getInstructorsAdmin(): Promise<InstructorsAdminData | null
     supabase
       .from('trainer_pipeline_steps')
       .select('instructor_id, step, status, score, note, recorded_at'),
+    supabase
+      .from('instructor_profile_requests')
+      .select('id, instructor_id, bio, specialties, years_experience, avatar_url, created_at')
+      .eq('status', 'pending')
+      .order('created_at', { ascending: true }),
   ]);
   if (
     instructorsRes.error ||
     accRes.error ||
     guardiansRes.error ||
     childrenRes.error ||
-    stepsRes.error
+    stepsRes.error ||
+    reqRes.error
   ) {
     return null;
   }
 
   const withChildren = new Set(childrenRes.data.map((c) => c.guardian_id));
+  const byId = new Map(instructorsRes.data.map((i) => [i.id, i]));
   return {
+    profileRequests: reqRes.data.map((r) => {
+      const ins = byId.get(r.instructor_id);
+      return {
+        id: r.id,
+        instructorName: ins?.display_name ?? 'مدرب',
+        bio: r.bio,
+        specialties: r.specialties,
+        yearsExperience: r.years_experience,
+        avatarUrl: r.avatar_url,
+        currentAvatarUrl: ins?.avatar_url ?? null,
+        isFirstProfile: !ins?.profile_approved_at,
+        createdAt: r.created_at,
+      };
+    }),
     instructors: instructorsRes.data.map((i) => ({
       id: i.id,
       displayName: i.display_name,
       status: i.status,
       pipelineExempt: i.pipeline_exempt,
+      profileApproved: i.profile_approved_at !== null && i.avatar_url !== null,
       pipeline: fillPipeline(
         stepsRes.data
           .filter((r) => r.instructor_id === i.id)

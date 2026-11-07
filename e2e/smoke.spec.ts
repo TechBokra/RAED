@@ -68,6 +68,7 @@ test.describe('الحماية', () => {
     '/admin',
     '/admin/badges',
     '/admin/kpis',
+    '/instructor/profile',
     '/member',
   ]) {
     test(`${path} يحوّل غير المسجّل إلى الدخول`, async ({ page }) => {

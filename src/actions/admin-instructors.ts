@@ -7,12 +7,14 @@ import {
   assignInstructorSchema,
   instructorStatusSchema,
   promoteInstructorSchema,
+  reviewProfileRequestSchema,
 } from '@/lib/admin/schemas';
 import { requirePermission } from '@/lib/auth/session';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { trainerStepSchema } from '@/lib/instructor/pipeline';
 import { log } from '@/lib/log';
+import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -152,4 +154,35 @@ export async function recordTrainerStepAction(
   if (error) return dbFail('recordTrainerStep failed', error);
   revalidatePath('/admin/instructors');
   return ok({ message: 'سُجّلت النتيجة وأُشعر المدرب.' });
+}
+
+/** مراجعة طلب ملف عام: اعتماد (يظهر للزائر فورًا إن كان المدرب مفعّلًا) أو رفض بسبب إلزامي. */
+export async function reviewProfileRequestAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canManageInstructors');
+  const parsed = parseInput(reviewProfileRequestSchema, {
+    requestId: formString(formData, 'requestId'),
+    decision: formString(formData, 'decision'),
+    note: formOptional(formData, 'note'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const approve = parsed.data.decision === 'approve';
+  const { error } = await supabase.rpc('review_profile_request', {
+    p_request: parsed.data.requestId,
+    p_approve: approve,
+    ...(parsed.data.note ? { p_feedback: parsed.data.note } : {}),
+  });
+  if (error) return dbFail('reviewProfileRequest failed', error);
+
+  invalidatePublic(PUBLIC_TAGS.trainers);
+  revalidatePath('/admin/instructors');
+  revalidatePath('/trainers');
+  return ok({
+    message: approve ? 'اعتُمد الملف وأُشعر المدرب.' : 'رُفض الطلب وأُرسل السبب للمدرب.',
+  });
 }

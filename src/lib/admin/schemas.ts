@@ -56,3 +56,9 @@ export const assignInstructorSchema = z.object({
   enrollmentId: z.uuid('اشتراك غير صالح'),
   instructorId: z.uuid('اختر المدرب'),
 });
+
+export const reviewProfileRequestSchema = z.object({
+  requestId: z.uuid('طلب غير صالح'),
+  decision: z.enum(['approve', 'reject'], 'قرار غير صالح'),
+  note: z.string().trim().max(1000, 'الملاحظة طويلة جدًا').optional(),
+});

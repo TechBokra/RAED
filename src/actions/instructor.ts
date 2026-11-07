@@ -3,11 +3,19 @@
 import { revalidatePath } from 'next/cache';
 
 import { requireRole } from '@/lib/auth/session';
+import {
+  CLOUDINARY_FOLDERS,
+  getCloudinaryConfig,
+  isOurCloudinaryImage,
+  type SignedUpload,
+  signUpload,
+} from '@/lib/cloudinary';
 import { dbFail } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { buildSchedule } from '@/lib/instructor/availability';
+import { profileRequestSchema } from '@/lib/instructor/profile';
 import { sessionReportSchema } from '@/lib/instructor/schemas';
-import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
+import { type ActionState, fail, ok, type Result, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /** تقرير الجلسة. دالة القاعدة تتحقق أن الجلسة له وأن موعدها مضى، وتمنح نقاط الحضور للطفل. */
@@ -66,4 +74,53 @@ export async function saveAvailabilityAction(
   return ok({
     message: built.schedule.length === 0 ? 'مُسحت أوقاتك المتاحة.' : 'حُفظت أوقاتك المتاحة.',
   });
+}
+
+/** المدرب يرسل ملفه العام للمراجعة. لا يظهر للزائر قبل اعتماد الإدارة، والاعتماد يستبدل المعتمد دفعة واحدة. */
+export async function submitProfileRequestAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireRole(['instructor']);
+  const parsed = parseInput(profileRequestSchema, {
+    bio: formString(formData, 'bio'),
+    specialties: formString(formData, 'specialties'),
+    yearsExperience: formString(formData, 'yearsExperience'),
+    avatarUrl: formOptional(formData, 'avatarUrl'),
+  });
+  if (!parsed.success) return parsed;
+  // الصورة يجب أن تكون مما رفعناه نحن في مجلد المدربين، لا رابطًا خارجيًا.
+  if (parsed.data.avatarUrl) {
+    const config = getCloudinaryConfig();
+    if (
+      !config ||
+      !isOurCloudinaryImage(parsed.data.avatarUrl, config.cloudName, ['raed/trainers'])
+    ) {
+      return fail('الصورة غير صالحة. ارفعها من الزر.', 'avatarUrl');
+    }
+  }
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const d = parsed.data;
+  const { error } = await supabase.rpc('submit_profile_request', {
+    p_bio: d.bio,
+    p_specialties: d.specialties,
+    p_years: d.yearsExperience,
+    ...(d.avatarUrl ? { p_avatar_url: d.avatarUrl } : {}),
+  });
+  if (error) return dbFail('submitProfileRequest failed', error);
+
+  revalidatePath('/instructor/profile');
+  return ok({ message: 'أُرسل ملفك للمراجعة. ستصلك نتيجتها في الإشعارات.' });
+}
+
+/** توقيع رفع صورة المدرب الشخصية (مجلد raed/trainers فقط). للمدرب وحده. */
+export async function signTrainerPhotoUploadAction(): Promise<Result<SignedUpload>> {
+  await requireRole(['instructor']);
+  const folder = CLOUDINARY_FOLDERS.find((f) => f === 'raed/trainers');
+  if (!folder) return fail('مجلد الرفع غير مسموح.');
+  const config = getCloudinaryConfig();
+  if (!config) return fail('رفع الصور غير مهيأ بعد. تواصل مع الإدارة.');
+  return ok(signUpload(folder, config));
 }

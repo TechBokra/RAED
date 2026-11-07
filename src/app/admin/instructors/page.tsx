@@ -1,17 +1,26 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 
 import {
   promoteInstructorAction,
   recordTrainerStepAction,
+  reviewProfileRequestAction,
   setAccreditationAction,
   setInstructorStatusAction,
 } from '@/actions/admin-instructors';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
+import { DecisionForm } from '@/components/admin/DecisionForm';
 import { PromoteInstructorForm } from '@/components/admin/PromoteInstructorForm';
 import { TrainerStepForm } from '@/components/admin/TrainerStepForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getInstructorsAdmin, type InstructorRow } from '@/data/admin-instructors';
+import {
+  getInstructorsAdmin,
+  type InstructorRow,
+  type ProfileRequestRow,
+} from '@/data/admin-instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
+import { transformedImageUrl } from '@/lib/cloudinary';
+import { formatCairoDateTime } from '@/lib/format';
 import {
   PASS_SCORE,
   PIPELINE_STATUS_LABELS,
@@ -65,6 +74,8 @@ export default async function InstructorsPage() {
         </section>
       ) : null}
 
+      <ProfileRequests requests={data.profileRequests} canWrite={canWrite} />
+
       {data.instructors.length === 0 ? (
         <EmptyState>لا مدربين بعد.</EmptyState>
       ) : (
@@ -78,7 +89,10 @@ export default async function InstructorsPage() {
                 <div>
                   <h2 className="font-bold">{i.displayName}</h2>
                   <p className="text-sm text-raed-green/70">
-                    {STATUS_LABELS[i.status] ?? i.status}
+                    {STATUS_LABELS[i.status] ?? i.status} ·{' '}
+                    {i.profileApproved
+                      ? 'ملفه العام معتمد'
+                      : 'ملفه العام غير معتمد (لا يظهر للزوار)'}
                   </p>
                 </div>
                 {canWrite ? (
@@ -202,5 +216,91 @@ function PipelineSection({
         })}
       </ol>
     </details>
+  );
+}
+
+function ProfileRequests({
+  requests,
+  canWrite,
+}: {
+  requests: ProfileRequestRow[];
+  canWrite: boolean;
+}) {
+  return (
+    <section aria-label="ملفات بانتظار المراجعة" className="space-y-3">
+      <h2 className="text-lg font-bold">
+        ملفات عامة بانتظار المراجعة{' '}
+        <span className="tabular-nums text-raed-green/70">({requests.length})</span>
+      </h2>
+      {requests.length === 0 ? (
+        <EmptyState align="start">لا ملفات بانتظار المراجعة.</EmptyState>
+      ) : (
+        <ul className="space-y-4">
+          {requests.map((r) => (
+            <li
+              key={r.id}
+              className="grid gap-4 rounded-2xl border border-raed-orange/30 bg-white p-5 sm:grid-cols-[6rem_1fr]"
+            >
+              <div className="relative h-24 w-24 overflow-hidden rounded-full border border-raed-green/15 bg-raed-sand/40">
+                {(r.avatarUrl ?? r.currentAvatarUrl) ? (
+                  <Image
+                    src={transformedImageUrl((r.avatarUrl ?? r.currentAvatarUrl) as string, {
+                      width: 240,
+                      ratio: '1:1',
+                      fit: 'fill',
+                    })}
+                    alt={`صورة ${r.instructorName}`}
+                    fill
+                    unoptimized
+                    sizes="6rem"
+                    className="object-cover"
+                  />
+                ) : null}
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <h3 className="font-bold">
+                    {r.instructorName}{' '}
+                    <span className="text-xs font-normal text-raed-green/70">
+                      · {r.isFirstProfile ? 'أول ملف' : 'تعديل على ملف معتمد'} ·{' '}
+                      {formatCairoDateTime(r.createdAt)}
+                    </span>
+                  </h3>
+                  <p className="mt-1 text-xs text-raed-green/70">
+                    {r.avatarUrl ? 'صورة جديدة مرفقة' : 'بالصورة المعتمدة نفسها'} · خبرة{' '}
+                    <span className="tabular-nums">{r.yearsExperience}</span> سنة
+                  </p>
+                </div>
+                <p className="whitespace-pre-line text-sm leading-relaxed">{r.bio}</p>
+                <ul className="flex flex-wrap gap-2" aria-label="التخصصات">
+                  {r.specialties.map((s) => (
+                    <li
+                      key={s}
+                      className="rounded-full bg-raed-sand px-3 py-1 text-xs font-semibold"
+                    >
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-xs text-raed-green/70">
+                  تحقق أن النص بلا أرقام تواصل ولا روابط، وأن الصورة لائقة وللمدرب نفسه، وأن
+                  الادعاءات (خبرة، شهادات) يمكن إثباتها من مستنداته.
+                </p>
+                {canWrite ? (
+                  <DecisionForm
+                    action={reviewProfileRequestAction}
+                    hidden={{ requestId: r.id }}
+                    noteLabel="سبب الرفض (إلزامي عند الرفض ويصل المدرب)"
+                    approveLabel="اعتماد ونشر"
+                    rejectLabel="رفض مع السبب"
+                    confirmApprove="اعتماد هذا الملف؟ سيظهر للزوار إن كان المدرب مفعّلًا."
+                  />
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

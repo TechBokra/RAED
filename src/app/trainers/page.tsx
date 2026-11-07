@@ -8,11 +8,15 @@ import {
   Video,
 } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
+import { getPublicTrainers } from '@/data/public-trainers';
+import { transformedImageUrl } from '@/lib/cloudinary';
+import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = {
   title: 'مدربو رائد: كيف نختارهم ونعتمدهم | رائد',
@@ -63,7 +67,8 @@ const AFTER = [
   'أي موقف طارئ أو سلوك غير مناسب أو شكوى يرفعه للإدارة؛ ولولي الأمر أيضًا تقديم بلاغ من داخل المنصة.',
 ];
 
-export default function TrainersPage() {
+export default async function TrainersPage() {
+  const trainers = await getPublicTrainers();
   return (
     <MarketingShell>
       <PageHero
@@ -76,6 +81,65 @@ export default function TrainersPage() {
 
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-5xl space-y-14 px-4 sm:px-6 lg:px-8">
+          {trainers && trainers.length > 0 ? (
+            <div>
+              <h2 className="text-2xl font-extrabold">فريق المدربين</h2>
+              <p className="mt-2 text-sm leading-relaxed text-raed-green/75">
+                مدربون اجتازوا مراحل الاعتماد وفُعّلت حساباتهم، ولكل ملف مراجعة من الإدارة قبل نشره.
+              </p>
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                {trainers.map((t) => (
+                  <li
+                    key={`${t.displayName}-${t.avatarUrl}`}
+                    className="flex gap-4 rounded-2xl border border-raed-green/10 bg-white p-5"
+                  >
+                    <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-raed-sand">
+                      <Image
+                        src={transformedImageUrl(t.avatarUrl, {
+                          width: 240,
+                          ratio: '1:1',
+                          fit: 'fill',
+                        })}
+                        alt={`صورة المدرب ${t.displayName}`}
+                        fill
+                        unoptimized
+                        sizes="5rem"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 space-y-2">
+                      <h3 className="text-base font-extrabold">{t.displayName}</h3>
+                      {t.yearsExperience !== null ? (
+                        <p className="text-xs text-raed-green/75">
+                          خبرة {new Intl.NumberFormat('ar-EG').format(t.yearsExperience)} سنة مع
+                          الأطفال
+                        </p>
+                      ) : null}
+                      <p className="whitespace-pre-line text-sm leading-relaxed text-raed-green/85">
+                        {t.bio}
+                      </p>
+                      <ul className="flex flex-wrap gap-1.5" aria-label="التخصصات">
+                        {t.specialties.map((s) => (
+                          <li
+                            key={s}
+                            className="rounded-full bg-raed-sand px-2.5 py-0.5 text-xs font-semibold"
+                          >
+                            {s}
+                          </li>
+                        ))}
+                      </ul>
+                      {t.domains.length > 0 ? (
+                        <p className="text-xs text-raed-green/75">
+                          معتمد في: {t.domains.map((d) => DOMAIN_LABELS[d] ?? d).join('، ')}
+                        </p>
+                      ) : null}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
           <div>
             <h2 className="text-2xl font-extrabold">ست مراحل قبل أن يقابل المدرب طفلًا</h2>
             <p className="mt-2 text-sm leading-relaxed text-raed-green/75">
@@ -128,8 +192,8 @@ export default function TrainersPage() {
           <div className="rounded-2xl bg-raed-sand p-6 text-sm leading-relaxed">
             <h2 className="text-base font-extrabold">ما لا نعرضه هنا</h2>
             <p className="mt-2 text-raed-green/85">
-              لا نذكر في هذه الصفحة أسماء مدربين أو شهادات أو أعدادًا لا نستطيع إثباتها. نعرض
-              إجراءاتنا ومعاييرنا فقط، وكل بند فيها يمكن مراجعته عند السؤال.
+              لا نذكر في هذه الصفحة شهادات أو أعدادًا لا نستطيع إثباتها. لا يظهر مدرب هنا إلا بعد
+              تفعيله ومراجعة ملفه من الإدارة، ولا ننشر أرقام تواصل ولا حسابات شخصية.
             </p>
             <p className="mt-3">
               لمعرفة كيف نحمي الطفل داخل الجلسات اقرأ{' '}

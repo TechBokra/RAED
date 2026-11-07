@@ -4,12 +4,16 @@ import { useId, useState } from 'react';
 
 import { signImageUploadAction } from '@/actions/admin-uploads';
 import { smallSecondaryButton } from '@/components/ui/styles';
+import type { SignedUpload } from '@/lib/cloudinary';
+import type { Result } from '@/lib/result';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
 
 type Props = {
-  folder: 'raed/site' | 'raed/ads';
+  /** مجلد لوحة الإدارة (يوقّعه signImageUploadAction)؛ أو مرّر `sign` لتوقيع مخصص (مثل رفع المدرب لصورته). */
+  folder?: 'raed/site' | 'raed/ads';
+  sign?: () => Promise<Result<SignedUpload>>;
   onUploaded: (url: string) => void;
   label?: string;
 };
@@ -18,7 +22,7 @@ type Props = {
  * رفع صورة مباشرة إلى Cloudinary: الخادم يوقّع الطلب بعد التحقق من الصلاحية، والملف لا يمر بخادمنا.
  * الأنواع (JPG/PNG/WebP/AVIF) موقَّعة ضمن الطلب، والحد 5 ميجابايت.
  */
-export function ImageUploader({ folder, onUploaded, label = 'رفع صورة' }: Props) {
+export function ImageUploader({ folder, sign, onUploaded, label = 'رفع صورة' }: Props) {
   const inputId = useId();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +33,8 @@ export function ImageUploader({ folder, onUploaded, label = 'رفع صورة' }:
     if (file.size > MAX_BYTES) return setError('حجم الصورة أكبر من 5 ميجابايت.');
     setBusy(true);
     try {
-      const signed = await signImageUploadAction(folder);
+      const signed = sign ? await sign() : folder ? await signImageUploadAction(folder) : null;
+      if (!signed) return setError('تعذّر تجهيز الرفع.');
       if (!signed.success) return setError(signed.error);
       const s = signed.data;
       const body = new FormData();

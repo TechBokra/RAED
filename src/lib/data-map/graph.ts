@@ -97,7 +97,13 @@ export const TABLE_GROUPS = {
   },
   'g-trainers': {
     title: 'المدربون ومسارهم',
-    tables: ['instructors', 'trainer_accreditations', 'trainer_pipeline_steps', 'join_requests'],
+    tables: [
+      'instructors',
+      'instructor_profile_requests',
+      'trainer_accreditations',
+      'trainer_pipeline_steps',
+      'join_requests',
+    ],
   },
   'g-audit': { title: 'سجل التدقيق', tables: ['audit_logs'] },
 } as const;

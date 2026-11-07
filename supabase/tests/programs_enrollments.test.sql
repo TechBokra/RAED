@@ -74,7 +74,7 @@ select t.as_anon();
 select t.ok((select count(*) from public.programs) = 1, 'الزائر يرى البرنامج النشط');
 select t.ok((select count(*) from public.program_plans) = 1, 'الزائر يرى الخطة النشطة فقط');
 select t.ok((select count(*) from public.program_sessions) = 0, 'الزائر لا يرى المنهج');
-select t.ok((select count(*) from public.instructors) = 2, 'الزائر يرى المدربين النشطين');
+select t.denied($$select count(*) from public.instructors$$, 'الزائر لا يقرأ جدول المدربين مباشرة (يمرّ عبر public_trainers)');
 
 -- ── ولي الأمر ١: التسجيل ────────────────────────────────────
 select t.as_user('00000000-0000-0000-0000-0000000e0001');
