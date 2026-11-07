@@ -31,7 +31,7 @@ function sessionFormFields(formData: FormData) {
     durationMinutes: formString(formData, 'durationMinutes'),
     capacity: formString(formData, 'capacity'),
     priceEgp: formString(formData, 'priceEgp') || '0',
-    host: formString(formData, 'host'),
+    hostId: formString(formData, 'hostId'),
     guest: formOptional(formData, 'guest'),
     guestBio: formOptional(formData, 'guestBio'),
   };
@@ -43,7 +43,7 @@ function rpcSessionArgs(d: {
   durationMinutes: number;
   capacity: number;
   priceEgp: number;
-  host: string;
+  hostId: string;
   guest: string | undefined;
   guestBio: string | undefined;
 }) {
@@ -52,7 +52,7 @@ function rpcSessionArgs(d: {
     p_duration: d.durationMinutes,
     p_capacity: d.capacity,
     p_price: d.priceEgp,
-    p_host: d.host,
+    p_host_id: d.hostId,
     p_guest: d.guest ?? '',
     p_guest_bio: d.guestBio ?? '',
   };

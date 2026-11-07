@@ -9,6 +9,7 @@ import { AUDIENCE_LABELS, type AudienceGroup, audienceGroupOfBand } from '@/lib/
 import { formatEgp } from '@/lib/format';
 import {
   bandNote,
+  dedupePlans,
   describePlan,
   formatMonths,
   monthlyPrice,
@@ -45,7 +46,7 @@ function groupByAudience(
   return [...map.entries()]
     .map(([group, list]) => ({
       group,
-      plans: [...list].sort((a, b) => a.sessionsCount - b.sessionsCount),
+      plans: dedupePlans([...list].sort((a, b) => a.sessionsCount - b.sessionsCount)),
     }))
     .sort((a, b) => rank(a.group) - rank(b.group));
 }

@@ -319,8 +319,7 @@ export async function createStudentAccountForChildAction(
   if (!child || child.archived_at !== null) return fail('ملف الطفل غير موجود.');
   if (child.account_profile_id) return fail('لهذا الطفل حساب دخول بالفعل.');
   const band = ageBandFor(child.birth_date, cairoToday());
-  if (band !== '6-9' && band !== '10-12')
-    return fail('حسابات هذه الفئة العمرية لها سياسة خاصة لم تُفعَّل بعد.');
+  if (!band) return fail('عمر الطفل خارج نطاق البرنامج (6 إلى 18 سنة). راجع تاريخ ميلاده.');
 
   const result = await provisionStudentAccount(admin, {
     id: child.id,

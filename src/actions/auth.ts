@@ -55,7 +55,7 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
 }
 
 /**
- * تسجيل «مستخدم» (13–18 سنة). الخادم يتحقق من العمر هنا، ومُشغِّل القاعدة يتحقق مرة ثانية قبل منح الدور member.
+ * تسجيل «مستخدم» (15–18 سنة). الخادم يتحقق من العمر هنا، ومُشغِّل القاعدة يتحقق مرة ثانية قبل منح الدور member.
  * لا اشتراك قبل ربط الحساب بولي أمر بكود (انظر /member).
  */
 export async function signUpMemberAction(

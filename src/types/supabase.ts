@@ -2994,7 +2994,7 @@ export type Database = {
           p_duration: number;
           p_guest: string;
           p_guest_bio: string;
-          p_host: string;
+          p_host_id: string;
           p_offering: string;
           p_price: number;
           p_starts_at: string;
@@ -3019,7 +3019,7 @@ export type Database = {
           p_duration: number;
           p_guest: string;
           p_guest_bio: string;
-          p_host: string;
+          p_host_id: string;
           p_id: string;
           p_price: number;
           p_starts_at: string;
@@ -3045,6 +3045,10 @@ export type Database = {
           status: string;
         }[];
       };
+      admin_workshop_hosts: {
+        Args: never;
+        Returns: { full_name: string; id: string; role: string }[];
+      };
       admin_workshop_sessions: {
         Args: never;
         Returns: {
@@ -3054,6 +3058,7 @@ export type Database = {
           duration_minutes: number;
           guest_bio: string | null;
           guest_name: string | null;
+          host_id: string | null;
           host_name: string;
           id: string;
           offering_id: string;

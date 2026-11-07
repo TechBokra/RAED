@@ -17,9 +17,6 @@ export type StudentCredentials = { username: string; password: string };
 
 const childIdSchema = z.object({ childId: z.uuid('ملف الابن غير صالح') });
 
-/** حسابات الأطفال تتبع ولي الأمر حتى 12 سنة (قرار MVP رقم 4). بعدها سياسة مستقلة قيد القرار. */
-const MAX_DEPENDENT_BANDS = ['6-9', '10-12'];
-
 async function loadOwnChild(childId: string) {
   const supabase = await createServerSupabase();
   if (!supabase) return { error: SERVICE_UNAVAILABLE };
@@ -51,9 +48,8 @@ export async function createStudentAccountAction(
 
   if (child.account_profile_id) return fail('لهذا الابن حساب دخول بالفعل.');
   const band = ageBandFor(child.birth_date, cairoToday());
-  if (!band || !MAX_DEPENDENT_BANDS.includes(band)) {
-    return fail('حسابات هذه الفئة العمرية لها سياسة خاصة لم تُفعَّل بعد.');
-  }
+  // قرار 7 نوفمبر: من 13 إلى 14 يضيفهم ولي الأمر كحسابات تابعة، وسرية المراهق مفعّلة في القاعدة، فالحساب متاح لكل من 6 إلى 18.
+  if (!band) return fail('عمر الابن خارج نطاق البرنامج (6 إلى 18 سنة). راجع تاريخ ميلاده.');
 
   const admin = createAdminSupabase();
   if (!admin) return fail('إنشاء حسابات الأطفال غير مفعّل بعد. تواصل مع الدعم.');

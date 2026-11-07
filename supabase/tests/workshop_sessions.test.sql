@@ -7,8 +7,8 @@ insert into auth.users (id, email) values
   ('ffffffff-0000-0000-0000-000000000003', 'g2@example.test'),
   ('ffffffff-0000-0000-0000-000000000004', 'sup@example.test'),
   ('ffffffff-0000-0000-0000-000000000005', 'g3@example.test');
-update public.user_profiles set role = 'super_admin' where id = 'ffffffff-0000-0000-0000-000000000001';
-update public.user_profiles set role = 'general_supervisor' where id = 'ffffffff-0000-0000-0000-000000000004';
+update public.user_profiles set role = 'super_admin', full_name = 'الأستاذة منى' where id = 'ffffffff-0000-0000-0000-000000000001';
+update public.user_profiles set role = 'general_supervisor', full_name = 'مشرف الجودة' where id = 'ffffffff-0000-0000-0000-000000000004';
 insert into public.child_profiles (id, guardian_id, full_name, birth_date) values
   ('cccccccc-0000-0000-0000-000000000001', 'ffffffff-0000-0000-0000-000000000002', 'ابن أول', (current_date - interval '8 years 1 month')::date),
   ('cccccccc-0000-0000-0000-000000000002', 'ffffffff-0000-0000-0000-000000000003', 'ابن ثانٍ', (current_date - interval '12 years 1 month')::date);
@@ -19,14 +19,16 @@ insert into public.offerings (id, slug, kind, title, age_min, age_max, goal, sou
 
 -- ١) الإضافة: الإدارة فقط، وبموعد مستقبلي
 select t.as_user('ffffffff-0000-0000-0000-000000000004');
-select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, 'مدرب', null, null)$$, 'مشرف بلا صلاحية لا يضيف موعدًا');
+select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, 'ffffffff-0000-0000-0000-000000000001'::uuid, null, null)$$, 'مشرف بلا صلاحية لا يضيف موعدًا');
 select t.as_user('ffffffff-0000-0000-0000-000000000001');
-select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() - interval '1 day', 90, 2, 200, 'مدرب', null, null)$$, 'لا موعد في الماضي');
-select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 0, 200, 'مدرب', null, null)$$, 'السعة 1 على الأقل');
-select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, '  ', null, null)$$, 'القائم على الورشة مطلوب');
-select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, 'الأستاذة منى', 'د. ضيف', 'خبير في التربية') as id \gset s1_
-select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000002', now() + interval '6 days', 90, 5, 100, 'مدرب', null, null) as id \gset sdraft_
-select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '7 days', 60, 3, 0, 'مدرب مجاني', null, null) as id \gset sfree_
+select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() - interval '1 day', 90, 2, 200, 'ffffffff-0000-0000-0000-000000000001'::uuid, null, null)$$, 'لا موعد في الماضي');
+select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 0, 200, 'ffffffff-0000-0000-0000-000000000001'::uuid, null, null)$$, 'السعة 1 على الأقل');
+select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, 'ffffffff-0000-0000-0000-000000000002'::uuid, null, null)$$, 'ولي أمر لا يصلح قائمًا على الورشة');
+select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, null, null, null)$$, 'القائم على الورشة مطلوب');
+select t.denied($$select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, 'ffffffff-0000-0000-0000-00000000dead'::uuid, null, null)$$, 'حساب غير موجود لا يصلح قائمًا');
+select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '5 days', 90, 2, 200, 'ffffffff-0000-0000-0000-000000000001'::uuid, 'د. ضيف', 'خبير في التربية') as id \gset s1_
+select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000002', now() + interval '6 days', 90, 5, 100, 'ffffffff-0000-0000-0000-000000000004'::uuid, null, null) as id \gset sdraft_
+select public.admin_add_workshop_session('eeeeeeee-0000-0000-0000-000000000001', now() + interval '7 days', 60, 3, 0, 'ffffffff-0000-0000-0000-000000000004'::uuid, null, null) as id \gset sfree_
 select t.ok((select count(*) from public.audit_logs where entity = 'workshop_sessions' and action = 'create') = 3, 'إضافة المواعيد تُسجَّل في التدقيق');
 
 -- ٢) العرض العام: القادمة لورش منشورة فقط، بالقائم والضيف
@@ -37,6 +39,13 @@ select t.ok((select host_name from public.public_workshop_sessions() where id = 
 select t.ok((select seats_left from public.public_workshop_sessions() where id = :'s1_id') = 2, 'المقاعد المتاحة 2');
 select t.denied($$select public.book_workshop('$$ || :'s1_id' || $$')$$, 'الزائر لا يحجز');
 select t.denied($$insert into public.workshop_sessions (offering_id, starts_at, capacity, host_name) values ('eeeeeeee-0000-0000-0000-000000000001', now() + interval '1 day', 1, 'مدرب')$$, 'لا كتابة مباشرة للمواعيد');
+
+-- قائمة من يصلح قائمًا: الفريق فقط وبصلاحية المحتوى
+select t.as_user('ffffffff-0000-0000-0000-000000000001');
+select t.ok((select count(*) from public.admin_workshop_hosts()) = 2, 'القائمة: الإداري والمشرف فقط (لا ولي أمر)');
+select t.as_user('ffffffff-0000-0000-0000-000000000004');
+select t.denied($$select * from public.admin_workshop_hosts()$$, 'مشرف بلا صلاحية المحتوى لا يقرأ القائمة');
+select t.as_anon();
 
 -- ٣) الحجز بدفع: يُخصم المقعد فورًا
 select t.as_user('ffffffff-0000-0000-0000-000000000002');
@@ -115,13 +124,13 @@ select t.ok((select status from public.my_workshop_bookings() where booking_id =
 
 -- ٩) تعديل الموعد
 select t.as_user('ffffffff-0000-0000-0000-000000000001');
-select t.denied($$select public.admin_update_workshop_session('$$ || :'s1_id' || $$', now() + interval '5 days', 90, 0, 200, 'م', null, null)$$, 'السعة صفر مرفوضة');
-select public.admin_update_workshop_session(:'s1_id', now() + interval '5 days', 90, 1, 250, 'مدرب جديد', null, null);
-select t.ok((select host_name from public.admin_workshop_sessions() where id = :'s1_id') = 'مدرب جديد', 'تعديل القائم على الورشة');
+select t.denied($$select public.admin_update_workshop_session('$$ || :'s1_id' || $$', now() + interval '5 days', 90, 0, 200, 'ffffffff-0000-0000-0000-000000000001'::uuid, null, null)$$, 'السعة صفر مرفوضة');
+select public.admin_update_workshop_session(:'s1_id', now() + interval '5 days', 90, 1, 250, 'ffffffff-0000-0000-0000-000000000004'::uuid, null, null);
+select t.ok((select host_name from public.admin_workshop_sessions() where id = :'s1_id') = 'مشرف الجودة', 'تعديل القائم على الورشة');
 select t.as_user('ffffffff-0000-0000-0000-000000000005');
 select public.book_workshop(:'sfree_id') as id \gset bfree2_
 select t.as_user('ffffffff-0000-0000-0000-000000000001');
-select t.denied($$select public.admin_update_workshop_session('$$ || :'sfree_id' || $$', now() + interval '7 days', 60, 1, 0, 'مدرب', null, null)$$, 'لا تُخفَّض السعة دون المحجوز');
+select t.denied($$select public.admin_update_workshop_session('$$ || :'sfree_id' || $$', now() + interval '7 days', 60, 1, 0, 'ffffffff-0000-0000-0000-000000000004'::uuid, null, null)$$, 'لا تُخفَّض السعة دون المحجوز');
 
 -- ١٠) إلغاء الموعد يلغي حجوزاته ويُخطر أصحابها
 select public.admin_cancel_workshop_session(:'sfree_id', 'ظرف طارئ');

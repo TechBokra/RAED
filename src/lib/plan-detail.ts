@@ -167,3 +167,19 @@ export function bandNote(
   const names = later.map((l) => DOMAIN_DEFINITE[l.d] ?? l.d).join(' و');
   return `المجالات ${names} تتوفر في الباقات التي تتجاوز ${num(from - 1)} جلسة.`;
 }
+
+/**
+ * يحذف الباقات المتطابقة (الاسم وعدد الجلسات والمدة والسعر) ويُبقي الأولى.
+ * عند جمع أكثر من فئة عمرية في مجموعة واحدة (أقل من 15) تتكرر الباقات نفسها بعدد الفئات، فيُعرض نسخة واحدة.
+ */
+export function dedupePlans<
+  T extends { name: string; sessionsCount: number; durationMonths: number; priceTotal: number },
+>(plans: readonly T[]): T[] {
+  const seen = new Set<string>();
+  return plans.filter((p) => {
+    const key = `${p.name}|${p.sessionsCount}|${p.durationMonths}|${p.priceTotal}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}

@@ -20,14 +20,15 @@ import { WorkshopSessionForm } from '@/components/admin/WorkshopSessionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass, compactInputClass, smallPrimaryButton } from '@/components/ui/styles';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
-import { getActiveInstructors } from '@/data/admin-instructors';
 import {
   type AdminOffering,
   type AdminWorkshopBooking,
   type AdminWorkshopSession,
   getOfferingsAdminData,
   getWorkshopBookingsAdmin,
+  getWorkshopHostOptions,
   getWorkshopSessionsAdmin,
+  type WorkshopHostOption,
 } from '@/data/admin-offerings';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { isoToCairoLocal } from '@/lib/cairo-time';
@@ -75,11 +76,11 @@ export default async function AdminOfferingsPage({ searchParams }: Props) {
   const canPay = await hasPermission('canConfirmPayments');
   const canUsers = await hasPermission('canManageUsers');
 
-  const [data, sessions, bookings, instructors] = await Promise.all([
+  const [data, sessions, bookings, hostOptions] = await Promise.all([
     getOfferingsAdminData(),
     getWorkshopSessionsAdmin(),
     canPay ? getWorkshopBookingsAdmin() : Promise.resolve([] as AdminWorkshopBooking[]),
-    getActiveInstructors(),
+    getWorkshopHostOptions(),
   ]);
   if (!data || !sessions || !bookings) return <LoadError what="الورش" />;
 
@@ -93,7 +94,7 @@ export default async function AdminOfferingsPage({ searchParams }: Props) {
     (s) => s.status === 'scheduled' && new Date(s.startsAt) > new Date(),
   ).length;
   const titleById = new Map(data.offerings.map((o) => [o.id, o.title]));
-  const hostSuggestions = (instructors ?? []).map((i) => i.displayName);
+  const hosts = hostOptions ?? [];
 
   const tabs: { id: Tab; label: string; count?: number; alert?: boolean }[] = [
     { id: 'sessions', label: 'المواعيد', count: upcomingCount },
@@ -150,7 +151,7 @@ export default async function AdminOfferingsPage({ searchParams }: Props) {
               title: o.status === 'published' ? o.title : `${o.title} (مسودة)`,
             }))}
           titleById={titleById}
-          hostSuggestions={hostSuggestions}
+          hosts={hosts}
         />
       ) : null}
       {tab === 'bookings' && canPay ? (
@@ -178,12 +179,12 @@ function SessionsTab({
   sessions,
   workshops,
   titleById,
-  hostSuggestions,
+  hosts,
 }: {
   sessions: AdminWorkshopSession[];
   workshops: { id: string; title: string }[];
   titleById: Map<string, string>;
-  hostSuggestions: string[];
+  hosts: WorkshopHostOption[];
 }) {
   const now = new Date().getTime();
   const upcoming = sessions
@@ -199,8 +200,7 @@ function SessionsTab({
           <WorkshopSessionForm
             action={addWorkshopSessionAction}
             offerings={workshops}
-            hostSuggestions={hostSuggestions}
-            uid="new"
+            hosts={hosts}
           />
           <p className="mt-3 text-xs text-raed-green/70">
             عند الحجز يُخصم المقعد فورًا ويُحجز 24 ساعة لحين رفع إيصال الدفع، ثم يعود تلقائيًا إن لم
@@ -219,7 +219,7 @@ function SessionsTab({
               key={s.id}
               session={s}
               title={titleById.get(s.offeringId) ?? '—'}
-              hostSuggestions={hostSuggestions}
+              hosts={hosts}
             />
           ))
         )}
@@ -250,11 +250,11 @@ function SessionsTab({
 function SessionCard({
   session: s,
   title,
-  hostSuggestions,
+  hosts,
 }: {
   session: AdminWorkshopSession;
   title: string;
-  hostSuggestions: string[];
+  hosts: WorkshopHostOption[];
 }) {
   const left = Math.max(s.capacity - s.seatsTaken, 0);
   return (
@@ -293,15 +293,14 @@ function SessionCard({
         <div className="mt-3 space-y-4">
           <WorkshopSessionForm
             action={updateWorkshopSessionAction}
-            hostSuggestions={hostSuggestions}
-            uid={s.id}
+            hosts={hosts}
             initial={{
               sessionId: s.id,
               startsLocal: isoToCairoLocal(s.startsAt),
               durationMinutes: s.durationMinutes,
               capacity: s.capacity,
               priceEgp: s.priceEgp,
-              host: s.host,
+              hostId: s.hostId,
               guest: s.guest,
               guestBio: s.guestBio,
             }}

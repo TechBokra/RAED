@@ -13,7 +13,7 @@ import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } fro
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /**
- * ربط «المستخدم» (13–18) بولي أمره. الكود يولّده المستخدم، وولي الأمر يعاينه ثم يؤكد.
+ * ربط «المستخدم» (15–18) بولي أمره. الكود يولّده المستخدم، وولي الأمر يعاينه ثم يؤكد.
  * التحقق الحقيقي (الصفة، الصلاحية، الحدّ، الاستعمال مرة واحدة) داخل دوال القاعدة.
  */
 

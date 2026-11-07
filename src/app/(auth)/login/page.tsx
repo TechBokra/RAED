@@ -48,12 +48,14 @@ export default async function LoginPage({ searchParams }: Props) {
           >
             أنشئ حساب ولي أمر
           </Link>
-          {' · '}
+        </p>
+        <p className="mt-1 text-sm leading-7">
+          عمرك من 15 إلى 18 سنة وتريد التسجيل بنفسك؟{' '}
           <Link
             href="/signup/member"
             className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
           >
-            عمري 13–18 وأسجّل بنفسي
+            أنشئ حساب مستخدم
           </Link>
         </p>
       </main>

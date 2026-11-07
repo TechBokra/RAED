@@ -7,7 +7,7 @@ import { getAdminMembers } from '@/data/admin-members';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 
-export const metadata: Metadata = { title: 'المستخدمون 13–18 | إدارة رائد' };
+export const metadata: Metadata = { title: 'المستخدمون 15–18 | إدارة رائد' };
 
 const STATUS_LABELS = {
   none: 'لم يُربط بعد',
@@ -23,7 +23,7 @@ export default async function AdminMembersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">المستخدمون (13–18 سنة)</h1>
+        <h1 className="text-2xl font-bold">المستخدمون (15–18 سنة)</h1>
         <p className="mt-1 text-sm leading-7 text-raed-green/70">
           حسابات سجّلها أصحابها بأنفسهم. لا اشتراك قبل ربط ولي أمر بكود، إلا من بلغ 18 واختار المسار
           المستقل. فك الربط يؤرشف ملف الطفل القديم ويعيد المستخدم لمرحلة الكود، ولا يتم مع اشتراك

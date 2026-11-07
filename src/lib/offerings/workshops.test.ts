@@ -14,7 +14,7 @@ const base = {
   durationMinutes: '90',
   capacity: '12',
   priceEgp: '150',
-  host: 'الأستاذة منى',
+  hostId: uuid,
 };
 
 describe('مخطط موعد الورشة', () => {
@@ -27,8 +27,9 @@ describe('مخطط موعد الورشة', () => {
       expect(r.data.guest).toBeUndefined();
     }
   });
-  it('القائم على الورشة مطلوب', () => {
-    expect(addWorkshopSessionSchema.safeParse({ ...base, host: ' ' }).success).toBe(false);
+  it('القائم على الورشة مطلوب ومعرّف حساب صالح (لا نص حر)', () => {
+    expect(addWorkshopSessionSchema.safeParse({ ...base, hostId: '' }).success).toBe(false);
+    expect(addWorkshopSessionSchema.safeParse({ ...base, hostId: 'منى' }).success).toBe(false);
   });
   it('السعة والمدة والسعر ضمن حدودها', () => {
     expect(addWorkshopSessionSchema.safeParse({ ...base, capacity: '0' }).success).toBe(false);

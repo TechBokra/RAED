@@ -12,7 +12,7 @@ type Initial = {
   durationMinutes: number;
   capacity: number;
   priceEgp: number;
-  host: string;
+  hostId: string | null;
   guest: string | null;
   guestBio: string | null;
 };
@@ -22,16 +22,13 @@ type Props = {
   /** إضافة: قائمة الورش للاختيار. تعديل: `initial` بدلها. */
   offerings?: { id: string; title: string }[];
   initial?: Initial;
-  /** أسماء المدربين النشطين تُقترح في خانة القائم على الورشة (والكتابة الحرة مسموحة لضيف خارجي). */
-  hostSuggestions: string[];
-  /** معرّف فريد لربط الحقول (عدة نماذج في الصفحة). */
-  uid: string;
+  /** فريق الإدارة والمشرفون: القائم على الورشة يُختار منهم فقط. */
+  hosts: { id: string; name: string; isSuperAdmin: boolean }[];
 };
 
 /** إضافة موعد ورشة أو تعديله: الوقت بتوقيت القاهرة، السعة، السعر، القائم على الورشة، وضيف اختياري. */
-export function WorkshopSessionForm({ action, offerings, initial, hostSuggestions, uid }: Props) {
+export function WorkshopSessionForm({ action, offerings, initial, hosts }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
-  const listId = `hosts-${uid}`;
 
   return (
     <form action={formAction} className="space-y-3">
@@ -107,22 +104,23 @@ export function WorkshopSessionForm({ action, offerings, initial, hostSuggestion
           />
         </label>
         <label className="text-xs font-semibold">
-          القائم على الورشة
-          <input
-            name="host"
-            type="text"
-            list={listId}
+          القائم على الورشة (من فريق الإدارة والمشرفين)
+          <select
+            name="hostId"
             required
-            minLength={2}
-            maxLength={120}
-            defaultValue={initial?.host ?? ''}
+            defaultValue={initial?.hostId ?? ''}
             className={`${compactInputClass} mt-1`}
-          />
-          <datalist id={listId}>
-            {hostSuggestions.map((n) => (
-              <option key={n} value={n} />
+          >
+            <option value="" disabled>
+              اختر
+            </option>
+            {hosts.map((h) => (
+              <option key={h.id} value={h.id}>
+                {h.name}
+                {h.isSuperAdmin ? ' — إدارة' : ' — مشرف'}
+              </option>
             ))}
-          </datalist>
+          </select>
         </label>
         <label className="text-xs font-semibold">
           الضيف (إن وُجد)

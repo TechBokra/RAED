@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   bandNote,
+  dedupePlans,
   describePlan,
   formatMonths,
   monthlyPrice,
@@ -132,5 +133,21 @@ describe('planBenefits', () => {
   });
   it('بلا تغطية: لا شيء', () => {
     expect(planBenefits(null)).toEqual([]);
+  });
+});
+
+describe('dedupePlans', () => {
+  const p = (name: string, sessionsCount: number, priceTotal: number) => ({
+    name,
+    sessionsCount,
+    durationMonths: 3,
+    priceTotal,
+  });
+  it('يحذف المتطابق ويُبقي الأولى بترتيبها', () => {
+    const list = [p('أ', 12, 100), p('أ', 12, 100), p('ب', 36, 300), p('ب', 36, 300)];
+    expect(dedupePlans(list)).toEqual([p('أ', 12, 100), p('ب', 36, 300)]);
+  });
+  it('يُبقي المختلف سعرًا حتى لو تشابه الاسم', () => {
+    expect(dedupePlans([p('أ', 12, 100), p('أ', 12, 120)])).toHaveLength(2);
   });
 });

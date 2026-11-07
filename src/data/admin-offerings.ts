@@ -119,6 +119,8 @@ export type AdminWorkshopSession = {
   seatsTaken: number;
   awaitingReview: number;
   priceEgp: number;
+  /** حساب القائم على الورشة (قد يكون null إن حُذف حسابه) واسمه المعروض. */
+  hostId: string | null;
   host: string;
   guest: string | null;
   guestBio: string | null;
@@ -162,6 +164,7 @@ export async function getWorkshopSessionsAdmin(): Promise<AdminWorkshopSession[]
     seatsTaken: s.seats_taken,
     awaitingReview: s.awaiting_review,
     priceEgp: Number(s.price_egp),
+    hostId: s.host_id,
     host: s.host_name,
     guest: s.guest_name,
     guestBio: s.guest_bio,
@@ -204,4 +207,18 @@ export async function getWorkshopBookingsAdmin(): Promise<AdminWorkshopBooking[]
       } satisfies AdminWorkshopBooking;
     }),
   );
+}
+
+export type WorkshopHostOption = { id: string; name: string; isSuperAdmin: boolean };
+
+/** من يصلح قائمًا على ورشة: إداريو الفريق والمشرفون النشطون (دالة القاعدة تتحقق من الصلاحية). */
+export async function getWorkshopHostOptions(): Promise<WorkshopHostOption[] | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('admin_workshop_hosts');
+  if (error) {
+    log.error('getWorkshopHostOptions failed', { code: error.code });
+    return null;
+  }
+  return data.map((h) => ({ id: h.id, name: h.full_name, isSuperAdmin: h.role === 'super_admin' }));
 }
