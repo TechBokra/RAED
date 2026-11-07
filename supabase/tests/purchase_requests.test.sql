@@ -61,6 +61,12 @@ select t.as_service();
 select t.ok((select count(*) from public.notifications where recipient_id = '66666666-6666-6666-6666-000000000002' and link = '/account/requests') = 1, 'إشعار لولي الأمر بالطلب');
 select t.ok((select count(*) from public.audit_logs where entity = 'purchase_requests' and action = 'create') = 1, 'الإنشاء مسجّل');
 
+-- نداء PostgREST: وسائط مسمّاة بلا الهدف الآخر (كان يفشل لغياب القيمة الافتراضية)
+select t.as_user('66666666-6666-6666-6666-000000000005');
+select public.request_purchase(p_kind => 'plan', p_plan => '66666666-6666-0000-0000-0000000000f1'::uuid) as id \gset named_
+select t.ok(:'named_id' is not null, 'الطلب بوسائط مسمّاة (باقة فقط) يعمل');
+select public.cancel_purchase_request(:'named_id'::uuid);
+
 -- ٣) طلب ورشة
 select t.as_user('66666666-6666-6666-6666-000000000004');
 select t.denied($$select public.request_purchase('workshop', null, '$$ || :'steen_id' || $$', null)$$, 'ورشة خارج فئته العمرية');
@@ -84,7 +90,7 @@ select t.denied($$select public.request_purchase('workshop', null, '$$ || :'x4_i
 -- ٥) إلغاء الطالب
 select t.as_user('66666666-6666-6666-6666-000000000005');
 select t.denied($$select public.cancel_purchase_request('$$ || :'q1_id' || $$')$$, 'طالب آخر لا يلغي طلب غيره');
-select t.ok((select count(*) from public.my_purchase_requests()) = 0, 'الطالب لا يرى إلا طلباته');
+select t.ok((select count(*) from public.my_purchase_requests() where status <> 'cancelled') = 0, 'الطالب لا يرى إلا طلباته');
 select t.as_user('66666666-6666-6666-6666-000000000004');
 select public.cancel_purchase_request(:'q1_id'::uuid);
 select t.ok((select status from public.my_purchase_requests() where request_id = :'q1_id') = 'cancelled', 'الإلغاء يعمل للمعلّق');
@@ -93,7 +99,7 @@ select t.denied($$select public.cancel_purchase_request('$$ || :'q1_id' || $$')$
 -- ٦) قرار ولي الأمر
 select t.as_user('66666666-6666-6666-6666-000000000003');
 select t.denied($$select public.decide_purchase_request('$$ || :'r1_id' || $$', true, null)$$, 'ولي أمر آخر لا يقرر');
-select t.ok((select count(*) from public.guardian_purchase_requests()) = 0, 'ولي الأمر الآخر لا يرى الطلبات');
+select t.ok((select count(*) from public.guardian_purchase_requests() where status <> 'cancelled') = 0, 'ولي الأمر الآخر لا يرى الطلبات');
 select t.ok(public.pending_purchase_requests_count() = 0, 'عدّاد الآخر صفر');
 select t.as_user('66666666-6666-6666-6666-000000000002');
 select t.ok(public.pending_purchase_requests_count() = 4, 'عدّاد المعلّق: باقة وورشة واثنان');

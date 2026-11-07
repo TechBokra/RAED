@@ -47,7 +47,7 @@ alter table public.purchase_requests enable row level security;
 revoke all on public.purchase_requests from anon, authenticated;
 
 -- ── ١) الطالب يرسل طلبًا ───────────────────────────────────────
-create or replace function public.request_purchase(p_kind text, p_plan uuid, p_session uuid, p_note text default null)
+create or replace function public.request_purchase(p_kind text, p_plan uuid default null, p_session uuid default null, p_note text default null)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare
   me uuid := auth.uid();
