@@ -4,8 +4,8 @@ import { type PricedPlan, pricePerSession } from '@/lib/pricing';
 /** مدة الجلسة الفردية بالدقائق (ثابت المنتج: هيكل الجلسة 40 دقيقة). */
 export const SESSION_MINUTES = 40;
 
-/** جلسة من المنهج المعتمد كما تعيدها دالة `program_outline` العامة. */
-export type OutlineSession = { position: number; domain: string; title: string };
+/** جلسة من المنهج المعتمد (الترتيب والمجال فقط: عناوين الجلسات لا تُعرض للزوار لإبقاء المرونة في التكييف). */
+export type OutlineSession = { position: number; domain: string };
 
 const DOMAIN_ORDER = ['psychological', 'social', 'religious', 'health', 'personal'] as const;
 
@@ -32,8 +32,6 @@ export type PlanCoverage = {
   total: number;
   /** الباقة تغطي كل جلسات المنهج المعتمد. */
   coversAll: boolean;
-  first: string;
-  last: string;
 };
 
 /** ما تغطيه باقة من N جلسة: أول N جلسة من المنهج المعتمد (القاعدة تفرض ذلك عند التفعيل). null بلا منهج. */
@@ -44,9 +42,7 @@ export function planCoverage(
   const covered = outline
     .filter((s) => s.position <= sessionsCount)
     .sort((a, b) => a.position - b.position);
-  const first = covered[0];
-  const last = covered[covered.length - 1];
-  if (!first || !last) return null;
+  if (covered.length === 0) return null;
 
   const byDomain = new Map<string, DomainCoverage>();
   for (const s of covered) {
@@ -69,8 +65,6 @@ export function planCoverage(
     domains: [...byDomain.values()].sort((a, b) => rank(a.domain) - rank(b.domain)),
     total: outline.length,
     coversAll: sessionsCount >= outline.length,
-    first: first.title,
-    last: last.title,
   };
 }
 
@@ -100,7 +94,25 @@ export function describePlan(
   const scope = coverage.coversAll
     ? `تشمل المنهج كاملًا: ${domainsPhrase(coverage.domains)}`
     : `تغطي ${domainsPhrase(coverage.domains)}`;
-  return `${base} ${scope}، من «${coverage.first}» إلى «${coverage.last}».`;
+  return `${base} ${scope}.`;
+}
+
+/** ما يستفيده الطفل من كل مجال (عبارات عامة بلا عناوين جلسات، فيبقى المنهج قابلًا للتكييف). */
+const DOMAIN_BENEFITS: Record<string, string> = {
+  psychological: 'ثقة أكبر بالنفس، وفهم مشاعره والتعامل معها بهدوء',
+  social: 'مهارات التواصل وبناء الصداقات والتعامل باحترام مع الآخرين',
+  religious: 'ترسيخ القيم والأخلاق بأسلوب عملي يناسب عمره',
+  health: 'عادات صحية يومية في الغذاء والنوم والعناية بالجسم',
+  personal: 'تنظيم الوقت وتحمّل المسؤولية واكتشاف شغفه ومهاراته',
+};
+
+/** الاستفادة المتوقعة من الباقة: سطر لكل مجال تغطيه (بترتيب المجالات الثابت). فارغ بلا تغطية. */
+export function planBenefits(coverage: PlanCoverage | null): string[] {
+  if (!coverage) return [];
+  return coverage.domains.flatMap((d) => {
+    const text = DOMAIN_BENEFITS[d.domain];
+    return text ? [`${DOMAIN_DEFINITE[d.domain] ?? d.label}: ${text}`] : [];
+  });
 }
 
 /** نسبة توفير سعر الجلسة مقارنة بأقصر باقة (عدد صحيح)، أو null إن لم يكن هناك توفير. */
@@ -153,5 +165,5 @@ export function bandNote(
   if (later.length === 0) return null;
   const from = Math.min(...later.map((l) => l.first));
   const names = later.map((l) => DOMAIN_DEFINITE[l.d] ?? l.d).join(' و');
-  return `المجالات ${names} تبدأ من الجلسة ${num(from)} من المنهج، أي في الباقات التي تتجاوز ${num(from - 1)} جلسة.`;
+  return `المجالات ${names} تتوفر في الباقات التي تتجاوز ${num(from - 1)} جلسة.`;
 }

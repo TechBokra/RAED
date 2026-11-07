@@ -105,6 +105,8 @@ export const TABLE_GROUPS = {
       'ad_stats_daily',
       'offerings',
       'offering_interests',
+      'workshop_sessions',
+      'workshop_bookings',
     ],
   },
   'g-trainers': {

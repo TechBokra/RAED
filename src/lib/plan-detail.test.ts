@@ -6,6 +6,7 @@ import {
   formatMonths,
   monthlyPrice,
   type OutlineSession,
+  planBenefits,
   planCoverage,
   savingPercent,
   tierSlotIndex,
@@ -13,12 +14,12 @@ import {
 
 // منهج اختبار صريح داخل الاختبار فقط: 1–4 نفسي/اجتماعي، 5–6 ديني وصحي.
 const outline: OutlineSession[] = [
-  { position: 1, domain: 'psychological', title: 'أ' },
-  { position: 2, domain: 'social', title: 'ب' },
-  { position: 3, domain: 'psychological', title: 'ج' },
-  { position: 4, domain: 'social', title: 'د' },
-  { position: 5, domain: 'religious', title: 'هـ' },
-  { position: 6, domain: 'health', title: 'و' },
+  { position: 1, domain: 'psychological' },
+  { position: 2, domain: 'social' },
+  { position: 3, domain: 'psychological' },
+  { position: 4, domain: 'social' },
+  { position: 5, domain: 'religious' },
+  { position: 6, domain: 'health' },
 ];
 
 describe('planCoverage', () => {
@@ -28,8 +29,6 @@ describe('planCoverage', () => {
       ['psychological', 2],
       ['social', 2],
     ]);
-    expect(c?.first).toBe('أ');
-    expect(c?.last).toBe('د');
     expect(c?.coversAll).toBe(false);
   });
 
@@ -44,12 +43,11 @@ describe('planCoverage', () => {
 });
 
 describe('describePlan', () => {
-  it('يذكر العدد والمدة والمجالات وأول الجلسات وآخرها من البيانات', () => {
+  it('يذكر العدد والمدة والمجالات من البيانات، ولا يذكر عناوين جلسات', () => {
     const text = describePlan({ sessionsCount: 4, durationMonths: 3 }, planCoverage(outline, 4));
     expect(text).toContain('جلسة فردية');
     expect(text).toContain('المجالين النفسي والاجتماعي');
-    expect(text).toContain('«أ»');
-    expect(text).toContain('«د»');
+    expect(text).not.toContain('«');
     expect(text).not.toContain('المنهج كاملًا');
   });
 
@@ -119,5 +117,20 @@ describe('bandNote', () => {
   it('لا ملاحظة بلا منهج أو بباقة واحدة', () => {
     expect(bandNote(plans, [])).toBeNull();
     expect(bandNote([{ sessionsCount: 4 }], outline)).toBeNull();
+  });
+});
+
+describe('planBenefits', () => {
+  it('سطر استفادة لكل مجال تغطيه الباقة بترتيب ثابت', () => {
+    const lines = planBenefits(planCoverage(outline, 4));
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatch(/^النفسي:/);
+    expect(lines[1]).toMatch(/^الاجتماعي:/);
+  });
+  it('الباقة الكاملة تذكر المجالات التي في المنهج', () => {
+    expect(planBenefits(planCoverage(outline, 6))).toHaveLength(4);
+  });
+  it('بلا تغطية: لا شيء', () => {
+    expect(planBenefits(null)).toEqual([]);
   });
 });

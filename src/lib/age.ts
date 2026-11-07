@@ -44,3 +44,27 @@ const BAND_LABELS: Record<AgeBand, string> = {
 export function ageBandLabel(band: AgeBand | null): string {
   return band ? BAND_LABELS[band] : 'خارج الفئات العمرية الحالية';
 }
+
+/**
+ * التقسيم العام المعروض للزوار: «أقل من 15» و«15 فأكثر» فقط (الفئات الأربع داخلية للمنهج والقياس).
+ * الفئة 13–15 تتجاوز الحد بسنة واحدة؛ تُحسب بحدها الأدنى فتقع في «أقل من 15».
+ */
+export type AudienceGroup = 'under15' | 'from15';
+
+export const AUDIENCE_LABELS: Record<AudienceGroup, string> = {
+  under15: 'أقل من 15 سنة',
+  from15: '15 سنة فأكثر',
+};
+
+export function audienceGroupOfBand(band: AgeBand | null): AudienceGroup | null {
+  if (!band) return null;
+  return band === '16-18' ? 'from15' : 'under15';
+}
+
+/** من أعمار عرض (ورشة/استشارة): أقل من 15 فقط، 15 فأكثر فقط، أو null = مناسب للجميع. */
+export function audienceGroupOfRange(min: number | null, max: number | null): AudienceGroup | null {
+  if (min === null || max === null) return null;
+  if (max < 15) return 'under15';
+  if (min >= 15) return 'from15';
+  return null;
+}

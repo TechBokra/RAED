@@ -54,7 +54,7 @@ const load = cachedPublic<PublicPlan[] | null>(
 export const getPublicPlans = cache(load);
 
 /**
- * المنهج المعتمد لكل برنامج مفعّل (عناوين الجلسات ومجالاتها) عبر دالة `program_outline` العامة.
+ * المنهج المعتمد لكل برنامج مفعّل (ترتيب الجلسات ومجالاتها فقط، بلا عناوين) عبر دالة `program_outline` العامة.
  * يُخزَّن مع الخطط بالوسم نفسه فيتجدد عند اعتماد جلسة أو تغيير خطة. {} = تعذّر التحميل (تُعرض الباقات بلا تفصيل المنهج).
  */
 const loadOutlines = cachedPublic<Record<string, OutlineSession[]>>(
@@ -69,10 +69,7 @@ const loadOutlines = cachedPublic<Record<string, OutlineSession[]>>(
       ids.map(async (id) => {
         const { data, error } = await supabase.rpc('program_outline', { p_program: id });
         if (error) throw new Error(`outline: ${error.code}`);
-        return [
-          id,
-          data.map((r) => ({ position: r.session_position, domain: r.domain, title: r.title })),
-        ] as const;
+        return [id, data.map((r) => ({ position: r.session_position, domain: r.domain }))] as const;
       }),
     );
     return Object.fromEntries(entries);

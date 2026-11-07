@@ -2,6 +2,7 @@ import 'server-only';
 
 import { log } from '@/lib/log';
 import type { InterestStatus } from '@/lib/offerings/schemas';
+import type { WorkshopBookingStatus } from '@/lib/offerings/workshops';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 export type AdminOffering = {
@@ -107,4 +108,100 @@ export async function getOfferingsAdminData(): Promise<OfferingsAdminData | null
         createdAt: i.created_at,
       })),
   };
+}
+
+export type AdminWorkshopSession = {
+  id: string;
+  offeringId: string;
+  startsAt: string;
+  durationMinutes: number;
+  capacity: number;
+  seatsTaken: number;
+  awaitingReview: number;
+  priceEgp: number;
+  host: string;
+  guest: string | null;
+  guestBio: string | null;
+  status: 'scheduled' | 'cancelled';
+  cancelledReason: string | null;
+};
+
+export type AdminWorkshopBooking = {
+  id: string;
+  sessionId: string;
+  offeringTitle: string;
+  startsAt: string;
+  status: WorkshopBookingStatus;
+  amount: number;
+  paymentMethod: string | null;
+  holdExpiresAt: string;
+  createdAt: string;
+  guardianName: string;
+  guardianPhone: string | null;
+  childName: string | null;
+  cancelledReason: string | null;
+  /** رابط مؤقت (5 دقائق) لإيصال الحجز بانتظار التأكيد فقط. */
+  receiptUrl: string | null;
+};
+
+/** مواعيد الورش (كل الحالات). الدالة في القاعدة تتحقق من الصلاحية. null = تعذّر التحميل. */
+export async function getWorkshopSessionsAdmin(): Promise<AdminWorkshopSession[] | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('admin_workshop_sessions');
+  if (error) {
+    log.error('getWorkshopSessionsAdmin failed', { code: error.code });
+    return null;
+  }
+  return data.map((s) => ({
+    id: s.id,
+    offeringId: s.offering_id,
+    startsAt: s.starts_at,
+    durationMinutes: s.duration_minutes,
+    capacity: s.capacity,
+    seatsTaken: s.seats_taken,
+    awaitingReview: s.awaiting_review,
+    priceEgp: Number(s.price_egp),
+    host: s.host_name,
+    guest: s.guest_name,
+    guestBio: s.guest_bio,
+    status: s.status as AdminWorkshopSession['status'],
+    cancelledReason: s.cancelled_reason,
+  }));
+}
+
+/** حجوزات الورش (لمن يملك صلاحية تأكيد الدفع)، وبانتظار التأكيد أولًا، مع رابط مؤقت للإيصال. */
+export async function getWorkshopBookingsAdmin(): Promise<AdminWorkshopBooking[] | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('admin_workshop_bookings');
+  if (error) {
+    log.error('getWorkshopBookingsAdmin failed', { code: error.code });
+    return null;
+  }
+  return Promise.all(
+    data.map(async (b) => {
+      let receiptUrl: string | null = null;
+      if (b.status === 'awaiting_verification' && b.receipt_path) {
+        const signed = await supabase.storage.from('receipts').createSignedUrl(b.receipt_path, 300);
+        receiptUrl = signed.data?.signedUrl ?? null;
+      }
+      return {
+        id: b.booking_id,
+        sessionId: b.session_id,
+        offeringTitle: b.offering_title,
+        startsAt: b.starts_at,
+        status: b.status as WorkshopBookingStatus,
+        amount: Number(b.amount),
+        paymentMethod: b.payment_method,
+        holdExpiresAt: b.hold_expires_at,
+        createdAt: b.created_at,
+        guardianName: b.guardian_name,
+        guardianPhone: b.guardian_phone,
+        childName: b.child_name,
+        cancelledReason: b.cancelled_reason,
+        receiptUrl,
+      } satisfies AdminWorkshopBooking;
+    }),
+  );
 }

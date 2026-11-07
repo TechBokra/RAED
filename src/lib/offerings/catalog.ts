@@ -1,4 +1,4 @@
-import type { AgeBand } from '@/lib/age';
+import type { AudienceGroup } from '@/lib/age';
 import { DOMAIN_LABELS } from '@/lib/labels';
 
 import type { OfferingCardData } from './types';
@@ -8,17 +8,18 @@ export const OTHER_GROUP = '_other';
 
 export type CatalogFilter = {
   kind: OfferingCardData['kind'] | null;
-  band: AgeBand | null;
+  /** الجمهور: أقل من 15 / 15 فأكثر (لا فئات عمرية في الواجهة العامة). */
+  audience: AudienceGroup | null;
   /** مفتاح محور أو OTHER_GROUP، وnull = الكل. */
   group: string | null;
   /** بحث نصي في العنوان والهدف والوصف. */
   query: string;
 };
 
-export const NO_FILTER: CatalogFilter = { kind: null, band: null, group: null, query: '' };
+export const NO_FILTER: CatalogFilter = { kind: null, audience: null, group: null, query: '' };
 
 export function isFiltered(f: CatalogFilter): boolean {
-  return f.kind !== null || f.band !== null || f.group !== null || f.query.trim() !== '';
+  return f.kind !== null || f.audience !== null || f.group !== null || f.query.trim() !== '';
 }
 
 /** توحيد خفيف للبحث العربي: بلا تشكيل، والهمزات والألف المقصورة والتاء المربوطة كما يكتبها الناس. */
@@ -37,13 +38,6 @@ function matchesQuery(o: OfferingCardData, query: string): boolean {
   return normalize([o.title, o.goal, o.description].filter(Boolean).join(' ')).includes(q);
 }
 
-const BAND_RANGES: Record<AgeBand, readonly [number, number]> = {
-  '6-9': [6, 9],
-  '10-12': [10, 12],
-  '13-15': [13, 15],
-  '16-18': [16, 18],
-};
-
 /** مفتاح المجموعة: المحور، أو «عامة» لما بلا محور. */
 function groupKey(o: Pick<OfferingCardData, 'domain'>): string {
   return o.domain ?? OTHER_GROUP;
@@ -61,23 +55,22 @@ const orderOf = (key: string) => {
 };
 
 /**
- * هل يلائم العرض الفئة العمرية؟ التقاطع يكفي (ورشة 8–12 تظهر لفئة 6–9 وفئة 10–12).
- * ما بلا عمر (الاستشارات: موجَّهة للوالد) لا يُستبعد بالعمر.
+ * هل يلائم العرض الجمهور؟ «أقل من 15» إن بدأ عمره دون 15، و«15 فأكثر» إن بلغ سقفه 15.
+ * ورشة 13–18 تظهر في الاثنين. ما بلا عمر (الاستشارات: موجَّهة للوالد) لا يُستبعد.
  */
-export function matchesBand(
+export function matchesAudience(
   o: Pick<OfferingCardData, 'ageMin' | 'ageMax'>,
-  band: AgeBand,
+  audience: AudienceGroup,
 ): boolean {
   if (o.ageMin === null || o.ageMax === null) return true;
-  const [lo, hi] = BAND_RANGES[band];
-  return o.ageMin <= hi && o.ageMax >= lo;
+  return audience === 'under15' ? o.ageMin < 15 : o.ageMax >= 15;
 }
 
 export function filterOfferings(items: OfferingCardData[], f: CatalogFilter): OfferingCardData[] {
   return items.filter(
     (o) =>
       (f.kind === null || o.kind === f.kind) &&
-      (f.band === null || matchesBand(o, f.band)) &&
+      (f.audience === null || matchesAudience(o, f.audience)) &&
       (f.group === null || groupKey(o) === f.group) &&
       matchesQuery(o, f.query),
   );

@@ -11,12 +11,16 @@ type Props = {
   enrollmentId?: string;
   /** إيصال قسط لاحق. يلزم أحد المعرّفين. */
   installmentId?: string;
+  /** إيصال حجز ورشة. */
+  workshopBookingId?: string;
 };
 
-export function ReceiptForm({ action, enrollmentId, installmentId }: Props) {
+export function ReceiptForm({ action, enrollmentId, installmentId, workshopBookingId }: Props) {
   const target = installmentId
     ? { name: 'installmentId', id: installmentId }
-    : { name: 'enrollmentId', id: enrollmentId ?? '' };
+    : workshopBookingId
+      ? { name: 'bookingId', id: workshopBookingId }
+      : { name: 'enrollmentId', id: enrollmentId ?? '' };
   const fileId = `receipt-${target.id}`;
   const [state, formAction, pending] = useActionState(action, null);
   const error = state && !state.success ? state : null;

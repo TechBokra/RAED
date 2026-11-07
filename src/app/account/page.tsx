@@ -53,6 +53,12 @@ export default async function AccountPage() {
             لوحة التدريب والتحديات
           </Link>
         ) : null}
+        <Link
+          href="/account/workshops"
+          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
+        >
+          حجوزات الورش
+        </Link>
         {data.enrollments.length > 0 ? (
           <Link
             href="/account/sessions"

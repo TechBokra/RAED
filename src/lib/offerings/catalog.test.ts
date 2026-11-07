@@ -6,7 +6,7 @@ import {
   filterOfferings,
   groupOfferings,
   isFiltered,
-  matchesBand,
+  matchesAudience,
   NO_FILTER,
   OTHER_GROUP,
 } from './catalog';
@@ -31,25 +31,29 @@ const item = (over: Partial<OfferingCardData>): OfferingCardData => ({
   ...over,
 });
 
-describe('matchesBand', () => {
-  it('التقاطع يكفي', () => {
-    expect(matchesBand(item({ ageMin: 8, ageMax: 12 }), '6-9')).toBe(true);
-    expect(matchesBand(item({ ageMin: 8, ageMax: 12 }), '10-12')).toBe(true);
-    expect(matchesBand(item({ ageMin: 8, ageMax: 12 }), '13-15')).toBe(false);
+describe('matchesAudience', () => {
+  it('أقل من 15: يبدأ عمره دون 15', () => {
+    expect(matchesAudience(item({ ageMin: 6, ageMax: 9 }), 'under15')).toBe(true);
+    expect(matchesAudience(item({ ageMin: 6, ageMax: 9 }), 'from15')).toBe(false);
   });
-  it('الحدود شاملة', () => {
-    expect(matchesBand(item({ ageMin: 9, ageMax: 9 }), '6-9')).toBe(true);
-    expect(matchesBand(item({ ageMin: 10, ageMax: 10 }), '6-9')).toBe(false);
+  it('15 فأكثر: يبلغ سقفه 15', () => {
+    expect(matchesAudience(item({ ageMin: 16, ageMax: 18 }), 'from15')).toBe(true);
+    expect(matchesAudience(item({ ageMin: 16, ageMax: 18 }), 'under15')).toBe(false);
+  });
+  it('الفئة العابرة للحد تظهر في الجهتين', () => {
+    expect(matchesAudience(item({ ageMin: 13, ageMax: 18 }), 'under15')).toBe(true);
+    expect(matchesAudience(item({ ageMin: 13, ageMax: 18 }), 'from15')).toBe(true);
+    expect(matchesAudience(item({ ageMin: 13, ageMax: 15 }), 'from15')).toBe(true);
   });
   it('بلا عمر لا يُستبعد', () => {
-    expect(matchesBand(item({ ageMin: null, ageMax: null }), '16-18')).toBe(true);
+    expect(matchesAudience(item({ ageMin: null, ageMax: null }), 'from15')).toBe(true);
   });
 });
 
 describe('filterOfferings', () => {
   const all = [
     item({ id: 'a', domain: 'psychological' }),
-    item({ id: 'b', domain: 'social', ageMin: 13, ageMax: 15 }),
+    item({ id: 'b', domain: 'social', ageMin: 13, ageMax: 18 }),
     item({ id: 'c', kind: 'consultation', ageMin: null, ageMax: null }),
   ];
   const ids = (xs: OfferingCardData[]) => xs.map((o) => o.id);
@@ -58,9 +62,9 @@ describe('filterOfferings', () => {
     expect(ids(filterOfferings(all, NO_FILTER))).toEqual(['a', 'b', 'c']);
   });
   it('يجمع الشروط', () => {
-    expect(ids(filterOfferings(all, { ...NO_FILTER, kind: 'workshop', band: '13-15' }))).toEqual([
-      'b',
-    ]);
+    expect(
+      ids(filterOfferings(all, { ...NO_FILTER, kind: 'workshop', audience: 'from15' })),
+    ).toEqual(['b']);
     expect(ids(filterOfferings(all, { ...NO_FILTER, group: OTHER_GROUP }))).toEqual(['c']);
     expect(ids(filterOfferings(all, { ...NO_FILTER, kind: 'consultation' }))).toEqual(['c']);
   });
@@ -100,7 +104,7 @@ describe('البحث والعدّادات', () => {
   it('isFiltered يتجاهل الفراغ', () => {
     expect(isFiltered(NO_FILTER)).toBe(false);
     expect(isFiltered({ ...NO_FILTER, query: ' ' })).toBe(false);
-    expect(isFiltered({ ...NO_FILTER, band: '6-9' })).toBe(true);
+    expect(isFiltered({ ...NO_FILTER, audience: 'under15' })).toBe(true);
   });
   it('عدّاد كل بُعد يستثني شرطه هو', () => {
     const c = facetCounts(all, { ...NO_FILTER, kind: 'consultation' });

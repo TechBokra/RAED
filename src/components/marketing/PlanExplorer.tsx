@@ -1,11 +1,11 @@
 'use client';
 
-import { CheckCircle2, ChevronDown } from 'lucide-react';
+import { CheckCircle2, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 
 import type { PublicPlan } from '@/data/public-plans';
-import { type AgeBand, ageBandLabel } from '@/lib/age';
+import { AUDIENCE_LABELS, type AudienceGroup, audienceGroupOfBand } from '@/lib/age';
 import { formatEgp } from '@/lib/format';
 import {
   bandNote,
@@ -13,6 +13,7 @@ import {
   formatMonths,
   monthlyPrice,
   type OutlineSession,
+  planBenefits,
   planCoverage,
   savingPercent,
   SESSION_MINUTES,
@@ -31,21 +32,27 @@ type Props = {
 const arabic = new Intl.NumberFormat('ar-EG');
 const num = (n: number) => arabic.format(n);
 
-/** يجمع الباقات حسب الفئة العمرية بترتيبها الطبيعي، وفي كل فئة بترتيب عدد الجلسات. */
-function groupByBand(plans: PublicPlan[]): { band: AgeBand | null; plans: PublicPlan[] }[] {
-  const map = new Map<AgeBand | null, PublicPlan[]>();
-  for (const p of plans) map.set(p.ageBand, [...(map.get(p.ageBand) ?? []), p]);
+/** يجمع الباقات في «أقل من 15» و«15 فأكثر» (بهذا الترتيب)، وفي كل مجموعة بترتيب عدد الجلسات. */
+function groupByAudience(
+  plans: PublicPlan[],
+): { group: AudienceGroup | null; plans: PublicPlan[] }[] {
+  const map = new Map<AudienceGroup | null, PublicPlan[]>();
+  for (const p of plans) {
+    const g = audienceGroupOfBand(p.ageBand);
+    map.set(g, [...(map.get(g) ?? []), p]);
+  }
+  const rank = (g: AudienceGroup | null) => (g === 'under15' ? 0 : g === 'from15' ? 1 : 2);
   return [...map.entries()]
-    .map(([band, list]) => ({
-      band,
+    .map(([group, list]) => ({
+      group,
       plans: [...list].sort((a, b) => a.sessionsCount - b.sessionsCount),
     }))
-    .sort((a, b) => (a.band ?? '').localeCompare(b.band ?? '', 'en', { numeric: true }));
+    .sort((a, b) => rank(a.group) - rank(b.group));
 }
 
-/** باقات الاشتراك: تبويب للفئة العمرية، ثم بطاقة لكل باقة بصورة ووصف مبني على المنهج الفعلي. */
+/** باقات الاشتراك: تبويب «أقل من 15 / 15 فأكثر»، ثم بطاقة لكل باقة بالمزايا والاستفادة (بلا عناوين جلسات). */
 export function PlanExplorer({ plans, outlines, images }: Props) {
-  const groups = groupByBand(plans);
+  const groups = groupByAudience(plans);
   const [active, setActive] = useState(0);
   const group = groups[active] ?? groups[0];
   if (!group) return null;
@@ -58,15 +65,11 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
     <div className="space-y-8">
       {groups.length > 1 ? (
         <div className="space-y-3 text-center">
-          <p className="text-sm font-semibold text-raed-green/80">اختر الفئة العمرية لطفلك</p>
-          <div
-            role="group"
-            aria-label="الفئة العمرية"
-            className="flex flex-wrap justify-center gap-2"
-          >
+          <p className="text-sm font-semibold text-raed-green/80">اختر ما يناسب عمر طفلك</p>
+          <div role="group" aria-label="العمر" className="flex flex-wrap justify-center gap-2">
             {groups.map((g, i) => (
               <button
-                key={g.band ?? 'none'}
+                key={g.group ?? 'none'}
                 type="button"
                 aria-pressed={i === active}
                 onClick={() => setActive(i)}
@@ -76,7 +79,7 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
                     : 'border-raed-green/20 bg-white hover:border-raed-orange'
                 }`}
               >
-                {ageBandLabel(g.band)}
+                {g.group ? AUDIENCE_LABELS[g.group] : 'باقات أخرى'}
               </button>
             ))}
           </div>
@@ -93,7 +96,7 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
         {group.plans.map((plan, i) => {
           const coverage = planCoverage(outline, plan.sessionsCount);
           const saving = savingPercent(plan, group.plans);
-          const titles = outline.filter((s) => s.position <= plan.sessionsCount);
+          const benefits = planBenefits(coverage);
           const image = images[tierSlotIndex(i, group.plans.length)];
 
           return (
@@ -168,23 +171,24 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
                     <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-raed-orange" />
                     تحدٍّ يومي بنقاط وشارات وتقرير لولي الأمر
                   </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-raed-orange" />
+                    منهج مرن: يُكيِّف المدرب الجلسة لاحتياج طفلك بإشراف الجودة
+                  </li>
                 </ul>
 
-                {titles.length > 0 ? (
-                  <details className="group mt-5 rounded-xl border border-raed-green/10">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-bold">
-                      <span>عناوين الجلسات ({num(titles.length)})</span>
-                      <ChevronDown
-                        aria-hidden
-                        className="h-4 w-4 transition group-open:rotate-180"
-                      />
-                    </summary>
-                    <ol className="max-h-64 list-decimal space-y-1.5 overflow-y-auto border-t border-raed-green/10 px-4 py-3 ps-9 text-xs leading-relaxed text-raed-green/85 marker:font-bold marker:text-raed-orange-deep">
-                      {titles.map((s) => (
-                        <li key={s.position}>{s.title}</li>
+                {benefits.length > 0 ? (
+                  <div className="mt-5 rounded-xl bg-raed-sand/40 p-4">
+                    <p className="flex items-center gap-2 text-sm font-bold">
+                      <Sparkles aria-hidden className="h-4 w-4 text-raed-orange" />
+                      ماذا يستفيد طفلك
+                    </p>
+                    <ul className="mt-2 list-disc space-y-1.5 ps-5 text-xs leading-relaxed text-raed-green/85 marker:text-raed-orange">
+                      {benefits.map((b) => (
+                        <li key={b}>{b}</li>
                       ))}
-                    </ol>
-                  </details>
+                    </ul>
+                  </div>
                 ) : null}
 
                 <div className="mt-auto pt-6">

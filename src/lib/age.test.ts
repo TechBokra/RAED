@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { ageBandFor, ageBandLabel, ageInYears } from './age';
+import {
+  ageBandFor,
+  ageBandLabel,
+  ageInYears,
+  audienceGroupOfBand,
+  audienceGroupOfRange,
+} from './age';
 
 describe('ageInYears', () => {
   it('يحسب السنوات الكاملة عند حدود يوم الميلاد', () => {
@@ -32,5 +38,22 @@ describe('ageBandLabel', () => {
   it('تسمية عربية وحالة صادقة خارج الفئات', () => {
     expect(ageBandLabel('6-9')).toBe('٦–٩ سنوات');
     expect(ageBandLabel(null)).toMatch(/خارج/);
+  });
+});
+
+describe('تقسيم الواجهة العامة (أقل من 15 / 15 فأكثر)', () => {
+  it('الفئات حسب حدها الأدنى', () => {
+    expect(audienceGroupOfBand('6-9')).toBe('under15');
+    expect(audienceGroupOfBand('10-12')).toBe('under15');
+    expect(audienceGroupOfBand('13-15')).toBe('under15');
+    expect(audienceGroupOfBand('16-18')).toBe('from15');
+    expect(audienceGroupOfBand(null)).toBeNull();
+  });
+  it('نطاق عرض: أقل من 15 أو 15 فأكثر أو للجميع', () => {
+    expect(audienceGroupOfRange(6, 9)).toBe('under15');
+    expect(audienceGroupOfRange(6, 14)).toBe('under15');
+    expect(audienceGroupOfRange(15, 18)).toBe('from15');
+    expect(audienceGroupOfRange(10, 18)).toBeNull();
+    expect(audienceGroupOfRange(null, null)).toBeNull();
   });
 });

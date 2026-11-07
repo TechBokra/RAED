@@ -6,6 +6,9 @@ import type { OfferingCardData } from '@/lib/offerings/types';
 
 // نموذج الاهتمام يستورد إجراء خادم؛ لا حاجة له في رسم الكتالوج ساكنًا.
 vi.mock('@/components/forms/OfferingInterestSlot', () => ({ OfferingInterestSlot: () => null }));
+vi.mock('@/components/marketing/WorkshopSessionsSlot', () => ({
+  WorkshopSessionsSlot: () => null,
+}));
 
 import { HomePlansTeaser } from './HomePlansTeaser';
 import { PlanExplorer } from './PlanExplorer';
@@ -28,9 +31,9 @@ describe('PlanExplorer', () => {
   const images = [<i key="a" />, <i key="b" />, <i key="c" />] as const;
   const outline = {
     prog: [
-      { position: 1, domain: 'psychological', title: 'جلسة أولى' },
-      { position: 2, domain: 'social', title: 'جلسة ثانية' },
-      { position: 3, domain: 'religious', title: 'جلسة ثالثة' },
+      { position: 1, domain: 'psychological' },
+      { position: 2, domain: 'social' },
+      { position: 3, domain: 'religious' },
     ],
   };
 
@@ -44,8 +47,9 @@ describe('PlanExplorer', () => {
     );
     expect(html).toContain('خطة اختبار');
     expect(html).toContain('بمعدل');
-    expect(html).toContain('«جلسة أولى»');
-    expect(html).toContain('عناوين الجلسات');
+    expect(html).toContain('ماذا يستفيد طفلك');
+    expect(html).toContain('النفسي:');
+    expect(html).not.toContain('عناوين الجلسات');
     expect(html).not.toContain('الأقل تكلفة للجلسة');
   });
 
@@ -64,24 +68,27 @@ describe('PlanExplorer', () => {
     expect(html).toContain('توفير');
   });
 
-  it('بلا منهج محمَّل: يعرض الباقة بلا ادعاء تغطية ولا قائمة عناوين', () => {
+  it('بلا منهج محمَّل: يعرض الباقة بلا ادعاء تغطية ولا فوائد', () => {
     const html = renderToStaticMarkup(
       <PlanExplorer plans={[plan({})]} outlines={{}} images={images} />,
     );
     expect(html).toContain('خطة اختبار');
-    expect(html).not.toContain('عناوين الجلسات');
+    expect(html).not.toContain('ماذا يستفيد طفلك');
     expect(html).not.toContain('تغطي');
   });
 
-  it('تبويبات الفئات تظهر عند وجود أكثر من فئة', () => {
+  it('تبويبات العمر: أقل من 15 / 15 فأكثر فقط، ولا فئات عمرية', () => {
     const html = renderToStaticMarkup(
       <PlanExplorer
-        plans={[plan({ id: 'a', ageBand: '6-9' }), plan({ id: 'b', ageBand: '10-12' })]}
+        plans={[plan({ id: 'a', ageBand: '6-9' }), plan({ id: 'b', ageBand: '16-18' })]}
         outlines={{}}
         images={images}
       />,
     );
-    expect(html).toContain('اختر الفئة العمرية');
+    expect(html).toContain('اختر ما يناسب عمر طفلك');
+    expect(html).toContain('أقل من 15 سنة');
+    expect(html).toContain('15 سنة فأكثر');
+    expect(html).not.toContain('10-12');
   });
 });
 

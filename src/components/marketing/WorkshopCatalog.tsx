@@ -4,7 +4,8 @@ import { Clock, Search, Users } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
 import { OfferingInterestSlot } from '@/components/forms/OfferingInterestSlot';
-import { type AgeBand, ageBandLabel } from '@/lib/age';
+import { WorkshopSessionsSlot } from '@/components/marketing/WorkshopSessionsSlot';
+import { AUDIENCE_LABELS, type AudienceGroup, audienceGroupOfRange } from '@/lib/age';
 import {
   availableGroups,
   type CatalogFilter,
@@ -15,7 +16,7 @@ import {
   isFiltered,
   NO_FILTER,
 } from '@/lib/offerings/catalog';
-import { ageRangeLabel, OFFERING_KIND_LABELS } from '@/lib/offerings/schemas';
+import { OFFERING_KIND_LABELS } from '@/lib/offerings/schemas';
 import type { OfferingCardData } from '@/lib/offerings/types';
 
 type Props = {
@@ -24,7 +25,7 @@ type Props = {
   headerImages: Record<string, ReactNode>;
 };
 
-const BANDS: AgeBand[] = ['6-9', '10-12', '13-15', '16-18'];
+const AUDIENCES: AudienceGroup[] = ['under15', 'from15'];
 const KINDS = ['workshop', 'consultation'] as const;
 
 const arabic = new Intl.NumberFormat('ar-EG');
@@ -55,9 +56,16 @@ function Chip({
   );
 }
 
+/** لا فئات عمرية في الواجهة العامة: «أقل من 15» أو «15 فأكثر» أو «للجميع»؛ والاستشارات (بلا عمر) بلا وسم. */
+function audienceLabelOf(o: Pick<OfferingCardData, 'ageMin' | 'ageMax'>): string | null {
+  const g = audienceGroupOfRange(o.ageMin, o.ageMax);
+  if (g) return AUDIENCE_LABELS[g];
+  return o.ageMin === null || o.ageMax === null ? null : 'للجميع';
+}
+
 function OfferingCard({ o }: { o: OfferingCardData }) {
   const [interestOpen, setInterestOpen] = useState(false);
-  const age = ageRangeLabel(o.ageMin, o.ageMax);
+  const audience = audienceLabelOf(o);
   const summary = o.goal ?? o.description;
   const hasDetails = o.topics.length > 0 || o.activities.length > 0 || o.audience || o.notes;
 
@@ -67,10 +75,10 @@ function OfferingCard({ o }: { o: OfferingCardData }) {
         <span className="rounded-full bg-raed-orange/15 px-2.5 py-0.5 text-raed-orange-deep">
           {OFFERING_KIND_LABELS[o.kind]}
         </span>
-        {age ? (
+        {audience ? (
           <span className="inline-flex items-center gap-1 rounded-full bg-raed-sand px-2.5 py-0.5">
             <Users className="h-3 w-3" aria-hidden="true" />
-            {age}
+            {audience}
           </span>
         ) : null}
         {o.durationNote ? (
@@ -121,6 +129,10 @@ function OfferingCard({ o }: { o: OfferingCardData }) {
             {o.notes ? <p>{o.notes}</p> : null}
           </div>
         </details>
+      ) : null}
+
+      {o.kind === 'workshop' ? (
+        <WorkshopSessionsSlot offeringId={o.id} childRequired={o.ageMin !== null} />
       ) : null}
 
       <div className="mt-auto pt-4">
@@ -212,9 +224,13 @@ export function WorkshopCatalog({ offerings, headerImages }: Props) {
 
         <div role="group" aria-label="عمر طفلك" className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold text-raed-green/70">عمر طفلك</span>
-          {([null, ...BANDS] as const).map((b) => (
-            <Chip key={b ?? 'all'} active={filter.band === b} onClick={() => set({ band: b })}>
-              {b === null ? 'الكل' : ageBandLabel(b)}
+          {([null, ...AUDIENCES] as const).map((a) => (
+            <Chip
+              key={a ?? 'all'}
+              active={filter.audience === a}
+              onClick={() => set({ audience: a })}
+            >
+              {a === null ? 'الكل' : AUDIENCE_LABELS[a]}
             </Chip>
           ))}
         </div>

@@ -2988,6 +2988,120 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_add_workshop_session: {
+        Args: {
+          p_capacity: number;
+          p_duration: number;
+          p_guest: string;
+          p_guest_bio: string;
+          p_host: string;
+          p_offering: string;
+          p_price: number;
+          p_starts_at: string;
+        };
+        Returns: string;
+      };
+      admin_cancel_workshop_booking: {
+        Args: { p_booking: string; p_reason: string };
+        Returns: undefined;
+      };
+      admin_cancel_workshop_session: {
+        Args: { p_id: string; p_reason: string };
+        Returns: number;
+      };
+      admin_decide_workshop_booking: {
+        Args: { p_approve: boolean; p_booking: string; p_note?: string };
+        Returns: undefined;
+      };
+      admin_update_workshop_session: {
+        Args: {
+          p_capacity: number;
+          p_duration: number;
+          p_guest: string;
+          p_guest_bio: string;
+          p_host: string;
+          p_id: string;
+          p_price: number;
+          p_starts_at: string;
+        };
+        Returns: undefined;
+      };
+      admin_workshop_bookings: {
+        Args: never;
+        Returns: {
+          amount: number;
+          booking_id: string;
+          cancelled_reason: string | null;
+          child_name: string | null;
+          created_at: string;
+          guardian_name: string;
+          guardian_phone: string | null;
+          hold_expires_at: string;
+          offering_title: string;
+          payment_method: string | null;
+          receipt_path: string | null;
+          session_id: string;
+          starts_at: string;
+          status: string;
+        }[];
+      };
+      admin_workshop_sessions: {
+        Args: never;
+        Returns: {
+          awaiting_review: number;
+          cancelled_reason: string | null;
+          capacity: number;
+          duration_minutes: number;
+          guest_bio: string | null;
+          guest_name: string | null;
+          host_name: string;
+          id: string;
+          offering_id: string;
+          price_egp: number;
+          seats_taken: number;
+          starts_at: string;
+          status: string;
+        }[];
+      };
+      book_workshop: { Args: { p_child?: string; p_session: string }; Returns: string };
+      cancel_workshop_booking: { Args: { p_booking: string }; Returns: undefined };
+      my_workshop_bookings: {
+        Args: never;
+        Returns: {
+          amount: number;
+          booking_id: string;
+          child_name: string | null;
+          created_at: string;
+          duration_minutes: number;
+          guest_name: string | null;
+          hold_expires_at: string;
+          host_name: string;
+          offering_title: string;
+          payment_method: string | null;
+          session_status: string;
+          starts_at: string;
+          status: string;
+        }[];
+      };
+      public_workshop_sessions: {
+        Args: never;
+        Returns: {
+          capacity: number;
+          duration_minutes: number;
+          guest_bio: string | null;
+          guest_name: string | null;
+          host_name: string;
+          id: string;
+          offering_id: string;
+          price_egp: number;
+          seats_left: number;
+          starts_at: string;
+        }[];
+      };
+      submit_workshop_receipt: {
+        Args: { p_booking: string; p_method: string; p_path: string };
+        Returns: undefined;
+      };
       accept_trainer_charter: { Args: { p_version: string }; Returns: undefined };
       acts_as_guardian_role: {
         Args: { bd: string; r: Database['public']['Enums']['user_role'] };
