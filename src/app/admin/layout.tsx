@@ -12,6 +12,7 @@ const NAV = [
   { href: '/admin/images', label: 'صور الموقع' },
   { href: '/admin/ads', label: 'الإعلانات' },
   { href: '/admin/faq', label: 'الأسئلة الشائعة' },
+  { href: '/admin/badges', label: 'الشارات' },
   { href: '/admin/content', label: 'جاهزية المحتوى' },
   { href: '/admin/curriculum', label: 'المنهج' },
   { href: '/admin/challenges', label: 'التحديات اليومية' },

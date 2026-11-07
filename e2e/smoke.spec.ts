@@ -61,7 +61,15 @@ test('بيان التطبيق متاح للزائر بهوية رائد وأيق
 });
 
 test.describe('الحماية', () => {
-  for (const path of ['/account', '/student', '/instructor', '/admin', '/member']) {
+  for (const path of [
+    '/account',
+    '/student',
+    '/instructor',
+    '/admin',
+    '/admin/badges',
+    '/admin/kpis',
+    '/member',
+  ]) {
     test(`${path} يحوّل غير المسجّل إلى الدخول`, async ({ page }) => {
       await page.goto(path);
       await expect(page).toHaveURL(/\/login/);
