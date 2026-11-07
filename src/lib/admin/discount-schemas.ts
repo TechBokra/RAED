@@ -28,6 +28,25 @@ export const createDiscountSchema = z
           .max(1_000_000)
           .optional(),
       ),
+    validFrom: z
+      .string()
+      .trim()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'تاريخ غير صالح')
+      .optional(),
+    // مرات استخدام الكود لكل ولي أمر: رقم، أو بلا حد.
+    maxPerGuardian: z
+      .string()
+      .trim()
+      .default('1')
+      .transform((v) => (v === 'unlimited' ? null : Number(v)))
+      .pipe(
+        z
+          .number('عدد المرات لكل ولي أمر رقم صحيح')
+          .int('عدد المرات لكل ولي أمر رقم صحيح')
+          .min(1, 'مرة واحدة على الأقل')
+          .max(100)
+          .nullable(),
+      ),
     validUntil: z
       .string()
       .trim()
@@ -36,6 +55,13 @@ export const createDiscountSchema = z
     note: z.string().trim().max(300, 'الملاحظة طويلة جدًا (300 حرف كحد أقصى)').optional(),
   })
   .superRefine((v, ctx) => {
+    if (v.validFrom && v.validUntil && v.validFrom > v.validUntil) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['validUntil'],
+        message: 'تاريخ الانتهاء قبل تاريخ البدء',
+      });
+    }
     if (v.kind === 'percent' && v.value > 100) {
       ctx.addIssue({ code: 'custom', path: ['value'], message: 'النسبة لا تتجاوز 100%' });
     }

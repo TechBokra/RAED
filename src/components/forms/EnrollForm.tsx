@@ -5,6 +5,7 @@ import { useActionState } from 'react';
 
 import { inputClass } from '@/components/ui/styles';
 import { WEEKDAYS } from '@/lib/enrollment/schemas';
+import type { InstallmentScheme } from '@/lib/finance/model';
 import { formatEgp } from '@/lib/format';
 import { CONSENT_ITEMS, GUARDIAN_AUTHORITY_TEXT } from '@/lib/legal/consent';
 import type { FormAction } from '@/lib/result';
@@ -21,11 +22,13 @@ type Props = {
   action: FormAction;
   childId: string;
   plans: Plan[];
+  /** نماذج الأقساط المتاحة الآن (فارغة = الدفع الكامل فقط). */
+  schemes?: InstallmentScheme[];
   /** لم يوافق الولي بعد على النسخة الحالية من الشروط والسياسات. */
   needsConsent?: boolean;
 };
 
-export function EnrollForm({ action, childId, plans, needsConsent = false }: Props) {
+export function EnrollForm({ action, childId, plans, schemes = [], needsConsent = false }: Props) {
   const [state, formAction, pending] = useActionState(action, null);
   const error = state && !state.success ? state : null;
 
@@ -52,6 +55,34 @@ export function EnrollForm({ action, childId, plans, needsConsent = false }: Pro
         ))}
         {error?.field === 'planId' ? <p className="text-sm text-red-600">{error.error}</p> : null}
       </fieldset>
+
+      {schemes.length > 0 ? (
+        <fieldset className="space-y-3">
+          <legend className="mb-1 text-sm font-semibold">طريقة الدفع</legend>
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-raed-green/15 bg-white p-4 hover:border-raed-orange/40">
+            <input type="radio" name="schemeId" value="" defaultChecked className="mt-1" />
+            <span className="font-bold">دفعة واحدة</span>
+          </label>
+          {schemes.map((sch) => (
+            <label
+              key={sch.id}
+              className="flex cursor-pointer items-start gap-3 rounded-xl border border-raed-green/15 bg-white p-4 hover:border-raed-orange/40"
+            >
+              <input type="radio" name="schemeId" value={sch.id} className="mt-1" />
+              <span>
+                <span className="block font-bold">{sch.name}</span>
+                <span className="block text-sm text-raed-green/70">
+                  {sch.percents.map((p) => `${p}%`).join(' ← ')} · القسط الأول الآن ثم كل{' '}
+                  <span className="tabular-nums">{sch.intervalDays}</span> يومًا
+                </span>
+              </span>
+            </label>
+          ))}
+          {error?.field === 'schemeId' ? (
+            <p className="text-sm text-red-600">{error.error}</p>
+          ) : null}
+        </fieldset>
+      ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

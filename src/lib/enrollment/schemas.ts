@@ -14,6 +14,8 @@ export const WEEKDAYS = [
 export const createEnrollmentSchema = z.object({
   childId: z.uuid('اختر الابن'),
   planId: z.uuid('اختر الخطة'),
+  // نموذج التقسيط اختياري (يغيب = دفعة كاملة). المتاح منه تحدده القاعدة وقت الإنشاء.
+  schemeId: z.uuid('نموذج الأقساط غير صالح').optional(),
   day: z.coerce.number().int().min(1, 'اختر اليوم').max(7, 'اختر اليوم'),
   time: z.string().regex(/^([01][0-9]|2[0-3]):[0-5][0-9]$/, 'اختر الوقت المناسب'),
   // اختياري. الصيغة فقط هنا؛ صلاحية الكود وحسابه من القاعدة (لا نكشف سببًا محددًا للرفض).
@@ -45,6 +47,11 @@ const RECEIPT_TYPES: Record<string, string> = {
 
 export const receiptMethodSchema = z.object({
   enrollmentId: z.uuid('اشتراك غير صالح'),
+  method: z.enum(PAYMENT_METHODS, 'اختر طريقة الدفع'),
+});
+
+export const installmentReceiptSchema = z.object({
+  installmentId: z.uuid('قسط غير صالح'),
   method: z.enum(PAYMENT_METHODS, 'اختر طريقة الدفع'),
 });
 

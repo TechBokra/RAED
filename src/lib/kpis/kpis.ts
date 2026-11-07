@@ -18,7 +18,12 @@ const kpiSchema = z.object({
     enrolled: count,
     paid: count,
   }),
-  money: z.object({ confirmed_30d: count, confirmed_total: count, awaiting: count }),
+  money: z.object({
+    confirmed_30d: count,
+    confirmed_total: count,
+    awaiting: count,
+    overdue: count,
+  }),
   sessions: z.object({
     completed_30d: count,
     missed_student_30d: count,

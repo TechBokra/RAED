@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
 import { isFeatureEnabled } from '@/data/feature-flags';
+import { getAvailableSchemes } from '@/data/finance';
 import { hasCurrentConsents } from '@/data/guardian-consents';
 import { getEnrollOptions } from '@/data/guardian-enrollment';
 import { isUuid } from '@/lib/ids';
@@ -23,6 +24,7 @@ export default async function EnrollPage({ searchParams }: Props) {
   if (!options) notFound();
   const needsConsent = (await hasCurrentConsents()) !== true;
   const enrollmentOpen = await isFeatureEnabled('enrollment.open');
+  const schemes = enrollmentOpen && options.reason === 'ok' ? await getAvailableSchemes() : [];
 
   return (
     <div className="mx-auto max-w-lg">
@@ -69,6 +71,7 @@ export default async function EnrollPage({ searchParams }: Props) {
             action={createEnrollmentAction}
             childId={options.child.id}
             plans={options.plans}
+            schemes={schemes}
             needsConsent={needsConsent}
           />
         </>

@@ -54,6 +54,10 @@ export default async function DiscountsPage() {
                     {d.kind === 'percent' ? `${d.value}%` : formatEgp(d.value)} · استُخدم{' '}
                     <span className="tabular-nums">{d.usesCount}</span>
                     {d.maxUses !== null ? ` من ${d.maxUses}` : ''} ·{' '}
+                    {d.maxPerGuardian === null
+                      ? 'بلا حد لكل ولي أمر'
+                      : `${d.maxPerGuardian} لكل ولي أمر`}{' '}
+                    · {d.validFrom ? `يبدأ ${formatCairoDateTime(d.validFrom)} · ` : ''}
                     {d.validUntil
                       ? `ينتهي ${formatCairoDateTime(d.validUntil)}`
                       : 'بلا تاريخ انتهاء'}{' '}

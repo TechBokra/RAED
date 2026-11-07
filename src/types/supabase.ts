@@ -660,6 +660,7 @@ export type Database = {
           id: string;
           is_active: boolean;
           kind: string;
+          max_per_guardian: number | null;
           max_uses: number | null;
           note: string | null;
           updated_at: string;
@@ -675,6 +676,7 @@ export type Database = {
           id?: string;
           is_active?: boolean;
           kind: string;
+          max_per_guardian?: number | null;
           max_uses?: number | null;
           note?: string | null;
           updated_at?: string;
@@ -690,6 +692,7 @@ export type Database = {
           id?: string;
           is_active?: boolean;
           kind?: string;
+          max_per_guardian?: number | null;
           max_uses?: number | null;
           note?: string | null;
           updated_at?: string;
@@ -708,6 +711,81 @@ export type Database = {
           },
         ];
       };
+      enrollment_installments: {
+        Row: {
+          amount: number;
+          caused_pause: boolean;
+          confirmed_by: string | null;
+          created_at: string;
+          due_on: string;
+          enrollment_id: string;
+          id: string;
+          overdue_notified_on: string | null;
+          paid_at: string | null;
+          payment_method: string | null;
+          provider: string;
+          provider_ref: string | null;
+          receipt_path: string | null;
+          reminder_sent_on: string | null;
+          seq: number;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          amount: number;
+          caused_pause?: boolean;
+          confirmed_by?: string | null;
+          created_at?: string;
+          due_on: string;
+          enrollment_id: string;
+          id?: string;
+          overdue_notified_on?: string | null;
+          paid_at?: string | null;
+          payment_method?: string | null;
+          provider?: string;
+          provider_ref?: string | null;
+          receipt_path?: string | null;
+          reminder_sent_on?: string | null;
+          seq: number;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          amount?: number;
+          caused_pause?: boolean;
+          confirmed_by?: string | null;
+          created_at?: string;
+          due_on?: string;
+          enrollment_id?: string;
+          id?: string;
+          overdue_notified_on?: string | null;
+          paid_at?: string | null;
+          payment_method?: string | null;
+          provider?: string;
+          provider_ref?: string | null;
+          receipt_path?: string | null;
+          reminder_sent_on?: string | null;
+          seq?: number;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'enrollment_installments_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enrollment_installments_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       enrollments: {
         Row: {
           amount: number;
@@ -718,6 +796,7 @@ export type Database = {
           discount_code_id: string | null;
           guardian_id: string;
           id: string;
+          installment_scheme_id: string | null;
           instructor_id: string | null;
           payment_method: string | null;
           payment_reference: string;
@@ -739,6 +818,7 @@ export type Database = {
           discount_code_id?: string | null;
           guardian_id: string;
           id?: string;
+          installment_scheme_id?: string | null;
           instructor_id?: string | null;
           payment_method?: string | null;
           payment_reference?: string;
@@ -760,6 +840,7 @@ export type Database = {
           discount_code_id?: string | null;
           guardian_id?: string;
           id?: string;
+          installment_scheme_id?: string | null;
           instructor_id?: string | null;
           payment_method?: string | null;
           payment_reference?: string;
@@ -792,6 +873,13 @@ export type Database = {
             columns: ['guardian_id'];
             isOneToOne: false;
             referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enrollments_installment_scheme_id_fkey';
+            columns: ['installment_scheme_id'];
+            isOneToOne: false;
+            referencedRelation: 'installment_schemes';
             referencedColumns: ['id'];
           },
           {
@@ -882,6 +970,50 @@ export type Database = {
           {
             foreignKeyName: 'guardian_consents_guardian_id_fkey';
             columns: ['guardian_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      installment_schemes: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          interval_days: number;
+          is_active: boolean;
+          name: string;
+          percents: number[];
+          sort_order: number;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          interval_days?: number;
+          is_active?: boolean;
+          name: string;
+          percents: number[];
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          interval_days?: number;
+          is_active?: boolean;
+          name?: string;
+          percents?: number[];
+          sort_order?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'installment_schemes_created_by_fkey';
+            columns: ['created_by'];
             isOneToOne: false;
             referencedRelation: 'user_profiles';
             referencedColumns: ['id'];
@@ -1479,6 +1611,44 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      payment_events: {
+        Row: {
+          created_at: string;
+          event_id: string;
+          event_type: string;
+          id: string;
+          installment_id: string | null;
+          outcome: string;
+          payload: Json | null;
+        };
+        Insert: {
+          created_at?: string;
+          event_id: string;
+          event_type: string;
+          id?: string;
+          installment_id?: string | null;
+          outcome: string;
+          payload?: Json | null;
+        };
+        Update: {
+          created_at?: string;
+          event_id?: string;
+          event_type?: string;
+          id?: string;
+          installment_id?: string | null;
+          outcome?: string;
+          payload?: Json | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'payment_events_installment_id_fkey';
+            columns: ['installment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollment_installments';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       points_ledger: {
         Row: {
@@ -2409,6 +2579,10 @@ export type Database = {
         Returns: string;
       };
       admin_data_map_scan: { Args: never; Returns: Json };
+      admin_decide_installment: {
+        Args: { p_approve: boolean; p_installment: string; p_note?: string };
+        Returns: undefined;
+      };
       admin_decide_payment: {
         Args: { p_approve: boolean; p_enrollment: string; p_note?: string };
         Returns: undefined;
@@ -2423,6 +2597,10 @@ export type Database = {
         Returns: undefined;
       };
       admin_set_content_setting: {
+        Args: { p_key: string; p_value: Json };
+        Returns: undefined;
+      };
+      admin_set_finance_setting: {
         Args: { p_key: string; p_value: Json };
         Returns: undefined;
       };
@@ -2461,6 +2639,15 @@ export type Database = {
         Args: { p_enrollment: string; p_instructor: string };
         Returns: undefined;
       };
+      available_installment_schemes: {
+        Args: never;
+        Returns: {
+          id: string;
+          interval_days: number;
+          name: string;
+          percents: number[];
+        }[];
+      };
       balance_program_session_order: {
         Args: { p_program: string };
         Returns: undefined;
@@ -2498,6 +2685,8 @@ export type Database = {
         Returns: number;
       };
       has_permission: { Args: { perm: string }; Returns: boolean };
+      installment_percents_ok: { Args: { p: number[] }; Returns: boolean };
+      installments_config: { Args: never; Returns: Json };
       instructor_accredited_for_plan: {
         Args: { p_instructor: string; p_plan: string };
         Returns: boolean;
@@ -2545,6 +2734,7 @@ export type Database = {
         Returns: undefined;
       };
       preview_member_link: { Args: { p_code: string }; Returns: Json };
+      process_installment_reminders: { Args: never; Returns: Json };
       program_outline: {
         Args: { p_program: string };
         Returns: {
@@ -2572,6 +2762,17 @@ export type Database = {
       publish_weekly_report: {
         Args: { p_note?: string; p_report: string };
         Returns: undefined;
+      };
+      record_gateway_installment_payment: {
+        Args: {
+          p_amount_minor: number;
+          p_event_id: string;
+          p_event_type: string;
+          p_installment: string;
+          p_payload: Json;
+          p_session_id: string;
+        };
+        Returns: Json;
       };
       record_guardian_consents: {
         Args: { p_version: string };
@@ -2632,6 +2833,19 @@ export type Database = {
         Returns: string;
       };
       session_party_role: { Args: { p_session: string }; Returns: string };
+      split_installments: {
+        Args: {
+          p_first: string;
+          p_interval: number;
+          p_percents: number[];
+          p_total: number;
+        };
+        Returns: {
+          amount: number;
+          due_on: string;
+          seq: number;
+        }[];
+      };
       start_independent_member: { Args: never; Returns: string };
       submit_challenge_answer: {
         Args: { p_assignment: string; p_response: Json; p_time_ms?: number };
@@ -2645,6 +2859,10 @@ export type Database = {
           p_summary: string;
         };
         Returns: string;
+      };
+      submit_installment_receipt: {
+        Args: { p_installment: string; p_method: string; p_path: string };
+        Returns: undefined;
       };
       submit_intake_assessment: {
         Args: {

@@ -1,22 +1,25 @@
 import type { Metadata } from 'next';
 
 import { assignInstructorAction } from '@/actions/admin-instructors';
-import { decidePaymentAction } from '@/actions/admin-payments';
+import { decideInstallmentAction, decidePaymentAction } from '@/actions/admin-payments';
 import { AssignInstructorForm } from '@/components/admin/AssignInstructorForm';
 import { DecisionForm } from '@/components/admin/DecisionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getAdminEnrollments } from '@/data/admin-enrollments';
 import { getActiveInstructors, getInstructorSuggestions } from '@/data/admin-instructors';
+import { getAdminInstallmentQueue } from '@/data/finance';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
-import { formatCairoDateTime, formatEgp } from '@/lib/format';
+import { cairoToday } from '@/lib/cairo-time';
+import { formatCairoDate, formatCairoDateTime, formatEgp } from '@/lib/format';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'الاشتراكات | إدارة رائد' };
 
 export default async function AdminEnrollmentsPage() {
   await requirePermission('canConfirmPayments');
-  const [rows, canConfirm, canAssign, instructors] = await Promise.all([
+  const [rows, queue, canConfirm, canAssign, instructors] = await Promise.all([
     getAdminEnrollments(),
+    getAdminInstallmentQueue(cairoToday()),
     hasPermission('canConfirmPayments'),
     hasPermission('canManageEnrollments'),
     getActiveInstructors(),
@@ -46,6 +49,73 @@ export default async function AdminEnrollmentsPage() {
           الاشتراك ويولّد جلساته.
         </p>
       </div>
+
+      {queue && (queue.awaiting.length > 0 || queue.overdue.length > 0) ? (
+        <section aria-label="الأقساط" className="space-y-4">
+          <h2 className="text-lg font-bold">الأقساط اللاحقة</h2>
+          {queue.awaiting.length > 0 ? (
+            <div className="space-y-3">
+              <h3 className="font-bold">إيصالات أقساط بانتظار التأكيد</h3>
+              <ul className="space-y-3">
+                {queue.awaiting.map((i) => (
+                  <li
+                    key={i.id}
+                    className="space-y-3 rounded-2xl border border-raed-orange/30 bg-white p-5"
+                  >
+                    <p className="font-bold">
+                      {i.childName} · {i.planName} · القسط{' '}
+                      <span className="tabular-nums">{i.seq}</span>{' '}
+                      <span className="tabular-nums">{formatEgp(i.amount)}</span>
+                    </p>
+                    <p className="text-sm text-raed-green/70">
+                      ولي الأمر: {i.guardianName} · الاستحقاق {formatCairoDate(i.dueOn)}
+                    </p>
+                    {i.receiptUrl ? (
+                      <a
+                        href={i.receiptUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-bold text-raed-orange-deep hover:underline"
+                      >
+                        عرض الإيصال (الرابط مؤقت لـ5 دقائق)
+                      </a>
+                    ) : (
+                      <p className="text-sm text-red-600">تعذّر فتح الإيصال. حدّث الصفحة.</p>
+                    )}
+                    {canConfirm ? (
+                      <DecisionForm
+                        action={decideInstallmentAction}
+                        hidden={{ installmentId: i.id }}
+                        noteLabel="سبب الرفض (يصل لولي الأمر)"
+                        approveLabel="تأكيد القسط"
+                        rejectLabel="رفض الإيصال"
+                        confirmApprove="تأكيد القسط؟ تأكد أن المبلغ وصل فعلًا."
+                      />
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {queue.overdue.length > 0 ? (
+            <div className="space-y-3">
+              <h3 className="font-bold">أقساط متأخرة</h3>
+              <ul className="space-y-2">
+                {queue.overdue.map((i) => (
+                  <li key={i.id} className="rounded-2xl border border-red-200 bg-white p-4 text-sm">
+                    <span className="font-bold">
+                      {i.childName} · {i.planName}
+                    </span>{' '}
+                    · القسط <span className="tabular-nums">{i.seq}</span>{' '}
+                    <span className="tabular-nums">{formatEgp(i.amount)}</span> · استحق{' '}
+                    {formatCairoDate(i.dueOn)} · ولي الأمر: {i.guardianName}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       {rows.length === 0 ? (
         <EmptyState>لا اشتراكات بعد.</EmptyState>

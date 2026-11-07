@@ -21,6 +21,8 @@ export async function createDiscountAction(
     kind: formOptional(formData, 'kind'),
     value: formOptional(formData, 'value'),
     maxUses: formOptional(formData, 'maxUses'),
+    maxPerGuardian: formOptional(formData, 'maxPerGuardian'),
+    validFrom: formOptional(formData, 'validFrom'),
     validUntil: formOptional(formData, 'validUntil'),
     note: formOptional(formData, 'note'),
   });
@@ -34,6 +36,13 @@ export async function createDiscountAction(
     if (!validUntil) return fail('تاريخ الانتهاء غير صالح.', 'validUntil');
   }
 
+  // يبدأ الكود من أول اليوم المختار بتوقيت القاهرة (كود موسمي يُجهَّز مسبقًا).
+  let validFrom: string | null = null;
+  if (d.validFrom) {
+    validFrom = cairoLocalToIso(`${d.validFrom}T00:00`);
+    if (!validFrom) return fail('تاريخ البدء غير صالح.', 'validFrom');
+  }
+
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
@@ -42,6 +51,8 @@ export async function createDiscountAction(
     kind: d.kind,
     value: d.value,
     max_uses: d.maxUses ?? null,
+    max_per_guardian: d.maxPerGuardian,
+    ...(validFrom ? { valid_from: validFrom } : {}),
     valid_until: validUntil,
     note: d.note ?? null,
     created_by: profile.id,

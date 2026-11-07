@@ -7,17 +7,24 @@ import type { FormAction } from '@/lib/result';
 
 type Props = {
   action: FormAction;
-  enrollmentId: string;
+  /** إيصال الاشتراك (القسط الأول أو الدفعة الكاملة). */
+  enrollmentId?: string;
+  /** إيصال قسط لاحق. يلزم أحد المعرّفين. */
+  installmentId?: string;
 };
 
-export function ReceiptForm({ action, enrollmentId }: Props) {
+export function ReceiptForm({ action, enrollmentId, installmentId }: Props) {
+  const target = installmentId
+    ? { name: 'installmentId', id: installmentId }
+    : { name: 'enrollmentId', id: enrollmentId ?? '' };
+  const fileId = `receipt-${target.id}`;
   const [state, formAction, pending] = useActionState(action, null);
   const error = state && !state.success ? state : null;
   const success = state && state.success ? state.data.message : null;
 
   return (
     <form action={formAction} className="space-y-5" noValidate>
-      <input type="hidden" name="enrollmentId" value={enrollmentId} />
+      <input type="hidden" name={target.name} value={target.id} />
 
       <fieldset className="space-y-2">
         <legend className="mb-1 text-sm font-semibold">طريقة التحويل التي استخدمتها</legend>
@@ -31,11 +38,11 @@ export function ReceiptForm({ action, enrollmentId }: Props) {
       </fieldset>
 
       <div>
-        <label htmlFor="receipt" className="mb-1.5 block text-sm font-semibold">
+        <label htmlFor={fileId} className="mb-1.5 block text-sm font-semibold">
           صورة الإيصال
         </label>
         <input
-          id="receipt"
+          id={fileId}
           name="receipt"
           type="file"
           accept="image/jpeg,image/png,image/webp,application/pdf"

@@ -15,7 +15,7 @@ const sample: Kpis = {
   generated_at: '2026-11-06T10:00:00Z',
   people: { guardians: 10, guardians_7d: 2, guardians_30d: 6, children: 12, children_30d: 7 },
   funnel: { guardians: 10, with_child: 8, intro: 4, enrolled: 3, paid: 2 },
-  money: { confirmed_30d: 7200, confirmed_total: 14400, awaiting: 600 },
+  money: { confirmed_30d: 7200, confirmed_total: 14400, awaiting: 600, overdue: 1728 },
   sessions: {
     completed_30d: 18,
     missed_student_30d: 1,

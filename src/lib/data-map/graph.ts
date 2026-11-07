@@ -60,6 +60,9 @@ export const TABLE_GROUPS = {
       'intro_sessions',
       'intake_assessments',
       'discount_codes',
+      'installment_schemes',
+      'enrollment_installments',
+      'payment_events',
     ],
   },
   'g-challenges': {

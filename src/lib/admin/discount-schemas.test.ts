@@ -22,6 +22,30 @@ describe('createDiscountSchema', () => {
     expect(r.validUntil).toBe('2027-01-31');
   });
 
+  it('الافتراضي مرة واحدة لكل ولي أمر، ويقبل «بلا حد» وتاريخ بدء موسمي', () => {
+    const base = { code: 'EID26', kind: 'percent', value: '15' };
+    expect(createDiscountSchema.parse(base).maxPerGuardian).toBe(1);
+    expect(
+      createDiscountSchema.parse({ ...base, maxPerGuardian: 'unlimited' }).maxPerGuardian,
+    ).toBeNull();
+    expect(createDiscountSchema.parse({ ...base, maxPerGuardian: '3' }).maxPerGuardian).toBe(3);
+    expect(createDiscountSchema.parse({ ...base, validFrom: '2027-03-01' }).validFrom).toBe(
+      '2027-03-01',
+    );
+    expect(createDiscountSchema.safeParse({ ...base, maxPerGuardian: '0' }).success).toBe(false);
+  });
+
+  it('يرفض انتهاءً قبل البدء', () => {
+    const r = createDiscountSchema.safeParse({
+      code: 'EID26',
+      kind: 'percent',
+      value: '15',
+      validFrom: '2027-03-10',
+      validUntil: '2027-03-01',
+    });
+    expect(r.success).toBe(false);
+  });
+
   it('يرفض نسبة فوق 100 وقيمة غير موجبة', () => {
     expect(
       createDiscountSchema.safeParse({ code: 'ABC', kind: 'percent', value: '150' }).success,

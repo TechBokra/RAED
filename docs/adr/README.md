@@ -16,3 +16,4 @@
 | [0010](0010-instructor-availability-and-suggestions.md) | توافر المدرب الأسبوعي واقتراح المدربين عند التعيين | معتمد |
 | [0011](0011-trainer-accreditation-pipeline.md) | مسار اعتماد المدرب وبوابته | معتمد |
 | [0012](0012-ad-placement-and-analytics.md) | موضع الإعلان بين الأقسام وتحليلاته (ظهور ونقرات حسب الصفحة) | معتمد |
+| [0013](0013-installments-finance-xpay-prep.md) | الأقساط وإعدادات المال من اللوحة وتهيئة XPay (مغلقة) | معتمد |

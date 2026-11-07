@@ -50,6 +50,45 @@ export async function decidePaymentAction(
   });
 }
 
+const installmentDecisionSchema = z.object({
+  installmentId: z.uuid('قسط غير صالح'),
+  decision: z.enum(['approve', 'reject'], 'قرار غير صالح'),
+  note: z.string().trim().max(500, 'الملاحظة طويلة جدًا').optional(),
+});
+
+/** قرار على إيصال قسط لاحق (القسط الأول يقرره الإداري من الاشتراك نفسه). */
+export async function decideInstallmentAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canConfirmPayments');
+  const parsed = parseInput(installmentDecisionSchema, {
+    installmentId: formString(formData, 'installmentId'),
+    decision: formString(formData, 'decision'),
+    note: formString(formData, 'note'),
+  });
+  if (!parsed.success) return parsed;
+
+  const approve = parsed.data.decision === 'approve';
+  if (!approve && !parsed.data.note) return fail('اكتب سبب الرفض ليصل لولي الأمر.', 'note');
+
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+
+  const { error } = await supabase.rpc('admin_decide_installment', {
+    p_installment: parsed.data.installmentId,
+    p_approve: approve,
+    ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
+  });
+  if (error) return dbFail('decideInstallment failed', error);
+
+  revalidatePath('/admin/enrollments');
+  revalidatePath('/admin/kpis');
+  return ok({
+    message: approve ? 'تم تأكيد القسط.' : 'تم رفض الإيصال وإبلاغ ولي الأمر.',
+  });
+}
+
 /** بيانات التحويل التي تُعرض لأولياء الأمور. قيم تجارية تُدار من هنا لا من الكود. */
 export async function updatePaymentSettingsAction(
   _prev: ActionState,

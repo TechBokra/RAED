@@ -8,6 +8,8 @@ export type DiscountRow = {
   kind: 'percent' | 'fixed';
   value: number;
   maxUses: number | null;
+  maxPerGuardian: number | null;
+  validFrom: string | null;
   usesCount: number;
   validUntil: string | null;
   isActive: boolean;
@@ -20,7 +22,9 @@ export async function getDiscountCodes(): Promise<DiscountRow[] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
     .from('discount_codes')
-    .select('id, code, kind, value, max_uses, uses_count, valid_until, is_active, note, created_at')
+    .select(
+      'id, code, kind, value, max_uses, max_per_guardian, valid_from, uses_count, valid_until, is_active, note, created_at',
+    )
     .order('created_at', { ascending: false })
     .limit(200);
   if (error) return null;
@@ -30,6 +34,8 @@ export async function getDiscountCodes(): Promise<DiscountRow[] | null> {
     kind: d.kind === 'percent' ? 'percent' : 'fixed',
     value: Number(d.value),
     maxUses: d.max_uses,
+    maxPerGuardian: d.max_per_guardian,
+    validFrom: d.valid_from,
     usesCount: d.uses_count,
     validUntil: d.valid_until,
     isActive: d.is_active,

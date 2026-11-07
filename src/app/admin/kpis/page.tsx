@@ -89,7 +89,7 @@ export default async function KpisPage() {
 
       <section aria-label="الإيراد" className="space-y-3">
         <h2 className="text-lg font-bold">الإيراد المؤكد</h2>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label="آخر ٣٠ يومًا" value={egp(k.money.confirmed_30d)} />
           <StatCard label="الإجمالي" value={egp(k.money.confirmed_total)} />
           <StatCard
@@ -97,9 +97,14 @@ export default async function KpisPage() {
             value={egp(k.money.awaiting)}
             note="لم يُحتسب في الإيراد بعد"
           />
+          <StatCard
+            label="أقساط متأخرة"
+            value={egp(k.money.overdue)}
+            note="أقساط لاحقة تجاوزت موعدها ولم تُدفع"
+          />
         </div>
         <p className="text-xs text-raed-green/70">
-          الإيراد = مبالغ اشتراكات فعّالة أو موقوفة أو مكتملة بعد الخصم، بتاريخ بدء الاشتراك.
+          الإيراد = أقساط (أو دفعات كاملة) أكّدت الإدارة أو البوابة استلامها فعلًا، بتاريخ التأكيد.
         </p>
       </section>
 

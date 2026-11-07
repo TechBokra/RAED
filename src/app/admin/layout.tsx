@@ -18,6 +18,7 @@ const NAV = [
   { href: '/admin/challenges', label: 'التحديات اليومية' },
   { href: '/admin/plans', label: 'الخطط والأسعار' },
   { href: '/admin/enrollments', label: 'الاشتراكات والدفع' },
+  { href: '/admin/finance', label: 'المال والأقساط' },
   { href: '/admin/instructors', label: 'المدربون' },
   { href: '/admin/join-requests', label: 'طلبات المدربين' },
   { href: '/admin/incidents', label: 'البلاغات' },

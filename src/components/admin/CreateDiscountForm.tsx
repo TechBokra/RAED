@@ -50,6 +50,26 @@ export function CreateDiscountForm({ action }: Props) {
           className={`${inputClass} text-start`}
         />
       </Field>
+      <Field id="maxPerGuardian" label="مرات الاستخدام لكل ولي أمر" error={err('maxPerGuardian')}>
+        <select
+          {...fieldProps('maxPerGuardian', err('maxPerGuardian'))}
+          defaultValue="1"
+          className={inputClass}
+        >
+          <option value="1">مرة واحدة</option>
+          <option value="2">مرتان</option>
+          <option value="3">ثلاث مرات</option>
+          <option value="unlimited">بلا حد</option>
+        </select>
+      </Field>
+      <Field id="validFrom" label="يبدأ من يوم" optional error={err('validFrom')}>
+        <input
+          {...fieldProps('validFrom', err('validFrom'))}
+          type="date"
+          dir="ltr"
+          className={`${inputClass} text-start`}
+        />
+      </Field>
       <Field id="validUntil" label="ينتهي في نهاية يوم" optional error={err('validUntil')}>
         <input
           {...fieldProps('validUntil', err('validUntil'))}
