@@ -27,9 +27,13 @@ export function allowRequest(
 }
 
 /** عنوان العميل من ترويسة الوكيل (أول عنوان)؛ «unknown» إن غاب. */
-export function clientKey(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
+export function clientKeyFromHeaders(requestHeaders: Headers): string {
+  const forwarded = requestHeaders.get('x-forwarded-for');
   return forwarded?.split(',')[0]?.trim() || 'unknown';
+}
+
+export function clientKey(request: Request): string {
+  return clientKeyFromHeaders(request.headers);
 }
 
 /** للاختبارات فقط. */

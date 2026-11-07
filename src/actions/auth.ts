@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 
 import { isFeatureEnabled } from '@/data/feature-flags';
+import { actionAllowed, TOO_MANY_ATTEMPTS } from '@/lib/action-rate-limit';
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
 import {
@@ -25,6 +26,7 @@ function siteUrl(): string | null {
 
 /** تسجيل ولي أمر. الدور guardian يفرضه مُشغِّل القاعدة دائمًا، لا يُرسَل من هنا. */
 export async function signUpAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await actionAllowed('signUp'))) return fail(TOO_MANY_ATTEMPTS);
   if (!(await isFeatureEnabled('signup.open'))) return fail(FEATURE_CLOSED_MESSAGES['signup.open']);
   const parsed = parseInput(signUpSchema, {
     fullName: formString(formData, 'fullName'),
@@ -60,6 +62,7 @@ export async function signUpMemberAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
+  if (!(await actionAllowed('signUp'))) return fail(TOO_MANY_ATTEMPTS);
   if (!(await isFeatureEnabled('members.signup_open'))) {
     return fail(FEATURE_CLOSED_MESSAGES['members.signup_open']);
   }
@@ -94,6 +97,7 @@ export async function signUpMemberAction(
 }
 
 export async function signInAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!(await actionAllowed('signIn'))) return fail(TOO_MANY_ATTEMPTS);
   const parsed = parseInput(signInSchema, {
     email: formString(formData, 'email'),
     password: formString(formData, 'password'),
@@ -137,6 +141,7 @@ export async function requestPasswordResetAction(
   _prev: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
+  if (!(await actionAllowed('passwordReset'))) return fail(TOO_MANY_ATTEMPTS);
   const parsed = parseInput(forgotPasswordSchema, { email: formString(formData, 'email') });
   if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();

@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { isFeatureEnabled } from '@/data/feature-flags';
+import { actionAllowed, TOO_MANY_ATTEMPTS } from '@/lib/action-rate-limit';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { generatePassword } from '@/lib/children/credentials';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
@@ -38,6 +39,7 @@ export async function submitJoinRequestAction(
   formData: FormData,
 ): Promise<ActionState> {
   if (formString(formData, 'website').trim() !== '') return ok({ message: RECEIVED });
+  if (!(await actionAllowed('joinRequest'))) return fail(TOO_MANY_ATTEMPTS);
   if (!(await isFeatureEnabled('trainers.applications_open'))) {
     return fail(FEATURE_CLOSED_MESSAGES['trainers.applications_open']);
   }
