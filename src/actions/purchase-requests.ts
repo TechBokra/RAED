@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { hasSeparateGuardian } from '@/data/purchase-requests';
@@ -24,9 +25,9 @@ function revalidateRequests() {
 
 /** الطالب يرسل طلب باقة أو ورشة لولي أمره. الدفع والاشتراك لا يحدثان هنا أبدًا. */
 export async function sendPurchaseRequestAction(
-  _prev: ActionState<{ message: string; sent: true }>,
+  _prev: ActionState,
   formData: FormData,
-): Promise<ActionState<{ message: string; sent: true }>> {
+): Promise<ActionState> {
   const profile = await requireRole(['student', 'member']);
   if (!(await isFeatureEnabled('requests.student_open'))) {
     return fail(FEATURE_CLOSED_MESSAGES['requests.student_open']);
@@ -53,7 +54,8 @@ export async function sendPurchaseRequestAction(
   });
   if (error) return dbFail('sendPurchaseRequest failed', error);
   revalidateRequests();
-  return ok({ message: 'أُرسل طلبك إلى ولي أمرك.', sent: true });
+  // ننقله لقائمة طلباته ليرى طلبه معلّقًا، فلا يبقى على النموذج ويكرر الإرسال.
+  redirect('/student/requests?sent=1');
 }
 
 export async function cancelPurchaseRequestAction(

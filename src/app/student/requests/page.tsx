@@ -25,7 +25,10 @@ const STATUS_STYLE: Record<RequestStatus, string> = {
   cancelled: 'bg-raed-green/10 text-raed-green/70',
 };
 
-export default async function StudentRequestsPage() {
+type Props = { searchParams: Promise<{ sent?: string }> };
+
+export default async function StudentRequestsPage({ searchParams }: Props) {
+  const { sent } = await searchParams;
   const profile = await requireRole(['student', 'member']);
   if (!(await isFeatureEnabled('requests.student_open'))) {
     return <EmptyState>{FEATURE_CLOSED_MESSAGES['requests.student_open']}</EmptyState>;
@@ -58,6 +61,12 @@ export default async function StudentRequestsPage() {
           </Link>
         </p>
       </header>
+
+      {sent === '1' ? (
+        <p role="status" className="rounded-xl bg-raed-sand px-4 py-3 text-sm font-bold">
+          أُرسل طلبك إلى ولي أمرك. سنخبرك حين يرد.
+        </p>
+      ) : null}
 
       {requests.length === 0 ? (
         <EmptyState>لم ترسل أي طلب بعد.</EmptyState>
