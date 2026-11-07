@@ -55,7 +55,7 @@ export async function updatePlatformSettingsAction(
     return fail(UNEXPECTED_ERROR);
   }
 
-  invalidatePublic(PUBLIC_TAGS.contact);
+  invalidatePublic(PUBLIC_TAGS.contact, PUBLIC_TAGS.settings);
   for (const path of ['/admin/settings', '/privacy', '/terms', '/refund', '/child-protection']) {
     revalidatePath(path);
   }

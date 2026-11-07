@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   description: doc.summary,
 };
 
-export const dynamic = 'force-dynamic';
+// صفحة ساكنة تُجدَّد كل خمس دقائق وفورًا عند حفظ الإعدادات (وسم settings في lib/public-cache.ts).
+export const revalidate = 300;
 
 export default async function Page() {
   return <LegalDocument slug="terms" settings={await getPlatformSettings()} />;
