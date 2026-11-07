@@ -9,6 +9,7 @@ import {
   WeeklyReportCard,
 } from '@/components/dashboard/guardian';
 import { StudentAccountPanel } from '@/components/forms/StudentAccountPanel';
+import { MeasurementCard } from '@/components/measurement/MeasurementCard';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { getFeatureFlags } from '@/data/feature-flags';
@@ -33,6 +34,9 @@ export default async function AccountPage() {
   const open = data.enrollments.filter((e) => e.status !== 'cancelled' && e.status !== 'completed');
   const enrolledChildIds = new Set(open.map((e) => e.childId));
   const childrenToEnroll = data.children.filter((c) => !enrolledChildIds.has(c.id));
+  const measured = data.enrollments.filter(
+    (e) => e.status === 'active' || e.status === 'completed',
+  );
   const awaitingPayment = open.filter(
     (e) => e.status === 'pending_payment' || e.status === 'awaiting_verification',
   );
@@ -188,6 +192,10 @@ export default async function AccountPage() {
           )}
         </section>
       ) : null}
+
+      {measured.map((e) => (
+        <MeasurementCard key={e.id} enrollmentId={e.id} />
+      ))}
 
       {childrenToEnroll.length > 0 || awaitingPayment.length > 0 ? (
         <section

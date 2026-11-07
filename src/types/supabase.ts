@@ -1444,6 +1444,188 @@ export type Database = {
           },
         ];
       };
+      measurement_items: {
+        Row: {
+          age_band: Database['public']['Enums']['age_band'];
+          approved_at: string | null;
+          approved_by: string | null;
+          body: string;
+          created_at: string;
+          domain: Database['public']['Enums']['content_domain'];
+          form: string;
+          id: string;
+          position: number;
+          reverse: boolean;
+          source: string;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          age_band: Database['public']['Enums']['age_band'];
+          approved_at?: string | null;
+          approved_by?: string | null;
+          body: string;
+          created_at?: string;
+          domain: Database['public']['Enums']['content_domain'];
+          form: string;
+          id?: string;
+          position: number;
+          reverse?: boolean;
+          source: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          age_band?: Database['public']['Enums']['age_band'];
+          approved_at?: string | null;
+          approved_by?: string | null;
+          body?: string;
+          created_at?: string;
+          domain?: Database['public']['Enums']['content_domain'];
+          form?: string;
+          id?: string;
+          position?: number;
+          reverse?: boolean;
+          source?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'measurement_items_approved_by_fkey';
+            columns: ['approved_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      measurement_responses: {
+        Row: {
+          created_at: string;
+          enrollment_id: string;
+          id: string;
+          item_id: string;
+          point: string;
+          respondent_id: string;
+          updated_at: string;
+          value: number;
+        };
+        Insert: {
+          created_at?: string;
+          enrollment_id: string;
+          id?: string;
+          item_id: string;
+          point: string;
+          respondent_id: string;
+          updated_at?: string;
+          value: number;
+        };
+        Update: {
+          created_at?: string;
+          enrollment_id?: string;
+          id?: string;
+          item_id?: string;
+          point?: string;
+          respondent_id?: string;
+          updated_at?: string;
+          value?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'measurement_responses_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'measurement_responses_item_id_fkey';
+            columns: ['item_id'];
+            isOneToOne: false;
+            referencedRelation: 'measurement_items';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'measurement_responses_respondent_id_fkey';
+            columns: ['respondent_id'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      measurement_reviews: {
+        Row: {
+          enrollment_id: string;
+          point: string;
+          reviewed_at: string;
+          reviewed_by: string | null;
+        };
+        Insert: {
+          enrollment_id: string;
+          point: string;
+          reviewed_at?: string;
+          reviewed_by?: string | null;
+        };
+        Update: {
+          enrollment_id?: string;
+          point?: string;
+          reviewed_at?: string;
+          reviewed_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'measurement_reviews_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'measurement_reviews_reviewed_by_fkey';
+            columns: ['reviewed_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      measurement_thresholds: {
+        Row: {
+          age_band: Database['public']['Enums']['age_band'];
+          domain: Database['public']['Enums']['content_domain'];
+          high: number;
+          low: number;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: {
+          age_band: Database['public']['Enums']['age_band'];
+          domain: Database['public']['Enums']['content_domain'];
+          high: number;
+          low: number;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          age_band?: Database['public']['Enums']['age_band'];
+          domain?: Database['public']['Enums']['content_domain'];
+          high?: number;
+          low?: number;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'measurement_thresholds_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       member_link_codes: {
         Row: {
           code: string;
@@ -3000,6 +3182,63 @@ export type Database = {
       mark_trainer_thread_read: {
         Args: { p_enrollment: string };
         Returns: undefined;
+      };
+      admin_add_measurement_items: {
+        Args: {
+          p_age: Database['public']['Enums']['age_band'];
+          p_domain: Database['public']['Enums']['content_domain'];
+          p_form: string;
+          p_items: Json;
+          p_source: string;
+        };
+        Returns: number;
+      };
+      admin_approve_measurement_items: {
+        Args: {
+          p_age: Database['public']['Enums']['age_band'];
+          p_domain: Database['public']['Enums']['content_domain'];
+          p_form: string;
+          p_source: string;
+        };
+        Returns: number;
+      };
+      admin_delete_measurement_item: { Args: { p_id: string }; Returns: undefined };
+      admin_measurement_review_queue: { Args: never; Returns: Json };
+      admin_review_measurement: {
+        Args: { p_enrollment: string; p_point: string };
+        Returns: undefined;
+      };
+      admin_set_measurement_enabled: { Args: { p_enabled: boolean }; Returns: undefined };
+      admin_set_measurement_threshold: {
+        Args: {
+          p_age: Database['public']['Enums']['age_band'];
+          p_domain: Database['public']['Enums']['content_domain'];
+          p_high: number;
+          p_low: number;
+        };
+        Returns: undefined;
+      };
+      admin_update_measurement_item: {
+        Args: { p_body: string; p_id: string; p_reverse: boolean };
+        Returns: undefined;
+      };
+      guardian_measurement_report: { Args: { p_enrollment: string }; Returns: Json };
+      measurement_enabled: { Args: never; Returns: boolean };
+      measurement_form_items: {
+        Args: { p_enrollment: string; p_point: string; p_source: string };
+        Returns: {
+          answered: number;
+          body: string;
+          domain: Database['public']['Enums']['content_domain'];
+          item_id: string;
+          item_position: number;
+        }[];
+      };
+      measurement_my_source: { Args: { p_enrollment: string }; Returns: string };
+      measurement_status: { Args: { p_enrollment: string }; Returns: Json };
+      submit_measurement: {
+        Args: { p_answers: Json; p_enrollment: string; p_point: string; p_source: string };
+        Returns: number;
       };
       my_child_ids: { Args: never; Returns: string[] };
       my_enrollment_ids: { Args: never; Returns: string[] };

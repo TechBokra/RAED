@@ -18,6 +18,7 @@ export type InstructorSession = {
   /** الاسم الأول فقط: لا نعرض الاسم الكامل للمدرب (تقليل بيانات الطفل). */
   childFirstName: string;
   childId: string;
+  enrollmentId: string;
   /** عمر الطفل بالسنوات (من تاريخ الميلاد، دون عرض التاريخ نفسه). */
   childAge: number | null;
   hasReport: boolean;
@@ -32,7 +33,7 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
   const { data, error } = await supabase
     .from('sessions')
     .select(
-      'id, position, status, scheduled_at, program_sessions(title), enrollments(child_id, child_profiles(full_name, birth_date)), session_reports(id)',
+      'id, position, status, scheduled_at, enrollment_id, program_sessions(title), enrollments(child_id, child_profiles(full_name, birth_date)), session_reports(id)',
     )
     .not('scheduled_at', 'is', null)
     .neq('status', 'cancelled')
@@ -53,6 +54,7 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
         status: s.status,
         childFirstName: firstName(fullName),
         childId: s.enrollments?.child_id ?? '',
+        enrollmentId: s.enrollment_id,
         childAge: birthDate ? ageInYears(birthDate, cairoToday()) : null,
         hasReport: Array.isArray(s.session_reports)
           ? s.session_reports.length > 0

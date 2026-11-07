@@ -45,7 +45,13 @@ export const TABLE_GROUPS = {
   },
   'g-curriculum': {
     title: 'المنهج والخطط',
-    tables: ['programs', 'program_sessions', 'program_plans'],
+    tables: [
+      'programs',
+      'program_sessions',
+      'program_plans',
+      'measurement_items',
+      'measurement_thresholds',
+    ],
   },
   'g-enroll': {
     title: 'الاشتراكات والجلسات',
@@ -58,6 +64,8 @@ export const TABLE_GROUPS = {
       'session_feedback',
       'session_qa_reviews',
       'session_reports',
+      'measurement_responses',
+      'measurement_reviews',
       'intro_sessions',
       'intake_assessments',
       'discount_codes',

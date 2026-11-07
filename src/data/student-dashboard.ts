@@ -23,6 +23,8 @@ export type StudentDashboard = {
   } | null;
   nextSessionAt: string | null;
   nextSessionId: string | null;
+  /** اشتراكات فعّالة أو مكتملة (لبطاقة القياس). */
+  enrollmentIds: string[];
 };
 
 const UPCOMING = ['pending', 'scheduled', 'confirmed'] as const;
@@ -38,35 +40,43 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
     .maybeSingle();
   if (childErr || !child) return null;
 
-  const [pointsRes, badgesRes, earnedRes, assignmentRes, sessionRes] = await Promise.all([
-    supabase.rpc('child_points', { p_child: child.id }),
-    supabase
-      .from('badges')
-      .select('id, name, description')
-      .eq('is_active', true)
-      .order('created_at'),
-    supabase.from('child_badges').select('badge_id, awarded_at').eq('child_id', child.id),
-    supabase
-      .from('challenge_assignments')
-      .select('id, status, challenge_items(prompt, options)')
-      .eq('child_id', child.id)
-      .eq('assigned_for', cairoToday())
-      .maybeSingle(),
-    supabase
-      .from('sessions')
-      .select('id, scheduled_at')
-      .in('status', UPCOMING)
-      .gt('scheduled_at', new Date(Date.now() - 60 * 60 * 1000).toISOString())
-      .order('scheduled_at', { ascending: true })
-      .limit(1)
-      .maybeSingle(),
-  ]);
+  const [pointsRes, badgesRes, earnedRes, assignmentRes, sessionRes, enrollRes] = await Promise.all(
+    [
+      supabase.rpc('child_points', { p_child: child.id }),
+      supabase
+        .from('badges')
+        .select('id, name, description')
+        .eq('is_active', true)
+        .order('created_at'),
+      supabase.from('child_badges').select('badge_id, awarded_at').eq('child_id', child.id),
+      supabase
+        .from('challenge_assignments')
+        .select('id, status, challenge_items(prompt, options)')
+        .eq('child_id', child.id)
+        .eq('assigned_for', cairoToday())
+        .maybeSingle(),
+      supabase
+        .from('sessions')
+        .select('id, scheduled_at')
+        .in('status', UPCOMING)
+        .gt('scheduled_at', new Date(Date.now() - 60 * 60 * 1000).toISOString())
+        .order('scheduled_at', { ascending: true })
+        .limit(1)
+        .maybeSingle(),
+      supabase
+        .from('enrollments')
+        .select('id')
+        .eq('child_id', child.id)
+        .in('status', ['active', 'completed']),
+    ],
+  );
   if (
     pointsRes.error ||
     badgesRes.error ||
     earnedRes.error ||
     assignmentRes.error ||
-    sessionRes.error
+    sessionRes.error ||
+    enrollRes.error
   ) {
     return null;
   }
@@ -105,5 +115,6 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
         : null,
     nextSessionAt: sessionRes.data?.scheduled_at ?? null,
     nextSessionId: sessionRes.data?.id ?? null,
+    enrollmentIds: enrollRes.data.map((e) => e.id),
   };
 }

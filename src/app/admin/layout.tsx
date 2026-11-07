@@ -26,6 +26,7 @@ const NAV = [
   { href: '/admin/safeguarding', label: 'الحماية والخصوصية' },
   { href: '/admin/session-changes', label: 'طلبات تغيير المواعيد' },
   { href: '/admin/quality', label: 'الجودة والتقييمات' },
+  { href: '/admin/measurement', label: 'القياس' },
   { href: '/admin/activity', label: 'سجل القرارات' },
   { href: '/admin/users', label: 'المستخدمون' },
   { href: '/admin/reports', label: 'التقارير الأسبوعية' },

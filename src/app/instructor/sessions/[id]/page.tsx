@@ -9,6 +9,7 @@ import {
 } from '@/actions/instructor';
 import { reportIncidentAction, requestSessionChangeAction } from '@/actions/session-support';
 import { IntakeSummary } from '@/components/intake/IntakeSummary';
+import { MeasurementCard } from '@/components/measurement/MeasurementCard';
 import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
 import { CancelSessionForm } from '@/components/trainer/CancelSessionForm';
@@ -48,6 +49,7 @@ export default async function InstructorSessionPage({ params }: Props) {
           ← جلساتي
         </Link>
       </p>
+      <MeasurementCard enrollmentId={s.enrollmentId} />
       <header>
         <h1 className="text-2xl font-bold">
           {s.childFirstName} · الجلسة <span className="tabular-nums">{s.position}</span>

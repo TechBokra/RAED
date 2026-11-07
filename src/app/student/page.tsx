@@ -9,6 +9,7 @@ import {
   NextSessionCard,
   PointsSummary,
 } from '@/components/dashboard/student';
+import { MeasurementCard } from '@/components/measurement/MeasurementCard';
 import { LoadError } from '@/components/ui/PageStates';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getCoachMessages } from '@/data/messages';
@@ -48,6 +49,9 @@ export default async function StudentPage({ searchParams }: Props) {
           {ERRORS[e]}
         </p>
       ) : null}
+      {data.enrollmentIds.map((id) => (
+        <MeasurementCard key={id} enrollmentId={id} />
+      ))}
       <nav aria-label="اختصارات" className="grid gap-3 sm:grid-cols-2">
         {flags['messages.coach'] ? (
           <Link
