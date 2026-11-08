@@ -17,6 +17,12 @@ export function formOptional(formData: FormData, key: string): string | undefine
 }
 
 /** كل قيم الحقل المتكرر (مربعات اختيار متعددة) نصوصًا، وتتجاهل الملفات. */
+/** ملف مرفوع من النموذج (File)، أو null إن غاب أو كان فارغًا. */
+export function formFile(formData: FormData, key: string): File | null {
+  const v = formData.get(key);
+  return v instanceof File && v.size > 0 ? v : null;
+}
+
 export function formStrings(formData: FormData, key: string): string[] {
   return formData.getAll(key).filter((v): v is string => typeof v === 'string');
 }

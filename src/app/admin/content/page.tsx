@@ -62,6 +62,17 @@ export default async function ContentReadinessPage() {
         </p>
       </div>
 
+      <p className="rounded-2xl border border-raed-green/10 bg-white p-4 text-sm">
+        المحتوى كبير؟ أضفه وعدّله بالجملة بملف Excel من{' '}
+        <Link
+          href="/admin/content-import"
+          className="font-semibold text-raed-orange-deep hover:underline"
+        >
+          التغذية بالملفات
+        </Link>
+        : قوالب جاهزة لكل نوع، ومعاينة بعدد التعديلات قبل التطبيق.
+      </p>
+
       <ul className="grid gap-4 lg:grid-cols-2">
         {programs.map((p) => (
           <li

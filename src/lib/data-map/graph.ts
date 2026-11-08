@@ -51,6 +51,7 @@ export const TABLE_GROUPS = {
       'program_plans',
       'measurement_items',
       'measurement_thresholds',
+      'content_imports',
     ],
   },
   'g-enroll': {
