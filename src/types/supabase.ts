@@ -3168,6 +3168,7 @@ export type Database = {
         Args: { p_approve: boolean; p_installment: string; p_note?: string };
         Returns: undefined;
       };
+      admin_challenge_pool_health: { Args: never; Returns: Json };
       admin_decide_payment: {
         Args: { p_approve: boolean; p_enrollment: string; p_note?: string };
         Returns: undefined;
