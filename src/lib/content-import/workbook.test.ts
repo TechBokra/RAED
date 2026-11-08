@@ -3,9 +3,16 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 
+import { planAuthoring, summarizeAuthoring } from './authoring';
 import { type Cells } from './cells';
 import { kindById, KINDS } from './registry';
-import { buildCsv, buildWorkbook, MAX_FILE_BYTES, readUpload } from './workbook';
+import {
+  buildAuthoringWorkbook,
+  buildCsv,
+  buildWorkbook,
+  MAX_FILE_BYTES,
+  readUpload,
+} from './workbook';
 import { checkZip } from './zip-guard';
 
 const faq = kindById('faq');
@@ -112,5 +119,41 @@ describe('ملفات Excel', () => {
 
   it('حارس ZIP: يرفض ما لا ينتهي بفهرس سليم', () => {
     expect(checkZip(new Uint8Array(100)).ok).toBe(false);
+  });
+});
+
+describe('قالب التأليف', () => {
+  it('يحوي ورقة التحديات الفارغة مع خطة الناقص وملخصه، وتتجاهلهما قراءة الرفع', async () => {
+    const challenges = kindById('challenges');
+    if (!challenges) throw new Error('challenges');
+    const plan = planAuthoring(
+      [
+        {
+          program: 'all-10-12',
+          position: 4,
+          domain: 'personal',
+          title: 'فن التفكير النقدي',
+          mainGoal: 'هدف',
+          subGoals: [],
+          coreActivity: null,
+          appliedChallenge: null,
+        },
+      ],
+      [],
+    );
+    const buf = await buildAuthoringWorkbook(challenges, plan, summarizeAuthoring(plan));
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf as unknown as ExcelJS.Buffer);
+    const names = wb.worksheets.map((w) => w.name);
+    expect(names).toEqual(expect.arrayContaining(['التحديات', 'خطة التأليف', 'ملخص الفجوات']));
+    const planSheet = wb.getWorksheet('خطة التأليف');
+    expect(planSheet?.rowCount).toBe(3); // الرأس + صفان مطلوبان
+    expect(String(planSheet?.getRow(2).getCell(6).value)).toBe('ترتيب خطوات');
+    const read = await readUpload(buf, 'تأليف.xlsx');
+    expect(read.ok).toBe(true);
+    if (read.ok) {
+      expect(read.sheets.map((s) => s.kind)).toEqual(['challenges']);
+      expect(read.ignored).toEqual(expect.arrayContaining(['خطة التأليف', 'ملخص الفجوات']));
+    }
   });
 });

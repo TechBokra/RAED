@@ -28,6 +28,8 @@ const NOT_BY_FILE: { what: string; why: string }[] = [
   },
 ];
 
+const AUTHORING_HREF = '/admin/content-import/download?mode=authoring';
+
 const link = (kind: string, mode: 'template' | 'current', format: 'xlsx' | 'csv' = 'xlsx') =>
   `/admin/content-import/download?kind=${kind}&mode=${mode}&format=${format}`;
 
@@ -57,6 +59,9 @@ export default async function ContentImportPage() {
           </a>
           <a className={smallSecondaryButton} href={link('all', 'current')}>
             المحتوى الحالي كله
+          </a>
+          <a className={smallSecondaryButton} href={AUTHORING_HREF}>
+            قالب تأليف التحديات الاحتياطية (مع الناقص لكل جلسة)
           </a>
         </div>
         <div className="mt-4 overflow-x-auto">
