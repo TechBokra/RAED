@@ -27,6 +27,30 @@ describe('WeeklyPathCard', () => {
     expect(html).toContain('أنجزت 1 من 4 هذا الأسبوع');
   });
 
+  it('الموسم الجاري يظهر باسمه ورسالته، وبلا موسم لا يظهر شيء', () => {
+    const withSeason = renderToStaticMarkup(
+      <WeeklyPathCard
+        today={null}
+        weekDone={0}
+        goal={4}
+        season={{ name: 'شهر رمضان', message: 'موسم خير وتجربة جديدة' }}
+      />,
+    );
+    expect(withSeason).toContain('شهر رمضان');
+    expect(withSeason).toContain('موسم خير وتجربة جديدة');
+    const nameOnly = renderToStaticMarkup(
+      <WeeklyPathCard
+        today={null}
+        weekDone={0}
+        goal={4}
+        season={{ name: 'العطلة', message: null }}
+      />,
+    );
+    expect(nameOnly).toContain('العطلة');
+    const none = renderToStaticMarkup(<WeeklyPathCard today={null} weekDone={0} goal={4} />);
+    expect(none).not.toContain('role="note"');
+  });
+
   it('تُنسب العبارة لاسم المرشد إن وُجد، وبدونه تظهر العبارة وحدها', () => {
     const named = renderToStaticMarkup(
       <WeeklyPathCard today={null} weekDone={0} goal={4} phrase="أهلًا بك" guideName="بوصلة" />,

@@ -236,3 +236,69 @@ export function EngagementItemForm({
     </form>
   );
 }
+
+export function SeasonForm({
+  action,
+  initial,
+}: {
+  action: FormAction;
+  initial?: { id: string; name: string; startsOn: string; endsOn: string; message: string };
+}) {
+  const [state, formAction, pending] = useActionState(action, null);
+  const nameErr = fieldErrorOf(state, 'name');
+  const fromErr = fieldErrorOf(state, 'startsOn');
+  const toErr = fieldErrorOf(state, 'endsOn');
+  const msgErr = fieldErrorOf(state, 'message');
+  return (
+    <form action={formAction} className="grid max-w-2xl gap-4 sm:grid-cols-2" noValidate>
+      {initial ? <input type="hidden" name="id" value={initial.id} /> : null}
+      <div className="sm:col-span-2">
+        <Field id="name" label="اسم الموسم" hint="مثل: شهر رمضان، العطلة الصيفية" error={nameErr}>
+          <input
+            {...fieldProps('name', nameErr)}
+            maxLength={60}
+            defaultValue={initial?.name ?? ''}
+            className={inputClass}
+          />
+        </Field>
+      </div>
+      <Field id="startsOn" label="يبدأ في" hint="بتوقيت القاهرة" error={fromErr}>
+        <input
+          {...fieldProps('startsOn', fromErr)}
+          type="date"
+          defaultValue={initial?.startsOn ?? ''}
+          className={`${inputClass} text-start`}
+        />
+      </Field>
+      <Field id="endsOn" label="ينتهي في (شامل)" hint="حتى 120 يومًا من البداية" error={toErr}>
+        <input
+          {...fieldProps('endsOn', toErr)}
+          type="date"
+          defaultValue={initial?.endsOn ?? ''}
+          className={`${inputClass} text-start`}
+        />
+      </Field>
+      <div className="sm:col-span-2">
+        <Field
+          id="message"
+          label="رسالة الموسم للطفل (اختيارية)"
+          hint="جملة قصيرة ثابتة تظهر في بطاقة رحلته خلال الموسم، بلا أسماء ولا بيانات"
+          error={msgErr}
+        >
+          <input
+            {...fieldProps('message', msgErr)}
+            maxLength={200}
+            defaultValue={initial?.message ?? ''}
+            className={inputClass}
+          />
+        </Field>
+      </div>
+      <div className="sm:col-span-2">
+        <button type="submit" disabled={pending} className={primaryButton}>
+          {pending ? 'لحظة…' : initial ? 'حفظ التعديل' : 'إضافة الموسم'}
+        </button>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}

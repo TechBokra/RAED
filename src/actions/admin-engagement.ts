@@ -12,6 +12,7 @@ import {
   phraseFormSchema,
   pointsRuleFormSchema,
 } from '@/lib/engagement/engagement';
+import { seasonActiveSchema, seasonFormSchema } from '@/lib/engagement/seasons';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -158,4 +159,55 @@ export async function deleteEngagementItemAction(
   if (error) return dbFail('deleteEngagementItem failed', error);
   revalidatePath('/admin/engagement/texts');
   return ok({ message: 'حُذف النص البديل؛ سيُستعمل نص المنهج.' });
+}
+
+/** موسم جديد أو تعديل موسم (الاسم والتاريخان والرسالة). القاعدة تتحقق من المدى (حتى 120 يومًا) ولا يُحذف الموسم بل يُوقَف. */
+export async function saveSeasonAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const profile = await requirePermission('canManageContent');
+  const parsed = parseInput(seasonFormSchema, {
+    id: formOptional(formData, 'id'),
+    name: formString(formData, 'name'),
+    startsOn: formString(formData, 'startsOn'),
+    endsOn: formString(formData, 'endsOn'),
+    message: formString(formData, 'message'),
+  });
+  if (!parsed.success) return parsed;
+  const { id, name, startsOn, endsOn, message } = parsed.data;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+  const row = { name, starts_on: startsOn, ends_on: endsOn, message };
+  const { error } = id
+    ? await supabase.from('seasons').update(row).eq('id', id)
+    : await supabase.from('seasons').insert({ ...row, created_by: profile.id });
+  if (error) return dbFail('saveSeason failed', error);
+  revalidatePath('/admin/engagement/seasons');
+  revalidatePath('/admin/badges');
+  revalidatePath('/student');
+  return ok({ message: id ? 'حُفظ التعديل.' : 'أُضيف الموسم وهو مفعّل.' });
+}
+
+/** إيقاف الموسم (يختفي من بطاقة الطفل) أو إعادة تفعيله. الشارات التي نالها الأطفال تبقى. */
+export async function setSeasonActiveAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canManageContent');
+  const parsed = parseInput(seasonActiveSchema, {
+    id: formString(formData, 'id'),
+    active: formString(formData, 'active'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+  const { error } = await supabase
+    .from('seasons')
+    .update({ is_active: parsed.data.active })
+    .eq('id', parsed.data.id);
+  if (error) return dbFail('setSeasonActive failed', error);
+  revalidatePath('/admin/engagement/seasons');
+  revalidatePath('/student');
+  return ok({ message: parsed.data.active ? 'فُعّل الموسم.' : 'أُوقف الموسم.' });
 }

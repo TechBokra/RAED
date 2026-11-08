@@ -29,11 +29,12 @@ export async function saveBadgeAction(
     description: formString(formData, 'description'),
     ruleType: formString(formData, 'ruleType'),
     domain: formString(formData, 'domain'),
+    season: formString(formData, 'season'),
     count: formString(formData, 'count'),
   });
   if (!parsed.success) return parsed;
-  const { id, name, description, ruleType, domain, count } = parsed.data;
-  const rule = buildBadgeRule({ ruleType, domain, count });
+  const { id, name, description, ruleType, domain, season, count } = parsed.data;
+  const rule = buildBadgeRule({ ruleType, domain, season, count });
 
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);

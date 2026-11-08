@@ -36,6 +36,8 @@ export type WeeklyPath = {
   weekDone: number;
   passport: Passport | null;
   phrase: string | null;
+  /** الموسم الجاري المفعّل (اسم ورسالة) إن وُجد */
+  season: { name: string; message: string | null } | null;
 };
 
 /**
@@ -59,7 +61,7 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
   const dayStart = cairoLocalToIso(`${today}T00:00`);
   const dayEnd = cairoLocalToIso(`${addDays(today, 1)}T00:00`);
 
-  const [actsRes, passportRes, phrasesRes, sessionRes] = await Promise.all([
+  const [actsRes, passportRes, phrasesRes, sessionRes, seasonRes] = await Promise.all([
     supabase
       .from('daily_activities')
       .select(
@@ -80,7 +82,17 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
           .neq('status', 'cancelled')
           .limit(1)
       : Promise.resolve({ data: [], error: null }),
+    // الموسم الجاري المفعّل (الأقرب انتهاءً إن تداخل موسمان)؛ زخرفة فقط فلا يُسقط فشلها الصفحة.
+    supabase
+      .from('seasons')
+      .select('name, message')
+      .eq('is_active', true)
+      .lte('starts_on', today)
+      .gte('ends_on', today)
+      .order('ends_on', { ascending: true })
+      .limit(1),
   ]);
+  if (seasonRes.error) log.error('getWeeklyPath seasons failed', { code: seasonRes.error.code });
   if (actsRes.error || passportRes.error || phrasesRes.error || sessionRes.error) {
     log.error('getWeeklyPath failed', {
       code: (actsRes.error ?? passportRes.error ?? phrasesRes.error ?? sessionRes.error)?.code,
@@ -137,5 +149,6 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
     weekDone,
     passport: parsePassport(passportRes.data),
     phrase,
+    season: seasonRes.error ? null : (seasonRes.data[0] ?? null),
   };
 }

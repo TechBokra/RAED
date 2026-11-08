@@ -75,6 +75,7 @@ export default async function StudentPage({ searchParams }: Props) {
             goal={weekly.config.weeklyGoal}
             phrase={weekly.phrase}
             guideName={weekly.config.guideName}
+            season={weekly.season}
             answerAction={submitChallengeAnswerAction}
             completeAction={completeActivityAction}
           />
