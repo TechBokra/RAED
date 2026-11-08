@@ -81,6 +81,14 @@ export default async function ChallengesPage({ searchParams }: Props) {
           وإيجابي، ولا يطلب من الطفل بيانات خاصة. النقاط تُمنح على إتمام التحدي لا على صحة الإجابة.
           المراجعة مرحلية: فئة 6–9 أولًا، وتُراجَع المحاور الدينية والصحية بمختص قبل النشر.
         </p>
+        <p className="mt-2 text-sm">
+          <Link
+            href="/admin/challenges/health"
+            className="font-semibold underline-offset-2 hover:underline"
+          >
+            صحة المخزون: ما تغطيه التحديات المنشورة من كل باقة ←
+          </Link>
+        </p>
       </div>
 
       <section
