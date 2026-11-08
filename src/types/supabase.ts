@@ -652,6 +652,50 @@ export type Database = {
           },
         ];
       };
+      content_imports: {
+        Row: {
+          applied_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          file_name: string;
+          id: string;
+          payload: Json;
+          result: Json | null;
+          status: string;
+          summary: Json;
+        };
+        Insert: {
+          applied_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          file_name: string;
+          id?: string;
+          payload?: Json;
+          result?: Json | null;
+          status?: string;
+          summary?: Json;
+        };
+        Update: {
+          applied_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          file_name?: string;
+          id?: string;
+          payload?: Json;
+          result?: Json | null;
+          status?: string;
+          summary?: Json;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'content_imports_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       daily_activities: {
         Row: {
           assigned_for: string;
@@ -3577,6 +3621,10 @@ export type Database = {
           p_source: string;
         };
         Returns: number;
+      };
+      admin_assigned_challenge_ids: {
+        Args: { p_ids: string[] };
+        Returns: string[];
       };
       admin_approve_measurement_items: {
         Args: {

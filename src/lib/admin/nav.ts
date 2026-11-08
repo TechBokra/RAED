@@ -262,6 +262,12 @@ export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
     label: 'الأداء والنظام',
     items: [
       {
+        href: '/admin/content-import',
+        label: 'التغذية بالملفات',
+        hint: 'إضافة المحتوى وتعديله برفع ملف Excel',
+        permission: 'canManageContent',
+      },
+      {
         href: '/admin/kpis',
         label: 'مؤشرات الأداء',
         hint: 'أرقام النمو والجودة والمال',
