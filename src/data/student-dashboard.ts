@@ -12,6 +12,7 @@ export type StudentBadge = {
 };
 
 export type StudentDashboard = {
+  childId: string;
   childName: string;
   points: number;
   badges: StudentBadge[];
@@ -106,6 +107,7 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
     : [];
 
   return {
+    childId: child.id,
     childName: child.full_name,
     points: typeof pointsRes.data === 'number' ? pointsRes.data : 0,
     badges,

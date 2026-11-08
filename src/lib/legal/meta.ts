@@ -4,8 +4,8 @@
  * (يختفي وسم «مسودة» تلقائيًا من كل الصفحات).
  */
 export const REVIEW_STATUS: 'draft' | 'approved' = 'draft';
-export const VERSION = '0.1';
-export const UPDATED_AT = '2026-11-03';
+export const VERSION = '0.2';
+export const UPDATED_AT = '2026-11-08';
 
 export const PLATFORM_NAME = 'منصة رائد';
 

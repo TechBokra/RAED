@@ -7,7 +7,23 @@ export const BADGE_RULE_TYPES = [
   { id: 'challenges_completed', label: 'إتمام عدد من التحديات اليومية' },
   { id: 'correct_streak', label: 'سلسلة إجابات صحيحة متتالية' },
   { id: 'domain_challenges', label: 'إتمام تحديات في محور معيّن' },
+  { id: 'weekly_goal_streak', label: 'تحقيق الهدف الأسبوعي أسابيع متتالية' },
+  { id: 'sessions_attended', label: 'حضور عدد من الجلسات' },
+  { id: 'domain_sessions_completed', label: 'حضور جلسات في محور معيّن' },
+  { id: 'missions_done', label: 'إتمام مهام التطبيق' },
+  { id: 'reviews_done', label: 'إتمام المراجعات' },
+  { id: 'feedback_given', label: 'تقييم عدد من الجلسات' },
 ] as const;
+
+export type BadgeRuleType = (typeof BADGE_RULE_TYPES)[number]['id'];
+
+const BADGE_RULE_IDS = BADGE_RULE_TYPES.map((t) => t.id) as [BadgeRuleType, ...BadgeRuleType[]];
+
+/** أنواع القواعد التي تتطلب اختيار محور. */
+export const DOMAIN_RULE_TYPES: readonly BadgeRuleType[] = [
+  'domain_challenges',
+  'domain_sessions_completed',
+];
 
 export const BADGE_DOMAINS = [
   'psychological',
@@ -18,9 +34,15 @@ export const BADGE_DOMAINS = [
 ] as const;
 
 export type BadgeRule =
-  | { type: 'challenges_completed'; count: number }
-  | { type: 'correct_streak'; count: number }
-  | { type: 'domain_challenges'; domain: (typeof BADGE_DOMAINS)[number]; count: number };
+  | {
+      type: 'domain_challenges' | 'domain_sessions_completed';
+      domain: (typeof BADGE_DOMAINS)[number];
+      count: number;
+    }
+  | {
+      type: Exclude<BadgeRuleType, 'domain_challenges' | 'domain_sessions_completed'>;
+      count: number;
+    };
 
 export const badgeFormSchema = z
   .object({
@@ -31,10 +53,7 @@ export const badgeFormSchema = z
       .trim()
       .max(300, 'الوصف طويل (300 حرف)')
       .transform((v) => (v === '' ? null : v)),
-    ruleType: z.enum(
-      ['challenges_completed', 'correct_streak', 'domain_challenges'],
-      'اختر نوع القاعدة',
-    ),
+    ruleType: z.enum(BADGE_RULE_IDS, 'اختر نوع القاعدة'),
     domain: z.string().trim().default(''),
     count: z.coerce
       .number('اكتب عددًا')
@@ -44,7 +63,7 @@ export const badgeFormSchema = z
   })
   .superRefine((v, ctx) => {
     if (
-      v.ruleType === 'domain_challenges' &&
+      DOMAIN_RULE_TYPES.includes(v.ruleType) &&
       !(BADGE_DOMAINS as readonly string[]).includes(v.domain)
     ) {
       ctx.addIssue({ code: 'custom', path: ['domain'], message: 'اختر المحور' });
@@ -57,12 +76,12 @@ export type BadgeFormValues = z.infer<typeof badgeFormSchema>;
 export function buildBadgeRule(
   v: Pick<BadgeFormValues, 'ruleType' | 'domain' | 'count'>,
 ): BadgeRule {
-  if (v.ruleType === 'domain_challenges') {
+  if (v.ruleType === 'domain_challenges' || v.ruleType === 'domain_sessions_completed') {
     const domain = BADGE_DOMAINS.find((d) => d === v.domain);
-    if (domain) return { type: 'domain_challenges', domain, count: v.count };
+    if (domain) return { type: v.ruleType, domain, count: v.count };
+    return { type: 'challenges_completed', count: v.count };
   }
-  if (v.ruleType === 'correct_streak') return { type: 'correct_streak', count: v.count };
-  return { type: 'challenges_completed', count: v.count };
+  return { type: v.ruleType, count: v.count };
 }
 
 /** وصف عربي مقروء للقاعدة، يظهر في لوحة الإدارة. */
@@ -80,6 +99,20 @@ export function describeBadgeRule(rule: unknown): string {
       const domain = typeof r.domain === 'string' ? (DOMAIN_LABELS[r.domain] ?? r.domain) : '؟';
       return `إتمام ${count} من التحديات في المحور ${domain}`;
     }
+    case 'domain_sessions_completed': {
+      const domain = typeof r.domain === 'string' ? (DOMAIN_LABELS[r.domain] ?? r.domain) : '؟';
+      return `حضور ${count} من الجلسات في المحور ${domain}`;
+    }
+    case 'weekly_goal_streak':
+      return `تحقيق الهدف الأسبوعي ${count} أسابيع متتالية`;
+    case 'sessions_attended':
+      return `حضور ${count} من الجلسات`;
+    case 'missions_done':
+      return `إتمام ${count} من مهام التطبيق`;
+    case 'reviews_done':
+      return `إتمام ${count} من المراجعات`;
+    case 'feedback_given':
+      return `تقييم ${count} من الجلسات`;
     default:
       return 'قاعدة غير معروفة';
   }

@@ -8,6 +8,11 @@ export interface DailyChallengeCardProps {
   options?: ChallengeOption[] | null;
   action?: (formData: FormData) => void | Promise<void>;
   answered?: boolean;
+  /** عنوان بديل (مسار الأسبوع: «مراجعة» مثلًا). الافتراضي «التحدي اليومي». */
+  heading?: string;
+  subtitle?: string;
+  /** يميّز المعرّفات حين تظهر أكثر من بطاقة في الصفحة. */
+  idPrefix?: string;
 }
 
 export function DailyChallengeCard({
@@ -16,21 +21,24 @@ export function DailyChallengeCard({
   options,
   action,
   answered = false,
+  heading = 'التحدي اليومي',
+  subtitle = 'تحدٍّ يومي قصير لتطبيق ما تعلمته في حياتك اليومية',
+  idPrefix = 'daily-challenge',
 }: DailyChallengeCardProps) {
   const hasContent = Boolean(assignmentId && prompt && options && options.length > 0);
 
   if (!hasContent) {
     return (
       <section
-        aria-labelledby="daily-challenge-heading"
+        aria-labelledby={`${idPrefix}-heading`}
         className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
       >
         <div className="flex flex-col items-center justify-center text-center py-6">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-raed-sand/50 text-raed-green/70">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h2 id="daily-challenge-heading" className="text-lg font-bold text-raed-green">
-            التحدي اليومي
+          <h2 id={`${idPrefix}-heading`} className="text-lg font-bold text-raed-green">
+            {heading}
           </h2>
           <p className="mt-2 text-sm text-raed-green/70">لا تحدي اليوم بعد</p>
         </div>
@@ -40,17 +48,15 @@ export function DailyChallengeCard({
 
   return (
     <section
-      aria-labelledby="daily-challenge-heading"
+      aria-labelledby={`${idPrefix}-heading`}
       className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-raed-green/10 pb-4">
         <div>
-          <h2 id="daily-challenge-heading" className="text-lg font-bold text-raed-green">
-            التحدي اليومي
+          <h2 id={`${idPrefix}-heading`} className="text-lg font-bold text-raed-green">
+            {heading}
           </h2>
-          <p className="mt-1 text-xs text-raed-green/70">
-            تحدٍّ يومي قصير لتطبيق ما تعلمته في حياتك اليومية
-          </p>
+          <p className="mt-1 text-xs text-raed-green/70">{subtitle}</p>
         </div>
         <div className="text-xs text-raed-green/70">
           <span>تطبيق عملي</span>
@@ -77,7 +83,7 @@ export function DailyChallengeCard({
             <legend className="sr-only">اختر إجابة واحدة للتحدي اليومي</legend>
 
             {options?.map((option) => {
-              const inputId = `challenge-opt-${option.id}`;
+              const inputId = `${idPrefix}-opt-${assignmentId}-${option.id}`;
 
               return (
                 <label

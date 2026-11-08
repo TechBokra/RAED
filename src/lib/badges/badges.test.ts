@@ -41,6 +41,40 @@ describe('badgeFormSchema', () => {
   });
 });
 
+describe('أنواع مسار الأسبوع في النموذج', () => {
+  it('تقبل الأنواع الجديدة بلا محور، وقاعدة محور الجلسات تشترط محورًا', () => {
+    for (const ruleType of [
+      'weekly_goal_streak',
+      'sessions_attended',
+      'missions_done',
+      'reviews_done',
+      'feedback_given',
+    ]) {
+      expect(badgeFormSchema.safeParse({ ...base, ruleType }).success).toBe(true);
+    }
+    expect(
+      badgeFormSchema.safeParse({ ...base, ruleType: 'domain_sessions_completed' }).success,
+    ).toBe(false);
+    expect(
+      badgeFormSchema.safeParse({
+        ...base,
+        ruleType: 'domain_sessions_completed',
+        domain: 'social',
+      }).success,
+    ).toBe(true);
+  });
+
+  it('buildBadgeRule يبني النوع كما هو والمحور لقاعدة المحور فقط', () => {
+    expect(buildBadgeRule({ ruleType: 'weekly_goal_streak', domain: 'social', count: 2 })).toEqual({
+      type: 'weekly_goal_streak',
+      count: 2,
+    });
+    expect(
+      buildBadgeRule({ ruleType: 'domain_sessions_completed', domain: 'social', count: 2 }),
+    ).toEqual({ type: 'domain_sessions_completed', domain: 'social', count: 2 });
+  });
+});
+
 describe('buildBadgeRule', () => {
   it('المحور يدخل في قاعدة المحور فقط', () => {
     expect(buildBadgeRule({ ruleType: 'domain_challenges', domain: 'social', count: 3 })).toEqual({
@@ -64,6 +98,19 @@ describe('describeBadgeRule', () => {
     expect(describeBadgeRule({ type: 'domain_challenges', domain: 'health', count: 4 })).toBe(
       'إتمام 4 من التحديات في المحور صحي',
     );
+  });
+
+  it('يصف قواعد مسار الأسبوع بالعربية', () => {
+    expect(describeBadgeRule({ type: 'weekly_goal_streak', count: 4 })).toBe(
+      'تحقيق الهدف الأسبوعي 4 أسابيع متتالية',
+    );
+    expect(describeBadgeRule({ type: 'sessions_attended', count: 10 })).toBe('حضور 10 من الجلسات');
+    expect(describeBadgeRule({ type: 'missions_done', count: 3 })).toBe('إتمام 3 من مهام التطبيق');
+    expect(describeBadgeRule({ type: 'reviews_done', count: 5 })).toBe('إتمام 5 من المراجعات');
+    expect(describeBadgeRule({ type: 'feedback_given', count: 5 })).toBe('تقييم 5 من الجلسات');
+    expect(
+      describeBadgeRule({ type: 'domain_sessions_completed', domain: 'social', count: 2 }),
+    ).toContain('حضور 2 من الجلسات في المحور');
   });
 
   it('قاعدة تالفة: نص آمن لا استثناء', () => {

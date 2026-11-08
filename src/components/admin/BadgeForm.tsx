@@ -5,7 +5,7 @@ import { useActionState, useState } from 'react';
 import { Field, fieldProps } from '@/components/ui/Field';
 import { fieldErrorOf, FormMessage } from '@/components/ui/FormMessage';
 import { inputClass, primaryButton } from '@/components/ui/styles';
-import { BADGE_DOMAINS, BADGE_RULE_TYPES } from '@/lib/badges/badges';
+import { BADGE_DOMAINS, BADGE_RULE_TYPES, DOMAIN_RULE_TYPES } from '@/lib/badges/badges';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import type { FormAction } from '@/lib/result';
 
@@ -64,7 +64,7 @@ export function BadgeForm({ action, initial }: { action: FormAction; initial: Ba
           ))}
         </select>
       </Field>
-      {ruleType === 'domain_challenges' ? (
+      {(DOMAIN_RULE_TYPES as readonly string[]).includes(ruleType) ? (
         <Field id="domain" label="المحور" error={err('domain')}>
           <select
             {...fieldProps('domain', err('domain'))}

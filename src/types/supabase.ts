@@ -652,6 +652,80 @@ export type Database = {
           },
         ];
       };
+      daily_activities: {
+        Row: {
+          assigned_for: string;
+          body: string | null;
+          challenge_assignment_id: string | null;
+          child_id: string;
+          completed_at: string | null;
+          created_at: string;
+          enrollment_id: string;
+          id: string;
+          program_session_id: string | null;
+          slot: string;
+          status: string;
+          title: string;
+        };
+        Insert: {
+          assigned_for: string;
+          body?: string | null;
+          challenge_assignment_id?: string | null;
+          child_id: string;
+          completed_at?: string | null;
+          created_at?: string;
+          enrollment_id: string;
+          id?: string;
+          program_session_id?: string | null;
+          slot: string;
+          status?: string;
+          title: string;
+        };
+        Update: {
+          assigned_for?: string;
+          body?: string | null;
+          challenge_assignment_id?: string | null;
+          child_id?: string;
+          completed_at?: string | null;
+          created_at?: string;
+          enrollment_id?: string;
+          id?: string;
+          program_session_id?: string | null;
+          slot?: string;
+          status?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'daily_activities_challenge_assignment_id_fkey';
+            columns: ['challenge_assignment_id'];
+            isOneToOne: false;
+            referencedRelation: 'challenge_assignments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'daily_activities_child_id_fkey';
+            columns: ['child_id'];
+            isOneToOne: false;
+            referencedRelation: 'child_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'daily_activities_enrollment_id_fkey';
+            columns: ['enrollment_id'];
+            isOneToOne: false;
+            referencedRelation: 'enrollments';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'daily_activities_program_session_id_fkey';
+            columns: ['program_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'program_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       discount_codes: {
         Row: {
           code: string;
@@ -707,6 +781,54 @@ export type Database = {
             columns: ['created_by'];
             isOneToOne: false;
             referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      engagement_items: {
+        Row: {
+          body: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          kind: string;
+          program_session_id: string;
+          status: string;
+          updated_at: string;
+        };
+        Insert: {
+          body: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind: string;
+          program_session_id: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind?: string;
+          program_session_id?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'engagement_items_created_by_fkey';
+            columns: ['created_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'engagement_items_program_session_id_fkey';
+            columns: ['program_session_id'];
+            isOneToOne: false;
+            referencedRelation: 'program_sessions';
             referencedColumns: ['id'];
           },
         ];
@@ -975,6 +1097,30 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      guide_phrases: {
+        Row: {
+          body: string;
+          context: string;
+          created_at: string;
+          id: string;
+          is_active: boolean;
+        };
+        Insert: {
+          body: string;
+          context: string;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+        };
+        Update: {
+          body?: string;
+          context?: string;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+        };
+        Relationships: [];
       };
       installment_schemes: {
         Row: {
@@ -3069,6 +3215,17 @@ export type Database = {
         }[];
       };
       book_workshop: { Args: { p_child?: string; p_session: string }; Returns: string };
+      pick_challenge_item: {
+        Args: {
+          p_band: Database['public']['Enums']['age_band'];
+          p_child: string;
+          p_cur_pos: number;
+          p_cur_ps: string;
+          p_domains: Database['public']['Enums']['content_domain'][];
+          p_review: boolean;
+        };
+        Returns: string;
+      };
       request_purchase: {
         Args: { p_kind: string; p_note?: string; p_plan?: string; p_session?: string };
         Returns: string;
@@ -3210,6 +3367,14 @@ export type Database = {
         Args: { p_key: string; p_value: Json };
         Returns: undefined;
       };
+      admin_set_engagement_config: {
+        Args: { p_value: Json };
+        Returns: undefined;
+      };
+      admin_set_points_rule: {
+        Args: { p_active: boolean; p_key: string; p_points: number };
+        Returns: undefined;
+      };
       admin_set_policy_setting: {
         Args: { p_key: string; p_value: Json };
         Returns: undefined;
@@ -3244,6 +3409,8 @@ export type Database = {
         Args: { p_kind: string; p_reason: string; p_session: string };
         Returns: undefined;
       };
+      after_activity_done: { Args: { p_child: string; p_date: string }; Returns: boolean };
+      assign_daily_activity: { Args: { p_date: string; p_enrollment: string }; Returns: string };
       assign_daily_challenge: {
         Args: { p_date: string; p_enrollment: string };
         Returns: string;
@@ -3275,8 +3442,12 @@ export type Database = {
       can_answer_for_child: { Args: { p_child: string }; Returns: boolean };
       cancel_session_change: { Args: { p_request: string }; Returns: undefined };
       cancel_session_swap: { Args: { p_request: string }; Returns: undefined };
+      child_passport: { Args: { p_child: string }; Returns: Json };
       child_points: { Args: { p_child: string }; Returns: number };
       child_progress: { Args: { p_child: string }; Returns: Json };
+      complete_daily_activity: { Args: { p_activity: string }; Returns: Json };
+      engagement_config: { Args: never; Returns: Json };
+      engagement_open: { Args: never; Returns: boolean };
       contains_contact_info: { Args: { p_text: string }; Returns: boolean };
       create_member_link_code: { Args: never; Returns: Json };
       current_charter_version: { Args: never; Returns: string };

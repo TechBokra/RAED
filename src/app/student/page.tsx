@@ -2,12 +2,20 @@ import { MessageCircleHeart } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { submitChallengeAnswerAction } from '@/actions/student';
-import { DailyChallengeCard, NextSessionCard, PointsSummary } from '@/components/dashboard/student';
+import { completeActivityAction, submitChallengeAnswerAction } from '@/actions/student';
+import {
+  DailyChallengeCard,
+  NextSessionCard,
+  PassportCard,
+  PointsSummary,
+  WeeklyPathCard,
+} from '@/components/dashboard/student';
 import { LoadError } from '@/components/ui/PageStates';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getCoachMessages } from '@/data/messages';
 import { getStudentDashboard } from '@/data/student-dashboard';
+import { getWeeklyPath } from '@/data/weekly-path';
+import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'لوحتي | رائد' };
 
@@ -33,6 +41,11 @@ export default async function StudentPage({ searchParams }: Props) {
     return <LoadError what="لوحتك" />;
   }
 
+  const weekly = flags['engagement.weekly_path'] ? await getWeeklyPath(data.childId) : null;
+  if (flags['engagement.weekly_path'] && !weekly) {
+    return <LoadError what="رحلتك" />;
+  }
+
   const earnedCount = data.badges.filter((b) => b.earned).length;
 
   return (
@@ -53,17 +66,51 @@ export default async function StudentPage({ searchParams }: Props) {
         </Link>
       ) : null}
       <PointsSummary points={data.points} badgesCount={earnedCount} />
-      <DailyChallengeCard
-        {...(data.challenge
-          ? {
-              assignmentId: data.challenge.assignmentId,
-              prompt: data.challenge.prompt,
-              options: data.challenge.options,
-              answered: data.challenge.answered,
+      {weekly ? (
+        <>
+          <WeeklyPathCard
+            today={weekly.today}
+            earlier={weekly.earlier}
+            weekDone={weekly.weekDone}
+            goal={weekly.config.weeklyGoal}
+            phrase={weekly.phrase}
+            answerAction={submitChallengeAnswerAction}
+            completeAction={completeActivityAction}
+          />
+          <PassportCard
+            passport={
+              weekly.passport
+                ? {
+                    stamps: weekly.passport.stamps,
+                    planSessions: weekly.passport.plan_sessions,
+                    percent: weekly.passport.percent,
+                    levelName: weekly.passport.level.name,
+                    levelIndex: weekly.passport.level.index,
+                    levelCount: weekly.passport.level.of,
+                    nextLevelName: weekly.passport.next_level?.name ?? null,
+                    nextLevelPercent: weekly.passport.next_level?.min_percent ?? null,
+                    byDomain: weekly.passport.by_domain.map((d) => ({
+                      label: DOMAIN_LABELS[d.domain] ?? d.domain,
+                      stamps: d.stamps,
+                    })),
+                  }
+                : null
             }
-          : {})}
-        action={submitChallengeAnswerAction}
-      />
+          />
+        </>
+      ) : (
+        <DailyChallengeCard
+          {...(data.challenge
+            ? {
+                assignmentId: data.challenge.assignmentId,
+                prompt: data.challenge.prompt,
+                options: data.challenge.options,
+                answered: data.challenge.answered,
+              }
+            : {})}
+          action={submitChallengeAnswerAction}
+        />
+      )}
       <NextSessionCard
         session={
           data.nextSessionAt && data.nextSessionId
