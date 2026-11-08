@@ -9,6 +9,8 @@ export interface WeeklyPathCardProps {
   weekDone: number;
   goal: number;
   phrase?: string | null;
+  /** اسم المرشد الذي تُنسب إليه العبارة (من إعدادات اللوحة) */
+  guideName?: string;
   /** إرسال إجابة تحدٍّ أو مراجعة */
   answerAction?: (formData: FormData) => void | Promise<void>;
   /** إتمام مهمة أو تمهيد */
@@ -134,6 +136,7 @@ export function WeeklyPathCard({
   weekDone,
   goal,
   phrase,
+  guideName,
   answerAction,
   completeAction,
 }: WeeklyPathCardProps) {
@@ -150,7 +153,10 @@ export function WeeklyPathCard({
           <GoalProgress done={weekDone} goal={goal} />
         </div>
         {phrase ? (
-          <p className="mt-4 text-sm leading-relaxed text-raed-green/85">{phrase}</p>
+          <p className="mt-4 text-sm leading-relaxed text-raed-green/85">
+            {guideName ? <span className="font-bold text-raed-orange">{guideName}: </span> : null}
+            {phrase}
+          </p>
         ) : null}
       </section>
 

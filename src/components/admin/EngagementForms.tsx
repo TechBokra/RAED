@@ -12,17 +12,20 @@ export function EngagementConfigForm({
   action,
   weeklyGoal,
   windowDays,
+  guideName,
   levelsText,
 }: {
   action: FormAction;
   weeklyGoal: number;
   windowDays: number;
+  guideName: string;
   levelsText: string;
 }) {
   const [state, formAction, pending] = useActionState(action, null);
   const goalErr = fieldErrorOf(state, 'weeklyGoal');
   const winErr = fieldErrorOf(state, 'windowDays');
   const lvErr = fieldErrorOf(state, 'levels');
+  const nameErr = fieldErrorOf(state, 'guideName');
   return (
     <form action={formAction} className="grid gap-4 sm:grid-cols-2" noValidate>
       <Field
@@ -55,6 +58,20 @@ export function EngagementConfigForm({
           max={7}
           defaultValue={windowDays}
           className={`${inputClass} text-start`}
+        />
+      </Field>
+      <Field
+        id="guideName"
+        label="اسم المرشد"
+        hint="الاسم الذي تظهر به عبارات الترحيب والتشجيع للطفل (حتى 20 حرفًا)"
+        error={nameErr}
+      >
+        <input
+          {...fieldProps('guideName', nameErr)}
+          type="text"
+          maxLength={20}
+          defaultValue={guideName}
+          className={inputClass}
         />
       </Field>
       <div className="sm:col-span-2">

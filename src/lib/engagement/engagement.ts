@@ -55,6 +55,7 @@ const levelSchema = z.object({
 const configSchema = z.object({
   weeklyGoal: z.number().int().min(1).max(6),
   windowDays: z.number().int().min(1).max(7),
+  guideName: z.string().trim().min(1).max(20).default('بوصلة'),
   levels: z.array(levelSchema).min(2).max(10),
 });
 
@@ -63,6 +64,7 @@ export type EngagementConfig = z.infer<typeof configSchema>;
 export const DEFAULT_ENGAGEMENT_CONFIG: EngagementConfig = {
   weeklyGoal: 4,
   windowDays: 3,
+  guideName: 'بوصلة',
   levels: [
     { name: 'مستكشف', minPercent: 0 },
     { name: 'منطلق', minPercent: 10 },
@@ -142,6 +144,7 @@ export function levelsToText(levels: ReadonlyArray<{ name: string; minPercent: n
 export const engagementConfigFormSchema = z.object({
   weeklyGoal: z.coerce.number('اكتب رقمًا').int('رقم صحيح').min(1, 'من 1').max(6, 'حتى 6'),
   windowDays: z.coerce.number('اكتب رقمًا').int('رقم صحيح').min(1, 'من 1').max(7, 'حتى 7'),
+  guideName: z.string().trim().min(1, 'اكتب اسم المرشد').max(20, 'الاسم طويل (20 حرفًا)'),
   levels: z.string().trim().min(1, 'اكتب المستويات'),
 });
 

@@ -27,6 +27,18 @@ describe('WeeklyPathCard', () => {
     expect(html).toContain('أنجزت 1 من 4 هذا الأسبوع');
   });
 
+  it('تُنسب العبارة لاسم المرشد إن وُجد، وبدونه تظهر العبارة وحدها', () => {
+    const named = renderToStaticMarkup(
+      <WeeklyPathCard today={null} weekDone={0} goal={4} phrase="أهلًا بك" guideName="بوصلة" />,
+    );
+    expect(named).toContain('بوصلة: ');
+    expect(named).toContain('أهلًا بك');
+    const plain = renderToStaticMarkup(
+      <WeeklyPathCard today={null} weekDone={0} goal={4} phrase="أهلًا بك" />,
+    );
+    expect(plain).not.toContain('بوصلة');
+  });
+
   it('تحدٍّ: يعرض السؤال وخياراته ونموذج الإجابة', () => {
     const html = renderToStaticMarkup(
       <WeeklyPathCard today={challenge} weekDone={0} goal={4} answerAction={async () => {}} />,

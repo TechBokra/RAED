@@ -283,6 +283,24 @@ begin
   perform t.ok((select points from public.points_rules where key = 'mission_done') = 18, 'قاعدة النقاط تغيّرت');
 end $$;
 
+-- اسم المرشد: افتراضي «بوصلة»، يُحفظ ويُقرأ، ويبقى عند الحفظ بدونه، وحدوده 1–20 حرفًا
+do $$
+begin
+  perform t.ok(public.engagement_config() ->> 'guideName' = 'بوصلة', 'اسم المرشد الافتراضي بوصلة');
+end $$;
+select public.admin_set_engagement_config('{"weeklyGoal":3,"windowDays":4,"guideName":"  رفيق  ","levels":[{"name":"أول","minPercent":0},{"name":"ثانٍ","minPercent":50}]}'::jsonb);
+do $$
+begin
+  perform t.ok(public.engagement_config() ->> 'guideName' = 'رفيق', 'اسم المرشد المحفوظ يُقرأ مقصوصًا');
+end $$;
+select public.admin_set_engagement_config('{"weeklyGoal":3,"windowDays":4,"levels":[{"name":"أول","minPercent":0},{"name":"ثانٍ","minPercent":50}]}'::jsonb);
+do $$
+begin
+  perform t.ok(public.engagement_config() ->> 'guideName' = 'رفيق', 'الحفظ بدون الاسم يُبقي المحفوظ');
+end $$;
+select t.denied($q$ select public.admin_set_engagement_config('{"weeklyGoal":3,"windowDays":4,"guideName":"   ","levels":[{"name":"أول","minPercent":0},{"name":"ثانٍ","minPercent":50}]}'::jsonb) $q$, 'اسم مرشد فارغ مرفوض');
+select t.denied($q$ select public.admin_set_engagement_config('{"weeklyGoal":3,"windowDays":4,"guideName":"اسم طويل جدا جدا جدا جدا جدا","levels":[{"name":"أول","minPercent":0},{"name":"ثانٍ","minPercent":50}]}'::jsonb) $q$, 'اسم مرشد أطول من 20 مرفوض');
+
 select t.as_service();
 do $$
 begin

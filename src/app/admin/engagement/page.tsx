@@ -61,12 +61,13 @@ export default async function AdminEngagementPage() {
       </section>
 
       <section className={cardClass} aria-label="الإعدادات">
-        <h2 className="mb-3 text-lg font-bold">الهدف الأسبوعي والمستويات</h2>
+        <h2 className="mb-3 text-lg font-bold">الهدف الأسبوعي والمستويات واسم المرشد</h2>
         {canSettings ? (
           <EngagementConfigForm
             action={saveEngagementConfigAction}
             weeklyGoal={data.config.weeklyGoal}
             windowDays={data.config.windowDays}
+            guideName={data.config.guideName}
             levelsText={levelsToText(data.config.levels)}
           />
         ) : (

@@ -71,6 +71,11 @@ describe('parseEngagementConfig / parsePassport', () => {
       }).weeklyGoal,
     ).toBe(3);
   });
+  it('اسم المرشد: الافتراضي «بوصلة» إن غاب، ويُقرأ إن وُجد', () => {
+    const base = { weeklyGoal: 4, windowDays: 3, levels: DEFAULT_ENGAGEMENT_CONFIG.levels };
+    expect(parseEngagementConfig(base).guideName).toBe('بوصلة');
+    expect(parseEngagementConfig({ ...base, guideName: 'رفيق' }).guideName).toBe('رفيق');
+  });
 });
 
 describe('parseLevelsText', () => {
@@ -91,8 +96,12 @@ describe('parseLevelsText', () => {
 
 describe('نماذج الإعدادات', () => {
   it('الهدف الأسبوعي 1–6 ومهلة الإجابة 1–7', () => {
-    const ok = { weeklyGoal: '4', windowDays: '3', levels: 'أ | 0\nب | 50' };
+    const ok = { weeklyGoal: '4', windowDays: '3', guideName: 'بوصلة', levels: 'أ | 0\nب | 50' };
     expect(engagementConfigFormSchema.safeParse(ok).success).toBe(true);
+    expect(engagementConfigFormSchema.safeParse({ ...ok, guideName: '  ' }).success).toBe(false);
+    expect(engagementConfigFormSchema.safeParse({ ...ok, guideName: 'ا'.repeat(21) }).success).toBe(
+      false,
+    );
     expect(engagementConfigFormSchema.safeParse({ ...ok, weeklyGoal: '7' }).success).toBe(false);
     expect(engagementConfigFormSchema.safeParse({ ...ok, windowDays: '0' }).success).toBe(false);
   });
