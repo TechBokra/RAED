@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { ageBandFor } from '@/lib/age';
 import { cairoLocalToIso, cairoToday } from '@/lib/cairo-time';
 import {
   addDays,
@@ -10,6 +11,7 @@ import {
   parseEngagementConfig,
   parsePassport,
   type Passport,
+  phrasesForBand,
   pickPhrase,
 } from '@/lib/engagement/engagement';
 import { log } from '@/lib/log';
@@ -63,7 +65,7 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
   const dayStart = cairoLocalToIso(`${today}T00:00`);
   const dayEnd = cairoLocalToIso(`${addDays(today, 1)}T00:00`);
 
-  const [actsRes, passportRes, phrasesRes, sessionRes, seasonRes] = await Promise.all([
+  const [actsRes, passportRes, phrasesRes, sessionRes, seasonRes, childRes] = await Promise.all([
     supabase
       .from('daily_activities')
       .select(
@@ -74,7 +76,7 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
       .lte('assigned_for', today)
       .order('assigned_for', { ascending: false }),
     supabase.rpc('child_passport', { p_child: childId }),
-    supabase.from('guide_phrases').select('context, body').eq('is_active', true),
+    supabase.from('guide_phrases').select('context, body, age_band').eq('is_active', true),
     dayStart && dayEnd
       ? supabase
           .from('sessions')
@@ -93,11 +95,24 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
       .gte('ends_on', today)
       .order('ends_on', { ascending: true })
       .limit(1),
+    supabase.from('child_profiles').select('birth_date').eq('id', childId).maybeSingle(),
   ]);
   if (seasonRes.error) log.error('getWeeklyPath seasons failed', { code: seasonRes.error.code });
-  if (actsRes.error || passportRes.error || phrasesRes.error || sessionRes.error) {
+  if (
+    actsRes.error ||
+    passportRes.error ||
+    phrasesRes.error ||
+    sessionRes.error ||
+    childRes.error
+  ) {
     log.error('getWeeklyPath failed', {
-      code: (actsRes.error ?? passportRes.error ?? phrasesRes.error ?? sessionRes.error)?.code,
+      code: (
+        actsRes.error ??
+        passportRes.error ??
+        phrasesRes.error ??
+        sessionRes.error ??
+        childRes.error
+      )?.code,
     });
     return null;
   }
@@ -140,8 +155,13 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
           : !todayActivity
             ? 'rest'
             : 'welcome';
+  const band = childRes.data ? ageBandFor(childRes.data.birth_date, today) : null;
   const phrase = pickPhrase(
-    phrasesRes.data.filter((p) => p.context === context).map((p) => p.body),
+    phrasesForBand(
+      phrasesRes.data.map((p) => ({ context: p.context, body: p.body, ageBand: p.age_band })),
+      context,
+      band,
+    ),
     `${childId}:${today}:${context}`,
   );
 

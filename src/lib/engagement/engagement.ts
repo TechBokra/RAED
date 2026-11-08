@@ -39,6 +39,22 @@ export function parseChallengeOptions(raw: unknown): Array<{ id: string; label: 
   });
 }
 
+export type PhraseRow = { context: string; body: string; ageBand: string | null };
+
+/**
+ * عبارات مناسبة لسياق وفئة عمرية: عبارات الفئة نفسها مع العامة (بلا فئة). الطفل بلا فئة معروفة لا يرى إلا العامة،
+ * فلا تصله عبارة بنبرة فئة أخرى.
+ */
+export function phrasesForBand(
+  rows: readonly PhraseRow[],
+  context: string,
+  band: string | null,
+): string[] {
+  return rows
+    .filter((r) => r.context === context && (r.ageBand === null || r.ageBand === band))
+    .map((r) => r.body);
+}
+
 /** اختيار ثابت (لا عشوائي) لعبارة المرشد: نفس اليوم والطفل يعطيان نفس العبارة. */
 export function pickPhrase(phrases: readonly string[], seed: string): string | null {
   if (phrases.length === 0) return null;
@@ -156,6 +172,9 @@ export const pointsRuleFormSchema = z.object({
 
 export const phraseFormSchema = z.object({
   context: z.enum(['welcome', 'done', 'goal_met', 'session_day', 'rest'], 'اختر المناسبة'),
+  ageBand: z
+    .enum(['', '6-9', '10-12', '13-15', '16-18'], 'فئة عمرية غير صالحة')
+    .transform((v) => (v === '' ? null : v)),
   body: z
     .string()
     .trim()

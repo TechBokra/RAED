@@ -1100,6 +1100,7 @@ export type Database = {
       };
       guide_phrases: {
         Row: {
+          age_band: Database['public']['Enums']['age_band'] | null;
           body: string;
           context: string;
           created_at: string;
@@ -1107,6 +1108,7 @@ export type Database = {
           is_active: boolean;
         };
         Insert: {
+          age_band?: Database['public']['Enums']['age_band'] | null;
           body: string;
           context: string;
           created_at?: string;
@@ -1114,6 +1116,7 @@ export type Database = {
           is_active?: boolean;
         };
         Update: {
+          age_band?: Database['public']['Enums']['age_band'] | null;
           body?: string;
           context?: string;
           created_at?: string;

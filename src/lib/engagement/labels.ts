@@ -11,6 +11,14 @@ export const POINTS_RULE_LABELS: Record<string, string> = {
   session_feedback: 'تقييم جلسة',
 };
 
+/** الفئات العمرية لعبارات المرشد (الفارغ = كل الأعمار). */
+export const PHRASE_BAND_LABELS: Record<string, string> = {
+  '6-9': '6–9 سنوات',
+  '10-12': '10–12 سنة',
+  '13-15': '13–15 سنة',
+  '16-18': '16–18 سنة',
+};
+
 export const PHRASE_CONTEXT_LABELS: Record<string, string> = {
   welcome: 'ترحيب',
   done: 'بعد إتمام نشاط',
