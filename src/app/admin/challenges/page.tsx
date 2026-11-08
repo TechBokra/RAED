@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { setChallengeStatusAction } from '@/actions/admin-curriculum';
+import {
+  setChallengeScopeStatusAction,
+  setChallengeStatusAction,
+  updateChallengeAction,
+} from '@/actions/admin-curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
+import { ChallengeEditForm } from '@/components/admin/ChallengeEditForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getChallengeBank, getChallengeMatrix } from '@/data/admin-challenges';
 import { ageBandLabel } from '@/lib/age';
@@ -51,6 +56,12 @@ export default async function ChallengesPage({ searchParams }: Props) {
     .filter((g) => g.items.length > 0);
   const published = matrix.reduce((n, c) => n + c.published, 0);
   const total = matrix.reduce((n, c) => n + c.total, 0);
+  const scope = matrix
+    .filter((c) => c.band === band && (!domain || c.domain === domain))
+    .reduce((acc, c) => ({ published: acc.published + c.published, total: acc.total + c.total }), {
+      published: 0,
+      total: 0,
+    });
   const cell = (b: string, d: string) => matrix.find((c) => c.band === b && c.domain === d);
   const href = (next: { band?: string; domain?: string | null; show?: string }) => {
     const q = new URLSearchParams({ band });
@@ -132,6 +143,67 @@ export default async function ChallengesPage({ searchParams }: Props) {
         <p className="px-3 py-2 text-xs text-raed-green/70">* يراجعه مختص قبل النشر.</p>
       </section>
 
+      {canWrite ? (
+        <section
+          aria-label="التحكم بالنشر"
+          className="space-y-4 rounded-2xl border border-raed-green/10 bg-white p-5"
+        >
+          <h2 className="font-bold">التحكم بالنشر</h2>
+          <p className="text-sm text-raed-green/70">
+            النشر والإرجاع لمسودة بالجملة. لا يُنشر إلا تحدٍّ له مفتاح إجابة وخيارات صالحة، وإن فشل
+            واحد توقفت العملية كلها. المنشور يظهر للأطفال فورًا في الإسناد التالي.
+          </p>
+          <div className="space-y-3">
+            <div>
+              <p className="mb-2 text-sm font-semibold">
+                الاختيار الحالي: {ageBandLabel(band)}
+                {domain ? ` · ${DOMAIN_LABELS[domain]}` : ' · كل المحاور'}{' '}
+                <span className="font-normal text-raed-green/70 tabular-nums">
+                  ({scope.published} منشور · {scope.total - scope.published} مسودة)
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <AdminActionForm
+                  action={setChallengeScopeStatusAction}
+                  hidden={{ status: 'published', band, ...(domain ? { domain } : {}) }}
+                  label="نشر كل المسودات هنا"
+                  confirmMessage="نشر كل مسودات الاختيار الحالي؟ ستظهر للأطفال."
+                  disabledReason={scope.total - scope.published === 0 ? 'لا مسودات' : ''}
+                />
+                <AdminActionForm
+                  action={setChallengeScopeStatusAction}
+                  hidden={{ status: 'draft', band, ...(domain ? { domain } : {}) }}
+                  label="إرجاع كل المنشور هنا إلى مسودة"
+                  tone="neutral"
+                  confirmMessage="إيقاف نشر كل تحديات الاختيار الحالي؟ لن يظهر منها جديد للأطفال."
+                  disabledReason={scope.published === 0 ? 'لا منشور' : ''}
+                />
+              </div>
+            </div>
+            <div>
+              <p className="mb-2 text-sm font-semibold">كل المنصة</p>
+              <div className="flex flex-wrap gap-2">
+                <AdminActionForm
+                  action={setChallengeScopeStatusAction}
+                  hidden={{ status: 'published', all: '1' }}
+                  label="نشر كل المسودات في المنصة"
+                  confirmMessage="نشر كل المسودات في كل الفئات والمحاور؟ ستظهر للأطفال دون مراجعة إضافية."
+                  disabledReason={total - published === 0 ? 'لا مسودات' : ''}
+                />
+                <AdminActionForm
+                  action={setChallengeScopeStatusAction}
+                  hidden={{ status: 'draft', all: '1' }}
+                  label="إيقاف نشر كل التحديات"
+                  tone="neutral"
+                  confirmMessage="إيقاف نشر كل التحديات في المنصة؟ لن يجد الأطفال تحديات جديدة."
+                  disabledReason={published === 0 ? 'لا منشور' : ''}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <nav aria-label="تصفية" className="space-y-2">
         <div className="flex flex-wrap gap-2">
           {BANDS.map((b) => (
@@ -199,6 +271,9 @@ export default async function ChallengesPage({ searchParams }: Props) {
                     </ul>
                     {i.explanation ? (
                       <p className="text-raed-green/70">الشرح: {i.explanation}</p>
+                    ) : null}
+                    {canWrite ? (
+                      <ChallengeEditForm item={i} action={updateChallengeAction} />
                     ) : null}
                     {canWrite ? (
                       i.status === 'draft' ? (
