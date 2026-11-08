@@ -6,6 +6,8 @@ export interface DailyChallengeCardProps {
   assignmentId?: string;
   prompt?: string;
   options?: ChallengeOption[] | null;
+  /** نوع التحدي؛ «sequence» يعرض ترتيب الخطوات بدل الاختيار الواحد */
+  challengeType?: string;
   action?: (formData: FormData) => void | Promise<void>;
   answered?: boolean;
   /** عنوان بديل (مسار الأسبوع: «مراجعة» مثلًا). الافتراضي «التحدي اليومي». */
@@ -19,6 +21,7 @@ export function DailyChallengeCard({
   assignmentId,
   prompt,
   options,
+  challengeType,
   action,
   answered = false,
   heading = 'التحدي اليومي',
@@ -79,35 +82,74 @@ export function DailyChallengeCard({
         <form action={action} className="mt-5 space-y-4">
           <input type="hidden" name="assignmentId" value={assignmentId} />
 
-          <fieldset disabled={answered} className="space-y-3">
-            <legend className="sr-only">اختر إجابة واحدة للتحدي اليومي</legend>
+          {challengeType === 'sequence' ? (
+            <fieldset disabled={answered} className="space-y-3">
+              <legend className="text-sm font-semibold text-raed-green">
+                رتّب الخطوات: اختر لكل خطوة رقم موضعها (1 للأولى)
+              </legend>
+              {options?.map((option) => {
+                const selectId = `${idPrefix}-pos-${assignmentId}-${option.id}`;
+                return (
+                  <div
+                    key={option.id}
+                    className="flex items-center gap-3 rounded-xl border border-raed-green/15 bg-white p-4 text-sm font-medium text-raed-green"
+                  >
+                    <label htmlFor={selectId} className="sr-only">
+                      موضع الخطوة: {option.label}
+                    </label>
+                    <select
+                      id={selectId}
+                      name={`pos_${option.id}`}
+                      required
+                      defaultValue=""
+                      disabled={answered}
+                      className="h-10 w-16 shrink-0 rounded-lg border border-raed-green/30 bg-white text-center font-bold"
+                    >
+                      <option value="" disabled>
+                        –
+                      </option>
+                      {options.map((_, i) => (
+                        <option key={i + 1} value={i + 1}>
+                          {i + 1}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="leading-relaxed">{option.label}</span>
+                  </div>
+                );
+              })}
+            </fieldset>
+          ) : (
+            <fieldset disabled={answered} className="space-y-3">
+              <legend className="sr-only">اختر إجابة واحدة للتحدي اليومي</legend>
 
-            {options?.map((option) => {
-              const inputId = `${idPrefix}-opt-${assignmentId}-${option.id}`;
+              {options?.map((option) => {
+                const inputId = `${idPrefix}-opt-${assignmentId}-${option.id}`;
 
-              return (
-                <label
-                  key={option.id}
-                  htmlFor={inputId}
-                  className={`flex items-start gap-3 rounded-xl border p-4 text-sm font-medium transition-colors ${
-                    answered
-                      ? 'border-raed-green/10 bg-gray-50/70 text-raed-green/70 cursor-not-allowed'
-                      : 'border-raed-green/15 bg-white text-raed-green hover:border-raed-orange/40 hover:bg-raed-sand/20 cursor-pointer'
-                  }`}
-                >
-                  <input
-                    id={inputId}
-                    type="radio"
-                    name="choice"
-                    value={option.id}
-                    disabled={answered}
-                    className="mt-1 h-4 w-4 border-raed-green/30 text-raed-orange focus:ring-raed-orange disabled:opacity-50"
-                  />
-                  <span className="leading-relaxed">{option.label}</span>
-                </label>
-              );
-            })}
-          </fieldset>
+                return (
+                  <label
+                    key={option.id}
+                    htmlFor={inputId}
+                    className={`flex items-start gap-3 rounded-xl border p-4 text-sm font-medium transition-colors ${
+                      answered
+                        ? 'border-raed-green/10 bg-gray-50/70 text-raed-green/70 cursor-not-allowed'
+                        : 'border-raed-green/15 bg-white text-raed-green hover:border-raed-orange/40 hover:bg-raed-sand/20 cursor-pointer'
+                    }`}
+                  >
+                    <input
+                      id={inputId}
+                      type="radio"
+                      name="choice"
+                      value={option.id}
+                      disabled={answered}
+                      className="mt-1 h-4 w-4 border-raed-green/30 text-raed-orange focus:ring-raed-orange disabled:opacity-50"
+                    />
+                    <span className="leading-relaxed">{option.label}</span>
+                  </label>
+                );
+              })}
+            </fieldset>
+          )}
 
           {/* Answered Banner or Submit Button */}
           {answered ? (

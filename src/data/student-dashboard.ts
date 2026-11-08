@@ -19,6 +19,7 @@ export type StudentDashboard = {
   challenge: {
     assignmentId: string;
     prompt: string;
+    challengeType: string;
     options: Array<{ id: string; label: string }>;
     answered: boolean;
   } | null;
@@ -52,7 +53,7 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
       supabase.from('child_badges').select('badge_id, awarded_at').eq('child_id', child.id),
       supabase
         .from('challenge_assignments')
-        .select('id, status, challenge_items(prompt, options)')
+        .select('id, status, challenge_items(prompt, options, type)')
         .eq('child_id', child.id)
         .eq('assigned_for', cairoToday())
         .maybeSingle(),
@@ -113,7 +114,13 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
     badges,
     challenge:
       a && item
-        ? { assignmentId: a.id, prompt: item.prompt, options, answered: a.status === 'answered' }
+        ? {
+            assignmentId: a.id,
+            prompt: item.prompt,
+            challengeType: item.type,
+            options,
+            answered: a.status === 'answered',
+          }
         : null,
     nextSessionAt: sessionRes.data?.scheduled_at ?? null,
     nextSessionId: sessionRes.data?.id ?? null,

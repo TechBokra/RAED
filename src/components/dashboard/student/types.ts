@@ -34,6 +34,7 @@ export interface PathActivityView {
   assignedFor?: string;
   assignmentId?: string;
   prompt?: string;
+  challengeType?: string;
   options?: ChallengeOption[];
 }
 

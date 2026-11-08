@@ -5,13 +5,11 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 
 import { requireRole } from '@/lib/auth/session';
+import { parseAnswerForm } from '@/lib/engagement/answer';
 import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 
-const answerSchema = z.object({
-  assignmentId: z.uuid(),
-  choice: z.string().trim().min(1).max(20),
-});
+const assignmentSchema = z.object({ assignmentId: z.uuid() });
 
 /**
  * إرسال إجابة التحدي اليومي. التصحيح والنقاط داخل دالة القاعدة: النقاط على الإتمام لا على صحة الإجابة،
@@ -19,19 +17,16 @@ const answerSchema = z.object({
  */
 export async function submitChallengeAnswerAction(formData: FormData): Promise<void> {
   await requireRole(['student', 'member']);
-  const raw = {
-    assignmentId: formData.get('assignmentId'),
-    choice: formData.get('choice'),
-  };
-  const parsed = answerSchema.safeParse(raw);
-  if (!parsed.success) redirect('/student?e=choice');
+  const parsed = assignmentSchema.safeParse({ assignmentId: formData.get('assignmentId') });
+  const answer = parseAnswerForm(formData);
+  if (!parsed.success || !answer) redirect('/student?e=choice');
 
   const supabase = await createServerSupabase();
   if (!supabase) redirect('/student?e=service');
 
   const { error } = await supabase.rpc('submit_challenge_answer', {
     p_assignment: parsed.data.assignmentId,
-    p_response: { choice: parsed.data.choice },
+    p_response: answer.kind === 'sequence' ? { order: answer.order } : { choice: answer.choice },
   });
   if (error) {
     log.error('submitChallengeAnswer failed', { code: error.code });
