@@ -86,12 +86,17 @@ export async function addPhraseAction(
   await requirePermission('canManageContent');
   const parsed = parseInput(phraseFormSchema, {
     context: formString(formData, 'context'),
+    ageBand: formString(formData, 'ageBand'),
     body: formString(formData, 'body'),
   });
   if (!parsed.success) return parsed;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
-  const { error } = await supabase.from('guide_phrases').insert(parsed.data);
+  const { error } = await supabase.from('guide_phrases').insert({
+    context: parsed.data.context,
+    body: parsed.data.body,
+    age_band: parsed.data.ageBand,
+  });
   if (error) return dbFail('addPhrase failed', error);
   revalidateEngagement();
   return ok({ message: 'أُضيفت العبارة.' });

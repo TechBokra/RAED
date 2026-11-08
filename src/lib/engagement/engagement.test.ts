@@ -13,6 +13,8 @@ import {
   parseEngagementConfig,
   parseLevelsText,
   parsePassport,
+  phraseFormSchema,
+  phrasesForBand,
   pickPhrase,
   pointsRuleFormSchema,
 } from './engagement';
@@ -152,5 +154,33 @@ describe('activeToggleSchema', () => {
     const odd = activeToggleSchema.safeParse({ id, active: 'yes' });
     expect(odd.success && odd.data.active).toBe(false);
     expect(activeToggleSchema.safeParse({ id: 'x', active: 'true' }).success).toBe(false);
+  });
+});
+
+describe('phrasesForBand', () => {
+  const rows = [
+    { context: 'done', body: 'عامة', ageBand: null },
+    { context: 'done', body: 'صغار', ageBand: '6-9' },
+    { context: 'done', body: 'مراهقون', ageBand: '16-18' },
+    { context: 'rest', body: 'راحة صغار', ageBand: '6-9' },
+  ];
+  it('عبارات فئة الطفل مع العامة لنفس السياق فقط', () => {
+    expect(phrasesForBand(rows, 'done', '6-9')).toEqual(['عامة', 'صغار']);
+    expect(phrasesForBand(rows, 'done', '16-18')).toEqual(['عامة', 'مراهقون']);
+    expect(phrasesForBand(rows, 'rest', '16-18')).toEqual([]);
+  });
+  it('بلا فئة معروفة: العامة فقط فلا تصل نبرة فئة أخرى', () => {
+    expect(phrasesForBand(rows, 'done', null)).toEqual(['عامة']);
+  });
+});
+
+describe('phraseFormSchema والفئة العمرية', () => {
+  const base = { context: 'done', body: 'عبارة جميلة' };
+  it('الفارغ يعني كل الأعمار (null) والفئة الصحيحة تُقبل وغيرها تُرفض', () => {
+    const all = phraseFormSchema.safeParse({ ...base, ageBand: '' });
+    expect(all.success && all.data.ageBand).toBeNull();
+    const one = phraseFormSchema.safeParse({ ...base, ageBand: '13-15' });
+    expect(one.success && one.data.ageBand).toBe('13-15');
+    expect(phraseFormSchema.safeParse({ ...base, ageBand: '5-6' }).success).toBe(false);
   });
 });

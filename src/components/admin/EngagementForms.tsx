@@ -5,7 +5,7 @@ import { useActionState } from 'react';
 import { Field, fieldProps } from '@/components/ui/Field';
 import { fieldErrorOf, FormMessage } from '@/components/ui/FormMessage';
 import { inputClass, primaryButton } from '@/components/ui/styles';
-import { PHRASE_CONTEXT_LABELS } from '@/lib/engagement/labels';
+import { PHRASE_BAND_LABELS, PHRASE_CONTEXT_LABELS } from '@/lib/engagement/labels';
 import type { FormAction } from '@/lib/result';
 
 export function EngagementConfigForm({
@@ -155,6 +155,20 @@ export function PhraseForm({ action }: { action: FormAction }) {
       <Field id="context" label="المناسبة" error={ctxErr}>
         <select {...fieldProps('context', ctxErr)} defaultValue="welcome" className={inputClass}>
           {Object.entries(PHRASE_CONTEXT_LABELS).map(([id, label]) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field
+        id="ageBand"
+        label="الفئة العمرية"
+        hint="اتركها «كل الأعمار» لعبارة تناسب الجميع، أو اختر فئة لنبرة تخصها"
+      >
+        <select name="ageBand" id="ageBand" defaultValue="" className={inputClass}>
+          <option value="">كل الأعمار</option>
+          {Object.entries(PHRASE_BAND_LABELS).map(([id, label]) => (
             <option key={id} value={id}>
               {label}
             </option>

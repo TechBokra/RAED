@@ -20,7 +20,11 @@ import { countSensitivePublishedChallenges, getAdminEngagement } from '@/data/ad
 import { getFeatureFlags } from '@/data/feature-flags';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { levelsToText } from '@/lib/engagement/engagement';
-import { PHRASE_CONTEXT_LABELS, POINTS_RULE_LABELS } from '@/lib/engagement/labels';
+import {
+  PHRASE_BAND_LABELS,
+  PHRASE_CONTEXT_LABELS,
+  POINTS_RULE_LABELS,
+} from '@/lib/engagement/labels';
 import { buildReadiness } from '@/lib/engagement/readiness';
 import { REVIEW_STATUS } from '@/lib/legal/meta';
 
@@ -151,6 +155,7 @@ export default async function AdminEngagementPage() {
               <div>
                 <p className="text-xs font-semibold text-raed-orange-deep">
                   {PHRASE_CONTEXT_LABELS[p.context] ?? p.context} ·{' '}
+                  {p.ageBand ? (PHRASE_BAND_LABELS[p.ageBand] ?? p.ageBand) : 'كل الأعمار'} ·{' '}
                   {p.isActive ? 'مفعّلة' : 'موقوفة'}
                 </p>
                 <p className="mt-1 text-sm">{p.body}</p>

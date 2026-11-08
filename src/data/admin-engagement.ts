@@ -14,6 +14,7 @@ export type AdminPointsRule = {
 export type AdminPhrase = {
   id: string;
   context: string;
+  ageBand: string | null;
   body: string;
   isActive: boolean;
 };
@@ -33,8 +34,9 @@ export async function getAdminEngagement(): Promise<AdminEngagement | null> {
     supabase.from('points_rules').select('key, points, is_active, description').order('key'),
     supabase
       .from('guide_phrases')
-      .select('id, context, body, is_active')
+      .select('id, context, age_band, body, is_active')
       .order('context')
+      .order('age_band', { nullsFirst: true })
       .order('created_at'),
   ]);
   if (configRes.error || rulesRes.error || phrasesRes.error) {
@@ -54,6 +56,7 @@ export async function getAdminEngagement(): Promise<AdminEngagement | null> {
     phrases: phrasesRes.data.map((p) => ({
       id: p.id,
       context: p.context,
+      ageBand: p.age_band,
       body: p.body,
       isActive: p.is_active,
     })),
