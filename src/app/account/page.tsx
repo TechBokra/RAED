@@ -3,12 +3,14 @@ import Link from 'next/link';
 
 import {
   EnrollmentCard,
+  FamilyMissionsCard,
   UpcomingSessionCard,
   WeeklyReportCard,
 } from '@/components/dashboard/guardian';
 import { LoadError } from '@/components/ui/PageStates';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
+import { getFamilyMissions } from '@/data/guardian-family-missions';
 import { getPendingRequestsCount } from '@/data/purchase-requests';
 import { getCurrentProfile } from '@/lib/auth/session';
 
@@ -29,6 +31,8 @@ export default async function AccountPage() {
 
   const pendingRequests =
     flags['requests.student_open'] && !independent ? await getPendingRequestsCount() : 0;
+  // مهام الأسبوع تظهر حين يكون مسار الأسبوع مفتوحًا فقط؛ فشل قراءتها لا يُسقط اللوحة.
+  const family = flags['engagement.weekly_path'] && !independent ? await getFamilyMissions() : null;
   const open = data.enrollments.filter((e) => e.status !== 'cancelled' && e.status !== 'completed');
   const enrolledChildIds = new Set(open.map((e) => e.childId));
   const childrenToEnroll = data.children.filter((c) => !enrolledChildIds.has(c.id));
@@ -104,6 +108,10 @@ export default async function AccountPage() {
             .
           </p>
         </section>
+      ) : null}
+
+      {family && family.views.length > 0 ? (
+        <FamilyMissionsCard items={family.views} goal={family.goal} />
       ) : null}
 
       {open.length === 0 ? (
