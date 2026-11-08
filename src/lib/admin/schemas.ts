@@ -35,6 +35,33 @@ export const challengeStatusSchema = z
   })
   .refine((v) => Boolean(v.itemId) !== Boolean(v.sessionId), 'حدّد تحديًا واحدًا أو جلسة كاملة');
 
+export const challengeScopeStatusSchema = z
+  .object({
+    band: z.enum(['6-9', '10-12', '13-15', '16-18'], 'فئة غير صالحة').optional(),
+    domain: z
+      .enum(['psychological', 'social', 'religious', 'health', 'personal'], 'محور غير صالح')
+      .optional(),
+    all: z.literal('1').optional(),
+    status: z.enum(['published', 'draft'], 'حالة غير صالحة'),
+  })
+  .refine((v) => Boolean(v.band ?? v.domain ?? v.all), 'حدّد الفئة أو المحور أو «كل المنصة»');
+
+export const challengeEditSchema = z.object({
+  itemId: z.uuid('معرّف التحدي غير صالح'),
+  prompt: z.string().trim().min(3, 'اكتب نص التحدي').max(1000, 'النص طويل (1000 حرف)'),
+  explanation: z
+    .string()
+    .trim()
+    .max(1000, 'الشرح طويل (1000 حرف)')
+    .transform((v) => (v === '' ? null : v)),
+  difficulty: z.coerce
+    .number('اختر الصعوبة')
+    .int()
+    .min(1, 'الصعوبة 1 إلى 3')
+    .max(3, 'الصعوبة 1 إلى 3'),
+  correct: z.string().trim().max(60).optional(),
+});
+
 export const promoteInstructorSchema = z.object({
   userId: z.uuid('اختر المستخدم'),
   displayName: z.string().trim().min(2, 'اكتب اسم المدرب').max(120, 'الاسم طويل جدًا'),

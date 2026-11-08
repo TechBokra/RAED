@@ -15,6 +15,7 @@ export type ChallengeItemView = {
   options: ChallengeOptionView[];
   correctId: string | null;
   explanation: string | null;
+  difficulty: number;
   status: 'draft' | 'reviewed' | 'published';
 };
 
@@ -78,7 +79,7 @@ export async function getChallengeBank(filter: {
   let query = supabase
     .from('challenge_items')
     .select(
-      'id, type, prompt, options, status, program_sessions(id, position, title), challenge_answer_keys(correct, explanation)',
+      'id, type, prompt, options, difficulty, status, program_sessions(id, position, title), challenge_answer_keys(correct, explanation)',
     )
     .eq('age_band', filter.band);
   if (filter.domain) query = query.eq('domain', filter.domain);
@@ -104,6 +105,7 @@ export async function getChallengeBank(filter: {
       options: toOptions(row.options),
       correctId: typeof correct?.choice === 'string' ? correct.choice : null,
       explanation: key?.explanation ?? null,
+      difficulty: row.difficulty,
       status: row.status,
     });
     groups.set(s.id, group);
