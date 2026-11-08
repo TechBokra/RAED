@@ -6,6 +6,8 @@ import { requirePermission } from '@/lib/auth/session';
 import { dbFail } from '@/lib/db-errors';
 import {
   engagementConfigFormSchema,
+  engagementItemDeleteSchema,
+  engagementItemFormSchema,
   parseLevelsText,
   phraseFormSchema,
   pointsRuleFormSchema,
@@ -106,4 +108,52 @@ export async function setPhraseActiveAction(
   if (error) return dbFail('setPhraseActive failed', error);
   revalidateEngagement();
   return ok({ message: active ? 'العبارة مفعّلة.' : 'العبارة موقوفة.' });
+}
+
+/** نص بديل لمهمة جلسة أو تمهيدها (إضافة أو تعديل)، مسودة أو منشورًا. RLS تفرض صلاحية المحتوى. */
+export async function saveEngagementItemAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const profile = await requirePermission('canManageContent');
+  const parsed = parseInput(engagementItemFormSchema, {
+    programSessionId: formString(formData, 'programSessionId'),
+    kind: formString(formData, 'kind'),
+    body: formString(formData, 'body'),
+    status: formString(formData, 'status'),
+  });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+  const { error } = await supabase.from('engagement_items').upsert(
+    {
+      program_session_id: parsed.data.programSessionId,
+      kind: parsed.data.kind,
+      body: parsed.data.body,
+      status: parsed.data.status,
+      created_by: profile.id,
+    },
+    { onConflict: 'kind,program_session_id' },
+  );
+  if (error) return dbFail('saveEngagementItem failed', error);
+  revalidatePath('/admin/engagement/texts');
+  return ok({
+    message: parsed.data.status === 'published' ? 'حُفظ ونُشر.' : 'حُفظ كمسودة (لا يظهر للطفل).',
+  });
+}
+
+/** حذف النص البديل فيعود الطفل إلى نص المنهج. */
+export async function deleteEngagementItemAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requirePermission('canManageContent');
+  const parsed = parseInput(engagementItemDeleteSchema, { id: formString(formData, 'id') });
+  if (!parsed.success) return parsed;
+  const supabase = await createServerSupabase();
+  if (!supabase) return fail(SERVICE_UNAVAILABLE);
+  const { error } = await supabase.from('engagement_items').delete().eq('id', parsed.data.id);
+  if (error) return dbFail('deleteEngagementItem failed', error);
+  revalidatePath('/admin/engagement/texts');
+  return ok({ message: 'حُذف النص البديل؛ سيُستعمل نص المنهج.' });
 }

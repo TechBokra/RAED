@@ -159,3 +159,20 @@ export const phraseFormSchema = z.object({
     .min(3, 'اكتب العبارة (3 أحرف على الأقل)')
     .max(200, 'العبارة طويلة (200 حرف)'),
 });
+
+const ITEM_KINDS = ['mission', 'preview'] as const;
+export type ItemKind = (typeof ITEM_KINDS)[number];
+
+export const ITEM_KIND_LABELS: Record<ItemKind, string> = {
+  mission: 'نص المهمة (يوم 3)',
+  preview: 'نص التمهيد (يوم 6)',
+};
+
+export const engagementItemFormSchema = z.object({
+  programSessionId: z.uuid('جلسة غير صالحة'),
+  kind: z.enum(ITEM_KINDS, 'اختر النوع'),
+  body: z.string().trim().min(3, 'اكتب النص (3 أحرف على الأقل)').max(600, 'النص طويل (600 حرف)'),
+  status: z.enum(['draft', 'published'], 'اختر الحالة'),
+});
+
+export const engagementItemDeleteSchema = z.object({ id: z.uuid('نص غير صالح') });

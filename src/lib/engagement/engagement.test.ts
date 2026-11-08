@@ -5,6 +5,7 @@ import {
   cairoWeekStart,
   DEFAULT_ENGAGEMENT_CONFIG,
   engagementConfigFormSchema,
+  engagementItemFormSchema,
   isActivitySlot,
   levelsToText,
   parseChallengeOptions,
@@ -107,5 +108,26 @@ describe('نماذج الإعدادات', () => {
   it('isActivitySlot', () => {
     expect(isActivitySlot('mission')).toBe(true);
     expect(isActivitySlot('x')).toBe(false);
+  });
+});
+
+describe('نموذج النص البديل', () => {
+  const base = {
+    programSessionId: '3f2b8c1e-5a7d-4c9e-8b1a-2d4e6f8a0b1c',
+    kind: 'mission',
+    body: 'لاحظ اليوم متى تشعر بالفرح',
+    status: 'published',
+  };
+  it('يقبل الصحيح ويرفض نصًا قصيرًا أو نوعًا/حالة مجهولة أو معرّفًا فاسدًا', () => {
+    expect(engagementItemFormSchema.safeParse(base).success).toBe(true);
+    expect(engagementItemFormSchema.safeParse({ ...base, body: 'اب' }).success).toBe(false);
+    expect(engagementItemFormSchema.safeParse({ ...base, body: 'ا'.repeat(601) }).success).toBe(
+      false,
+    );
+    expect(engagementItemFormSchema.safeParse({ ...base, kind: 'x' }).success).toBe(false);
+    expect(engagementItemFormSchema.safeParse({ ...base, status: 'x' }).success).toBe(false);
+    expect(engagementItemFormSchema.safeParse({ ...base, programSessionId: 'abc' }).success).toBe(
+      false,
+    );
   });
 });
