@@ -75,6 +75,7 @@ function ActivityBody({
       <DailyChallengeCard
         {...(activity.assignmentId ? { assignmentId: activity.assignmentId } : {})}
         {...(activity.prompt ? { prompt: activity.prompt } : {})}
+        {...(activity.challengeType ? { challengeType: activity.challengeType } : {})}
         options={activity.options ?? []}
         {...(answerAction ? { action: answerAction } : {})}
         answered={activity.done}

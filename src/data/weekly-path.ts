@@ -25,6 +25,8 @@ export type PathActivity = {
   /** للتحدي والمراجعة فقط */
   assignmentId?: string;
   prompt?: string;
+  /** نوع التحدي (mcq, sequence…) ليعرض الطفل واجهة الإجابة المناسبة */
+  challengeType?: string;
   options?: Array<{ id: string; label: string }>;
 };
 
@@ -65,7 +67,7 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
     supabase
       .from('daily_activities')
       .select(
-        'id, assigned_for, slot, title, body, status, challenge_assignments(id, status, challenge_items(prompt, options))',
+        'id, assigned_for, slot, title, body, status, challenge_assignments(id, status, challenge_items(prompt, options, type))',
       )
       .eq('child_id', childId)
       .gte('assigned_for', from)
@@ -115,6 +117,7 @@ export async function getWeeklyPath(childId: string): Promise<WeeklyPath | null>
     if (ca && item) {
       base.assignmentId = ca.id;
       base.prompt = item.prompt;
+      base.challengeType = item.type;
       base.options = parseChallengeOptions(item.options);
     }
     return [base];

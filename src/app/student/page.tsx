@@ -106,6 +106,7 @@ export default async function StudentPage({ searchParams }: Props) {
             ? {
                 assignmentId: data.challenge.assignmentId,
                 prompt: data.challenge.prompt,
+                challengeType: data.challenge.challengeType,
                 options: data.challenge.options,
                 answered: data.challenge.answered,
               }

@@ -27,6 +27,61 @@ describe('WeeklyPathCard', () => {
     expect(html).toContain('أنجزت 1 من 4 هذا الأسبوع');
   });
 
+  it('تحدي الترتيب يعرض قائمة مواضع لكل خطوة بدل أزرار الاختيار', () => {
+    const html = renderToStaticMarkup(
+      <WeeklyPathCard
+        today={{
+          id: 'x',
+          slot: 'challenge',
+          title: 't',
+          body: null,
+          done: false,
+          assignmentId: 'a1',
+          prompt: 'رتّب خطوات الاعتذار',
+          challengeType: 'sequence',
+          options: [
+            { id: 'a', label: 'أعترف بخطئي' },
+            { id: 'b', label: 'أعتذر' },
+            { id: 'c', label: 'أصلح ما أفسدت' },
+          ],
+        }}
+        weekDone={0}
+        goal={4}
+        answerAction={() => {}}
+      />,
+    );
+    expect(html).toContain('name="pos_a"');
+    expect(html).toContain('name="pos_c"');
+    expect(html).not.toContain('type="radio"');
+    expect((html.match(/<select/g) ?? []).length).toBe(3);
+  });
+
+  it('التحدي العادي يبقى أزرار اختيار', () => {
+    const html = renderToStaticMarkup(
+      <WeeklyPathCard
+        today={{
+          id: 'x',
+          slot: 'challenge',
+          title: 't',
+          body: null,
+          done: false,
+          assignmentId: 'a1',
+          prompt: 'سؤال',
+          challengeType: 'mcq',
+          options: [
+            { id: 'a', label: 'أ' },
+            { id: 'b', label: 'ب' },
+          ],
+        }}
+        weekDone={0}
+        goal={4}
+        answerAction={() => {}}
+      />,
+    );
+    expect(html).toContain('type="radio"');
+    expect(html).not.toContain('name="pos_');
+  });
+
   it('الموسم الجاري يظهر باسمه ورسالته، وبلا موسم لا يظهر شيء', () => {
     const withSeason = renderToStaticMarkup(
       <WeeklyPathCard
