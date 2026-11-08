@@ -59,3 +59,19 @@ export async function getAdminEngagement(): Promise<AdminEngagement | null> {
     })),
   };
 }
+
+/** عدد التحديات المنشورة في المحورين الديني والصحي (مانع إطلاق مسجّل). null عند الفشل. */
+export async function countSensitivePublishedChallenges(): Promise<number | null> {
+  const supabase = await createServerSupabase();
+  if (!supabase) return null;
+  const { count, error } = await supabase
+    .from('challenge_items')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'published')
+    .in('domain', ['religious', 'health']);
+  if (error) {
+    log.error('countSensitivePublishedChallenges failed', { code: error.code });
+    return null;
+  }
+  return count ?? 0;
+}

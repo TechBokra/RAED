@@ -13,26 +13,36 @@ import {
   PhraseForm,
   PointsRuleForm,
 } from '@/components/admin/EngagementForms';
+import { LaunchReadiness } from '@/components/admin/LaunchReadiness';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getAdminEngagement } from '@/data/admin-engagement';
+import { countSensitivePublishedChallenges, getAdminEngagement } from '@/data/admin-engagement';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { levelsToText } from '@/lib/engagement/engagement';
 import { PHRASE_CONTEXT_LABELS, POINTS_RULE_LABELS } from '@/lib/engagement/labels';
+import { buildReadiness } from '@/lib/engagement/readiness';
+import { REVIEW_STATUS } from '@/lib/legal/meta';
 
 export const metadata: Metadata = { title: 'رحلة الأسبوع | إدارة رائد' };
 export const dynamic = 'force-dynamic';
 
 export default async function AdminEngagementPage() {
   await requirePermission('canManageContent');
-  const [data, flags, canSettings] = await Promise.all([
+  const [data, flags, canSettings, sensitive] = await Promise.all([
     getAdminEngagement(),
     getFeatureFlags(),
     hasPermission('canManageSettings'),
+    countSensitivePublishedChallenges(),
   ]);
-  if (!data) return <LoadError what="إعدادات رحلة الأسبوع" />;
+  if (!data || sensitive === null) return <LoadError what="إعدادات رحلة الأسبوع" />;
   const open = flags['engagement.weekly_path'];
+  const readiness = buildReadiness({
+    policiesApproved: REVIEW_STATUS === 'approved',
+    sensitivePublished: sensitive,
+    activePhraseContexts: data.phrases.filter((p) => p.isActive).map((p) => p.context),
+    requiredPhraseContexts: Object.keys(PHRASE_CONTEXT_LABELS),
+  });
 
   return (
     <div className="space-y-8">
@@ -46,6 +56,8 @@ export default async function AdminEngagementPage() {
           والإغلاق من «إعدادات الموقع».
         </p>
       </div>
+
+      <LaunchReadiness readiness={readiness} open={open} />
 
       <section className={cardClass} aria-label="نصوص المهام والتمهيد">
         <h2 className="text-lg font-bold">نصوص المهام والتمهيد</h2>

@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { requirePermission } from '@/lib/auth/session';
 import { dbFail } from '@/lib/db-errors';
 import {
+  activeToggleSchema,
   engagementConfigFormSchema,
   engagementItemDeleteSchema,
   engagementItemFormSchema,
@@ -12,7 +13,7 @@ import {
   phraseFormSchema,
   pointsRuleFormSchema,
 } from '@/lib/engagement/engagement';
-import { seasonActiveSchema, seasonFormSchema } from '@/lib/engagement/seasons';
+import { seasonFormSchema } from '@/lib/engagement/seasons';
 import { formOptional, formString, parseInput } from '@/lib/forms';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -102,9 +103,12 @@ export async function setPhraseActiveAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageContent');
-  const id = formString(formData, 'id');
-  const active = formString(formData, 'active') === 'true';
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return fail('عبارة غير صالحة.');
+  const parsed = parseInput(activeToggleSchema, {
+    id: formString(formData, 'id'),
+    active: formString(formData, 'active'),
+  });
+  if (!parsed.success) return parsed;
+  const { id, active } = parsed.data;
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
   const { error } = await supabase.from('guide_phrases').update({ is_active: active }).eq('id', id);
@@ -195,7 +199,7 @@ export async function setSeasonActiveAction(
   formData: FormData,
 ): Promise<ActionState> {
   await requirePermission('canManageContent');
-  const parsed = parseInput(seasonActiveSchema, {
+  const parsed = parseInput(activeToggleSchema, {
     id: formString(formData, 'id'),
     active: formString(formData, 'active'),
   });

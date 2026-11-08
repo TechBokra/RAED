@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { seasonActiveSchema, seasonFormSchema, seasonState } from './seasons';
+import { seasonFormSchema, seasonState } from './seasons';
 
 const ok = {
   name: 'شهر رمضان',
@@ -31,12 +31,6 @@ describe('seasonFormSchema', () => {
       seasonFormSchema.safeParse({ ...ok, startsOn: '2027-01-01', endsOn: '2027-05-02' }).success,
     ).toBe(false);
     expect(seasonFormSchema.safeParse({ ...ok, message: 'ab' }).success).toBe(false);
-  });
-  it('إيقاف/تفعيل: معرّف صالح وقيمة منطقية', () => {
-    const id = '00000000-0000-4000-8000-000000000001';
-    const r = seasonActiveSchema.safeParse({ id, active: 'true' });
-    expect(r.success && r.data.active).toBe(true);
-    expect(seasonActiveSchema.safeParse({ id: 'x', active: 'true' }).success).toBe(false);
   });
 });
 
