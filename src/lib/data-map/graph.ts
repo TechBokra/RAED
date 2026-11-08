@@ -84,6 +84,7 @@ export const TABLE_GROUPS = {
       'daily_activities',
       'engagement_items',
       'guide_phrases',
+      'seasons',
       'points_ledger',
       'points_rules',
       'badges',

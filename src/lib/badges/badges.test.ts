@@ -125,3 +125,31 @@ describe('newBadgeCode', () => {
     expect(newBadgeCode()).toMatch(/^[a-z][a-z0-9_]{1,59}$/);
   });
 });
+
+describe('قاعدة الشارة الموسمية', () => {
+  const season = '00000000-0000-4000-8000-000000000001';
+  it('تشترط موسمًا بمعرّف صالح وتبني القاعدة به', () => {
+    expect(badgeFormSchema.safeParse({ ...base, ruleType: 'season_activities' }).success).toBe(
+      false,
+    );
+    expect(
+      badgeFormSchema.safeParse({ ...base, ruleType: 'season_activities', season: 'x' }).success,
+    ).toBe(false);
+    const r = badgeFormSchema.safeParse({ ...base, ruleType: 'season_activities', season });
+    expect(r.success).toBe(true);
+    expect(buildBadgeRule({ ruleType: 'season_activities', domain: '', season, count: 5 })).toEqual(
+      {
+        type: 'season_activities',
+        season,
+        count: 5,
+      },
+    );
+  });
+  it('الوصف يذكر اسم الموسم أو يقول إنه محذوف', () => {
+    const rule = { type: 'season_activities', season, count: 5 };
+    expect(describeBadgeRule(rule, new Map([[season, 'رمضان']]))).toBe(
+      'إتمام 5 من الأنشطة خلال موسم رمضان',
+    );
+    expect(describeBadgeRule(rule)).toContain('غير معروف');
+  });
+});

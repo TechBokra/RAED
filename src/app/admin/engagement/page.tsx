@@ -60,6 +60,19 @@ export default async function AdminEngagementPage() {
         </Link>
       </section>
 
+      <section className={cardClass} aria-label="المواسم">
+        <h2 className="text-lg font-bold">المواسم</h2>
+        <p className="mt-1 text-sm text-raed-green/70">
+          حدّد فترات (رمضان، العطلة…) برسالة تظهر للطفل، ويمكن ربط شارة موسمية بها.
+        </p>
+        <Link
+          href="/admin/engagement/seasons"
+          className="mt-3 inline-block text-sm font-semibold text-raed-orange-deep"
+        >
+          إدارة المواسم ←
+        </Link>
+      </section>
+
       <section className={cardClass} aria-label="الإعدادات">
         <h2 className="mb-3 text-lg font-bold">الهدف الأسبوعي والمستويات واسم المرشد</h2>
         {canSettings ? (

@@ -15,6 +15,7 @@ export type BadgeFormInitial = {
   description: string;
   ruleType: string;
   domain: string;
+  season?: string;
   count: number;
 };
 
@@ -27,7 +28,16 @@ export const EMPTY_BADGE: BadgeFormInitial = {
 };
 
 /** نموذج شارة (إضافة أو تعديل). حقل المحور يظهر لقاعدة المحور فقط. */
-export function BadgeForm({ action, initial }: { action: FormAction; initial: BadgeFormInitial }) {
+export function BadgeForm({
+  action,
+  initial,
+  seasons = [],
+}: {
+  action: FormAction;
+  initial: BadgeFormInitial;
+  /** المواسم المتاحة لقاعدة «إتمام أنشطة خلال موسم» */
+  seasons?: ReadonlyArray<{ id: string; name: string }>;
+}) {
   const [state, formAction, pending] = useActionState(action, null);
   const [ruleType, setRuleType] = useState(initial.ruleType);
   const err = (f: string) => fieldErrorOf(state, f);
@@ -75,6 +85,27 @@ export function BadgeForm({ action, initial }: { action: FormAction; initial: Ba
             {BADGE_DOMAINS.map((d) => (
               <option key={d} value={d}>
                 {DOMAIN_LABELS[d]}
+              </option>
+            ))}
+          </select>
+        </Field>
+      ) : null}
+      {ruleType === 'season_activities' ? (
+        <Field
+          id="season"
+          label="الموسم"
+          hint="تُحتسب الأنشطة التي أُتمّت بين تاريخي بداية الموسم ونهايته"
+          error={err('season')}
+        >
+          <select
+            {...fieldProps('season', err('season'))}
+            defaultValue={initial.season ?? ''}
+            className={inputClass}
+          >
+            <option value="">اختر الموسم</option>
+            {seasons.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
               </option>
             ))}
           </select>

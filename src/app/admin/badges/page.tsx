@@ -6,6 +6,7 @@ import { BadgeForm, EMPTY_BADGE } from '@/components/admin/BadgeForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { getAdminBadges } from '@/data/admin-badges';
+import { getAdminSeasons } from '@/data/admin-seasons';
 import { requirePermission } from '@/lib/auth/session';
 import { describeBadgeRule } from '@/lib/badges/badges';
 
@@ -14,8 +15,9 @@ export const dynamic = 'force-dynamic';
 
 export default async function AdminBadgesPage() {
   await requirePermission('canManageContent');
-  const badges = await getAdminBadges();
-  if (!badges) return <LoadError what="الشارات" />;
+  const [badges, seasons] = await Promise.all([getAdminBadges(), getAdminSeasons()]);
+  if (!badges || !seasons) return <LoadError what="الشارات" />;
+  const seasonNames = new Map(seasons.map((s) => [s.id, s.name]));
   const active = badges.filter((b) => b.isActive).length;
 
   return (
@@ -32,7 +34,7 @@ export default async function AdminBadgesPage() {
       <details className={cardClass}>
         <summary className="cursor-pointer font-bold">+ شارة جديدة</summary>
         <div className="mt-4">
-          <BadgeForm action={saveBadgeAction} initial={EMPTY_BADGE} />
+          <BadgeForm action={saveBadgeAction} initial={EMPTY_BADGE} seasons={seasons} />
         </div>
       </details>
 
@@ -41,7 +43,12 @@ export default async function AdminBadgesPage() {
       ) : (
         <ul className="space-y-3">
           {badges.map((b) => {
-            const rule = (b.rule ?? {}) as { type?: string; domain?: string; count?: number };
+            const rule = (b.rule ?? {}) as {
+              type?: string;
+              domain?: string;
+              season?: string;
+              count?: number;
+            };
             return (
               <li key={b.id} className={cardClass}>
                 <p className="text-xs font-semibold text-raed-orange-deep">
@@ -51,7 +58,7 @@ export default async function AdminBadgesPage() {
                 {b.description ? (
                   <p className="mt-1 text-sm text-raed-green/75">{b.description}</p>
                 ) : null}
-                <p className="mt-1 text-sm">القاعدة: {describeBadgeRule(b.rule)}</p>
+                <p className="mt-1 text-sm">القاعدة: {describeBadgeRule(b.rule, seasonNames)}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <AdminActionForm
                     action={setBadgeActiveAction}
@@ -73,8 +80,10 @@ export default async function AdminBadgesPage() {
                         description: b.description ?? '',
                         ruleType: rule.type ?? 'challenges_completed',
                         domain: rule.domain ?? '',
+                        season: rule.season ?? '',
                         count: rule.count ?? 1,
                       }}
+                      seasons={seasons}
                     />
                   </div>
                 </details>
