@@ -1,0 +1,163 @@
+'use client';
+
+import { useActionState } from 'react';
+
+import { Field, fieldProps } from '@/components/ui/Field';
+import { fieldErrorOf, FormMessage } from '@/components/ui/FormMessage';
+import { inputClass, primaryButton } from '@/components/ui/styles';
+import { PHRASE_CONTEXT_LABELS } from '@/lib/engagement/labels';
+import type { FormAction } from '@/lib/result';
+
+export function EngagementConfigForm({
+  action,
+  weeklyGoal,
+  windowDays,
+  levelsText,
+}: {
+  action: FormAction;
+  weeklyGoal: number;
+  windowDays: number;
+  levelsText: string;
+}) {
+  const [state, formAction, pending] = useActionState(action, null);
+  const goalErr = fieldErrorOf(state, 'weeklyGoal');
+  const winErr = fieldErrorOf(state, 'windowDays');
+  const lvErr = fieldErrorOf(state, 'levels');
+  return (
+    <form action={formAction} className="grid gap-4 sm:grid-cols-2" noValidate>
+      <Field
+        id="weeklyGoal"
+        label="الهدف الأسبوعي (عدد الأنشطة)"
+        hint="من 1 إلى 6. عند بلوغه يأخذ الطفل مكافأة الهدف مرة في الأسبوع"
+        error={goalErr}
+      >
+        <input
+          {...fieldProps('weeklyGoal', goalErr)}
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={6}
+          defaultValue={weeklyGoal}
+          className={`${inputClass} text-start`}
+        />
+      </Field>
+      <Field
+        id="windowDays"
+        label="مهلة الإجابة (أيام)"
+        hint="من 1 إلى 7. المدة التي يبقى فيها النشاط متاحًا بعد يومه"
+        error={winErr}
+      >
+        <input
+          {...fieldProps('windowDays', winErr)}
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={7}
+          defaultValue={windowDays}
+          className={`${inputClass} text-start`}
+        />
+      </Field>
+      <div className="sm:col-span-2">
+        <Field
+          id="levels"
+          label="المستويات"
+          hint="سطر لكل مستوى بصيغة: الاسم | النسبة. الأول 0 والنسب تصاعدية (نسبة اكتمال الخطة)"
+          error={lvErr}
+        >
+          <textarea
+            {...fieldProps('levels', lvErr)}
+            rows={7}
+            defaultValue={levelsText}
+            className={`${inputClass} font-mono`}
+            dir="rtl"
+          />
+        </Field>
+      </div>
+      <div className="sm:col-span-2">
+        <button type="submit" disabled={pending} className={primaryButton}>
+          {pending ? 'لحظة…' : 'حفظ الإعدادات'}
+        </button>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}
+
+export function PointsRuleForm({
+  action,
+  ruleKey,
+  label,
+  points,
+  active,
+}: {
+  action: FormAction;
+  ruleKey: string;
+  label: string;
+  points: number;
+  active: boolean;
+}) {
+  const [state, formAction, pending] = useActionState(action, null);
+  const err = fieldErrorOf(state, 'points');
+  return (
+    <form action={formAction} className="flex flex-wrap items-end gap-3" noValidate>
+      <input type="hidden" name="key" value={ruleKey} />
+      <div className="min-w-48 flex-1">
+        <p className="font-semibold">{label}</p>
+        <p className="text-xs text-raed-green/70">{ruleKey}</p>
+      </div>
+      <Field id={`points-${ruleKey}`} label="النقاط" error={err}>
+        <input
+          {...fieldProps(`points-${ruleKey}`, err)}
+          name="points"
+          type="number"
+          inputMode="numeric"
+          min={0}
+          max={500}
+          defaultValue={points}
+          className={`${inputClass} w-24 text-start`}
+        />
+      </Field>
+      <label className="flex items-center gap-2 pb-2 text-sm">
+        <input type="checkbox" name="active" defaultChecked={active} />
+        مفعّلة
+      </label>
+      <button type="submit" disabled={pending} className={primaryButton}>
+        {pending ? 'لحظة…' : 'حفظ'}
+      </button>
+      <FormMessage state={state} />
+    </form>
+  );
+}
+
+export function PhraseForm({ action }: { action: FormAction }) {
+  const [state, formAction, pending] = useActionState(action, null);
+  const ctxErr = fieldErrorOf(state, 'context');
+  const bodyErr = fieldErrorOf(state, 'body');
+  return (
+    <form action={formAction} className="grid max-w-xl gap-4" noValidate>
+      <Field id="context" label="المناسبة" error={ctxErr}>
+        <select {...fieldProps('context', ctxErr)} defaultValue="welcome" className={inputClass}>
+          {Object.entries(PHRASE_CONTEXT_LABELS).map(([id, label]) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field
+        id="body"
+        label="العبارة"
+        hint="جملة قصيرة ثابتة (حتى 200 حرف)، لا أسماء ولا بيانات"
+        error={bodyErr}
+      >
+        <input {...fieldProps('body', bodyErr)} maxLength={200} className={inputClass} />
+      </Field>
+      <div>
+        <button type="submit" disabled={pending} className={primaryButton}>
+          {pending ? 'لحظة…' : 'إضافة العبارة'}
+        </button>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}

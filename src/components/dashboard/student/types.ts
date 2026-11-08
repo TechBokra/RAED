@@ -21,3 +21,30 @@ export interface StudentSessionData {
   scheduledAt: string; // ISO 8601 string (e.g. 2026-11-10T15:00:00Z)
   instructorName?: string;
 }
+
+export type PathSlot = 'challenge' | 'review' | 'mission' | 'preview';
+
+/** نشاط واحد من مسار الأسبوع كما تعرضه الواجهة (التحدي والمراجعة يحملان السؤال وخياراته). */
+export interface PathActivityView {
+  id: string;
+  slot: PathSlot;
+  title: string;
+  body: string | null;
+  done: boolean;
+  assignedFor?: string;
+  assignmentId?: string;
+  prompt?: string;
+  options?: ChallengeOption[];
+}
+
+export interface PassportView {
+  stamps: number;
+  planSessions: number;
+  percent: number;
+  levelName: string;
+  levelIndex: number;
+  levelCount: number;
+  nextLevelName: string | null;
+  nextLevelPercent: number | null;
+  byDomain: Array<{ label: string; stamps: number }>;
+}

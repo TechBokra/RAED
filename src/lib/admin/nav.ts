@@ -148,6 +148,12 @@ export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
         permission: 'canManageContent',
       },
       {
+        href: '/admin/engagement',
+        label: 'رحلة الأسبوع',
+        hint: 'الهدف الأسبوعي والمستويات والنقاط وعبارات المرشد',
+        permission: 'canManageContent',
+      },
+      {
         href: '/admin/offerings',
         label: 'الورش والاستشارات',
         hint: 'الكتالوج والمحاور والأسعار',
