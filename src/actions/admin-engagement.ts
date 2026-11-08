@@ -30,6 +30,7 @@ export async function saveEngagementConfigAction(
   const parsed = parseInput(engagementConfigFormSchema, {
     weeklyGoal: formString(formData, 'weeklyGoal'),
     windowDays: formString(formData, 'windowDays'),
+    guideName: formString(formData, 'guideName'),
     levels: formString(formData, 'levels'),
   });
   if (!parsed.success) return parsed;
@@ -42,6 +43,7 @@ export async function saveEngagementConfigAction(
     p_value: {
       weeklyGoal: parsed.data.weeklyGoal,
       windowDays: parsed.data.windowDays,
+      guideName: parsed.data.guideName,
       levels: levels.levels,
     },
   });
