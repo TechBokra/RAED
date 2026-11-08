@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import {
   addPhraseAction,
@@ -45,6 +46,19 @@ export default async function AdminEngagementPage() {
           والإغلاق من «إعدادات الموقع».
         </p>
       </div>
+
+      <section className={cardClass} aria-label="نصوص المهام والتمهيد">
+        <h2 className="text-lg font-bold">نصوص المهام والتمهيد</h2>
+        <p className="mt-1 text-sm text-raed-green/70">
+          اكتب نصًا بديلًا بصوت الطفل لمهمة أي جلسة أو لتمهيدها (وإلا يُستعمل نص المنهج).
+        </p>
+        <Link
+          href="/admin/engagement/texts"
+          className="mt-3 inline-block text-sm font-semibold text-raed-orange-deep"
+        >
+          فتح محرر النصوص ←
+        </Link>
+      </section>
 
       <section className={cardClass} aria-label="الإعدادات">
         <h2 className="mb-3 text-lg font-bold">الهدف الأسبوعي والمستويات</h2>

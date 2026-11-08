@@ -161,3 +161,61 @@ export function PhraseForm({ action }: { action: FormAction }) {
     </form>
   );
 }
+
+export function EngagementItemForm({
+  action,
+  programSessionId,
+  kind,
+  label,
+  initialBody,
+  placeholder,
+}: {
+  action: FormAction;
+  programSessionId: string;
+  kind: 'mission' | 'preview';
+  label: string;
+  initialBody: string;
+  placeholder: string;
+}) {
+  const [state, formAction, pending] = useActionState(action, null);
+  const err = fieldErrorOf(state, 'body');
+  const id = `body-${kind}-${programSessionId}`;
+  return (
+    <form action={formAction} className="space-y-2" noValidate>
+      <input type="hidden" name="programSessionId" value={programSessionId} />
+      <input type="hidden" name="kind" value={kind} />
+      <Field id={id} label={label} error={err}>
+        <textarea
+          {...fieldProps(id, err)}
+          name="body"
+          rows={3}
+          maxLength={600}
+          defaultValue={initialBody}
+          placeholder={placeholder}
+          className={inputClass}
+        />
+      </Field>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="submit"
+          name="status"
+          value="published"
+          disabled={pending}
+          className={primaryButton}
+        >
+          {pending ? 'لحظة…' : 'حفظ ونشر'}
+        </button>
+        <button
+          type="submit"
+          name="status"
+          value="draft"
+          disabled={pending}
+          className="rounded-lg border border-raed-green/30 px-4 py-2 text-sm font-semibold text-raed-green transition hover:bg-raed-sand/50 disabled:opacity-50"
+        >
+          حفظ كمسودة
+        </button>
+      </div>
+      <FormMessage state={state} />
+    </form>
+  );
+}
