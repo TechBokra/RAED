@@ -2,6 +2,7 @@ import 'server-only';
 
 import ExcelJS from 'exceljs';
 
+import { type AuthoringRow, type AuthoringSummaryRow, TYPE_AR } from './authoring';
 import { type Cells, cleanText, normalizeForKey } from './cells';
 import { parseCsv, toCsv } from './csv';
 import type { SheetInput } from './plan';
@@ -294,6 +295,7 @@ function addKindSheet(
 export async function buildWorkbook(
   kinds: readonly AnyKind[],
   data: ReadonlyMap<KindId, readonly Cells[]>,
+  extra?: (wb: ExcelJS.Workbook) => void,
 ): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = 'منصة رائد';
@@ -317,6 +319,7 @@ export async function buildWorkbook(
     }
   }
   for (const k of kinds) addKindSheet(wb, k, data.get(k.id) ?? [], listRefs);
+  extra?.(wb);
   const out = await wb.xlsx.writeBuffer();
   return Buffer.from(out as ArrayBuffer);
 }
@@ -327,4 +330,90 @@ export function buildCsv(kind: AnyKind, rows: readonly Cells[]): string {
     kind.columns.map((c) => c.label),
     ...rows.map((r) => kind.columns.map((c) => r[c.key] ?? '')),
   ]);
+}
+
+const PLAN_SHEET = 'خطة التأليف';
+const SUMMARY_SHEET = 'ملخص الفجوات';
+
+function styledHeader(
+  ws: ExcelJS.Worksheet,
+  labels: readonly string[],
+  widths: readonly number[],
+): void {
+  ws.columns = widths.map((width) => ({ width }));
+  const row = ws.getRow(1);
+  labels.forEach((l, i) => {
+    const c = row.getCell(i + 1);
+    c.value = l;
+    c.font = { bold: true, color: { argb: 'FF1B4332' } };
+    c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: HEADER_FILL } };
+    c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true, readingOrder: 'rtl' };
+  });
+  row.height = 28;
+}
+
+/**
+ * قالب التأليف: ورقة «التحديات» فارغة بالقوائم المنسدلة، ومعها «خطة التأليف» (الناقص لكل جلسة)
+ * و«ملخص الفجوات». الورقتان الإضافيتان للاطلاع فقط ويتجاهلهما الرفع.
+ */
+export async function buildAuthoringWorkbook(
+  challenges: AnyKind,
+  plan: readonly AuthoringRow[],
+  summary: readonly AuthoringSummaryRow[],
+): Promise<Buffer> {
+  return buildWorkbook([challenges], new Map(), (wb) => {
+    const sum = wb.addWorksheet(SUMMARY_SHEET, {
+      views: [{ rightToLeft: true, state: 'frozen', ySplit: 1 }],
+    });
+    styledHeader(
+      sum,
+      ['الفئة', 'النوع', 'الصعوبة', 'المطلوب', 'الموجود', 'الناقص'],
+      [10, 18, 10, 10, 10, 10],
+    );
+    summary.forEach((s) => {
+      sum.addRow([s.band, TYPE_AR[s.type], s.difficulty, s.target, s.existing, s.missing]);
+    });
+    sum.addRow([]);
+    const total = summary.reduce((n, s) => n + s.missing, 0);
+    const note = sum.addRow([
+      `إجمالي الناقص: ${total} تحديًا. اكتبها في ورقة «${challenges.sheet}» ثم ارفع الملف.`,
+    ]);
+    note.getCell(1).font = { bold: true };
+
+    const ws = wb.addWorksheet(PLAN_SHEET, {
+      views: [{ rightToLeft: true, state: 'frozen', ySplit: 1 }],
+    });
+    styledHeader(
+      ws,
+      [
+        'الفئة',
+        'البرنامج',
+        'رقم الجلسة',
+        'المحور',
+        'عنوان الجلسة',
+        'النوع المطلوب',
+        'الصعوبة',
+        'المطلوب',
+        'الموجود',
+        'الناقص',
+      ],
+      [9, 16, 10, 10, 40, 18, 9, 9, 9, 9],
+    );
+    plan
+      .filter((r) => r.missing > 0)
+      .forEach((r) => {
+        ws.addRow([
+          r.band,
+          r.program,
+          r.position,
+          r.domainLabel,
+          r.title,
+          TYPE_AR[r.type],
+          r.difficulty,
+          r.target,
+          r.existing,
+          r.missing,
+        ]);
+      });
+  });
 }

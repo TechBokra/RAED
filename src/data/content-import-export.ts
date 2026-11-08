@@ -1,6 +1,8 @@
 import 'server-only';
 
+import { type AuthoringRow, planAuthoring } from '@/lib/content-import/authoring';
 import type { Cells } from '@/lib/content-import/cells';
+import type { ChallengeValue, SessionValue } from '@/lib/content-import/kinds/curriculum';
 import type { AnyKind, KindId } from '@/lib/content-import/spec';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -28,4 +30,23 @@ export async function exportContent(
     out.set(kind.id, cells);
   }
   return out;
+}
+
+/** خطة التأليف الحيّة: الناقص لكل جلسة مقارنةً بأهداف التحديات الاحتياطية. null عند تعذّر القراءة. */
+export async function loadAuthoringPlan(): Promise<AuthoringRow[] | null> {
+  const db = await createServerSupabase();
+  if (!db) return null;
+  const ids = await loadIdMaps(db);
+  if (!ids) return null;
+  const [sessions, challenges] = await Promise.all([
+    loadExisting(db, 'sessions', ids),
+    loadExisting(db, 'challenges', ids),
+  ]);
+  if (!sessions || !challenges) return null;
+  const bandByProgram = new Map([...ids.programs.values()].map((p) => [p.slug, p.ageBand]));
+  return planAuthoring(
+    sessions.map((r) => r.value as SessionValue),
+    challenges.map((r) => r.value as ChallengeValue),
+    (program) => bandByProgram.get(program) ?? null,
+  );
 }

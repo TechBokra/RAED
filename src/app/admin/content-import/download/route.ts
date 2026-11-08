@@ -1,7 +1,9 @@
-import { exportContent } from '@/data/content-import-export';
+import { exportContent, loadAuthoringPlan } from '@/data/content-import-export';
 import { requirePermission } from '@/lib/auth/session';
+import { summarizeAuthoring } from '@/lib/content-import/authoring';
+import { challengesKind } from '@/lib/content-import/kinds/curriculum';
 import { kindById, KINDS } from '@/lib/content-import/registry';
-import { buildCsv, buildWorkbook } from '@/lib/content-import/workbook';
+import { buildAuthoringWorkbook, buildCsv, buildWorkbook } from '@/lib/content-import/workbook';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,10 +16,27 @@ function disposition(arabic: string, ascii: string): string {
 /**
  * تنزيل قالب فارغ أو المحتوى الحالي بنفس القالب.
  * ?kind=all|<نوع>  &mode=template|current  &format=xlsx|csv (CSV لنوع واحد فقط)
+ * ?mode=authoring: قالب تأليف التحديات الاحتياطية مع الناقص لكل جلسة (xlsx فقط).
  */
 export async function GET(request: Request): Promise<Response> {
   await requirePermission('canManageContent');
   const url = new URL(request.url);
+  if (url.searchParams.get('mode') === 'authoring') {
+    const plan = await loadAuthoringPlan();
+    if (!plan) return new Response('تعذّرت قراءة المحتوى', { status: 503 });
+    const body = await buildAuthoringWorkbook(challengesKind, plan, summarizeAuthoring(plan));
+    return new Response(new Uint8Array(body), {
+      headers: {
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Type': XLSX,
+        'Content-Disposition': disposition(
+          'قالب-تأليف-التحديات.xlsx',
+          'raed-authoring-challenges.xlsx',
+        ),
+      },
+    });
+  }
   const kindParam = url.searchParams.get('kind') ?? 'all';
   const current = url.searchParams.get('mode') === 'current';
   const csv = url.searchParams.get('format') === 'csv';
