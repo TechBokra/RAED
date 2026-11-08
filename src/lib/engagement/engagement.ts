@@ -179,3 +179,9 @@ export const engagementItemFormSchema = z.object({
 });
 
 export const engagementItemDeleteSchema = z.object({ id: z.uuid('نص غير صالح') });
+
+/** إيقاف أو تفعيل عنصر بمعرّفه (عبارة مرشد، موسم…). القيمة النصية 'true' وحدها تعني التفعيل. */
+export const activeToggleSchema = z.object({
+  id: z.uuid('عنصر غير صالح'),
+  active: z.preprocess((v) => v === 'true', z.boolean()),
+});

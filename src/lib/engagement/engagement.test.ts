@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  activeToggleSchema,
   addDays,
   cairoWeekStart,
   DEFAULT_ENGAGEMENT_CONFIG,
@@ -138,5 +139,18 @@ describe('نموذج النص البديل', () => {
     expect(engagementItemFormSchema.safeParse({ ...base, programSessionId: 'abc' }).success).toBe(
       false,
     );
+  });
+});
+
+describe('activeToggleSchema', () => {
+  const id = '00000000-0000-4000-8000-000000000001';
+  it("'true' وحده يفعّل، وأي قيمة أخرى توقف، ومعرّف غير صالح يُرفض", () => {
+    const on = activeToggleSchema.safeParse({ id, active: 'true' });
+    expect(on.success && on.data.active).toBe(true);
+    const off = activeToggleSchema.safeParse({ id, active: 'false' });
+    expect(off.success && off.data.active).toBe(false);
+    const odd = activeToggleSchema.safeParse({ id, active: 'yes' });
+    expect(odd.success && odd.data.active).toBe(false);
+    expect(activeToggleSchema.safeParse({ id: 'x', active: 'true' }).success).toBe(false);
   });
 });

@@ -46,11 +46,6 @@ export const seasonFormSchema = z
     }
   });
 
-export const seasonActiveSchema = z.object({
-  id: z.uuid('موسم غير صالح'),
-  active: z.preprocess((v) => v === 'true', z.boolean()),
-});
-
 export type SeasonState = 'upcoming' | 'current' | 'ended';
 
 /** حالة الموسم بالنسبة لتاريخ اليوم (YYYY-MM-DD)؛ الحدّان شاملان. */
