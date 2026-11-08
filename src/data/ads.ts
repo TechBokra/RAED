@@ -81,7 +81,9 @@ export async function getAdminAds(now: Date): Promise<AdminAd[] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
     .from('ads')
-    .select('*')
+    .select(
+      'id, title, advertiser_name, image_url, image_url_mobile, link_url, placements, starts_at, ends_at, is_active, sort_order, click_count',
+    )
     .order('created_at', { ascending: false });
   if (error) {
     log.error('getAdminAds failed', { code: error.code });

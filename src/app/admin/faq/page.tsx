@@ -7,7 +7,7 @@ import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { getAdminFaq } from '@/data/faq';
 import { requirePermission } from '@/lib/auth/session';
-import { FAQ_CATEGORIES } from '@/lib/site/faq';
+import { FAQ_CATEGORIES } from '@/lib/site/faq-categories';
 
 export const metadata: Metadata = { title: 'الأسئلة الشائعة | إدارة رائد' };
 

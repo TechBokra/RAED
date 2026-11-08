@@ -16,7 +16,7 @@ import {
   isFiltered,
   NO_FILTER,
 } from '@/lib/offerings/catalog';
-import { OFFERING_KIND_LABELS } from '@/lib/offerings/schemas';
+import { OFFERING_KIND_LABELS } from '@/lib/offerings/kind-labels';
 import type { OfferingCardData } from '@/lib/offerings/types';
 
 type Props = {

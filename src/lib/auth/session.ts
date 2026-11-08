@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { redirect } from 'next/navigation';
+import { cache } from 'react';
 
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -16,8 +17,11 @@ export type CurrentProfile = {
 /**
  * المستخدم الحالي مع ملفه. `getUser()` يتحقق من الجلسة لدى Supabase (لا يكتفي بقراءة الكوكي)،
  * فهو الذي يُعتمد عليه في القرارات الأمنية. يرجع null إن لم يوجد مستخدم صالح.
+ *
+ * أداء: مغلَّفة بـ`cache` فتُنفَّذ مرة واحدة لكل طلب مهما تكرر استدعاؤها (التخطيط + الصفحة + المكوّنات)،
+ * بدل رحلة شبكة إلى Supabase Auth وأخرى لجدول الملفات عند كل استدعاء. النتيجة لا تتجاوز عمر الطلب الواحد.
  */
-export async function getCurrentProfile(): Promise<CurrentProfile | null> {
+export const getCurrentProfile = cache(async (): Promise<CurrentProfile | null> => {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
   const { data: auth } = await supabase.auth.getUser();
@@ -34,7 +38,7 @@ export async function getCurrentProfile(): Promise<CurrentProfile | null> {
     role: profile.role,
     suspended: profile.suspended_at !== null,
   };
-}
+});
 
 /** يوجّه غير المسجّلين لصفحة الدخول (مع العودة بعدها)، والموقوفين لصفحة مخصّصة. */
 export async function requireUser(nextPath?: string): Promise<CurrentProfile> {

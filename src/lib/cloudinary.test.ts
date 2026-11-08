@@ -6,11 +6,10 @@ import {
   CLOUDINARY_FOLDERS,
   type CloudinaryConfig,
   getCloudinaryConfig,
-  imageUrl,
   isOurCloudinaryImage,
   signUpload,
-  transformedImageUrl,
 } from './cloudinary';
+import { imageUrl, transformedImageUrl } from './cloudinary-url';
 
 const cfg: CloudinaryConfig = {
   cloudName: 'demo-cloud',

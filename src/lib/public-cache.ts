@@ -19,6 +19,7 @@ export const PUBLIC_TAGS = {
   offerings: 'public:offerings',
   ads: 'public:ads',
   contact: 'public:contact',
+  settings: 'public:settings',
   trainers: 'public:trainers',
 } as const;
 

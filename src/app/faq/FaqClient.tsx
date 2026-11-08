@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp, Mail, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 
 import type { FaqEntry } from '@/data/faq';
-import { FAQ_CATEGORIES } from '@/lib/site/faq';
+import { FAQ_CATEGORIES } from '@/lib/site/faq-categories';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 const CATEGORIES = [{ id: 'all', label: 'جميع الأسئلة' }, ...FAQ_CATEGORIES];

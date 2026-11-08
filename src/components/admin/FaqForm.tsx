@@ -6,7 +6,7 @@ import { Field, fieldProps } from '@/components/ui/Field';
 import { fieldErrorOf, FormMessage } from '@/components/ui/FormMessage';
 import { inputClass, primaryButton } from '@/components/ui/styles';
 import type { FormAction } from '@/lib/result';
-import { FAQ_CATEGORIES } from '@/lib/site/faq';
+import { FAQ_CATEGORIES } from '@/lib/site/faq-categories';
 
 export type FaqFormInitial = {
   id?: string;

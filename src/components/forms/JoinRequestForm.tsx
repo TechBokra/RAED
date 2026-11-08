@@ -13,7 +13,7 @@ import {
   DOMAINS,
   TECH_SKILL_LABELS,
   TECH_SKILLS,
-} from '@/lib/join-requests/schemas';
+} from '@/lib/join-requests/constants';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import type { FormAction } from '@/lib/result';
 

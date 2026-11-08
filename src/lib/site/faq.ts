@@ -1,12 +1,5 @@
 import { z } from 'zod';
 
-export const FAQ_CATEGORIES = [
-  { id: 'general', label: 'عن المنصة والتدريب' },
-  { id: 'sessions', label: 'الجلسات والتأجيل' },
-  { id: 'privacy', label: 'الخصوصية وأمان الطفل' },
-  { id: 'payment', label: 'الاشتراك وطرق الدفع' },
-] as const;
-
 export const faqFormSchema = z.object({
   id: z.uuid('سؤال غير صالح').optional(),
   category: z.enum(['general', 'sessions', 'privacy', 'payment'], 'اختر تصنيفًا'),

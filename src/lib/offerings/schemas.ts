@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-export const OFFERING_KIND_LABELS = {
-  workshop: 'ورشة',
-  consultation: 'خدمة استشارية',
-} as const;
-
 export const INTEREST_STATUS_LABELS = {
   new: 'جديد',
   contacted: 'تم التواصل',

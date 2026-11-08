@@ -2,7 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 import { getSiteImages } from '@/data/site-images';
-import { transformedImageUrl } from '@/lib/cloudinary';
+import { transformedImageUrl } from '@/lib/cloudinary-url';
 import { getImageSlot, type SiteImageKey } from '@/lib/site/image-slots';
 
 type Props = {

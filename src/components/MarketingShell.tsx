@@ -5,7 +5,7 @@ import { Navbar } from '@/components/Navbar';
 import { getPublicWhatsapp } from '@/data/site-contact';
 import { getSiteImages } from '@/data/site-images';
 import { getSiteSections } from '@/data/site-sections';
-import { transformedImageUrl } from '@/lib/cloudinary';
+import { transformedImageUrl } from '@/lib/cloudinary-url';
 import { hiddenNavHrefs } from '@/lib/site/sections';
 import { getSupportEmail } from '@/lib/support';
 
