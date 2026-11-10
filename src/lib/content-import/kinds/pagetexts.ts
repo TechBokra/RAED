@@ -1,4 +1,5 @@
-import { slotByKey, type TextSlot } from '@/lib/site-texts/slots';
+import { slotByKey } from '@/lib/site-texts/slots';
+import { checkTokens } from '@/lib/site-texts/validate';
 
 import { type Cells, cleanText, parseYesNo, yesNo } from '../cells';
 import { defineKind } from '../spec';
@@ -46,14 +47,6 @@ const P = cols({
 });
 
 export type PageTextValue = { key: string; text: string; active: boolean | null };
-
-function checkTokens(slot: TextSlot, text: string): string | null {
-  const found = [...text.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1] ?? '');
-  const unknown = found.filter((t) => !slot.tokens.includes(t));
-  return unknown.length > 0
-    ? `رمز غير معروف: ${[...new Set(unknown)].map((t) => `{{${t}}}`).join('، ')}`
-    : null;
-}
 
 export const pageTextsKind = defineKind<PageTextValue>({
   id: 'pagetexts',
