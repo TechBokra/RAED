@@ -23,6 +23,44 @@ export function formatCairoDate(iso: string): string {
   return Number.isNaN(d.getTime()) ? '' : CAIRO_DATE.format(d);
 }
 
+const CAIRO_WEEKDAY_DATE = new Intl.DateTimeFormat('ar-EG', {
+  timeZone: 'Africa/Cairo',
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const CAIRO_WEEKDAY_DATETIME = new Intl.DateTimeFormat('ar-EG', {
+  timeZone: 'Africa/Cairo',
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+});
+const CAIRO_SHORT_DATE = new Intl.DateTimeFormat('ar-EG', {
+  timeZone: 'Africa/Cairo',
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+
+function viaFormat(f: Intl.DateTimeFormat, iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : f.format(d);
+}
+
+/** «الثلاثاء ١٠ نوفمبر ٢٠٢٦» بتوقيت القاهرة؛ فارغ إن كان النص غير صالح. */
+export const formatCairoWeekdayDate = (iso: string): string => viaFormat(CAIRO_WEEKDAY_DATE, iso);
+
+/** «الثلاثاء ١٠ نوفمبر ٢٠٢٦ في ٩:٠٠ م» بتوقيت القاهرة؛ فارغ إن كان النص غير صالح. */
+export const formatCairoWeekdayDateTime = (iso: string): string =>
+  viaFormat(CAIRO_WEEKDAY_DATETIME, iso);
+
+/** «١٠ نوفمبر ٢٠٢٦» بشهر مختصر بتوقيت القاهرة؛ فارغ إن كان النص غير صالح. */
+export const formatCairoShortDate = (iso: string): string => viaFormat(CAIRO_SHORT_DATE, iso);
+
 /** مبلغ بالجنيه المصري بأرقام عربية مفصولة. */
 export function formatEgp(amount: number): string {
   return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2 }).format(amount)} جنيه`;

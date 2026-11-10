@@ -1,26 +1,11 @@
 import { Award, Lock } from 'lucide-react';
 
+import { formatCairoShortDate } from '@/lib/format';
+
 import type { BadgeItem } from './types';
 
 export interface BadgeGalleryProps {
   badges?: BadgeItem[] | null;
-}
-
-function formatCairoDate(isoString: string): string {
-  try {
-    const date = new Date(isoString);
-    if (Number.isNaN(date.getTime())) {
-      return isoString;
-    }
-    return new Intl.DateTimeFormat('ar-EG', {
-      timeZone: 'Africa/Cairo',
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-    }).format(date);
-  } catch {
-    return isoString;
-  }
 }
 
 export function BadgeGallery({ badges }: BadgeGalleryProps) {
@@ -114,7 +99,7 @@ export function BadgeGallery({ badges }: BadgeGalleryProps) {
                 <div className="mt-4 pt-3 border-t border-raed-green/10 text-[11px] text-raed-green/70">
                   <span>تاريخ الاكتساب: </span>
                   <span className="tabular-nums font-medium text-raed-green/80">
-                    {formatCairoDate(badge.awardedAt)}
+                    {formatCairoShortDate(badge.awardedAt) || badge.awardedAt}
                   </span>
                   <span className="mx-1 text-raed-green/70" aria-hidden="true">
                     ·

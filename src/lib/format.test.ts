@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { firstName, formatCairoDateTime, formatDayMonth, formatEgp } from './format';
+import {
+  firstName,
+  formatCairoDateTime,
+  formatCairoShortDate,
+  formatCairoWeekdayDate,
+  formatCairoWeekdayDateTime,
+  formatDayMonth,
+  formatEgp,
+} from './format';
 
 describe('formatCairoDateTime', () => {
   it('يعرض بتوقيت القاهرة (UTC+2 شتاءً)', () => {
@@ -35,5 +43,21 @@ describe('formatDayMonth', () => {
   });
   it('تاريخ غير صالح: نص فارغ', () => {
     expect(formatDayMonth('x')).toBe('');
+  });
+});
+
+describe('منسّقات التاريخ بتوقيت القاهرة (اليوم والقصير)', () => {
+  it('يعرض اسم اليوم وبتوقيت القاهرة لا توقيت الجهاز', () => {
+    // 2026-11-03T22:30Z = 04 نوفمبر 00:30 بتوقيت القاهرة (UTC+2)
+    expect(formatCairoWeekdayDate('2026-11-03T22:30:00Z')).toContain('الأربعاء');
+    expect(formatCairoWeekdayDate('2026-11-03T22:30:00Z')).toContain('٤');
+    expect(formatCairoWeekdayDateTime('2026-11-03T22:30:00Z')).toContain('١٢:٣٠');
+    expect(formatCairoShortDate('2026-11-03T22:30:00Z')).toContain('٤');
+  });
+
+  it('نص غير صالح = فارغ ليقرّر المستدعي البديل', () => {
+    expect(formatCairoWeekdayDate('x')).toBe('');
+    expect(formatCairoWeekdayDateTime('x')).toBe('');
+    expect(formatCairoShortDate('x')).toBe('');
   });
 });
