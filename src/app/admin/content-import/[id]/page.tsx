@@ -65,8 +65,18 @@ export default async function ContentImportDetailPage({
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/admin/content-import" className="text-sm font-semibold text-raed-orange-deep">
-          → التغذية بالملفات
+        <Link
+          href={
+            detail.kinds.length === 1 && detail.kinds[0]
+              ? `/admin/content-import/kind/${detail.kinds[0].kind}`
+              : '/admin/content-import'
+          }
+          className="text-sm font-semibold text-raed-orange-deep"
+        >
+          →{' '}
+          {detail.kinds.length === 1 && detail.kinds[0]
+            ? (kindById(detail.kinds[0].kind)?.title ?? 'التغذية بالملفات')
+            : 'التغذية بالملفات'}
         </Link>
         <h1 className="mt-2 text-2xl font-bold" dir="auto">
           {detail.fileName}

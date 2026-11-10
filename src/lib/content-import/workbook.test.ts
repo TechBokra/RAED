@@ -157,3 +157,46 @@ describe('قالب التأليف', () => {
     }
   });
 });
+
+describe('الرفع من صفحة نوع بعينه', () => {
+  it('xlsx متعدد الأوراق: يُقرأ النوع المطلوب فقط وتُتجاهل بقية الأوراق', async () => {
+    const buf = await buildWorkbook(KINDS, new Map([['faq', [faqRow]]]));
+    const read = await readUpload(buf, 'x.xlsx', 'faq');
+    expect(read.ok).toBe(true);
+    if (read.ok) {
+      expect(read.sheets.map((s) => s.kind)).toEqual(['faq']);
+      expect(read.sheets[0]?.input.rows).toHaveLength(1);
+      expect(read.ignored).toContain('الجلسات');
+    }
+  });
+
+  it('يرفض ملفًا لا يحوي ورقة النوع المطلوب', async () => {
+    const buf = await buildWorkbook(
+      KINDS.filter((k) => k.id === 'faq'),
+      new Map(),
+    );
+    const read = await readUpload(buf, 'x.xlsx', 'badges');
+    expect(read.ok).toBe(false);
+    if (!read.ok) expect(read.message).toContain('الشارات');
+  });
+
+  it('CSV لنوع آخر يُرفض برسالة تسمّي النوعين', async () => {
+    const faqKind = kindById('faq');
+    if (!faqKind) throw new Error('faq');
+    const csv = Buffer.from(buildCsv(faqKind, [faqRow]), 'utf8');
+    const read = await readUpload(csv, 'faq.csv', 'badges');
+    expect(read.ok).toBe(false);
+    if (!read.ok) {
+      expect(read.message).toContain('الأسئلة الشائعة');
+      expect(read.message).toContain('الشارات');
+    }
+  });
+
+  it('CSV لنفس النوع يُقبل', async () => {
+    const faqKind = kindById('faq');
+    if (!faqKind) throw new Error('faq');
+    const csv = Buffer.from(buildCsv(faqKind, [faqRow]), 'utf8');
+    const read = await readUpload(csv, 'faq.csv', 'faq');
+    expect(read.ok).toBe(true);
+  });
+});
