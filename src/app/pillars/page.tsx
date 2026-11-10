@@ -5,6 +5,7 @@ import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
 import { PillarsSection } from '@/components/PillarsSection';
 import { getSiteTexts } from '@/data/site-texts';
+import { textsFor } from '@/lib/site-texts/resolve';
 
 export const metadata: Metadata = {
   title: 'المحاور الخمسة للتنمية | رائد',
@@ -25,7 +26,7 @@ export default async function PillarsPage() {
         title={t('pillars.hero.title')}
         lead={t('pillars.hero.lead')}
       />
-      <PillarsSection />
+      <PillarsSection texts={textsFor(t, 'pillars-detail.')} />
     </MarketingShell>
   );
 }

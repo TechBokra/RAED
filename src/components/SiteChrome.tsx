@@ -1,0 +1,18 @@
+import type { ComponentProps } from 'react';
+
+import { Footer } from '@/components/Footer';
+import { Navbar } from '@/components/Navbar';
+import { getSiteTexts } from '@/data/site-texts';
+import { textsFor } from '@/lib/site-texts/resolve';
+
+/**
+ * الشريط والتذييل بنصوصهما المُدارة للصفحات التي لا تستعمل `MarketingShell` (الدخول والتسجيل وكن مدربًا).
+ * الشريط مكوّن متصفح فيستقبل نصوصًا جاهزة لا دالة.
+ */
+export async function SiteNavbar(props: Omit<ComponentProps<typeof Navbar>, 'texts'>) {
+  return <Navbar {...props} texts={textsFor(await getSiteTexts(), 'nav.')} />;
+}
+
+export async function SiteFooter(props: Omit<ComponentProps<typeof Footer>, 't'>) {
+  return <Footer {...props} t={await getSiteTexts()} />;
+}

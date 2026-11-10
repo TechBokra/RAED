@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 
+import { bag, type TextBag } from '@/lib/site-texts/bag';
+
 interface DiagnosticQuestion {
   id: number;
   question: string;
@@ -24,43 +26,40 @@ interface DiagnosticQuestion {
   }[];
 }
 
-export function AssessmentJourneySection() {
+export function AssessmentJourneySection({ texts }: { texts: TextBag }) {
+  const t = bag(texts);
   const steps = [
     {
       num: '٠١',
-      title: 'الاختبار التقديمي التفاعلي',
-      channel: 'تحدٍّ يومي قصير',
+      title: t('journey.steps.1.title'),
+      channel: t('journey.steps.1.channel'),
       icon: Target,
-      description:
-        'تقييم أولي مشوق لنقاط القوة والتحديات في المحاور الخمسة من خلال سيناريوهات تفاعلية، مع استكشاف نقاط القوة والاهتمامات لدى الطفل.',
-      badge: 'تحدٍّ تفاعلي للطفل',
+      description: t('journey.steps.1.description'),
+      badge: t('journey.steps.1.badge'),
     },
     {
       num: '٠٢',
-      title: 'استبيان تقييم ولي الأمر',
-      channel: 'نموذج ولي الأمر',
+      title: t('journey.steps.2.title'),
+      channel: t('journey.steps.2.channel'),
       icon: FileText,
-      description:
-        'جمع رؤى تفصيلية وأصيلة من الأسرة حول سلوك الطفل، اهتماماته، بيئته المنزلية والمدرسية، والتحديات اليومية.',
-      badge: 'شراكة أسرية موثوقة',
+      description: t('journey.steps.2.description'),
+      badge: t('journey.steps.2.badge'),
     },
     {
       num: '٠٣',
-      title: 'الملاحظة الأولية للمدرب',
-      channel: 'الجلسة التعريفية الحية',
+      title: t('journey.steps.3.title'),
+      channel: t('journey.steps.3.channel'),
       icon: UserCheck,
-      description:
-        'يقوم المدرب التربوي برصد سلوك الطفل وتفاعله العفوي ولغة جسده أثناء الجلسة الأولى لتسجيل ملاحظات مهنية دقيقة.',
-      badge: 'تقييم مهني بشري',
+      description: t('journey.steps.3.description'),
+      badge: t('journey.steps.3.badge'),
     },
     {
       num: '٠٤',
-      title: 'الدمج والتحليل وتصميم المسار',
-      channel: 'الملف الفردي المخصص',
+      title: t('journey.steps.4.title'),
+      channel: t('journey.steps.4.channel'),
       icon: Cpu,
-      description:
-        'دمج المصادر الثلاثة لبناء بروفايل شامل للطفل، تحديد الأولويات التربوية، ورسم الخطة الأسبوعية المرنة المتكيفة.',
-      badge: 'خطة مخصصة ١٠٠٪',
+      description: t('journey.steps.4.description'),
+      badge: t('journey.steps.4.badge'),
     },
   ];
 
@@ -68,67 +67,67 @@ export function AssessmentJourneySection() {
   const sampleQuestions: DiagnosticQuestion[] = [
     {
       id: 1,
-      question: 'عندما يواجه طفلك موقفاً خسر فيه لعبة جماعية مع أقرانه، كيف يتصرف غالباً؟',
-      context: 'قياس المرونة النفسية وضبط الانفعالات (المحور النفسي والاجتماعي)',
+      question: t('journey.sample-questions.1.question'),
+      context: t('journey.sample-questions.1.context'),
       options: [
         {
-          text: 'يغضب بشدة وينسحب أو يلوم الآخرين على الخسارة',
-          pillar: 'المحور النفسي',
-          insight: 'يحتاج لتعزيز إدارة المشاعر وتقبل الفشل بمرونة واستثمار الخطأ للتعلم.',
+          text: t('journey.sample-questions.1.options.1.text'),
+          pillar: t('journey.sample-questions.1.options.1.pillar'),
+          insight: t('journey.sample-questions.1.options.1.insight'),
         },
         {
-          text: 'يحزن قليلاً ثم يهنئ الفائز ويطلب إعادة المحاولة',
-          pillar: 'المحور النفسي والاجتماعي',
-          insight: 'نقطة قوة ممتازة في الروح الرياضية والثبات، يمكن استثمارها في بناء روح القيادة.',
+          text: t('journey.sample-questions.1.options.2.text'),
+          pillar: t('journey.sample-questions.1.options.2.pillar'),
+          insight: t('journey.sample-questions.1.options.2.insight'),
         },
         {
-          text: 'يحاول مناقشة القواعد والتفاوض بهدوء لفهم ما حدث',
-          pillar: 'المحور الشخصي والاجتماعي',
-          insight: 'يمتلك ذكاءً تحليلياً وتفاوضياً عالياً يحتاج لتوجيه إيجابي دون تصادم.',
+          text: t('journey.sample-questions.1.options.3.text'),
+          pillar: t('journey.sample-questions.1.options.3.pillar'),
+          insight: t('journey.sample-questions.1.options.3.insight'),
         },
       ],
     },
     {
       id: 2,
-      question: 'كيف يتعامل طفلك مع مهمة جديدة أو مشروع مدرسي غير معتاد؟',
-      context: 'قياس المبادرة والتفكير النقدي وإدارة الوقت (المحور الشخصي)',
+      question: t('journey.sample-questions.2.question'),
+      context: t('journey.sample-questions.2.context'),
       options: [
         {
-          text: 'يتردد ويطلب مساعدة الكبار في كل خطوة خشية الخطأ',
-          pillar: 'المحور النفسي والشخصي',
-          insight: 'التركيز على بناء الثقة بالنفس وتجربة الخطوات الصغيرة باستقلالية.',
+          text: t('journey.sample-questions.2.options.1.text'),
+          pillar: t('journey.sample-questions.2.options.1.pillar'),
+          insight: t('journey.sample-questions.2.options.1.insight'),
         },
         {
-          text: 'يتحمس ويبدأ بالتخطيط ووضع الأفكار بنفسه',
-          pillar: 'المحور الشخصي',
-          insight: 'يمتلك زمام المبادرة والتفكير المستقل، يُدعم بمهارات إدارة الأولويات.',
+          text: t('journey.sample-questions.2.options.2.text'),
+          pillar: t('journey.sample-questions.2.options.2.pillar'),
+          insight: t('journey.sample-questions.2.options.2.insight'),
         },
         {
-          text: 'يشارك أصدقاءه أو إخوته لتنفيذها معاً بروح الفريق',
-          pillar: 'المحور الاجتماعي',
-          insight: 'ذكاء اجتماعي وتعاوني بارز، يوجّه نحو مهارات قيادة الفريق وتوزيع الأدوار.',
+          text: t('journey.sample-questions.2.options.3.text'),
+          pillar: t('journey.sample-questions.2.options.3.pillar'),
+          insight: t('journey.sample-questions.2.options.3.insight'),
         },
       ],
     },
     {
       id: 3,
-      question: 'ما هي عادته اليومية عند انتهاء اليوم الدراسي وعودته إلى المنزل؟',
-      context: 'قياس التوازن الصحي وتنظيم الوقت (المحور الصحي والشخصي)',
+      question: t('journey.sample-questions.3.question'),
+      context: t('journey.sample-questions.3.context'),
       options: [
         {
-          text: 'يتجه مباشرة للشاشات الإلكترونية لفترات طويلة دون تنظيم',
-          pillar: 'المحور الصحي',
-          insight: 'يحتاج لبناء بدائل حركية ممتعة وبرنامج متدرج لإدارة وقت الشاشات.',
+          text: t('journey.sample-questions.3.options.1.text'),
+          pillar: t('journey.sample-questions.3.options.1.pillar'),
+          insight: t('journey.sample-questions.3.options.1.insight'),
         },
         {
-          text: 'يرتب أدواته ويأخذ وجبته ثم ينظم وقته بين اللعب والواجبات',
-          pillar: 'المحور الصحي والشخصي',
-          insight: 'وعي تنظيمي ممتاز يستحق التعزيز المستمر ونقاط إضافية في رصيد التحديات.',
+          text: t('journey.sample-questions.3.options.2.text'),
+          pillar: t('journey.sample-questions.3.options.2.pillar'),
+          insight: t('journey.sample-questions.3.options.2.insight'),
         },
         {
-          text: 'يشارك الأسرة تفاصيل يومه ويحب التحدث عما واجهه',
-          pillar: 'المحور الاجتماعي والقيمي',
-          insight: 'ارتباط أسري دافئ يعزز القيم وأمانة الحوار والمصارحة.',
+          text: t('journey.sample-questions.3.options.3.text'),
+          pillar: t('journey.sample-questions.3.options.3.pillar'),
+          insight: t('journey.sample-questions.3.options.3.insight'),
         },
       ],
     },
@@ -165,14 +164,13 @@ export function AssessmentJourneySection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3d2e]/10 px-3.5 py-1 text-xs font-bold text-[#0f3d2e]">
             <Sparkles className="h-3.5 w-3.5 text-[#e8892b]" />
-            <span>البداية</span>
+            <span>{t('journey.s1.label1')}</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
-            عملية التقييم وتصميم المسار
+            {t('journey.s1.title1')}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            لا نؤمن بالحلول الجاهزة الموحدة. تبدأ رحلة كل طفل في «رائد» بتقييم ثلاثي الأبعاد يُدمج
-            فيه صوت الطفل، ورؤية الأسرة، وملاحظة المدرب المتخصص.
+            {t('journey.s1.text1')}
           </p>
         </div>
 
@@ -212,43 +210,30 @@ export function AssessmentJourneySection() {
           <div className="max-w-3xl">
             <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-2.5">
               <Compass className="h-6 w-6 text-[#e8892b]" />
-              <span>ركائز تصميم المسار التدريبي الفردي</span>
+              <span>{t('journey.s1.label2')}</span>
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-white/80 leading-relaxed">
-              بناءً على التقييم الشامل، يُبنى مسار تدريبي مخصص يرتكز على ٣ مبادئ ديناميكية:
+              {t('journey.s1.text2')}
             </p>
           </div>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
-              <div className="text-xs font-bold text-[#e8892b] mb-1">١. تحديد الأولويات</div>
-              <h4 className="text-sm font-bold mb-2">استثمار القوة وعلاج الاحتياج</h4>
-              <p className="text-xs text-white/80 leading-relaxed">
-                التركيز على الجوانب التي تتطلب تطويراً، مع الانطلاق من نقاط قوة الطفل وذكاءاته
-                المتعددة لمنحه شعوراً دائماً بالإنجاز.
-              </p>
+              <div className="text-xs font-bold text-[#e8892b] mb-1">{t('journey.s1.text3')}</div>
+              <h4 className="text-sm font-bold mb-2">{t('journey.s1.heading1')}</h4>
+              <p className="text-xs text-white/80 leading-relaxed">{t('journey.s1.text4')}</p>
             </div>
 
             <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
-              <div className="text-xs font-bold text-[#e8892b] mb-1">
-                ٢. الخطة الأسبوعية المتزامنة
-              </div>
-              <h4 className="text-sm font-bold mb-2">ربط الجلسة بالتطبيق اليومي</h4>
-              <p className="text-xs text-white/80 leading-relaxed">
-                تحديد موضوع الجلسة الحية مع المدرب وربط التحدي اليومي داخل المنصة مباشرة بموضوع
-                الأسبوع.
-              </p>
+              <div className="text-xs font-bold text-[#e8892b] mb-1">{t('journey.s1.text5')}</div>
+              <h4 className="text-sm font-bold mb-2">{t('journey.s1.heading2')}</h4>
+              <p className="text-xs text-white/80 leading-relaxed">{t('journey.s1.text6')}</p>
             </div>
 
             <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
-              <div className="text-xs font-bold text-[#e8892b] mb-1">
-                ٣. المرونة والتكيف المستمر
-              </div>
-              <h4 className="text-sm font-bold mb-2">مسار حي غير جامد</h4>
-              <p className="text-xs text-white/80 leading-relaxed">
-                المسار ليس قالباً جامداً؛ بل يتكيف أسبوعياً وفق سرعة استيعاب الطفل وملاحظات المدرب
-                ومستجدات الأسرة.
-              </p>
+              <div className="text-xs font-bold text-[#e8892b] mb-1">{t('journey.s1.text7')}</div>
+              <h4 className="text-sm font-bold mb-2">{t('journey.s1.heading3')}</h4>
+              <p className="text-xs text-white/80 leading-relaxed">{t('journey.s1.text8')}</p>
             </div>
           </div>
         </div>
@@ -259,15 +244,12 @@ export function AssessmentJourneySection() {
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#e8892b]/15 px-3 py-0.5 text-xs font-bold text-[#e8892b] mb-1">
                 <HelpCircle className="h-3.5 w-3.5" />
-                <span>تجربة تفاعلية حية</span>
+                <span>{t('journey.s1.label3')}</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
-                محاكي التقييم الاستكشافي المبدئي
+                {t('journey.s1.heading4')}
               </h3>
-              <p className="text-xs sm:text-sm text-[#0f3d2e]/70">
-                جرب نموذجاً مصغراً لكيفية تحليل استجابات الطفل لتحديد المحور وتوصيات المسار الفردي.
-                هذه محاكاة توضيحية ولا تُعدّ تقييماً فعلياً ولا تشخيصاً.
-              </p>
+              <p className="text-xs sm:text-sm text-[#0f3d2e]/70">{t('journey.s1.text9')}</p>
             </div>
 
             <button
@@ -276,7 +258,7 @@ export function AssessmentJourneySection() {
               className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl border border-[#0f3d2e]/15 px-3 py-2 text-xs font-semibold text-[#0f3d2e] hover:bg-[#0f3d2e]/5 cursor-pointer"
             >
               <RefreshCw className="h-3.5 w-3.5 text-[#e8892b]" />
-              <span>إعادة التجربة</span>
+              <span>{t('journey.s1.label4')}</span>
             </button>
           </div>
 
@@ -285,7 +267,8 @@ export function AssessmentJourneySection() {
               {/* Progress */}
               <div className="flex items-center justify-between text-xs font-bold text-[#0f3d2e]">
                 <span>
-                  الموقف {currentQIndex + 1} من {sampleQuestions.length}
+                  {t('journey.s1.label5')} {currentQIndex + 1} {t('journey.s1.label6')}{' '}
+                  {sampleQuestions.length}
                 </span>
                 <span className="text-[#e8892b]">{currentQ.context}</span>
               </div>
@@ -328,12 +311,9 @@ export function AssessmentJourneySection() {
                 </div>
                 <div>
                   <h4 className="text-base sm:text-lg font-bold text-[#0f3d2e]">
-                    اكتملت المحاكاة المبدئية بنجاح!
+                    {t('journey.s1.heading5')}
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#0f3d2e]/75">
-                    إليك نظرة على كيفية قيام خوارزمية التقييم والمدرب التربوي بتحليل هذه الإجابات
-                    لتخصيص الخطة:
-                  </p>
+                  <p className="text-xs sm:text-sm text-[#0f3d2e]/75">{t('journey.s1.text10')}</p>
                 </div>
               </div>
 
@@ -349,17 +329,18 @@ export function AssessmentJourneySection() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span className="text-xs font-bold text-[#0f3d2e]/80">
-                          سؤال {q.id}: {q.context}
+                          {t('journey.s1.label7')} {q.id}: {q.context}
                         </span>
                         <span className="rounded-full bg-[#e8892b]/15 px-2.5 py-0.5 text-xs font-bold text-[#e8892b]">
-                          المحور: {chosenOpt.pillar}
+                          {t('journey.s1.label8')} {chosenOpt.pillar}
                         </span>
                       </div>
                       <p className="text-xs font-medium text-[#0f3d2e]/70 mb-2">
-                        الخيار المحدد: «{chosenOpt.text}»
+                        {t('journey.s1.text11')}
+                        {chosenOpt.text}»
                       </p>
                       <div className="rounded-xl bg-[#faf8f5] p-3 text-xs text-[#0f3d2e] border-r-3 border-[#0f3d2e]">
-                        <span className="font-bold">رؤية التحليل وتوجيه الخطة: </span>
+                        <span className="font-bold">{t('journey.s1.label9')} </span>
                         {chosenOpt.insight}
                       </div>
                     </div>
@@ -374,7 +355,7 @@ export function AssessmentJourneySection() {
                   className="inline-flex items-center gap-2 rounded-xl bg-[#0f3d2e] px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#195e47] cursor-pointer"
                 >
                   <RefreshCw className="h-3.5 w-3.5 text-[#e8892b]" />
-                  <span>تجربة خيارات أخرى</span>
+                  <span>{t('journey.s1.label10')}</span>
                 </button>
               </div>
             </div>

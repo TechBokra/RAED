@@ -3,7 +3,10 @@
 import { CheckCircle2, Gamepad2, Sparkles, Trophy, Video } from 'lucide-react';
 import { useState } from 'react';
 
-export function DualInteractionSection() {
+import { bag, type TextBag } from '@/lib/site-texts/bag';
+
+export function DualInteractionSection({ texts }: { texts: TextBag }) {
+  const t = bag(texts);
   // Interactive challenge simulation
   const [selectedScenarioOption, setSelectedScenarioOption] = useState<number | null>(null);
   const [points, setPoints] = useState(0);
@@ -12,23 +15,20 @@ export function DualInteractionSection() {
   const COMPLETION_POINTS = 10;
 
   const scenario = {
-    title: 'سيناريو تفاعلي: ماذا تفعل لو...؟',
-    context:
-      'أثناء استراحة المدرسة، رأيت زميلاً جديداً يجلس بمفرده ويبدو عليه الخجل والتردد في مشاركة الآخرين اللعب.',
+    title: t('dual.scenario.title'),
+    context: t('dual.scenario.context'),
     options: [
       {
-        text: 'أذهب إليه بابتسامة، أعرفه بنفسي وأدعوه للمشاركة في فريقنا.',
-        feedback: 'مبادرة لطيفة! الترحيب بالآخرين يبني الصداقة والثقة.',
+        text: t('dual.scenario.options.1.text'),
+        feedback: t('dual.scenario.options.1.feedback'),
       },
       {
-        text: 'أراقب الموقف أولاً للتأكد إن كان يفضل الجلوس بمفرده أم يرغب في الحديث.',
-        feedback:
-          'ملاحظة جيدة! الانتباه لمشاعر الآخرين خطوة مهمة، ويمكنك بعدها أن تسأله بلطف إن كان يرغب في المشاركة.',
+        text: t('dual.scenario.options.2.text'),
+        feedback: t('dual.scenario.options.2.feedback'),
       },
       {
-        text: 'أخبر المدرب أو المعلم المسؤول ليتولى هو دمجه مع الطلاب.',
-        feedback:
-          'اهتمامك بزميلك جميل! طلب المساعدة من شخص بالغ طريقة آمنة، ويمكنك أيضاً أن تلقي عليه التحية بنفسك.',
+        text: t('dual.scenario.options.3.text'),
+        feedback: t('dual.scenario.options.3.feedback'),
       },
     ],
   };
@@ -55,15 +55,13 @@ export function DualInteractionSection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3d2e]/10 px-3.5 py-1 text-xs font-bold text-[#0f3d2e]">
             <Sparkles className="h-3.5 w-3.5 text-[#e8892b]" />
-            <span>تجربة الطفل</span>
+            <span>{t('dual.s1.label1')}</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
-            منهجية التفاعل المزدوج
+            {t('dual.s1.title1')}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            نموذج تعليمي مبتكر يتجاوز التعليم التقليدي: نجمع بين الدفء والتوجيه الإنساني في الجلسات
-            الفردية الأسبوعية، وبين التعزيز والممارسة اليومية عبر التحدي اليومي داخل المنصة ونظام
-            التلعيب.
+            {t('dual.s1.text1')}
           </p>
         </div>
 
@@ -77,52 +75,50 @@ export function DualInteractionSection() {
                   <Video className="h-6 w-6" />
                 </div>
                 <span className="rounded-full bg-[#0f3d2e]/10 px-3 py-1 text-xs font-bold text-[#0f3d2e]">
-                  التوجيه البشري المباشر
+                  {t('dual.s1.label2')}
                 </span>
               </div>
 
               <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
-                الجلسات الفردية الأسبوعية مع المدرب
+                {t('dual.s1.heading1')}
               </h3>
 
               <div className="mt-4 flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#e8892b] bg-[#e8892b]/10 p-3 rounded-xl">
-                <span>⏱️ ٤٠ دقيقة أسبوعياً</span>
+                <span>{t('dual.s1.label3')}</span>
                 <span>•</span>
-                <span>👤 فردية ١:١ خاصة تماماً</span>
+                <span>{t('dual.s1.label4')}</span>
                 <span>•</span>
-                <span>🎯 مدرب تربوي معتمد</span>
+                <span>{t('dual.s1.label5')}</span>
               </div>
 
               <div className="mt-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#0f3d2e] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">محور الجلسة:</span> مناقشة المفاهيم
-                    الحياتية، ممارسة المهارات واقعياً، حل المشكلات المعقدة، وتقديم الدعم العاطفي
-                    والشخصي.
+                    <span className="font-bold text-[#0f3d2e]">{t('dual.s1.label6')}</span>{' '}
+                    {t('dual.s1.text2')}
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#0f3d2e] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">الأسلوب التربوي:</span> حوار موجه،
-                    أنشطة تفاعلية، لعب أدوار (Role Playing)، وأمثلة حية تتناسب مع اهتمامات الطفل
-                    وفئته العمرية.
+                    <span className="font-bold text-[#0f3d2e]">{t('dual.s1.label7')}</span>{' '}
+                    {t('dual.s1.text3')}
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#0f3d2e] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">المخرجات:</span> تسجيل تقرير أداء
-                    الجلسة لولي الأمر وتحديد مهام وتحديات الأسبوع التالي.
+                    <span className="font-bold text-[#0f3d2e]">{t('dual.s1.label8')}</span>{' '}
+                    {t('dual.s1.text4')}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="mt-8 pt-4 border-t border-[#0f3d2e]/10 text-xs text-[#0f3d2e]/70 flex items-center justify-between">
-              <span>غرفة فيديو خاصة</span>
-              <span className="font-bold text-[#0f3d2e]">الأمان أولاً</span>
+              <span>{t('dual.s1.label9')}</span>
+              <span className="font-bold text-[#0f3d2e]">{t('dual.s1.label10')}</span>
             </div>
           </div>
 
@@ -134,51 +130,50 @@ export function DualInteractionSection() {
                   <Sparkles className="h-6 w-6" />
                 </div>
                 <span className="rounded-full bg-[#e8892b]/15 px-3 py-1 text-xs font-bold text-[#e8892b]">
-                  التحدي اليومي والتلعيب
+                  {t('dual.s1.label11')}
                 </span>
               </div>
 
               <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
-                التحدي اليومي داخل المنصة والتلعيب
+                {t('dual.s1.heading2')}
               </h3>
 
               <div className="mt-4 flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#0f3d2e] bg-[#0f3d2e]/10 p-3 rounded-xl">
-                <span>⚡ تحدٍّ يومي قصير</span>
+                <span>{t('dual.s1.label12')}</span>
                 <span>•</span>
-                <span>🎮 نظام تلعيب ونقاط وشارات</span>
+                <span>{t('dual.s1.label13')}</span>
                 <span>•</span>
-                <span>🌱 تعزيز الاستمرارية</span>
+                <span>{t('dual.s1.label14')}</span>
               </div>
 
               <div className="mt-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">تعزيز التعلم:</span> تحديات يومية
-                    قصيرة تظهر للطفل داخل المنصة مع إشعار داخل المنصة لولي الأمر، تعزز ما تدرب عليه
-                    في الجلسة وتطبق المفاهيم في حياته الواقعية.
+                    <span className="font-bold text-[#0f3d2e]">{t('dual.s1.label15')}</span>{' '}
+                    {t('dual.s1.text5')}
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">التلعيب (Gamification):</span> نقاط
-                    وشارات ومستويات تحفيزية تحافظ على حماس الطفل وشغفه بالاستمرار والممارسة.
+                    <span className="font-bold text-[#0f3d2e]">{t('dual.s1.label16')}</span>{' '}
+                    {t('dual.s1.text6')}
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="h-2 w-2 rounded-full bg-[#e8892b] mt-2 shrink-0" />
                   <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
-                    <span className="font-bold text-[#0f3d2e]">الأسئلة التفاعلية:</span> صح وخطأ،
-                    اختيار من متعدد، ومواقف «ماذا تفعل لو...؟» لقياس الاستيعاب الحقيقي.
+                    <span className="font-bold text-[#0f3d2e]">{t('dual.s1.label17')}</span>{' '}
+                    {t('dual.s1.text7')}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="mt-8 pt-4 border-t border-[#0f3d2e]/10 text-xs text-[#0f3d2e]/70 flex items-center justify-between">
-              <span>تحفيز إيجابي دون إدمان شاشات</span>
-              <span className="font-bold text-[#e8892b]">تطبيق يومي مركز</span>
+              <span>{t('dual.s1.label18')}</span>
+              <span className="font-bold text-[#e8892b]">{t('dual.s1.label19')}</span>
             </div>
           </div>
         </div>
@@ -189,10 +184,10 @@ export function DualInteractionSection() {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-[#e8892b] mb-1">
                 <Gamepad2 className="h-4 w-4" />
-                <span>محاكاة توضيحية لتجربة التحدي اليومي داخل المنصة (ليست بيانات حقيقية)</span>
+                <span>{t('dual.s1.label20')}</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
-                جرّب تحدي اليوم: سيناريو «ماذا تفعل لو...؟»
+                {t('dual.s1.heading3')}
               </h3>
             </div>
 
@@ -201,12 +196,13 @@ export function DualInteractionSection() {
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#0f3d2e]">
                 <Trophy className="h-4 w-4 text-[#e8892b]" />
                 <span>
-                  نقاط المحاكاة: <strong className="text-[#e8892b] font-black">{points}</strong>{' '}
-                  نقطة
+                  {t('dual.s1.label21')}{' '}
+                  <strong className="text-[#e8892b] font-black">{points}</strong>{' '}
+                  {t('dual.s1.label22')}
                 </span>
               </div>
               <div className="h-4 w-px bg-[#0f3d2e]/20" />
-              <div className="text-xs text-[#0f3d2e]/80 font-medium">مثال توضيحي</div>
+              <div className="text-xs text-[#0f3d2e]/80 font-medium">{t('dual.s1.text8')}</div>
             </div>
           </div>
 
@@ -256,17 +252,15 @@ export function DualInteractionSection() {
                   </div>
                   <div>
                     <h4 className="text-base font-bold">
-                      في هذه المحاكاة: أُتمّ التحدي وحصلتَ على +{COMPLETION_POINTS} نقاط!
+                      {t('dual.s1.heading4')}
+                      {COMPLETION_POINTS} {t('dual.s1.heading5')}
                     </h4>
-                    <p className="text-xs text-white/80">
-                      في «رائد» تُمنح النقاط على إتمام التحدي لا على نوع الإجابة، وتُمنح الشارات
-                      بحسب الإنجازات المتراكمة.
-                    </p>
+                    <p className="text-xs text-white/80">{t('dual.s1.text9')}</p>
                   </div>
                 </div>
 
                 <div className="rounded-xl bg-white/10 p-4 text-xs sm:text-sm text-white/95 leading-relaxed">
-                  <span className="font-bold text-[#e8892b]">إضاءة التحدي التربوية: </span>
+                  <span className="font-bold text-[#e8892b]">{t('dual.s1.label23')} </span>
                   {scenario.options[selectedScenarioOption]?.feedback}
                 </div>
 
@@ -276,7 +270,7 @@ export function DualInteractionSection() {
                     onClick={resetChallenge}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-[#e8892b] px-4 py-2 text-xs font-bold text-white hover:bg-[#d3751a] cursor-pointer"
                   >
-                    <span>جرّب اختياراً آخر</span>
+                    <span>{t('dual.s1.label24')}</span>
                   </button>
                 </div>
               </div>

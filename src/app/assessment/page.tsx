@@ -4,6 +4,7 @@ import { AssessmentJourneySection } from '@/components/AssessmentJourneySection'
 import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
 import { getSiteTexts } from '@/data/site-texts';
+import { textsFor } from '@/lib/site-texts/resolve';
 
 export const metadata: Metadata = {
   title: 'رحلة التقييم المبدئي | رائد',
@@ -19,7 +20,7 @@ export default async function AssessmentPage() {
         title={t('assessment.hero.title')}
         lead={t('assessment.hero.lead')}
       />
-      <AssessmentJourneySection />
+      <AssessmentJourneySection texts={textsFor(t, 'journey.')} />
     </MarketingShell>
   );
 }

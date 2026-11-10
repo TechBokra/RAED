@@ -1,5 +1,6 @@
 import type { LegalDoc } from '@/lib/legal/types';
 
+import type { TextBag } from './bag';
 import { textToBlocks } from './blocks';
 import { MARKETING_SLOTS, type MarketingKey } from './marketing';
 
@@ -37,4 +38,11 @@ export function applyLegalTexts(doc: LegalDoc, overrides: Overrides): LegalDoc {
 /** يستبدل `{{name}}` بقيمة؛ الرمز غير المعرَّف يُترك كما هو. */
 export function fillTokens(text: string, values: Readonly<Record<string, string>>): string {
   return text.replace(/\{\{(\w+)\}\}/g, (m, k: string) => values[k] ?? m);
+}
+
+/** حقيبة نصوص جاهزة لكل مواضع بادئة معيّنة (لتمريرها إلى مكوّن متصفح؛ الدوال لا تعبر حد العميل). */
+export function textsFor(t: Texts, prefix: string): TextBag {
+  return Object.fromEntries(
+    MARKETING_SLOTS.filter((s) => s.key.startsWith(prefix)).map((s) => [s.key, t(s.key)]),
+  );
 }

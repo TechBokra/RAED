@@ -1,41 +1,40 @@
 import { ArrowUpRight, Building2, Globe, Handshake, Sparkles, Tent } from 'lucide-react';
 
-export function ExpansionSection() {
+import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
+
+export function ExpansionSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
   const expansionPillars = [
     {
-      title: 'تطبيقات متعددة ومرنة',
-      tag: 'برامج متنوعة',
+      title: t('expansion.expansion-pillars.1.title'),
+      tag: t('expansion.expansion-pillars.1.tag'),
       icon: Tent,
-      description:
-        'إمكانية تكييف المنهجية لتصميم برامج متخصصة مثل: المعسكرات الصيفية التفاعلية، ورش العمل المكثفة في مهارات القيادة وإدارة المشاعر، وبرامج الدعم التربوي الموجهة.',
+      description: t('expansion.expansion-pillars.1.description'),
       features: [
-        'معسكرات مهارية صيفية وشتوية',
-        'ورش عمل مكثفة لمهارات مركزة',
-        'برامج دعم واحتواء مخصصة',
+        t('expansion.expansion-pillars.1.features.1'),
+        t('expansion.expansion-pillars.1.features.2'),
+        t('expansion.expansion-pillars.1.features.3'),
       ],
     },
     {
-      title: 'التوسع الجغرافي العربي',
-      tag: 'وصول رقمي عابر للحدود',
+      title: t('expansion.expansion-pillars.2.title'),
+      tag: t('expansion.expansion-pillars.2.tag'),
       icon: Globe,
-      description:
-        'البنية الرقمية للمنصة تتيح نقل التجربة وجودتها الصارمة إلى مختلف العواصم والمدن العربية دون التنازل عن معايير الجودة والإشراف المباشر.',
+      description: t('expansion.expansion-pillars.2.description'),
       features: [
-        'منصة رقمية موحدة بمعايير عالمية',
-        'مراعاة الفروق واللهجات والخصوصيات الثقافية',
-        'شبكة مدربين عرب معتمدين ومؤهلين',
+        t('expansion.expansion-pillars.2.features.1'),
+        t('expansion.expansion-pillars.2.features.2'),
+        t('expansion.expansion-pillars.2.features.3'),
       ],
     },
     {
-      title: 'الشراكات المؤسسية (B2B)',
-      tag: 'مدارس ومؤسسات وأندية',
+      title: t('expansion.expansion-pillars.3.title'),
+      tag: t('expansion.expansion-pillars.3.tag'),
       icon: Building2,
-      description:
-        'تطبيق وتكييف المنهجية لخدمة المدارس الأهلية، المراكز التعليمية والأندية الرياضية والاجتماعية لتقديم حلول تدريب وتنمية شخصية متكاملة لطلابهم.',
+      description: t('expansion.expansion-pillars.3.description'),
       features: [
-        'برامج مخصصة للمدارس والمجمعات التعليمية',
-        'تقارير تحليلية مجمعة لإدارات المؤسسات',
-        'ورش تدريبية للمعلمين وأولياء الأمور',
+        t('expansion.expansion-pillars.3.features.1'),
+        t('expansion.expansion-pillars.3.features.2'),
+        t('expansion.expansion-pillars.3.features.3'),
       ],
     },
   ];
@@ -47,14 +46,13 @@ export function ExpansionSection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#e8892b]/15 px-3.5 py-1 text-xs font-bold text-[#e8892b]">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>نظرة مستقبلية</span>
+            <span>{t('expansion.s1.label1')}</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
-            قابلية التوسع وإعادة الاستخدام
+            {t('expansion.s1.title1')}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            صُممت منهجية «رائد» لتكون نموذجاً مرناً وقابلاً للتوسع المستدام، مما يفتح آفاقاً رحبة
-            لخدمة أكبر عدد من الأطفال والأسر والمؤسسات في العالم العربي.
+            {t('expansion.s1.text1')}
           </p>
         </div>
 
@@ -106,19 +104,16 @@ export function ExpansionSection() {
           <div className="space-y-2 text-center md:text-right">
             <h3 className="text-xl font-bold flex items-center justify-center md:justify-start gap-2">
               <Handshake className="h-5 w-5 text-[#e8892b]" />
-              <span>هل تمثل مدرسة أو مركزاً تعليمياً أو نادياً؟</span>
+              <span>{t('expansion.s1.label2')}</span>
             </h3>
-            <p className="text-xs sm:text-sm text-white/80 max-w-xl">
-              نوفر برامج شراكة مؤسسية مرنة تتكامل مع بيئتكم التعليمية وتقدم تدريباً مهارياً وتربوياً
-              متوازناً لطلابكم.
-            </p>
+            <p className="text-xs sm:text-sm text-white/80 max-w-xl">{t('expansion.s1.text2')}</p>
           </div>
 
           <a
             href="#footer"
             className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#e8892b] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#d3751a] transition-all"
           >
-            <span>تواصل للشراكات المؤسسية</span>
+            <span>{t('expansion.s1.label3')}</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>

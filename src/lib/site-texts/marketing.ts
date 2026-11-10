@@ -14,9 +14,11 @@ export type SlotDef = {
   tokens?: readonly string[];
 };
 
+import { SECTION_PAGES, SECTION_SLOTS } from './marketing-sections';
+
 const s = <const T extends SlotDef>(d: T): T => d;
 
-export const MARKETING_SLOTS = [
+const CORE_SLOTS = [
   // ───────── الرئيسية: الواجهة ─────────
   s({
     key: 'home.hero.badge',
@@ -493,6 +495,8 @@ export const MARKETING_SLOTS = [
   }),
 ] as const;
 
+export const MARKETING_SLOTS = [...CORE_SLOTS, ...SECTION_SLOTS] as const;
+
 export type MarketingKey = (typeof MARKETING_SLOTS)[number]['key'];
 
 export const MARKETING_PAGES: Readonly<Record<string, string>> = {
@@ -504,4 +508,5 @@ export const MARKETING_PAGES: Readonly<Record<string, string>> = {
   faq: 'الأسئلة الشائعة',
   trainers: 'المدربون',
   assessment: 'التقييم',
+  ...SECTION_PAGES,
 };

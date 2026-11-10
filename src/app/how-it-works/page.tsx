@@ -18,6 +18,8 @@ import { AdSlot } from '@/components/ads/AdSlot';
 import { DualInteractionSection } from '@/components/DualInteractionSection';
 import { MarketingShell } from '@/components/MarketingShell';
 import { SlotImage } from '@/components/site/SlotImage';
+import { getSiteTexts } from '@/data/site-texts';
+import { textsFor } from '@/lib/site-texts/resolve';
 
 export const metadata: Metadata = {
   title: 'كيف تعمل الجلسات | رائد',
@@ -27,39 +29,36 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const t = await getSiteTexts();
   const journeySteps = [
     {
       num: '٠١',
-      title: 'التقييم والاستكشاف المبدئي',
-      subtitle: 'نقطة الانطلاق الشاملة',
-      description:
-        'نبدأ برؤية متكاملة عبر ٣ زوايا متوازنة: استبيان ولي الأمر لرصد السلوك والبيئة المنزلية، ونشاط استكشافي تفاعلي للطفل، والملاحظة الأولية للمدرب في الجلسة الأولى.',
-      tag: 'تقييم ثلاثي متوازن',
+      title: t('how.journey-steps.1.title'),
+      subtitle: t('how.journey-steps.1.subtitle'),
+      description: t('how.journey-steps.1.description'),
+      tag: t('how.journey-steps.1.tag'),
     },
     {
       num: '٠٢',
-      title: 'تصميم المسار الفردي المخصص',
-      subtitle: 'خطة تناسب طبيعة كل طفل',
-      description:
-        'بناءً على نتائج التقييم، يُحدَّد مسار تدريبي منظم لفئة الطفل العمرية، ويُكيِّف المدرب الأنشطة والأمثلة والإيقاع وفق أولويات الطفل ونقاط قوته، لمنحه شعوراً دائماً بالإنجاز.',
-      tag: 'منهج منظم يُكيَّف لكل طفل',
+      title: t('how.journey-steps.2.title'),
+      subtitle: t('how.journey-steps.2.subtitle'),
+      description: t('how.journey-steps.2.description'),
+      tag: t('how.journey-steps.2.tag'),
     },
     {
       num: '٠٣',
-      title: 'انطلاق الجلسات والتفاعل المزدوج',
-      subtitle: 'جلسة أسبوعية + تطبيق يومي',
-      description:
-        'جلسة فيديو فردية خاصة (٤٠ دقيقة) أسبوعياً مع المدرب المعتمد لممارسة المهارات ولعب الأدوار، يتبعها تحدٍّ يومي قصير داخل المنصة مع إشعار داخل المنصة لولي الأمر، يرسخ ما تعلمه في حياته الواقعية.',
-      tag: 'تفاعل بشري وممارسة يومية مستمرة',
+      title: t('how.journey-steps.3.title'),
+      subtitle: t('how.journey-steps.3.subtitle'),
+      description: t('how.journey-steps.3.description'),
+      tag: t('how.journey-steps.3.tag'),
     },
     {
       num: '٠٤',
-      title: 'المتابعة والتقارير والشراكة الأسرية',
-      subtitle: 'شفافية وتطوير مستمر',
-      description:
-        'يتلقى ولي الأمر تقريراً أسبوعياً يوضح مشاركة الطفل والمهارات المكتسبة وتوصيات للتطبيق المنزلي، مع تقييمات دورية خفيفة لضبط مسار الخطة وتكييفها.',
-      tag: 'شراكة مستدامة مع البيت',
+      title: t('how.journey-steps.4.title'),
+      subtitle: t('how.journey-steps.4.subtitle'),
+      description: t('how.journey-steps.4.description'),
+      tag: t('how.journey-steps.4.tag'),
     },
   ];
 
@@ -70,37 +69,36 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange-deep mb-4">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>رحلة التعلم والتنمية</span>
+            <span>{t('how.s1.label1')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-raed-green">
-            كيف تعمل الجلسات في <span className="text-raed-orange">رائد</span>؟
+            {t('how.s1.h11')} <span className="text-raed-orange">{t('how.s1.label2')}</span>؟
           </h1>
 
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-raed-green/85 max-w-2xl mx-auto">
-            منظومة تربوية متكاملة تجمع بين{' '}
-            <strong className="text-raed-green">التوجيه البشري المباشر</strong> في الجلسة الأسبوعية
-            الفردية، و<strong className="text-raed-green">الممارسة اليومية المستمرة</strong> عبر
-            التحدي اليومي داخل المنصة، و<strong className="text-raed-green">الشراكة الشفافة</strong>{' '}
-            مع ولي الأمر.
+            {t('how.s1.text1')} <strong className="text-raed-green">{t('how.s1.em1')}</strong>{' '}
+            {t('how.s1.text2')}
+            <strong className="text-raed-green">{t('how.s1.em2')}</strong> {t('how.s1.text3')}
+            <strong className="text-raed-green">{t('how.s1.em3')}</strong> {t('how.s1.text4')}
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
               <Clock className="h-4 w-4 text-raed-orange" />
-              <span>٤٠ دقيقة أسبوعياً</span>
+              <span>{t('how.s1.label3')}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
               <Video className="h-4 w-4 text-raed-green" />
-              <span>جلسة فردية ١:١ خاصة</span>
+              <span>{t('how.s1.label4')}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
               <Sparkles className="h-4 w-4 text-raed-orange" />
-              <span>تحدٍّ يومي قصير بالتلعيب</span>
+              <span>{t('how.s1.label5')}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
               <FileText className="h-4 w-4 text-raed-green" />
-              <span>تقارير متابعة أسبوعية للأسرة</span>
+              <span>{t('how.s1.label6')}</span>
             </span>
           </div>
 
@@ -117,12 +115,9 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-raed-green">
-              الأركان الثلاثة للتجربة الأسبوعية
+              {t('how.s2.title1')}
             </h2>
-            <p className="mt-3 text-sm text-raed-green/75 leading-relaxed">
-              لا نكتفي بلقاء عابر؛ بل نبني منظومة متكاملة تضمن ترسيخ المهارة وتطبيقها في الحياة
-              اليومية للطفل.
-            </p>
+            <p className="mt-3 text-sm text-raed-green/75 leading-relaxed">{t('how.s2.text1')}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -134,29 +129,27 @@ export default function HowItWorksPage() {
                     <Video className="h-6 w-6 text-raed-orange" />
                   </div>
                   <span className="rounded-full bg-raed-green/10 px-3 py-1 text-xs font-bold text-raed-green">
-                    الركن الأول
+                    {t('how.s2.label1')}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-raed-green mb-3">
-                  الجلسة الفردية الحية (٤٠ دقيقة)
-                </h3>
+                <h3 className="text-xl font-bold text-raed-green mb-3">{t('how.s2.heading1')}</h3>
                 <p className="text-xs sm:text-sm text-raed-green/80 leading-relaxed mb-5">
-                  لقاء فيديو فردي خاص وآمن بين الطفل ومدربه التربوي المعتمد كل أسبوع.
+                  {t('how.s2.text2')}
                 </p>
 
                 <ul className="space-y-2.5 text-xs text-raed-green/85">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-orange shrink-0 mt-0.5" />
-                    <span>حوار تفاعلي ولعب أدوار (Role Playing) لممارسة المواقف الحقيقية.</span>
+                    <span>{t('how.s2.label2')}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-orange shrink-0 mt-0.5" />
-                    <span>تقديم الدعم العاطفي والشخصي وبناء ثقة الطفل بنفسه.</span>
+                    <span>{t('how.s2.label3')}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-orange shrink-0 mt-0.5" />
-                    <span>غرفة فيديو خاصة ومحمية بتذكرة دخول صالحة للجلسة فقط.</span>
+                    <span>{t('how.s2.label4')}</span>
                   </li>
                 </ul>
               </div>
@@ -170,32 +163,27 @@ export default function HowItWorksPage() {
                     <Trophy className="h-6 w-6" />
                   </div>
                   <span className="rounded-full bg-raed-orange/15 px-3 py-1 text-xs font-bold text-raed-orange-deep">
-                    الركن الثاني
+                    {t('how.s2.label5')}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-raed-green mb-3">
-                  التحدي اليومي داخل المنصة بالتلعيب
-                </h3>
+                <h3 className="text-xl font-bold text-raed-green mb-3">{t('how.s2.heading2')}</h3>
                 <p className="text-xs sm:text-sm text-raed-green/80 leading-relaxed mb-5">
-                  تحديات يومية قصيرة تظهر للطفل داخل المنصة وإشعار داخل المنصة لولي الأمر، لربط
-                  التدريب بواقعه وتطبيق ما تعلمه.
+                  {t('how.s2.text3')}
                 </p>
 
                 <ul className="space-y-2.5 text-xs text-raed-green/85">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-green shrink-0 mt-0.5" />
-                    <span>
-                      تطبيق عملي لتحدٍّ يومي قصير يعزز المفهوم الذي تدرب عليه في جلسة الأسبوع.
-                    </span>
+                    <span>{t('how.s2.label6')}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-green shrink-0 mt-0.5" />
-                    <span>نقاط وشارات تشجيعية عند إتمام التحدي لتحفيز الاستمرارية.</span>
+                    <span>{t('how.s2.label7')}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-green shrink-0 mt-0.5" />
-                    <span>مواقف وسيناريوهات «ماذا تفعل لو...؟» لقياس الاستيعاب والتفكير.</span>
+                    <span>{t('how.s2.label8')}</span>
                   </li>
                 </ul>
               </div>
@@ -209,29 +197,27 @@ export default function HowItWorksPage() {
                     <FileText className="h-6 w-6 text-raed-orange" />
                   </div>
                   <span className="rounded-full bg-raed-green/10 px-3 py-1 text-xs font-bold text-raed-green">
-                    الركن الثالث
+                    {t('how.s2.label9')}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-raed-green mb-3">
-                  تقرير المتابعة الأسبوعي لولي الأمر
-                </h3>
+                <h3 className="text-xl font-bold text-raed-green mb-3">{t('how.s2.heading3')}</h3>
                 <p className="text-xs sm:text-sm text-raed-green/80 leading-relaxed mb-5">
-                  شراكة شفافة ومستمرة مع الأسرة لمتابعة الأثر والبناء عليه في المنزل.
+                  {t('how.s2.text4')}
                 </p>
 
                 <ul className="space-y-2.5 text-xs text-raed-green/85">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-orange shrink-0 mt-0.5" />
-                    <span>رصد موضوع الجلسة ومدى تفاعل ومشاركة الطفل.</span>
+                    <span>{t('how.s2.label10')}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-orange shrink-0 mt-0.5" />
-                    <span>ملاحظات مهنية من المدرب تسجل عقب كل جلسة مباشرة.</span>
+                    <span>{t('how.s2.label11')}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-raed-orange shrink-0 mt-0.5" />
-                    <span>توصيات عملية ومحددة لتشجيع الطفل في البيت والمدرسة.</span>
+                    <span>{t('how.s2.label12')}</span>
                   </li>
                 </ul>
               </div>
@@ -247,11 +233,9 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-raed-green">
-              خطوات الرحلة من البداية إلى التخرج
+              {t('how.s3.title1')}
             </h2>
-            <p className="mt-3 text-sm text-raed-green/75 leading-relaxed">
-              مراحل واضحة ومنظمة تضمن راحة الأسرة واستفادة الطفل القصوى منذ اليوم الأول.
-            </p>
+            <p className="mt-3 text-sm text-raed-green/75 leading-relaxed">{t('how.s3.text1')}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -293,61 +277,46 @@ export default function HowItWorksPage() {
               </div>
               <div>
                 <span className="text-xs font-semibold uppercase text-raed-orange-deep tracking-wider">
-                  معايير الأمان
+                  {t('how.s4.label1')}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold">
-                  حماية الطفل وخصوصيته التزام مطلق في رائد
-                </h3>
+                <h3 className="text-xl sm:text-2xl font-bold">{t('how.s4.heading1')}</h3>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed max-w-3xl mb-8">
-              لأننا نتعامل مع بيانات قاصرين، وضعنا قواعد صارمة تضمن سلامة أطفالنا في كل تفاعل ورابط
-              وجلسة:
+              {t('how.s4.text1')}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
                 <Lock className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-white mb-1">غرف فيديو خاصة</h4>
-                  <p className="text-xs text-white/80 leading-relaxed">
-                    روابط الغرف تصدر بتذكرة دخول خاصة باسم الطفل وتوقيت محدد، ولا توجد روابط عامة
-                    تتداول.
-                  </p>
+                  <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading2')}</h4>
+                  <p className="text-xs text-white/80 leading-relaxed">{t('how.s4.text2')}</p>
                 </div>
               </div>
 
               <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-white mb-1">التسجيل معطّل افتراضياً</h4>
-                  <p className="text-xs text-white/80 leading-relaxed">
-                    لا يتم تسجيل الجلسات إلا بموافقة صريحة ومكتوبة من ولي الأمر، بمدة احتفاظ محددة
-                    ومعلنة للرقابة التربوية فقط.
-                  </p>
+                  <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading3')}</h4>
+                  <p className="text-xs text-white/80 leading-relaxed">{t('how.s4.text3')}</p>
                 </div>
               </div>
 
               <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
                 <Compass className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-white mb-1">حدود الخدمة التربوية</h4>
-                  <p className="text-xs text-white/80 leading-relaxed">
-                    تدريب مهاري وتنمية شخصية للأطفال؛ لا نقدم علاجاً نفسياً أو طبياً، ولا نصدر
-                    تشخيصات أو أحكاماً سريرية.
-                  </p>
+                  <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading4')}</h4>
+                  <p className="text-xs text-white/80 leading-relaxed">{t('how.s4.text4')}</p>
                 </div>
               </div>
 
               <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
                 <ShieldCheck className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-white mb-1">الحد الأدنى من البيانات</h4>
-                  <p className="text-xs text-white/80 leading-relaxed">
-                    نجمع فقط تاريخ الميلاد لتحديد الفئة العمرية؛ لا نطلب هاتف الطفل ولا عنوانه ولا
-                    مدرسته، ولا نضع صوراً للأطفال.
-                  </p>
+                  <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading5')}</h4>
+                  <p className="text-xs text-white/80 leading-relaxed">{t('how.s4.text5')}</p>
                 </div>
               </div>
             </div>
@@ -355,17 +324,17 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <DualInteractionSection />
+      <DualInteractionSection texts={textsFor(t, 'dual.')} />
 
       {/* CTA Next Steps */}
       <section className="pb-16 sm:pb-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
           <div className="rounded-3xl border border-raed-green/15 bg-white p-8 sm:p-12 shadow-xs">
             <h3 className="text-xl sm:text-2xl font-bold text-raed-green">
-              هل لديك استفسار محدد حول الجلسات أو المواعيد؟
+              {t('how.s5.heading1')}
             </h3>
             <p className="mt-3 text-xs sm:text-sm text-raed-green/75 max-w-xl mx-auto leading-relaxed">
-              راجع صفحة الأسئلة الشائعة للتعرف على سياسات المواعيد، أو تواصل مع فريق رائد مباشرة.
+              {t('how.s5.text1')}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -374,7 +343,7 @@ export default function HowItWorksPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-raed-green px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-raed-green-light transition-all"
               >
                 <HelpCircle className="h-4 w-4 text-raed-orange" />
-                <span>تصفح الأسئلة الشائعة</span>
+                <span>{t('how.s5.label1')}</span>
               </Link>
 
               <Link
@@ -382,7 +351,7 @@ export default function HowItWorksPage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-raed-green/20 bg-raed-cream px-5 py-3 text-xs sm:text-sm font-bold text-raed-green hover:bg-raed-green/5 transition-all"
               >
                 <ArrowLeft className="h-4 w-4 text-raed-orange" />
-                <span>المحاور الخمسة للتنمية</span>
+                <span>{t('how.s5.label2')}</span>
               </Link>
             </div>
           </div>

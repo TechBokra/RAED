@@ -27,10 +27,10 @@ export default async function AboutPage() {
         title={t('about.hero.title')}
         lead={t('about.hero.lead')}
       />
-      <FoundationsSection />
+      <FoundationsSection t={t} />
       <AdSlot page="about" />
-      <QualityAndCoachesSection />
-      <ExpansionSection />
+      <QualityAndCoachesSection t={t} />
+      <ExpansionSection t={t} />
     </MarketingShell>
   );
 }

@@ -2,9 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { signUpMemberAction } from '@/actions/auth';
-import { Footer } from '@/components/Footer';
 import { AuthForm } from '@/components/forms/AuthForm';
-import { Navbar } from '@/components/Navbar';
+import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { getSupportEmail } from '@/lib/support';
@@ -17,7 +16,7 @@ export default async function MemberSignUpPage() {
   const open = await isFeatureEnabled('members.signup_open');
   return (
     <div className="flex min-h-screen flex-col bg-raed-cream text-raed-green">
-      <Navbar />
+      <SiteNavbar />
       <main className="mx-auto w-full max-w-md flex-1 px-4 py-12">
         <h1 className="mb-2 text-3xl font-bold">إنشاء حساب مستخدم</h1>
         <p className="mb-4 leading-7 text-raed-green/70">
@@ -63,7 +62,7 @@ export default async function MemberSignUpPage() {
           </Link>
         </p>
       </main>
-      <Footer supportEmail={getSupportEmail()} />
+      <SiteFooter supportEmail={getSupportEmail()} />
     </div>
   );
 }
