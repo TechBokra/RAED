@@ -1,6 +1,8 @@
 import { Calendar, Clock, Video } from 'lucide-react';
 import Link from 'next/link';
 
+import { formatCairoWeekdayDateTime } from '@/lib/format';
+
 import type { UpcomingSessionData } from './types';
 
 export interface UpcomingSessionCardProps {
@@ -8,26 +10,6 @@ export interface UpcomingSessionCardProps {
   /** إن وُجد يصبح زر الانضمام رابطًا لصفحة الجلسة (تفتح الغرفة في نافذتها)، وإلا يبقى معطّلًا. */
   sessionHref?: string;
   rescheduleHref?: string;
-}
-
-function formatCairoDateTime(isoString: string): string {
-  try {
-    const date = new Date(isoString);
-    if (Number.isNaN(date.getTime())) {
-      return isoString;
-    }
-    return new Intl.DateTimeFormat('ar-EG', {
-      timeZone: 'Africa/Cairo',
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    }).format(date);
-  } catch {
-    return isoString;
-  }
 }
 
 export function UpcomingSessionCard({
@@ -54,7 +36,7 @@ export function UpcomingSessionCard({
     );
   }
 
-  const formattedDate = formatCairoDateTime(session.scheduledAt);
+  const formattedDate = formatCairoWeekdayDateTime(session.scheduledAt) || session.scheduledAt;
   const targetRescheduleHref = rescheduleHref ?? session.rescheduleHref;
 
   return (

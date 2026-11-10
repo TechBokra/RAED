@@ -1,27 +1,11 @@
 import { CheckCircle2, FileText, XCircle } from 'lucide-react';
 
+import { formatCairoWeekdayDate } from '@/lib/format';
+
 import type { WeeklyReportData } from './types';
 
 export interface WeeklyReportCardProps {
   report?: WeeklyReportData | null;
-}
-
-function formatCairoDate(isoString: string): string {
-  try {
-    const date = new Date(isoString);
-    if (Number.isNaN(date.getTime())) {
-      return isoString;
-    }
-    return new Intl.DateTimeFormat('ar-EG', {
-      timeZone: 'Africa/Cairo',
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    }).format(date);
-  } catch {
-    return isoString;
-  }
 }
 
 export function WeeklyReportCard({ report }: WeeklyReportCardProps) {
@@ -44,7 +28,7 @@ export function WeeklyReportCard({ report }: WeeklyReportCardProps) {
     );
   }
 
-  const formattedDate = formatCairoDate(report.sessionDate);
+  const formattedDate = formatCairoWeekdayDate(report.sessionDate) || report.sessionDate;
 
   return (
     <section

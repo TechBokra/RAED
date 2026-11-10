@@ -230,6 +230,8 @@ app ──► components ──► lib
 | لا تكرار: FormData، حالة النموذج، أخطاء القاعدة، معرّف المسار، أنماط الحقول، رسالة التحميل | اختبارات الاتساق في `tests/architecture.test.ts` | مفروضة |
 | `strict` وأنواع سليمة | `tsc --noEmit` | مفروضة |
 | `eqeqeq`، لا `console.log` | ESLint | مفروضة |
+| لا وعد (`Promise`) بلا انتظار أو `void` صريح؛ لا وعد حيث يُنتظر دالة عادية | ESLint بالأنواع (`no-floating-promises`، `no-misused-promises`) | مفروضة |
+| `package.json` يجبر `uuid` على نسخة آمنة (ثغرة في اعتمادية `exceljs`) | `overrides` + `bun audit` | مفروضة |
 | `app/` و`components/` لا يستوردان Supabase مباشرة | ESLint `no-restricted-imports` + اختبار معماري | مفروضة |
 | لا `throw new Error` في `actions/` | اختبار معماري | مفروضة |
 | كل جدول `public` عليه RLS في نفس الـmigration | اختبار معماري | مفروضة |

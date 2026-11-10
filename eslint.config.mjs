@@ -56,6 +56,19 @@ export default defineConfig([
     },
   },
   {
+    // وعد بلا انتظار = خطأ يضيع بصمت (إجراء لم يكتمل، تسجيل لم يُكتب). المقصود تركه يُكتب `void`.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    languageOptions: { parserOptions: { projectService: true } },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': [
+        'error',
+        { checksVoidReturn: { attributes: false } },
+      ],
+    },
+  },
+  {
     files: ['**/*.test.ts', 'tests/**/*.ts', 'src/lib/log.ts'],
     rules: { 'no-console': 'off' },
   },
