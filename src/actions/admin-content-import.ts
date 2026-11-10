@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { applyPlans, type KindResult } from '@/data/content-import-apply';
 import { planUpload, type StoredSheet, summarize } from '@/data/content-import-plan';
 import { requirePermission } from '@/lib/auth/session';
+import { kindById } from '@/lib/content-import/registry';
 import { readUpload } from '@/lib/content-import/workbook';
 import { dbFail } from '@/lib/db-errors';
 import { formFile, formString } from '@/lib/forms';
@@ -30,7 +31,12 @@ export async function previewContentImportAction(
   const file = formFile(formData, 'file');
   if (!file) return fail('اختر ملف Excel (.xlsx) أو CSV.');
 
-  const read = await readUpload(Buffer.from(await file.arrayBuffer()), file.name);
+  // من صفحة نوع بعينه: يُقرأ هذا النوع وحده. بلا نوع: رفع شامل لعدة أوراق.
+  const kindParam = formString(formData, 'kind');
+  const only = kindParam === '' ? undefined : kindById(kindParam)?.id;
+  if (kindParam !== '' && !only) return fail('نوع المحتوى غير معروف.');
+
+  const read = await readUpload(Buffer.from(await file.arrayBuffer()), file.name, only);
   if (!read.ok) return fail(read.message);
 
   const supabase = await createServerSupabase();

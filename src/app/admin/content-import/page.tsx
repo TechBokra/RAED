@@ -49,59 +49,33 @@ export default async function ContentImportPage() {
         </p>
       </div>
 
-      <section className={cardClass} aria-labelledby="places">
-        <h2 id="places" className="text-lg font-bold">
-          أماكن المحتوى التي تقبل الملفات
+      <section aria-labelledby="kinds">
+        <h2 id="kinds" className="text-lg font-bold">
+          اختر نوع المحتوى
         </h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <a className={smallSecondaryButton} href={link('all', 'template')}>
-            قالب كل الأنواع (ورقة لكل نوع)
-          </a>
-          <a className={smallSecondaryButton} href={link('all', 'current')}>
-            المحتوى الحالي كله
-          </a>
-          <a className={smallSecondaryButton} href={AUTHORING_HREF}>
-            قالب تأليف التحديات الاحتياطية (مع الناقص لكل جلسة)
-          </a>
-        </div>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[48rem] text-sm">
-            <thead className="text-start text-xs text-raed-green/70">
-              <tr>
-                <th className="py-2 text-start">النوع (اسم الورقة)</th>
-                <th className="py-2 text-start">أين يظهر</th>
-                <th className="py-2 text-start">عند الرفع</th>
-                <th className="py-2 text-start">تنزيل</th>
-              </tr>
-            </thead>
-            <tbody>
-              {KINDS.map((k) => (
-                <tr key={k.id} className="border-t border-raed-green/10 align-top">
-                  <td className="py-3 pe-3 font-semibold">{k.sheet}</td>
-                  <td className="py-3 pe-3">{k.appearsIn}</td>
-                  <td className="py-3 pe-3 text-raed-green/80">
-                    {k.gated
-                      ? 'يدخل مسودة، وتغيير مضمون المعتمد يعيده مسودة'
-                      : 'الجديد يدخل موقوفًا ما لم تكتب «نعم»'}
-                  </td>
-                  <td className="py-3">
-                    <div className="flex flex-wrap gap-2">
-                      <a className={smallSecondaryButton} href={link(k.id, 'template')}>
-                        قالب
-                      </a>
-                      <a className={smallSecondaryButton} href={link(k.id, 'current')}>
-                        الحالي
-                      </a>
-                      <a className={smallSecondaryButton} href={link(k.id, 'current', 'csv')}>
-                        CSV
-                      </a>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <p className="mt-1 text-sm text-raed-green/70">
+          لكل نوع صفحته: نموذج فارغ، والمحتوى الحالي كاملًا للمراجعة، ورفع الملف، ثم معاينة قبل
+          الاعتماد.
+        </p>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {KINDS.map((k) => (
+            <li key={k.id} className={`${cardClass} flex flex-col !p-5`}>
+              <h3 className="font-bold">{k.title}</h3>
+              <p className="mt-1 text-xs text-raed-green/70">تظهر في: {k.appearsIn}</p>
+              <p className="mt-2 text-xs text-raed-green/80">
+                {k.gated
+                  ? 'يدخل مسودة، وتغيير مضمون المعتمد يعيده مسودة'
+                  : 'الجديد يدخل موقوفًا ما لم تكتب «نعم»'}
+              </p>
+              <Link
+                href={`/admin/content-import/kind/${k.id}`}
+                className={`${smallSecondaryButton} mt-4 self-start`}
+              >
+                فتح صفحة النوع
+              </Link>
+            </li>
+          ))}
+        </ul>
         <details className="mt-4 text-sm">
           <summary className="cursor-pointer font-semibold text-raed-orange-deep">
             ما لا يُغذّى بالملفات عمدًا
@@ -116,11 +90,26 @@ export default async function ContentImportPage() {
         </details>
       </section>
 
-      <section className={cardClass} aria-labelledby="upload">
-        <h2 id="upload" className="text-lg font-bold">
-          رفع ملف
+      <section className={cardClass} aria-labelledby="bulk">
+        <h2 id="bulk" className="text-lg font-bold">
+          عدة أنواع في ملف واحد
         </h2>
-        <div className="mt-3 max-w-xl">
+        <p className="mt-1 text-sm text-raed-green/70">
+          للنسخ الاحتياطي الشامل أو لتحرير أكثر من نوع معًا: ملف Excel بورقة لكل نوع. الأفضل في
+          العمل اليومي أن تعمل من صفحة كل نوع على حدة.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a className={smallSecondaryButton} href={link('all', 'template')}>
+            قالب كل الأنواع
+          </a>
+          <a className={smallSecondaryButton} href={link('all', 'current')}>
+            المحتوى الحالي كله
+          </a>
+          <a className={smallSecondaryButton} href={AUTHORING_HREF}>
+            قالب تأليف التحديات الاحتياطية (مع الناقص لكل جلسة)
+          </a>
+        </div>
+        <div className="mt-4 max-w-xl">
           <ContentImportUploadForm action={previewContentImportAction} />
         </div>
       </section>

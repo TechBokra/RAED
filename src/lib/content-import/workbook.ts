@@ -101,8 +101,15 @@ function detectCsvKind(header: readonly string[]): AnyKind | null {
   return null;
 }
 
-/** يقرأ ملفًا مرفوعًا (xlsx بأوراق متعددة أو CSV لنوع واحد) إلى أوراق خام لم تُتحقق بعد. */
-export async function readUpload(buffer: Buffer, fileName: string): Promise<UploadRead> {
+/**
+ * يقرأ ملفًا مرفوعًا (xlsx بأوراق متعددة أو CSV لنوع واحد) إلى أوراق خام لم تُتحقق بعد.
+ * مع `only` (رفع من صفحة نوع بعينه) تُقرأ ورقة ذلك النوع فقط وتُتجاهل بقية الأوراق، ويُرفض CSV لنوع آخر.
+ */
+export async function readUpload(
+  buffer: Buffer,
+  fileName: string,
+  only?: KindId,
+): Promise<UploadRead> {
   if (buffer.length === 0) return { ok: false, message: 'الملف فارغ.' };
   if (buffer.length > MAX_FILE_BYTES) return { ok: false, message: 'الملف أكبر من 4 ميجا.' };
   const isZip = buffer[0] === 0x50 && buffer[1] === 0x4b;
@@ -125,7 +132,7 @@ export async function readUpload(buffer: Buffer, fileName: string): Promise<Uplo
     }
     for (const ws of wb.worksheets) {
       const kind = kindBySheet(ws.name);
-      if (!kind) {
+      if (!kind || (only && kind.id !== only)) {
         if (ws.name !== INSTRUCTIONS_SHEET && ws.name !== LISTS_SHEET) ignored.push(ws.name);
         continue;
       }
@@ -147,7 +154,15 @@ export async function readUpload(buffer: Buffer, fileName: string): Promise<Uplo
     }
     const records = parseCsv(text);
     const header = records[0]?.map((h) => cleanText(h)) ?? [];
-    const kind = detectCsvKind(header);
+    const detected = detectCsvKind(header);
+    const scoped = only ? KINDS.find((k) => k.id === only) : undefined;
+    if (scoped && detected && detected.id !== scoped.id) {
+      return {
+        ok: false,
+        message: `هذا الملف يبدو لنوع «${detected.sheet}» وليس «${scoped.sheet}». ارفعه من صفحة نوعه أو استعمل قالب «${scoped.sheet}».`,
+      };
+    }
+    const kind = detected ?? scoped;
     if (!kind) {
       return {
         ok: false,
@@ -162,6 +177,13 @@ export async function readUpload(buffer: Buffer, fileName: string): Promise<Uplo
     return { ok: false, message: 'الصيغة غير مدعومة: ارفع ملف .xlsx أو .csv.' };
   }
 
+  if (only && sheets.length === 0) {
+    const k = KINDS.find((x) => x.id === only);
+    return {
+      ok: false,
+      message: `لم أجد في الملف ورقة «${k?.sheet ?? only}». نزّل قالب هذا النوع من هذه الصفحة ولا تغيّر اسم الورقة.`,
+    };
+  }
   const total = sheets.reduce((n, s) => n + s.input.rows.length, 0);
   if (total > MAX_TOTAL_ROWS)
     return {

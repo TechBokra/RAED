@@ -29,14 +29,20 @@ export type ImportDetail = ImportListItem & {
 const STATUSES = ['previewed', 'applied', 'failed'] as const;
 const asStatus = (s: string): ImportListItem['status'] => STATUSES.find((x) => x === s) ?? 'failed';
 
-export async function getImportHistory(limit = 15): Promise<ImportListItem[] | null> {
+/** آخر عمليات الرفع؛ مع `kind` فقط ما يخص ذلك النوع (الدفعات الشاملة تدخل لكل نوع فيها). */
+export async function getImportHistory(
+  limit = 15,
+  kind?: string,
+): Promise<ImportListItem[] | null> {
   const supabase = await createServerSupabase();
   if (!supabase) return null;
-  const { data, error } = await supabase
+  let query = supabase
     .from('content_imports')
     .select('id, file_name, status, created_at, applied_at')
     .order('created_at', { ascending: false })
     .limit(limit);
+  if (kind) query = query.contains('summary', { kinds: [{ kind }] });
+  const { data, error } = await query;
   if (error) {
     log.error('getImportHistory failed', { code: error.code });
     return null;
