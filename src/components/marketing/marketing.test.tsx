@@ -6,9 +6,13 @@ import type { OfferingCardData } from '@/lib/offerings/types';
 
 // نموذج الاهتمام يستورد إجراء خادم؛ لا حاجة له في رسم الكتالوج ساكنًا.
 vi.mock('@/components/forms/OfferingInterestSlot', () => ({ OfferingInterestSlot: () => null }));
+vi.mock('@/components/site/SlotImage', () => ({ SlotImage: () => null }));
 vi.mock('@/components/marketing/WorkshopSessionsSlot', () => ({
   WorkshopSessionsSlot: () => null,
 }));
+
+import { HeroSection } from '@/components/HeroSection';
+import { makeTexts } from '@/lib/site-texts/resolve';
 
 import { HomePlansTeaser } from './HomePlansTeaser';
 import { PlanExplorer } from './PlanExplorer';
@@ -157,5 +161,21 @@ describe('WorkshopCatalog', () => {
     );
     expect(html).toContain('سجّل اهتمامك');
     expect(html).not.toContain('سجّل الدخول');
+  });
+});
+
+describe('النصوص المُدارة في الرئيسية', () => {
+  it('تظهر النصوص المعدَّلة المنشورة وتبقى الافتراضية لما عداها', () => {
+    const t = makeTexts(new Map([['home.hero.title', 'عنوان مُعدَّل']]));
+    const html = renderToStaticMarkup(<HeroSection t={t} />);
+    expect(html).toContain('عنوان مُعدَّل');
+    expect(html).toContain('الباقات والأسعار');
+  });
+
+  it('رمز السعر يُستبدل بقيمة مُبرَزة داخل نص الباقات المعدَّل', () => {
+    const t = makeTexts(new Map([['home.plans.with-price', 'ابتداءً من {{price}} للجلسة.']]));
+    const html = renderToStaticMarkup(<HomePlansTeaser plans={[plan({})]} t={t} />);
+    expect(html).toMatch(/ابتداءً من <strong[^>]*>.*<\/strong> للجلسة\./);
+    expect(html).not.toContain('{{price}}');
   });
 });

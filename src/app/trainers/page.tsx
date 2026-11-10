@@ -15,6 +15,7 @@ import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
 import { TrainerProfileCard } from '@/components/trainer/TrainerProfileCard';
 import { getPublicTrainers } from '@/data/public-trainers';
+import { getSiteTexts } from '@/data/site-texts';
 
 export const metadata: Metadata = {
   title: 'مدربو رائد: كيف نختارهم ونعتمدهم | رائد',
@@ -67,15 +68,16 @@ const AFTER = [
 ];
 
 export default async function TrainersPage() {
+  const t = await getSiteTexts();
   const trainers = await getPublicTrainers();
   return (
     <MarketingShell>
       <PageHero
         slot="heroTrainers"
         icon={<ShieldCheck aria-hidden="true" />}
-        eyebrow="المدربون"
-        title="من هو مدرب رائد؟ وكيف نعتمده؟"
-        lead="اعتماد المدرب في رائد داخلي: نختار المدربين ونقيّمهم ونعتمدهم بأنفسنا وفق دليل مكتوب، ولا نقدّمه كشهادة من جهة خارجية. نعرض هنا المعايير والخطوات كما هي."
+        eyebrow={t('trainers.hero.eyebrow')}
+        title={t('trainers.hero.title')}
+        lead={t('trainers.hero.lead')}
       />
 
       <section className="py-14 sm:py-20">

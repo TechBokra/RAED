@@ -2842,6 +2842,73 @@ export type Database = {
           },
         ];
       };
+      site_text_versions: {
+        Row: {
+          changed_at: string;
+          changed_by: string | null;
+          id: number;
+          is_active: boolean;
+          key: string;
+          value: string;
+        };
+        Insert: {
+          changed_at?: string;
+          changed_by?: string | null;
+          id?: number;
+          is_active: boolean;
+          key: string;
+          value: string;
+        };
+        Update: {
+          changed_at?: string;
+          changed_by?: string | null;
+          id?: number;
+          is_active?: boolean;
+          key?: string;
+          value?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'site_text_versions_changed_by_fkey';
+            columns: ['changed_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      site_texts: {
+        Row: {
+          is_active: boolean;
+          key: string;
+          updated_at: string;
+          updated_by: string | null;
+          value: string;
+        };
+        Insert: {
+          is_active?: boolean;
+          key: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          value: string;
+        };
+        Update: {
+          is_active?: boolean;
+          key?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+          value?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'site_texts_updated_by_fkey';
+            columns: ['updated_by'];
+            isOneToOne: false;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       site_settings: {
         Row: {
           is_public: boolean;

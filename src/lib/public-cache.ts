@@ -21,6 +21,7 @@ export const PUBLIC_TAGS = {
   contact: 'public:contact',
   settings: 'public:settings',
   trainers: 'public:trainers',
+  siteTexts: 'public:site-texts',
 } as const;
 
 export type PublicTag = (typeof PUBLIC_TAGS)[keyof typeof PUBLIC_TAGS];

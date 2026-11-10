@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { LegalDocument } from '@/components/legal/LegalDocument';
 import { getPlatformSettings } from '@/data/platform-settings';
+import { getSiteTextOverrides } from '@/data/site-texts';
 import { LEGAL_DOCS } from '@/lib/legal';
 
 const doc = LEGAL_DOCS['privacy'];
@@ -15,5 +16,11 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default async function Page() {
-  return <LegalDocument slug="privacy" settings={await getPlatformSettings()} />;
+  return (
+    <LegalDocument
+      slug="privacy"
+      settings={await getPlatformSettings()}
+      overrides={await getSiteTextOverrides()}
+    />
+  );
 }

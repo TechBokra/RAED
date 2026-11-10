@@ -1,7 +1,15 @@
 import type { Cells } from './cells';
 
 export type KindId =
-  'sessions' | 'challenges' | 'missions' | 'phrases' | 'seasons' | 'badges' | 'faq' | 'offerings';
+  | 'sessions'
+  | 'challenges'
+  | 'missions'
+  | 'phrases'
+  | 'seasons'
+  | 'badges'
+  | 'faq'
+  | 'offerings'
+  | 'pagetexts';
 
 export type Column = {
   key: string;

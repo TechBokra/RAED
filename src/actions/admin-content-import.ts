@@ -148,6 +148,7 @@ export async function applyContentImportAction(
   }
   invalidatePublic(PUBLIC_TAGS.faq);
   invalidatePublic(PUBLIC_TAGS.offerings);
+  invalidatePublic(PUBLIC_TAGS.siteTexts);
   if (!results)
     return fail('تعذّر إكمال التطبيق. أعد المعاينة وحاول مرة أخرى: الجزء المنجز لا يتكرر.');
   redirect(`/admin/content-import/${id}`);

@@ -32,4 +32,15 @@ describe('LegalDocument', () => {
     expect(html).toContain('+201111606577');
     expect(html).toContain('١٤ يومًا');
   });
+
+  it('يطبّق النص المعدَّل ويملأ رموز السياسة داخله', () => {
+    const html = renderToStaticMarkup(
+      <LegalDocument
+        slug="refund"
+        settings={{ whatsapp: null, ...DEFAULT_POLICY, refundFullDays: 14 }}
+        overrides={new Map([['legal.refund.title', 'سياسة الاسترداد خلال {{refundFullDays}}']])}
+      />,
+    );
+    expect(html).toContain('سياسة الاسترداد خلال ١٤ يومًا');
+  });
 });

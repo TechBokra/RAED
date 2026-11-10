@@ -11,6 +11,7 @@ import {
   formatInternational,
   type PlatformSettings,
 } from '@/lib/settings/platform';
+import { applyLegalTexts, type Overrides } from '@/lib/site-texts/resolve';
 import { getSupportEmail } from '@/lib/support';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
@@ -38,13 +39,19 @@ const dateFormat = new Intl.DateTimeFormat('ar-EG', {
 export function LegalDocument({
   slug,
   settings,
+  overrides,
 }: {
   slug: LegalSlug;
   /** إعدادات المنصة (تملأ أرقام السياسات ورقم واتساب). الافتراضي المثالي عند غيابها. */
   settings?: PlatformSettings;
+  /** نصوص الصفحات المعدَّلة المنشورة (تُطبَّق قبل ملء رموز السياسات). */
+  overrides?: Overrides;
 }) {
   const policy = settings ?? { whatsapp: null, ...DEFAULT_POLICY };
-  const doc = renderLegalDoc(LEGAL_DOCS[slug], policy);
+  const doc = renderLegalDoc(
+    overrides ? applyLegalTexts(LEGAL_DOCS[slug], overrides) : LEGAL_DOCS[slug],
+    policy,
+  );
   const supportEmail = getSupportEmail();
   const others = LEGAL_ORDER.filter((s) => s !== slug);
 

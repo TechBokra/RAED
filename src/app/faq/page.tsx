@@ -8,6 +8,7 @@ import { LoadError } from '@/components/ui/PageStates';
 import { getPublishedFaq } from '@/data/faq';
 import { getPublicWhatsapp } from '@/data/site-contact';
 import { getSiteSections } from '@/data/site-sections';
+import { getSiteTexts } from '@/data/site-texts';
 import { getSupportEmail } from '@/lib/support';
 
 import { FaqClient } from './FaqClient';
@@ -21,15 +22,16 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default async function FaqPage() {
+  const t = await getSiteTexts();
   if (!(await getSiteSections())['page.faq']) notFound();
   const [items, whatsapp] = await Promise.all([getPublishedFaq(), getPublicWhatsapp()]);
 
   return (
     <MarketingShell>
       <PageHero
-        eyebrow="إجابات واضحة وشفافة"
-        title="الأسئلة الشائعة"
-        lead="جمعنا لكم إجابات وافية عن آلية عمل الجلسات، الفئات العمرية، سياسات التأجيل والدفع، والالتزام بأمان وخصوصية الطفل."
+        eyebrow={t('faq.hero.eyebrow')}
+        title={t('faq.hero.title')}
+        lead={t('faq.hero.lead')}
         slot="heroFaq"
         icon={<HelpCircle aria-hidden="true" />}
       />

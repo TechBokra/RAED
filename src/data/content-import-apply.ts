@@ -10,6 +10,7 @@ import {
   type SessionValue,
 } from '@/lib/content-import/kinds/curriculum';
 import type { BadgeValue, PhraseValue, SeasonValue } from '@/lib/content-import/kinds/engagement';
+import type { PageTextValue } from '@/lib/content-import/kinds/pagetexts';
 import type { FaqValue, OfferingValue } from '@/lib/content-import/kinds/site';
 import type { KindPlan, PlannedRow } from '@/lib/content-import/plan';
 import type { KindId } from '@/lib/content-import/spec';
@@ -433,6 +434,43 @@ async function applyFaq(db: Db, plan: KindPlan, failed: Failure[]): Promise<Plan
   ).map((i) => i.row);
 }
 
+async function applyPageTexts(
+  db: Db,
+  plan: KindPlan,
+  userId: string,
+  failed: Failure[],
+): Promise<PlannedRow[]> {
+  const items: Item<{
+    key: string;
+    value: string;
+    is_active: boolean;
+    updated_by: string;
+    updated_at: string;
+  }>[] = [];
+  const now = new Date().toISOString();
+  for (const row of writable(plan)) {
+    const v = row.value as PageTextValue;
+    items.push({
+      row,
+      payload: {
+        key: v.key,
+        value: v.text,
+        is_active: v.active ?? false,
+        updated_by: userId,
+        updated_at: now,
+      },
+    });
+  }
+  return (
+    await writeItems(
+      'pagetexts',
+      items,
+      (p) => db.from('site_texts').upsert(p, { onConflict: 'key' }),
+      failed,
+    )
+  ).map((i) => i.row);
+}
+
 async function applyOfferings(db: Db, plan: KindPlan, failed: Failure[]): Promise<PlannedRow[]> {
   const items: Item<Record<string, unknown>>[] = [];
   for (const row of writable(plan)) {
@@ -493,6 +531,7 @@ export async function applyPlans(
     'badges',
     'faq',
     'offerings',
+    'pagetexts',
   ];
   for (const kind of order) {
     const plan = byKind.get(kind);
@@ -523,6 +562,9 @@ export async function applyPlans(
         break;
       case 'offerings':
         done = await applyOfferings(db, plan, failed);
+        break;
+      case 'pagetexts':
+        done = await applyPageTexts(db, plan, userId, failed);
         break;
     }
     results.push({

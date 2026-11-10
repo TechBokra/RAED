@@ -11,6 +11,7 @@ import { SlotImage } from '@/components/site/SlotImage';
 import { LoadError } from '@/components/ui/PageStates';
 import { getPublishedOfferings } from '@/data/offerings';
 import { getSiteSections } from '@/data/site-sections';
+import { getSiteTexts } from '@/data/site-texts';
 import { OTHER_GROUP } from '@/lib/offerings/catalog';
 import type { SiteImageKey } from '@/lib/site/image-slots';
 
@@ -34,6 +35,7 @@ const GROUP_VISUALS: Record<string, { slot: SiteImageKey; icon: ReactNode }> = {
 };
 
 export default async function WorkshopsPage() {
+  const t = await getSiteTexts();
   if (!(await getSiteSections())['page.workshops']) notFound();
   const offerings = await getPublishedOfferings();
 
@@ -42,9 +44,9 @@ export default async function WorkshopsPage() {
       <PageHero
         slot="heroWorkshops"
         icon={<GraduationCap aria-hidden="true" />}
-        eyebrow="الورش والاستشارات"
-        title="ورش قصيرة بمواعيد معلنة ومقاعد محدودة"
-        lead="إلى جانب الجلسات الأسبوعية، نقدّم ورشًا تدريبية في المحاور الخمسة وخدمات استشارية للأسر والمدارس. احجز مقعدك في الموعد المعلن، أو سجّل اهتمامك بورشة لم يُحدَّد موعدها بعد."
+        eyebrow={t('workshops.hero.eyebrow')}
+        title={t('workshops.hero.title')}
+        lead={t('workshops.hero.lead')}
       />
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

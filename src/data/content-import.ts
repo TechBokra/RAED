@@ -11,6 +11,7 @@ import type { PhraseValue, SeasonValue } from '@/lib/content-import/kinds/engage
 import type { ExistingRow } from '@/lib/content-import/plan';
 import type { KindId, Refs } from '@/lib/content-import/spec';
 import { log } from '@/lib/log';
+import { TEXT_SLOTS } from '@/lib/site-texts/slots';
 import { type createServerSupabase } from '@/lib/supabase/server';
 
 export type Db = NonNullable<Awaited<ReturnType<typeof createServerSupabase>>>;
@@ -355,6 +356,24 @@ const LOADERS: Record<KindId, Loader> = {
         active: r.is_published,
       },
     }));
+  },
+
+  async pagetexts(db) {
+    const rows = await fetchAll('pagetexts', (a, b) =>
+      db.from('site_texts').select('key, value, is_active').order('key').range(a, b),
+    );
+    if (!rows) return null;
+    const stored = new Map(rows.map((r) => [r.key, r]));
+    // كل موضع معروف في السجل يظهر، بنصه المعدَّل إن وُجد وإلا الافتراضي.
+    return TEXT_SLOTS.map((slot) => {
+      const o = stored.get(slot.key);
+      return {
+        id: slot.key,
+        reviewed: false,
+        status: o ? (o.is_active ? 'معدَّل منشور' : 'معدَّل غير منشور') : 'افتراضي الموقع',
+        value: { key: slot.key, text: o?.value ?? slot.text, active: o ? o.is_active : null },
+      };
+    });
   },
 
   async offerings(db) {
