@@ -9,35 +9,37 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-export function FoundationsSection() {
+import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
+
+export function FoundationsSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
   const coreValues = [
     {
-      title: 'الشمولية',
-      description: 'التنمية المتوازنة في المحاور الخمسة لضمان نمو متكامل غير مجتزأ.',
+      title: t('foundations.core-values.1.title'),
+      description: t('foundations.core-values.1.description'),
       icon: Layers,
       color: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     },
     {
-      title: 'التخصيص',
-      description: 'مراعاة الفروق الفردية وتقديم مسار تعليمي يلبي احتياجات وطبيعة كل طفل.',
+      title: t('foundations.core-values.2.title'),
+      description: t('foundations.core-values.2.description'),
       icon: SlidersHorizontal,
       color: 'bg-amber-50 text-amber-800 border-amber-200',
     },
     {
-      title: 'التفاعل والتحفيز',
-      description: 'التعلم بالممارسة والتجربة واللعب لخلق تجربة ممتعة ومستدامة تبني العادة.',
+      title: t('foundations.core-values.3.title'),
+      description: t('foundations.core-values.3.description'),
       icon: Gamepad2,
       color: 'bg-orange-50 text-orange-800 border-orange-200',
     },
     {
-      title: 'الأصالة والجودة',
-      description: 'محتوى عربي غني يتناسب مع هويتنا وقيمنا الثقافية، بمعايير تربوية رفيعة.',
+      title: t('foundations.core-values.4.title'),
+      description: t('foundations.core-values.4.description'),
       icon: ShieldCheck,
       color: 'bg-teal-50 text-teal-800 border-teal-200',
     },
     {
-      title: 'المتابعة والشفافية',
-      description: 'بناء شراكة قوية مع ولي الأمر من خلال التقارير الدورية والملاحظات المستمرة.',
+      title: t('foundations.core-values.5.title'),
+      description: t('foundations.core-values.5.description'),
       icon: HeartHandshake,
       color: 'bg-blue-50 text-blue-800 border-blue-200',
     },
@@ -50,14 +52,13 @@ export function FoundationsSection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3d2e]/10 px-3.5 py-1 text-xs font-bold text-[#0f3d2e]">
             <Sparkles className="h-3.5 w-3.5 text-[#e8892b]" />
-            <span>رؤيتنا وقيمنا</span>
+            <span>{t('foundations.s1.label1')}</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
-            الأسس والمرتكزات
+            {t('foundations.s1.title1')}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            تُبنى منهجية «رائد» على مجموعة من القيم والرؤى الراسخة التي توجه كل خطوة في عملية
-            التنمية، وتضمن تجربة أصيلة ومؤثرة.
+            {t('foundations.s1.text1')}
           </p>
         </div>
 
@@ -71,21 +72,24 @@ export function FoundationsSection() {
               </div>
               <div>
                 <span className="text-xs font-semibold tracking-wider text-[#e8892b] uppercase">
-                  الرؤية المستقبلية
+                  {t('foundations.s1.label2')}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold">رؤيتنا</h3>
+                <h3 className="text-xl sm:text-2xl font-bold">{t('foundations.s1.heading1')}</h3>
               </div>
             </div>
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/90">
-              تمكين جيل من القادة الواعين القادرين على التكيف والابتكار والنجاح في الحياة، من خلال
-              التنمية الشاملة التي ترتكز على القيم والأصالة.
+              {t('foundations.s1.text2')}
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs">
-              <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">جيل قيادي واعٍ</span>
               <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">
-                المرونة والابتكار
+                {t('foundations.s1.label3')}
               </span>
-              <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">الأصالة والقيم</span>
+              <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">
+                {t('foundations.s1.label4')}
+              </span>
+              <span className="rounded-lg bg-white/10 px-3 py-1 font-medium">
+                {t('foundations.s1.label5')}
+              </span>
             </div>
           </div>
 
@@ -97,24 +101,23 @@ export function FoundationsSection() {
               </div>
               <div>
                 <span className="text-xs font-semibold tracking-wider text-[#e8892b] uppercase">
-                  غاية العمل
+                  {t('foundations.s1.label6')}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold">رسالتنا</h3>
+                <h3 className="text-xl sm:text-2xl font-bold">{t('foundations.s1.heading2')}</h3>
               </div>
             </div>
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#0f3d2e]/90">
-              تقديم برامج تدريب رقمية فردية ومتكاملة للأطفال والمراهقين، تدمج بين التوجيه البشري
-              والتقنيات الحديثة، لتعزيز مهاراتهم الحياتية والاجتماعية والنفسية والدينية والصحية.
+              {t('foundations.s1.text3')}
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs">
               <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">
-                تدريب فردي مخصص
+                {t('foundations.s1.label7')}
               </span>
               <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">
-                دمج التوجيه البشري والتقنية
+                {t('foundations.s1.label8')}
               </span>
               <span className="rounded-lg bg-[#0f3d2e]/10 px-3 py-1 font-medium text-[#0f3d2e]">
-                تطوير المهارات الحياتية
+                {t('foundations.s1.label9')}
               </span>
             </div>
           </div>
@@ -123,10 +126,10 @@ export function FoundationsSection() {
         {/* Core Values */}
         <div className="mt-14">
           <div className="text-center mb-8">
-            <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">القيم الجوهرية الحاكمة</h3>
-            <p className="text-xs sm:text-sm text-[#0f3d2e]/70 mt-1">
-              المبادئ الخمسة التي تحكم كل تفاعل وجلسة وتحدٍّ داخل رائد
-            </p>
+            <h3 className="text-xl sm:text-2xl font-bold text-[#0f3d2e]">
+              {t('foundations.s1.heading3')}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#0f3d2e]/70 mt-1">{t('foundations.s1.text4')}</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

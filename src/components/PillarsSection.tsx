@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 
+import { bag, type TextBag } from '@/lib/site-texts/bag';
+
 interface PillarData {
   id: string;
   name: string;
@@ -34,160 +36,143 @@ interface PillarData {
   impactQuote: string;
 }
 
-export function PillarsSection() {
+export function PillarsSection({ texts }: { texts: TextBag }) {
+  const t = bag(texts);
   const pillars: PillarData[] = [
     {
       id: 'psychological',
-      name: 'المحور النفسي',
-      subtitle: 'الوعي الذاتي، المشاعر، والمرونة النفسية',
+      name: t('pillars-detail.pillars.1.name'),
+      subtitle: t('pillars-detail.pillars.1.subtitle'),
       icon: Brain,
       color: 'bg-emerald-50 text-[#0f3d2e]',
       borderColor: 'border-emerald-200',
       badgeBg: 'bg-emerald-100',
       badgeColor: 'text-emerald-900',
       accentHex: '#0f3d2e',
-      description:
-        'تعزيز الوعي الذاتي، إدارة المشاعر وتسميتها بدقة، بناء الثقة بالنفس، اكتساب المرونة النفسية، والتعامل الشجاع مع التحديات والإحباطات دون انكسار.',
+      description: t('pillars-detail.pillars.1.description'),
       competencies: [
-        'الوعي الذاتي وتسمية المشاعر بدقة',
-        'التحكم في الغضب وإدارة التوتر والانفعالات',
-        'بناء الثقة الواقعية بالنفس وتقدير الذات',
-        'المرونة النفسية وتقبّل الفشل كخطوة للتعلم',
-        'مواجهة المخاوف وتحدي منطقة الراحة',
+        t('pillars-detail.pillars.1.competencies.1'),
+        t('pillars-detail.pillars.1.competencies.2'),
+        t('pillars-detail.pillars.1.competencies.3'),
+        t('pillars-detail.pillars.1.competencies.4'),
+        t('pillars-detail.pillars.1.competencies.5'),
       ],
-      sessionFocus:
-        'يساعد المدرب الطفل على استكشاف مشاعره خلال مواقف الأسبوع الواقعية، وتحليل أسبابها عبر لعب الأدوار والأسئلة التأملية.',
+      sessionFocus: t('pillars-detail.pillars.1.session-focus'),
       dailyChallengeExample: {
-        title: 'تمرين «مرآة المشاعر»',
-        description: 'سجّل في دفترك ٣ مواقف أثارت انفعالك هذا الأسبوع وكيف استعدت هدوءك وتوازنك.',
+        title: t('pillars-detail.pillars.1.daily-challenge-example.title'),
+        description: t('pillars-detail.pillars.1.daily-challenge-example.description'),
         points: 15,
-        badge: 'شارة مستكشف النفس',
+        badge: t('pillars-detail.pillars.1.daily-challenge-example.badge'),
       },
-      impactQuote:
-        'الطفل الذي يعرف مشاعره ويتحكم بها يملك درعاً يحميه من التنمر والتردد مدى الحياة.',
+      impactQuote: t('pillars-detail.pillars.1.impact-quote'),
     },
     {
       id: 'social',
-      name: 'المحور الاجتماعي',
-      subtitle: 'التواصل الفعّال، القيادة، وحل النزاعات',
+      name: t('pillars-detail.pillars.2.name'),
+      subtitle: t('pillars-detail.pillars.2.subtitle'),
       icon: Users,
       color: 'bg-amber-50 text-amber-900',
       borderColor: 'border-amber-200',
       badgeBg: 'bg-amber-100',
       badgeColor: 'text-amber-900',
       accentHex: '#e8892b',
-      description:
-        'تطوير مهارات التواصل الإنساني، بناء العلاقات الصحية مع الأقران والأسرة، مهارات حل النزاعات بالحوار، ممارسة القيادة المسؤولة، والمشاركة المجتمعية الإيجابية.',
+      description: t('pillars-detail.pillars.2.description'),
       competencies: [
-        'الاستماع النشط واحترام وجهات النظر الأخرى',
-        'التعبير عن الرأي بلباقة وبدون عدوانية',
-        'حل الخلافات ومهارات التفاوض الذكي',
-        'المبادرة والقيادة وروح العمل الجماعي',
-        'العطاء والتطوع وخدمة المحيط والأسرة',
+        t('pillars-detail.pillars.2.competencies.1'),
+        t('pillars-detail.pillars.2.competencies.2'),
+        t('pillars-detail.pillars.2.competencies.3'),
+        t('pillars-detail.pillars.2.competencies.4'),
+        t('pillars-detail.pillars.2.competencies.5'),
       ],
-      sessionFocus:
-        'محاكاة مواقف اجتماعية مثل التعرف على أصدقاء جدد، أو التعامل مع خلاف في الملعب، وتدريب الطفل على اتخاذ موقف متزن.',
+      sessionFocus: t('pillars-detail.pillars.2.session-focus'),
       dailyChallengeExample: {
-        title: 'مبادرة «صانع الوفاق»',
-        description:
-          'استمع اليوم باهتمام كامل لأحد أفراد أسرتك دون مقاطعة، ثم لخّص ما قاله بابتسامة.',
+        title: t('pillars-detail.pillars.2.daily-challenge-example.title'),
+        description: t('pillars-detail.pillars.2.daily-challenge-example.description'),
         points: 20,
-        badge: 'وسام المستمع البارع',
+        badge: t('pillars-detail.pillars.2.daily-challenge-example.badge'),
       },
-      impactQuote:
-        'المهارات الاجتماعية تصنع قائداً محبوباً يحسن التعامل مع الناس ويبني شبكة دعم حقيقية.',
+      impactQuote: t('pillars-detail.pillars.2.impact-quote'),
     },
     {
       id: 'values',
-      name: 'المحور الديني والقيمي',
-      subtitle: 'الأخلاق، الهوية، الأمانة، والمسؤولية',
+      name: t('pillars-detail.pillars.3.name'),
+      subtitle: t('pillars-detail.pillars.3.subtitle'),
       icon: ShieldCheck,
       color: 'bg-teal-50 text-teal-900',
       borderColor: 'border-teal-200',
       badgeBg: 'bg-teal-100',
       badgeColor: 'text-teal-900',
       accentHex: '#185c46',
-      description:
-        'ترسيخ القيم الأخلاقية الأصيلة، الاعتزاز بالهوية العربية والإسلامية، تنمية حس المسؤولية الفردية والاجتماعية، والالتزام بالصدق والأمانة والوفاء بالمبادئ الإيجابية. هذا المحور مبني على المرجعية الإسلامية، ويُقدَّم بأسلوب تربوي هادئ يناسب عمر الطفل.',
+      description: t('pillars-detail.pillars.3.description'),
       competencies: [
-        'الصدق والأمانة في القول والعمل',
-        'بر الوالدين وحسن معاملة الكبار والصغار',
-        'الاعتزاز بالهوية وثقافة الأمة',
-        'استشعار مراقبة الذات ودافع الضمير الداخلي',
-        'الوفاء بالعهود والشعور بالمسؤولية المجتمعية',
+        t('pillars-detail.pillars.3.competencies.1'),
+        t('pillars-detail.pillars.3.competencies.2'),
+        t('pillars-detail.pillars.3.competencies.3'),
+        t('pillars-detail.pillars.3.competencies.4'),
+        t('pillars-detail.pillars.3.competencies.5'),
       ],
-      sessionFocus:
-        'استخلاص الدروس من قصص وسير القدوة الملهمة، وربط المبادئ الأخلاقية بسلوكيات الطفل اليومية في البيت والمدرسة.',
+      sessionFocus: t('pillars-detail.pillars.3.session-focus'),
       dailyChallengeExample: {
-        title: 'موقف «أمانة السر والعهد»',
-        description:
-          'سيناريو تفاعلي: ماذا تفعل لو وجدت أداة لزميلك دون أن يراك أحد؟ اختر التصرف القيمي الأمثل.',
+        title: t('pillars-detail.pillars.3.daily-challenge-example.title'),
+        description: t('pillars-detail.pillars.3.daily-challenge-example.description'),
         points: 15,
-        badge: 'شارة الصادق الأمين',
+        badge: t('pillars-detail.pillars.3.daily-challenge-example.badge'),
       },
-      impactQuote:
-        'القيم هي البوصلة الثابتة؛ إذا ترسخت داخل الطفل، قادته تلقائياً للاختيار الصحيح حتى حين يغيب الرقيب.',
+      impactQuote: t('pillars-detail.pillars.3.impact-quote'),
     },
     {
       id: 'health',
-      name: 'المحور الصحي',
-      subtitle: 'العادات البدنية والذهنية، التغذية، والنشاط',
+      name: t('pillars-detail.pillars.4.name'),
+      subtitle: t('pillars-detail.pillars.4.subtitle'),
       icon: Activity,
       color: 'bg-rose-50 text-rose-900',
       borderColor: 'border-rose-200',
       badgeBg: 'bg-rose-100',
       badgeColor: 'text-rose-900',
       accentHex: '#be123c',
-      description:
-        'غرس العادات الصحية المستدامة جسدياً وذهنياً، التغذية السليمة، النظافة الشخصية، إدارة وقت الشاشات، وأهمية النشاط البدني والحيوية اليومية.',
+      description: t('pillars-detail.pillars.4.description'),
       competencies: [
-        'تنظيم النوم والاستيقاظ المبكر بنشاط',
-        'التغذية الصحية المتوازنة وشرب الماء الكافي',
-        'التوازن بين الأجهزة الذكية والحركة الواقعية',
-        'المحافظة على النظافة وترتيب البيئة المحيطة',
-        'ممارسة نشاط حركي أو رياضي منتظم',
+        t('pillars-detail.pillars.4.competencies.1'),
+        t('pillars-detail.pillars.4.competencies.2'),
+        t('pillars-detail.pillars.4.competencies.3'),
+        t('pillars-detail.pillars.4.competencies.4'),
+        t('pillars-detail.pillars.4.competencies.5'),
       ],
-      sessionFocus:
-        'مراجعة روتين الطفل اليومي، ووضع خطة عملية بالتعاون معه لاكتساب عادة صحية جديدة خطوة بخطوة.',
+      sessionFocus: t('pillars-detail.pillars.4.session-focus'),
       dailyChallengeExample: {
-        title: 'ساعة الحيوية «بدون شاشات»',
-        description:
-          'ابتعد عن أي شاشة لمدة ساعة كاملة بعد العصر واستبدلها بنشاط حركي أو قراءة كتاب.',
+        title: t('pillars-detail.pillars.4.daily-challenge-example.title'),
+        description: t('pillars-detail.pillars.4.daily-challenge-example.description'),
         points: 15,
-        badge: 'وسام الطاقة الذهبية',
+        badge: t('pillars-detail.pillars.4.daily-challenge-example.badge'),
       },
-      impactQuote:
-        'العقل السليم في الجسم السليم؛ لا يمكن لطفل أن يُبدع وينجز وهو مجهد بدنياً أو مستهلك ذهنياً أمام الشاشات.',
+      impactQuote: t('pillars-detail.pillars.4.impact-quote'),
     },
     {
       id: 'personal',
-      name: 'المحور الشخصي',
-      subtitle: 'التفكير النقدي، حل المشكلات، وإدارة الوقت',
+      name: t('pillars-detail.pillars.5.name'),
+      subtitle: t('pillars-detail.pillars.5.subtitle'),
       icon: UserCheck,
       color: 'bg-indigo-50 text-indigo-900',
       borderColor: 'border-indigo-200',
       badgeBg: 'bg-indigo-100',
       badgeColor: 'text-indigo-900',
       accentHex: '#4338ca',
-      description:
-        'تنمية مهارات التفكير النقدي والتحليلي، مهارات حل المشكلات المنهجية، اتخاذ القرارات السليمة، تنظيم الوقت الذاتي، وتحديد الأهداف ومتابعة إنجازها.',
+      description: t('pillars-detail.pillars.5.description'),
       competencies: [
-        'التفكير النقدي وعدم قبول المعلومات بسذاجة',
-        'خطوات حل المشكلات المعقدة وتقسيمها',
-        'اتخاذ القرارات وتحمل مسؤولية الاختيار',
-        'إدارة الوقت وترتيب الأولويات اليومية',
-        'وضع الأهداف الذكية (SMART) ومتابعة التقدم',
+        t('pillars-detail.pillars.5.competencies.1'),
+        t('pillars-detail.pillars.5.competencies.2'),
+        t('pillars-detail.pillars.5.competencies.3'),
+        t('pillars-detail.pillars.5.competencies.4'),
+        t('pillars-detail.pillars.5.competencies.5'),
       ],
-      sessionFocus:
-        'تدريب الطالب على تخطيط أسبوعه الدراسي والمهاري، وتفكيك مشكلة واقعية واجهته إلى خيارات وبدائل.',
+      sessionFocus: t('pillars-detail.pillars.5.session-focus'),
       dailyChallengeExample: {
-        title: 'خريطة «أهدافي للأسبوع»',
-        description: 'حدد هدفين رئيسيين لهذا الأسبوع وضع لكل منهما ٣ خطوات تنفيذية محددة بوقت.',
+        title: t('pillars-detail.pillars.5.daily-challenge-example.title'),
+        description: t('pillars-detail.pillars.5.daily-challenge-example.description'),
         points: 20,
-        badge: 'وسام المخطط الماهر',
+        badge: t('pillars-detail.pillars.5.daily-challenge-example.badge'),
       },
-      impactQuote:
-        'مهارات التفكير وإدارة الذات هي التي تحول الطفل من متلقٍ سلبي إلى صانع أثر ومبادر.',
+      impactQuote: t('pillars-detail.pillars.5.impact-quote'),
     },
   ];
 
@@ -203,14 +188,13 @@ export function PillarsSection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#e8892b]/15 px-3.5 py-1 text-xs font-bold text-[#e8892b]">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>منهجية رائد</span>
+            <span>{t('pillars-detail.s1.label1')}</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
-            المحاور الأساسية للتنمية (الركائز الخمس)
+            {t('pillars-detail.s1.title1')}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            تعتمد منهجية «رائد» على خمسة محاور رئيسية تكاملية تعمل معاً كمنظومة متناغمة لتكوين شخصية
-            متوازنة، قوية ومستقرة للأطفال والمراهقين.
+            {t('pillars-detail.s1.text1')}
           </p>
         </div>
 
@@ -271,7 +255,7 @@ export function PillarsSection() {
               <div>
                 <h4 className="text-sm font-bold text-[#0f3d2e] mb-3 flex items-center gap-2">
                   <Check className="h-4 w-4 text-[#e8892b]" />
-                  <span>الكفاءات والمهارات المستهدفة في هذا المحور:</span>
+                  <span>{t('pillars-detail.s1.label2')}</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {activePillar.competencies.map((comp) => (
@@ -300,7 +284,7 @@ export function PillarsSection() {
               <div className="rounded-2xl border border-[#0f3d2e]/15 bg-[#faf8f5] p-5 shadow-xs">
                 <div className="flex items-center gap-2.5 text-[#0f3d2e] font-bold text-sm mb-2">
                   <div className="h-2 w-2 rounded-full bg-[#0f3d2e]" />
-                  <span>تطبيق المحور في جلسة المدرب الأسبوعية:</span>
+                  <span>{t('pillars-detail.s1.label3')}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#0f3d2e]/80 leading-relaxed">
                   {activePillar.sessionFocus}
@@ -312,10 +296,10 @@ export function PillarsSection() {
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-bold text-[#e8892b] flex items-center gap-1.5">
                     <Sparkles className="h-3.5 w-3.5" />
-                    <span>نموذج التحدي اليومي داخل المنصة</span>
+                    <span>{t('pillars-detail.s1.label4')}</span>
                   </span>
                   <span className="rounded-full bg-[#e8892b]/20 px-2.5 py-0.5 text-xs font-bold text-[#e8892b]">
-                    +{activePillar.dailyChallengeExample.points} نقطة
+                    +{activePillar.dailyChallengeExample.points} {t('pillars-detail.s1.label5')}
                   </span>
                 </div>
                 <h5 className="text-sm font-bold text-[#0f3d2e]">
@@ -325,7 +309,7 @@ export function PillarsSection() {
                   {activePillar.dailyChallengeExample.description}
                 </p>
                 <div className="mt-4 pt-3 border-t border-[#0f3d2e]/10 flex items-center justify-between text-xs font-semibold text-[#0f3d2e]/90">
-                  <span>المكافأة المستحقة:</span>
+                  <span>{t('pillars-detail.s1.label6')}</span>
                   <span className="rounded-md bg-[#0f3d2e]/10 px-2 py-1 text-[#0f3d2e]">
                     🎖️ {activePillar.dailyChallengeExample.badge}
                   </span>
@@ -335,10 +319,7 @@ export function PillarsSection() {
               {/* Interconnection Banner */}
               <div className="rounded-xl bg-[#0f3d2e] p-4 text-white text-xs leading-relaxed flex items-center gap-3">
                 <Compass className="h-5 w-5 text-[#e8892b] shrink-0" />
-                <p>
-                  المحاور الخمسة متضافرة؛ تفوق الطفل في محور يعزز تقدمه في باقي المحاور بتوجيه
-                  المدرب.
-                </p>
+                <p>{t('pillars-detail.s1.text2')}</p>
               </div>
             </div>
           </div>

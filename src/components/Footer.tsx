@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
 import { formatInternational } from '@/lib/settings/platform';
+import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 interface FooterProps {
@@ -13,7 +14,12 @@ interface FooterProps {
   hiddenHrefs?: readonly string[];
 }
 
-export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: FooterProps) {
+export function Footer({
+  t = DEFAULT_TEXTS,
+  supportEmail,
+  whatsapp = null,
+  hiddenHrefs = [],
+}: FooterProps & { t?: Texts }) {
   return (
     <footer id="footer" className="bg-raed-green text-white pt-14 pb-12 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -24,25 +30,24 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-raed-orange">
                 <Compass className="h-5 w-5" />
               </div>
-              <span className="text-2xl font-bold tracking-tight">رائد</span>
+              <span className="text-2xl font-bold tracking-tight">{t('footer.top.label1')}</span>
             </Link>
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-sm">
-              منهجية رائد للتدريب والتنمية — منظومة تربوية متكاملة لبناء شخصية متوازنة وقوية وملهمة
-              للأطفال والمراهقين في العالم العربي.
+              {t('footer.top.text1')}
             </p>
             <div className="flex items-center gap-2 text-xs text-raed-orange-deep font-medium pt-1">
               <Shield className="h-4 w-4" />
-              <span>حماية خصوصية وبيانات الأطفال والمراهقين التزام مطلق</span>
+              <span>{t('footer.top.label2')}</span>
             </div>
           </div>
 
           {/* Platform Pages */}
           <div className="md:col-span-3 space-y-3">
-            <h2 className="text-sm font-bold text-raed-orange-deep">روابط المنصة</h2>
+            <h2 className="text-sm font-bold text-raed-orange-deep">{t('footer.top.title1')}</h2>
             <ul className="space-y-2 text-xs text-white/75">
               <li>
                 <Link href="/" className="inline-block py-2 hover:text-white transition-colors">
-                  الصفحة الرئيسية
+                  {t('footer.top.link1')}
                 </Link>
               </li>
               <li>
@@ -50,7 +55,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   href="/about"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
-                  عن رائد
+                  {t('footer.top.link2')}
                 </Link>
               </li>
               <li>
@@ -58,7 +63,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   href="/pillars"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
-                  المحاور الخمسة للتنمية
+                  {t('footer.top.link3')}
                 </Link>
               </li>
               <li>
@@ -66,7 +71,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   href="/how-it-works"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
-                  كيف تعمل الجلسات
+                  {t('footer.top.link4')}
                 </Link>
               </li>
               <li>
@@ -74,7 +79,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   href="/assessment"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
-                  رحلة التقييم المبدئي
+                  {t('footer.top.link5')}
                 </Link>
               </li>
               <li>
@@ -82,7 +87,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   href="/pricing"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
-                  الباقات والأسعار
+                  {t('footer.top.link6')}
                 </Link>
               </li>
               {hiddenHrefs.includes('/faq') ? null : (
@@ -91,7 +96,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                     href="/faq"
                     className="inline-block py-2 hover:text-white transition-colors"
                   >
-                    الأسئلة الشائعة
+                    {t('footer.top.link7')}
                   </Link>
                 </li>
               )}
@@ -100,7 +105,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   href="/trainers"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
-                  مدربو رائد
+                  {t('footer.top.link8')}
                 </Link>
               </li>
               <li>
@@ -108,7 +113,7 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   href="/become-a-trainer"
                   className="inline-block py-2 hover:text-white transition-colors"
                 >
-                  انضم كمدرب
+                  {t('footer.top.link9')}
                 </Link>
               </li>
             </ul>
@@ -116,11 +121,8 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
 
           {/* Contact & Support */}
           <div className="md:col-span-4 space-y-3">
-            <h2 className="text-sm font-bold text-raed-orange-deep">التواصل والدعم</h2>
-            <p className="text-xs text-white/75 leading-relaxed">
-              يسعدنا الإجابة عن استفسارات أولياء الأمور والمدربين، وبحث الشراكات المؤسسية مع المدارس
-              والمراكز التربوية.
-            </p>
+            <h2 className="text-sm font-bold text-raed-orange-deep">{t('footer.top.title2')}</h2>
+            <p className="text-xs text-white/75 leading-relaxed">{t('footer.top.text2')}</p>
 
             {whatsapp || supportEmail ? (
               <div className="flex flex-col items-start gap-2 pt-2">
@@ -133,7 +135,8 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                   >
                     <MessageCircle className="h-4 w-4 text-raed-orange" />
                     <span>
-                      واتساب: <span dir="ltr">{formatInternational(whatsapp)}</span>
+                      {t('footer.top.label3')}{' '}
+                      <span dir="ltr">{formatInternational(whatsapp)}</span>
                     </span>
                   </a>
                 ) : null}
@@ -143,27 +146,27 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
                     className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 transition-all border border-white/15"
                   >
                     <Mail className="h-4 w-4 text-raed-orange" />
-                    <span>تواصل عبر البريد: {supportEmail}</span>
+                    <span>
+                      {t('footer.top.label4')} {supportEmail}
+                    </span>
                   </a>
                 ) : null}
               </div>
             ) : (
               <div className="pt-2">
                 <span className="inline-block rounded-xl bg-white/10 px-3.5 py-2 text-xs text-white/80 border border-white/10">
-                  الموقع قيد التجهيز وسيُعلن عن قنوات التواصل فور الإطلاق الرسمي.
+                  {t('footer.top.label5')}
                 </span>
               </div>
             )}
 
-            <div className="text-[11px] text-white/60 pt-2">
-              توقيت المنصة المعتمد: توقيت القاهرة الرسمي
-            </div>
+            <div className="text-[11px] text-white/60 pt-2">{t('footer.top.text3')}</div>
           </div>
         </div>
 
         {/* Legal */}
         <nav
-          aria-label="السياسات"
+          aria-label={t('footer.top.a11y1')}
           className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 text-xs text-white/75"
         >
           {LEGAL_ORDER.map((slug) => (
@@ -180,21 +183,21 @@ export function Footer({ supportEmail, whatsapp = null, hiddenHrefs = [] }: Foot
         {/* Bottom Bar */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
-            © {new Date().getFullYear()} منصة رائد، إحدى منصات{' '}
+            © {new Date().getFullYear()} {t('footer.top.text4')}{' '}
             <a
               href="https://www.tech-bokra.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-white/80 underline underline-offset-2 hover:text-white"
             >
-              تيك بكرة للحلول البرمجية المتكاملة
+              {t('footer.top.link10')}
             </a>
-            . جميع الحقوق محفوظة وفق منهجية رائد للتدريب والتنمية.
+            {t('footer.top.text5')}
           </div>
           <div className="flex items-center gap-4 text-[11px]">
-            <span>تدريب مهاري وتربوي متوازن</span>
+            <span>{t('footer.top.label6')}</span>
             <span>•</span>
-            <span>لا استبدال للعلاج الطبي</span>
+            <span>{t('footer.top.label7')}</span>
           </div>
         </div>
       </div>

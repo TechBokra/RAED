@@ -7,84 +7,78 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-export function QualityAndCoachesSection() {
+import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
+
+export function QualityAndCoachesSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
   const contentPillars = [
     {
-      title: 'فريق التخصص متعدد المجالات',
-      description:
-        'يطوّر المحتوى نخبة متكاملة من الخبراء في علم نفس الطفل، المناهج والتربية، علم الاجتماع، والعلوم الشرعية والصحية.',
+      title: t('quality.content-pillars.1.title'),
+      description: t('quality.content-pillars.1.description'),
       icon: GraduationCap,
     },
     {
-      title: 'الملاءمة الثقافية الأصيلة',
-      description:
-        'محتوى صُمم من الصفر ليلائم الهوية والواقع والقيم الثقافية والاجتماعية للعالم العربي دون استيراد غير منضبط.',
+      title: t('quality.content-pillars.2.title'),
+      description: t('quality.content-pillars.2.description'),
       icon: ShieldCheck,
     },
     {
-      title: 'التدرج والعمق العمري',
-      description:
-        'مستويات مدرجة بدقة تتناسب مع كل مرحلة نمائية، تتطور تدريجياً في المفاهيم والتعقيد كلما نما الطفل ونضج.',
+      title: t('quality.content-pillars.3.title'),
+      description: t('quality.content-pillars.3.description'),
       icon: BarChart3,
     },
     {
-      title: 'تنوع الوسائل والأساليب',
-      description:
-        'مزيج حي من القصص الهادفة، دراسات الحالة، التحديات العملية، ولعب الأدوار لضمان تفاعل حقيقي وممتع.',
+      title: t('quality.content-pillars.4.title'),
+      description: t('quality.content-pillars.4.description'),
       icon: BookOpen,
     },
   ];
 
   const monitoringItems = [
     {
-      title: 'تقارير دورية لأولياء الأمور',
-      description:
-        'تقارير متابعة دورية وشفافة توضح إنجازات الطفل، المحاور التي أتقنها، التحديات التي واجهته، وتوصيات للمتابعة والتطبيق في المنزل.',
-      tag: 'شراكة بيت ومنصة',
+      title: t('quality.monitoring-items.1.title'),
+      description: t('quality.monitoring-items.1.description'),
+      tag: t('quality.monitoring-items.1.tag'),
     },
     {
-      title: 'ملاحظة المدرب بعد كل جلسة',
-      description:
-        'تسجيل مهني فوري لملاحظات المدرب وسلوك الطفل وتفاعله بعد نهاية كل جلسة أسبوعية، لبناء تراكم تاريخي دقيق.',
-      tag: 'متابعة لحظية',
+      title: t('quality.monitoring-items.2.title'),
+      description: t('quality.monitoring-items.2.description'),
+      tag: t('quality.monitoring-items.2.tag'),
     },
     {
-      title: 'جلسات تقييم دورية للطفل',
-      description:
-        'محطات تقييمية خفيفة غير ضاغطة وممتعة كل بضعة أسابيع لقياس التطبيق العملي للمهارات لا مجرد الحفظ النظري.',
-      tag: 'قياس الأثر الواقعي',
+      title: t('quality.monitoring-items.3.title'),
+      description: t('quality.monitoring-items.3.description'),
+      tag: t('quality.monitoring-items.3.tag'),
     },
     {
-      title: 'دائرة التغذية الراجعة المستمرة',
-      description:
-        'استقبال الملاحظات والأفكار من الأطفال وأولياء الأمور والمدربين بانتظام للتطوير المستمر للمحتوى والمنصة.',
-      tag: 'تحسين مستمر',
+      title: t('quality.monitoring-items.4.title'),
+      description: t('quality.monitoring-items.4.description'),
+      tag: t('quality.monitoring-items.4.tag'),
     },
   ];
 
   const coachCriteria = [
     {
-      title: 'معايير الاختيار الصارمة',
+      title: t('quality.coach-criteria.1.title'),
       points: [
-        'مؤهلات أكاديمية وتخصصية في التربية أو علم النفس أو الإرشاد الأسري',
-        'خبرة عملية موثقة ومباشرة في التعامل مع الأطفال والمراهقين',
-        'سمات شخصية استثنائية: الصبر، الإنصات الدافئ، والقدرة على الإلهام والتحفيز',
+        t('quality.coach-criteria.1.points.1'),
+        t('quality.coach-criteria.1.points.2'),
+        t('quality.coach-criteria.1.points.3'),
       ],
     },
     {
-      title: 'برنامج الإعداد والتدريب المتخصص',
+      title: t('quality.coach-criteria.2.title'),
       points: [
-        'برنامج تدريبي مكثف وإلزامي على منهجية «رائد» التفصيلية ومحاورها الخمسة',
-        'تدريب عملي على بروتوكولات الأمان الرقمي وحماية الطفل',
-        'إتقان أدوات المنصة (لوحة التقارير، غرفة الفيديو التفاعلية، وتوجيه التحديات)',
+        t('quality.coach-criteria.2.points.1'),
+        t('quality.coach-criteria.2.points.2'),
+        t('quality.coach-criteria.2.points.3'),
       ],
     },
     {
-      title: 'الإشراف التربوي والدعم الدائم',
+      title: t('quality.coach-criteria.3.title'),
       points: [
-        'إشراف ومراجعة عشوائية لجلسات التدريب لضمان أعلى معايير الجودة والالتزام',
-        'جلسات دورية لمناقشة الحالات الصعبة وتبادل الخبرات بين فريق المدربين',
-        'بروتوكول تصعيد فوري ومباشر لأي إشارات مقلقة أو قضايا تمس سلامة الطفل',
+        t('quality.coach-criteria.3.points.1'),
+        t('quality.coach-criteria.3.points.2'),
+        t('quality.coach-criteria.3.points.3'),
       ],
     },
   ];
@@ -96,14 +90,13 @@ export function QualityAndCoachesSection() {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f3d2e]/10 px-3.5 py-1 text-xs font-bold text-[#0f3d2e]">
             <Sparkles className="h-3.5 w-3.5 text-[#e8892b]" />
-            <span>البنود السادس والسابع والثامن</span>
+            <span>{t('quality.s1.label1')}</span>
           </div>
           <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#0f3d2e]">
-            جودة المحتوى والمتابعة ومعايير المدربين
+            {t('quality.s1.title1')}
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[#0f3d2e]/75 leading-relaxed">
-            المنهجية القوية تحتاج إلى محتوى أصيل ومدربين مؤهلين ونظام متابعة شفاف، لضمان أعلى معايير
-            الأمان التربوي والتأثير المستدام.
+            {t('quality.s1.text1')}
           </p>
         </div>
 
@@ -111,7 +104,7 @@ export function QualityAndCoachesSection() {
         <div className="mt-14">
           <h3 className="text-lg sm:text-xl font-bold text-[#0f3d2e] mb-6 flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-[#e8892b]" />
-            <span>معايير تطوير المحتوى التعليمي والتربوي</span>
+            <span>{t('quality.s1.label2')}</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -137,14 +130,11 @@ export function QualityAndCoachesSection() {
         <div className="mt-16 rounded-3xl bg-linear-to-br from-[#0f3d2e] to-[#09261c] p-7 sm:p-10 text-white shadow-lg">
           <div className="max-w-3xl mb-8">
             <span className="text-xs font-semibold uppercase text-[#e8892b] tracking-wider">
-              حجر الزاوية في رائد
+              {t('quality.s1.label3')}
             </span>
-            <h3 className="text-xl sm:text-3xl font-extrabold mt-1">
-              منهجية اختيار وتدريب واعتماد المدربين
-            </h3>
+            <h3 className="text-xl sm:text-3xl font-extrabold mt-1">{t('quality.s1.heading1')}</h3>
             <p className="mt-3 text-xs sm:text-sm text-white/80 leading-relaxed">
-              المدرب في «رائد» ليس مجرد ملقن، بل هو قدوة وموجه وداعم يبني جسور الثقة مع الطفل. لذلك
-              نطبق معايير انتقاء صارمة لا تقبل التنازل:
+              {t('quality.s1.text2')}
             </p>
           </div>
 
@@ -155,7 +145,10 @@ export function QualityAndCoachesSection() {
                 className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-xs font-bold text-[#e8892b] mb-1">المرحلة ٠{idx + 1}</div>
+                  <div className="text-xs font-bold text-[#e8892b] mb-1">
+                    {t('quality.s1.text3')}
+                    {idx + 1}
+                  </div>
                   <h4 className="text-base font-bold mb-4">{col.title}</h4>
                   <ul className="space-y-3">
                     {col.points.map((pt) => (
@@ -178,7 +171,7 @@ export function QualityAndCoachesSection() {
         <div className="mt-16">
           <h3 className="text-lg sm:text-xl font-bold text-[#0f3d2e] mb-6 flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-[#e8892b]" />
-            <span>نظام المتابعة والتقييم المستمر والشراكة مع الأسرة</span>
+            <span>{t('quality.s1.label4')}</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

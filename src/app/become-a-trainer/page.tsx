@@ -10,11 +10,11 @@ import {
 import type { Metadata } from 'next';
 
 import { submitJoinRequestAction } from '@/actions/join-requests';
-import { Footer } from '@/components/Footer';
 import { JoinRequestForm } from '@/components/forms/JoinRequestForm';
-import { Navbar } from '@/components/Navbar';
+import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { getPlatformSettings } from '@/data/platform-settings';
+import { getSiteTexts } from '@/data/site-texts';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { formatInternational } from '@/lib/settings/platform';
 import { getSupportEmail } from '@/lib/support';
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default async function BecomeATrainerPage() {
+  const t = await getSiteTexts();
   const supportEmail = getSupportEmail();
   const settings = await getPlatformSettings();
   const applicationsOpen = await isFeatureEnabled('trainers.applications_open');
@@ -36,71 +37,62 @@ export default async function BecomeATrainerPage() {
   const criteriaList = [
     {
       icon: GraduationCap,
-      title: 'المؤهل التربوي أو النفسي المتخصص',
-      description:
-        'مؤهل علمي موثق في مجالات التربية، علم نفس الطفل، الإرشاد الأسري، أو العلوم السلوكية والشرعية ذات الصلة.',
+      title: t('trainer.criteria-list.1.title'),
+      description: t('trainer.criteria-list.1.description'),
     },
     {
       icon: Users,
-      title: 'الخبرة العملية المباشرة',
-      description:
-        'خبرة عملية حقيقية في التعامل الإيجابي مع فئات الأطفال والمراهقين وفهم احتياجاتهم النمائية والنفسية.',
+      title: t('trainer.criteria-list.2.title'),
+      description: t('trainer.criteria-list.2.description'),
     },
     {
       icon: Heart,
-      title: 'السمات الشخصية والإنسانية',
-      description:
-        'الصبر العالي، الإنصات الدافئ الخالي من الأحكام المسبقة، والقدرة على بناء جسور الثقة والإلهام مع الطفل.',
+      title: t('trainer.criteria-list.3.title'),
+      description: t('trainer.criteria-list.3.description'),
     },
     {
       icon: ShieldCheck,
-      title: 'الالتزام الصارم بسلامة وحماية الطفل',
-      description:
-        'استيعاب بروتوكولات الأمان الرقمي وسياسات حماية القاصرين وأخلاقيات المهنة المعتمدة في رائد.',
+      title: t('trainer.criteria-list.4.title'),
+      description: t('trainer.criteria-list.4.description'),
     },
   ];
 
   const stages = [
     {
       num: '٠١',
-      title: 'تقديم الطلب وفحص السيرة الذاتية',
-      description:
-        'مراجعة المؤهلات العلمية، شهادات الخبرة، وسجل التعامل مع الفئات العمرية المستهدفة.',
-      status: 'فحص أولي دقيق',
+      title: t('trainer.stages.1.title'),
+      description: t('trainer.stages.1.description'),
+      status: t('trainer.stages.1.status'),
     },
     {
       num: '٠٢',
-      title: 'المقابلة الشخصية وتقييم الكفاءة',
-      description:
-        'حوار معمق لقياس الاتزان الانفعالي، مهارات التواصل، والقدرة على احتواء المواقف الصعبة.',
-      status: 'مقابلة مهنية فردية',
+      title: t('trainer.stages.2.title'),
+      description: t('trainer.stages.2.description'),
+      status: t('trainer.stages.2.status'),
     },
     {
       num: '٠٣',
-      title: 'البرنامج التدريبي المكثف',
-      description:
-        'دورة تدريبية متخصصة وإلزامية على منهجية رائد، الركائز الخمس، وأدوات المنصة الرقمية.',
-      status: 'تأهيل منهجي متخصص',
+      title: t('trainer.stages.3.title'),
+      description: t('trainer.stages.3.description'),
+      status: t('trainer.stages.3.status'),
     },
     {
       num: '٠٤',
-      title: 'الجلسة التجريبية والاعتماد',
-      description:
-        'أداء جلسة محاكاة حية بحضور مشرف تربوي للتحقق من الممارسة العملية ومنح رخصة الاعتماد.',
-      status: 'اعتماد رسمي',
+      title: t('trainer.stages.4.title'),
+      description: t('trainer.stages.4.description'),
+      status: t('trainer.stages.4.status'),
     },
     {
       num: '٠٥',
-      title: 'الانطلاق وتحديد التفرغ الأسبوعي',
-      description:
-        'تحديد جدول المواعيد الأسبوعية واستقبال الطلاب مع إشراف تربوي ومتابعة جودة مستمرة.',
-      status: 'مباشرة التدريب',
+      title: t('trainer.stages.5.title'),
+      description: t('trainer.stages.5.description'),
+      status: t('trainer.stages.5.status'),
     },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-raed-cream text-raed-green">
-      <Navbar />
+      <SiteNavbar />
 
       <main className="flex-1">
         {/* Hero */}
@@ -108,30 +100,30 @@ export default async function BecomeATrainerPage() {
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-raed-orange/15 px-3.5 py-1 text-xs font-bold text-raed-orange-deep mb-4">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>شراكة التربية والأثر</span>
+              <span>{t('trainer.s1.label1')}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-raed-green">
-              انضم إلى فريق مدربي <span className="text-raed-orange">رائد</span>
+              {t('trainer.s1.h11')}{' '}
+              <span className="text-raed-orange">{t('trainer.s1.label2')}</span>
             </h1>
 
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-raed-green/85 max-w-2xl mx-auto">
-              المدرب في «رائد» ليس مجرد ملقن؛ بل هو قدوة وموجه وداعم يبني جسور الثقة مع أطفالنا
-              ومراهقينا. نبحث عن كفاءات تربوية ونفسية مخلصة تشاركنا رسالة بناء جيل واعٍ وقوي.
+              {t('trainer.s1.text1')}
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold">
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
                 <FileCheck className="h-4 w-4 text-raed-orange" />
-                <span>برنامج اعتماد تربوي مكثف</span>
+                <span>{t('trainer.s1.label3')}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
                 <Calendar className="h-4 w-4 text-raed-green" />
-                <span>مرونة في تنظيم ساعاتك الأسبوعية</span>
+                <span>{t('trainer.s1.label4')}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 border border-raed-green/10 shadow-xs">
                 <ShieldCheck className="h-4 w-4 text-raed-orange" />
-                <span>إشراف مهني ودعم مستمر</span>
+                <span>{t('trainer.s1.label5')}</span>
               </span>
             </div>
           </div>
@@ -142,10 +134,10 @@ export default async function BecomeATrainerPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-14">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-raed-green">
-                معايير الاختيار والانتقاء
+                {t('trainer.s2.title1')}
               </h2>
               <p className="mt-3 text-sm text-raed-green/75 leading-relaxed">
-                لأننا نتعامل مع أمان وتكوين شخصيات قاصرين، نتبع معايير مهنية دقيقة لا تقبل التنازل.
+                {t('trainer.s2.text1')}
               </p>
             </div>
 
@@ -179,10 +171,10 @@ export default async function BecomeATrainerPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-14">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-raed-green">
-                مراحل الانضمام والاعتماد خطوة بخطوة
+                {t('trainer.s3.title1')}
               </h2>
               <p className="mt-3 text-sm text-raed-green/75 leading-relaxed">
-                مسار تأهيلي واضح يضمن جاهزية المدرب الكاملة قبل بدء أي جلسة حية مع الطفل.
+                {t('trainer.s3.text1')}
               </p>
             </div>
 
@@ -214,11 +206,10 @@ export default async function BecomeATrainerPage() {
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-3xl border-2 border-raed-green/20 bg-white p-6 shadow-md sm:p-10">
               <h2 className="text-center text-2xl font-extrabold text-raed-green sm:text-3xl">
-                طلب الانضمام كمدرب في رائد
+                {t('trainer.s4.title1')}
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-raed-green/85 sm:text-base">
-                املأ النموذج بدقة. تراجع الإدارة طلبك، وإن قُبل أنشأنا لك حسابًا وأرسلنا بيانات
-                الدخول على واتساب لتبدأ مرحلة التدريب والاعتماد.
+                {t('trainer.s4.text1')}
               </p>
               <div className="mt-8">
                 {applicationsOpen ? (
@@ -232,13 +223,13 @@ export default async function BecomeATrainerPage() {
 
               <div className="mt-10 border-t border-raed-green/10 pt-6 text-center">
                 <h3 className="mb-2 text-sm font-bold text-raed-green">
-                  لديك استفسار قبل التقديم؟
+                  {t('trainer.s4.heading1')}
                 </h3>
                 {settings.whatsapp || supportEmail ? (
                   <ul className="space-y-1 text-sm">
                     {settings.whatsapp ? (
                       <li>
-                        واتساب:{' '}
+                        {t('trainer.s4.item1')}{' '}
                         <a
                           className="inline-block py-1 font-bold text-raed-orange underline"
                           dir="ltr"
@@ -255,7 +246,7 @@ export default async function BecomeATrainerPage() {
                     ) : null}
                     {supportEmail ? (
                       <li>
-                        البريد:{' '}
+                        {t('trainer.s4.item2')}{' '}
                         <a
                           className="break-all font-bold text-raed-orange underline"
                           href={`mailto:${supportEmail}`}
@@ -266,9 +257,7 @@ export default async function BecomeATrainerPage() {
                     ) : null}
                   </ul>
                 ) : (
-                  <p className="text-xs text-raed-green/70">
-                    ستُعلن قنوات التواصل فور الإطلاق الرسمي.
-                  </p>
+                  <p className="text-xs text-raed-green/70">{t('trainer.s4.text2')}</p>
                 )}
               </div>
             </div>
@@ -276,7 +265,7 @@ export default async function BecomeATrainerPage() {
         </section>
       </main>
 
-      <Footer supportEmail={supportEmail} whatsapp={settings.whatsapp} />
+      <SiteFooter supportEmail={supportEmail} whatsapp={settings.whatsapp} />
     </div>
   );
 }
