@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
+import { PreviewBanner } from '@/components/site/PreviewBanner';
 import { getPublicWhatsapp } from '@/data/site-contact';
 import { getSiteImages } from '@/data/site-images';
 import { getSiteSections } from '@/data/site-sections';
@@ -29,6 +30,7 @@ export async function MarketingShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-raed-cream text-raed-green">
+      <PreviewBanner />
       <Navbar texts={textsFor(t, 'nav.')} logoUrl={logoUrl} hiddenHrefs={hidden} />
       <main className="flex-1">{children}</main>
       <Footer t={t} supportEmail={getSupportEmail()} whatsapp={whatsapp} hiddenHrefs={hidden} />

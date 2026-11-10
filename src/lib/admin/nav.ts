@@ -178,6 +178,12 @@ export const ADMIN_NAV_GROUPS: readonly AdminNavGroup[] = [
         permission: 'canManageContent',
       },
       {
+        href: '/admin/site-texts',
+        label: 'نصوص الموقع',
+        hint: 'تحرير نصوص الصفحات والوثائق القانونية مع معاينة',
+        permission: 'canManageContent',
+      },
+      {
         href: '/admin/images',
         label: 'صور الموقع',
         hint: 'رفع الصور واستبدالها',
