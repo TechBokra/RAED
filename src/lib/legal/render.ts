@@ -16,6 +16,12 @@ export function renderLegalDoc(doc: LegalDoc, policy: PolicyValues): LegalDoc {
   const tokens = policyTokens(policy);
   return {
     ...doc,
-    sections: doc.sections.map((s) => ({ ...s, body: s.body.map((b) => fillBlock(b, tokens)) })),
+    title: fill(doc.title, tokens),
+    summary: fill(doc.summary, tokens),
+    sections: doc.sections.map((s) => ({
+      ...s,
+      heading: fill(s.heading, tokens),
+      body: s.body.map((b) => fillBlock(b, tokens)),
+    })),
   };
 }

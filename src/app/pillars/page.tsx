@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/marketing/PageHero';
 import { MarketingShell } from '@/components/MarketingShell';
 import { PillarsSection } from '@/components/PillarsSection';
+import { getSiteTexts } from '@/data/site-texts';
 
 export const metadata: Metadata = {
   title: 'المحاور الخمسة للتنمية | رائد',
@@ -13,15 +14,16 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-export default function PillarsPage() {
+export default async function PillarsPage() {
+  const t = await getSiteTexts();
   return (
     <MarketingShell>
       <PageHero
         slot="heroPillars"
         icon={<Sparkles aria-hidden="true" />}
-        eyebrow="المحاور"
-        title="خمسة محاور لشخصية متوازنة"
-        lead="اختر أي محور لتتعرف على مهاراته، وكيف تُدرَّب في الجلسة، ومثال على التحدي اليومي."
+        eyebrow={t('pillars.hero.eyebrow')}
+        title={t('pillars.hero.title')}
+        lead={t('pillars.hero.lead')}
       />
       <PillarsSection />
     </MarketingShell>

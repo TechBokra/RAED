@@ -1,5 +1,6 @@
 import { challengesKind, missionsKind, sessionsKind } from './kinds/curriculum';
 import { badgesKind, phrasesKind, seasonsKind } from './kinds/engagement';
+import { pageTextsKind } from './kinds/pagetexts';
 import { faqKind, offeringsKind } from './kinds/site';
 import type { AnyKind } from './spec';
 
@@ -13,6 +14,7 @@ export const KINDS: readonly AnyKind[] = [
   badgesKind,
   faqKind,
   offeringsKind,
+  pageTextsKind,
 ];
 
 export function kindById(id: string): AnyKind | undefined {

@@ -26,7 +26,8 @@ export async function exportContent(
     const rows = await loadExisting(db, kind.id, ids);
     if (!rows) return null;
     const cells = rows.map((r) => ({ ...kind.toCells(r.value as never), status: r.status ?? '' }));
-    cells.sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'ar'));
+    // نصوص الصفحات تبقى بترتيب الصفحات والأقسام كما في السجل.
+    if (kind.id !== 'pagetexts') cells.sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'ar'));
     out.set(kind.id, cells);
   }
   return out;

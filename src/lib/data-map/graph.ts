@@ -106,6 +106,8 @@ export const TABLE_GROUPS = {
     title: 'الموقع والإعلانات',
     tables: [
       'site_settings',
+      'site_texts',
+      'site_text_versions',
       'faq_items',
       'ads',
       'ad_stats_daily',

@@ -7,21 +7,26 @@ import { HomePlansTeaser } from '@/components/marketing/HomePlansTeaser';
 import { MarketingShell } from '@/components/MarketingShell';
 import { getPublicPlans } from '@/data/public-plans';
 import { getSiteSections } from '@/data/site-sections';
+import { getSiteTexts } from '@/data/site-texts';
 
 // صفحة ساكنة تُجدَّد كل خمس دقائق وفورًا عند حفظ الإدارة (وسوم التخزين في lib/public-cache.ts).
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [plans, sections] = await Promise.all([getPublicPlans(), getSiteSections()]);
+  const [plans, sections, t] = await Promise.all([
+    getPublicPlans(),
+    getSiteSections(),
+    getSiteTexts(),
+  ]);
 
   return (
     <MarketingShell>
-      <HeroSection />
-      {sections['home.journey'] ? <HomeJourney /> : null}
-      {sections['home.pillars'] ? <HomePillars /> : null}
+      <HeroSection t={t} />
+      {sections['home.journey'] ? <HomeJourney t={t} /> : null}
+      {sections['home.pillars'] ? <HomePillars t={t} /> : null}
       <AdSlot page="home" />
-      {sections['home.plans'] ? <HomePlansTeaser plans={plans} /> : null}
-      <HomeFinalCta />
+      {sections['home.plans'] ? <HomePlansTeaser plans={plans} t={t} /> : null}
+      <HomeFinalCta t={t} />
     </MarketingShell>
   );
 }

@@ -19,6 +19,7 @@ import { MarketingShell } from '@/components/MarketingShell';
 import { SlotImage } from '@/components/site/SlotImage';
 import { LoadError } from '@/components/ui/PageStates';
 import { getPlanOutlines, getPublicPlans } from '@/data/public-plans';
+import { getSiteTexts } from '@/data/site-texts';
 
 export const metadata: Metadata = {
   title: 'الباقات والأسعار | رائد',
@@ -43,6 +44,7 @@ const PAYMENT_STEPS = [
 export const revalidate = 300;
 
 export default async function PricingPage() {
+  const t = await getSiteTexts();
   const [plans, outlines] = await Promise.all([getPublicPlans(), getPlanOutlines()]);
 
   return (
@@ -50,9 +52,9 @@ export default async function PricingPage() {
       <PageHero
         slot="heroPricing"
         icon={<Wallet aria-hidden="true" />}
-        eyebrow="الباقات"
-        title="اشتراك واضح، وسعر معلن قبل أي التزام"
-        lead="كل الباقات تتضمن جلسات أسبوعية مع مدرب معتمد. تعرض الصفحة السعر الإجمالي وسعر الجلسة كما هي في النظام."
+        eyebrow={t('pricing.hero.eyebrow')}
+        title={t('pricing.hero.title')}
+        lead={t('pricing.hero.lead')}
       />
 
       <section className="py-14 sm:py-20">

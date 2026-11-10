@@ -2,28 +2,27 @@ import { Rocket } from 'lucide-react';
 import Link from 'next/link';
 
 import { SlotImage } from '@/components/site/SlotImage';
+import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
 
-export function HomeFinalCta() {
+export function HomeFinalCta({ t = DEFAULT_TEXTS }: { t?: Texts }) {
   return (
     <section className="py-14 sm:py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
         <div className="text-center lg:text-start">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">جاهز لتبدأ رحلة طفلك؟</h2>
-          <p className="mt-3 text-sm text-raed-green/75">
-            أنشئ حساب ولي الأمر، وأضف ملف طفلك، وتعرّف على المسار المناسب لعمره.
-          </p>
+          <h2 className="text-2xl font-extrabold sm:text-3xl">{t('home.cta.title')}</h2>
+          <p className="mt-3 text-sm text-raed-green/75">{t('home.cta.text')}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Link
               href="/signup"
               className="rounded-xl bg-raed-orange px-7 py-3 text-sm font-bold text-white transition hover:bg-raed-orange-hover"
             >
-              إنشاء حساب ولي أمر
+              {t('home.cta.primary')}
             </Link>
             <Link
               href="/faq"
               className="rounded-xl border border-raed-green/30 px-7 py-3 text-sm font-semibold transition hover:bg-raed-sand/50"
             >
-              الأسئلة الشائعة
+              {t('home.cta.secondary')}
             </Link>
           </div>
         </div>

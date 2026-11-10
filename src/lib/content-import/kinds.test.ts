@@ -184,6 +184,11 @@ describe('أنواع المحتوى: التحليل', () => {
         sortOrder: '3',
         active: 'نعم',
       },
+      pagetexts: {
+        key: 'home.cta.title',
+        text: 'جاهز لتبدأ؟',
+        active: 'نعم',
+      },
       offerings: {
         slug: 'anger-workshop',
         kind: 'ورشة',
