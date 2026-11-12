@@ -5,6 +5,7 @@ import {
   facetCounts,
   filterOfferings,
   groupOfferings,
+  groupTitle,
   isFiltered,
   matchesAudience,
   NO_FILTER,
@@ -85,6 +86,19 @@ describe('groupOfferings', () => {
   });
   it('availableGroups لا يذكر إلا الموجود', () => {
     expect(availableGroups([item({ domain: 'social' })])).toEqual(['social']);
+  });
+});
+
+describe('عناوين المجموعات بحسب التبويب', () => {
+  it('«العامة» تُسمّى بحسب النوع، وبلا نوع تجمع الاثنين', () => {
+    expect(groupTitle(OTHER_GROUP, 'workshop')).toBe('ورش عامة');
+    expect(groupTitle(OTHER_GROUP, 'consultation')).toBe('خدمات استشارية');
+    expect(groupTitle(OTHER_GROUP)).toBe('ورش عامة وخدمات استشارية');
+    expect(groupTitle('social', 'consultation')).toBe('المحور اجتماعي');
+  });
+  it('groupOfferings يمرّر النوع إلى العنوان', () => {
+    const c = item({ id: 'c', kind: 'consultation', domain: null, ageMin: null, ageMax: null });
+    expect(groupOfferings([c], 'consultation')[0]?.title).toBe('خدمات استشارية');
   });
 });
 

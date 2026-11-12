@@ -43,8 +43,12 @@ function groupKey(o: Pick<OfferingCardData, 'domain'>): string {
   return o.domain ?? OTHER_GROUP;
 }
 
-export function groupTitle(key: string): string {
-  return key === OTHER_GROUP ? 'ورش عامة وخدمات استشارية' : `المحور ${DOMAIN_LABELS[key] ?? key}`;
+/** عنوان المجموعة؛ «العامة» تُسمّى بحسب التبويب (ورش عامة، أو خدمات استشارية)، وبلا تبويب تجمع الاثنين. */
+export function groupTitle(key: string, kind: OfferingCardData['kind'] | null = null): string {
+  if (key !== OTHER_GROUP) return `المحور ${DOMAIN_LABELS[key] ?? key}`;
+  if (kind === 'workshop') return 'ورش عامة';
+  if (kind === 'consultation') return 'خدمات استشارية';
+  return 'ورش عامة وخدمات استشارية';
 }
 
 /** ترتيب ثابت للمجموعات: المحاور الخمسة بترتيبها المعتاد ثم العامة. غير المعروف قبل العامة. */
@@ -95,12 +99,13 @@ export function facetCounts(
 /** يجمع في مجموعات مرتبة؛ ترتيب العناصر داخل المجموعة كما وصلت (sort_order من القاعدة). */
 export function groupOfferings(
   items: OfferingCardData[],
+  kind: OfferingCardData['kind'] | null = null,
 ): { key: string; title: string; items: OfferingCardData[] }[] {
   const map = new Map<string, OfferingCardData[]>();
   for (const o of items) map.set(groupKey(o), [...(map.get(groupKey(o)) ?? []), o]);
   return [...map.entries()]
     .sort(([a], [b]) => orderOf(a) - orderOf(b))
-    .map(([key, list]) => ({ key, title: groupTitle(key), items: list }));
+    .map(([key, list]) => ({ key, title: groupTitle(key, kind), items: list }));
 }
 
 /** المجموعات الموجودة فعلًا في البيانات (لا شريحة تصفية لمحور فارغ). */

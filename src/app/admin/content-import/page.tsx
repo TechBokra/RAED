@@ -67,12 +67,24 @@ export default async function ContentImportPage() {
                   ? 'يدخل مسودة، وتغيير مضمون المعتمد يعيده مسودة'
                   : 'الجديد يدخل موقوفًا ما لم تكتب «نعم»'}
               </p>
-              <Link
-                href={`/admin/content-import/kind/${k.id}`}
-                className={`${smallSecondaryButton} mt-4 self-start`}
-              >
-                فتح صفحة النوع
-              </Link>
+              {k.id === 'pagetexts' ? (
+                <p className="mt-2 text-xs font-semibold text-raed-orange-deep">
+                  الأفضل تعديلها من الموقع مباشرة مع معاينة.
+                </p>
+              ) : null}
+              <div className="mt-4 flex flex-wrap gap-2 self-start">
+                {k.id === 'pagetexts' ? (
+                  <Link
+                    href="/admin/site-texts"
+                    className="rounded-lg bg-raed-green px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-raed-green-light"
+                  >
+                    تحرير من الموقع
+                  </Link>
+                ) : null}
+                <Link href={`/admin/content-import/kind/${k.id}`} className={smallSecondaryButton}>
+                  {k.id === 'pagetexts' ? 'بالملفات (للجملة)' : 'فتح صفحة النوع'}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

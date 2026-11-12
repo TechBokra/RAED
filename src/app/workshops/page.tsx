@@ -68,6 +68,16 @@ export default async function WorkshopsPage() {
           ) : (
             <WorkshopCatalog
               offerings={offerings}
+              tabTexts={{
+                workshop: {
+                  label: t('workshops.tab.workshops.label'),
+                  lead: t('workshops.tab.workshops.lead'),
+                },
+                consultation: {
+                  label: t('workshops.tab.consultations.label'),
+                  lead: t('workshops.tab.consultations.lead'),
+                },
+              }}
               headerImages={Object.fromEntries(
                 Object.entries(GROUP_VISUALS).map(([key, v]) => [
                   key,
