@@ -136,6 +136,10 @@ describe('WorkshopCatalog', () => {
     ...over,
   });
   const headers = { psychological: <i key="p" />, _other: <i key="o" /> };
+  const tabTexts = {
+    workshop: { label: 'ورش', lead: 'تمهيد الورش' },
+    consultation: { label: 'خدمات استشارية', lead: 'تمهيد الاستشارات' },
+  };
 
   it('يعرض المجموعات والعدد وشرائح التصفية للموجود فقط', () => {
     const html = renderToStaticMarkup(
@@ -145,19 +149,52 @@ describe('WorkshopCatalog', () => {
           offering({ id: 'o2', kind: 'consultation', domain: null, ageMin: null, ageMax: null }),
         ]}
         headerImages={headers}
+        tabTexts={tabTexts}
       />,
     );
     expect(html).toContain('المحور نفسي');
-    expect(html).toContain('ورش عامة وخدمات استشارية');
     expect(html).toContain('وصف الورشة');
     expect(html).toContain('60 دقيقة');
     expect(html).toContain('عمر طفلك');
     expect(html).not.toContain('المحور اجتماعي');
   });
 
+  it('الخدمات الاستشارية في تبويب مستقل: لا تظهر مع الورش ولا يظهر عمر الطفل فيها', () => {
+    const html = renderToStaticMarkup(
+      <WorkshopCatalog
+        offerings={[
+          offering({}),
+          offering({
+            id: 'o2',
+            kind: 'consultation',
+            title: 'استشارة أسرية',
+            domain: null,
+            ageMin: null,
+            ageMax: null,
+          }),
+        ]}
+        headerImages={headers}
+        tabTexts={tabTexts}
+      />,
+    );
+    expect(html).toContain('role="tablist"');
+    expect(html).toContain('خدمات استشارية');
+    expect(html).toContain('تمهيد الورش');
+    expect(html).toContain('ورشة اختبار');
+    expect(html).not.toContain('استشارة أسرية');
+    expect(html).not.toContain('تمهيد الاستشارات');
+  });
+
+  it('بلا خدمات استشارية لا يُرسم شريط التبويبات', () => {
+    const html = renderToStaticMarkup(
+      <WorkshopCatalog offerings={[offering({})]} headerImages={headers} tabTexts={tabTexts} />,
+    );
+    expect(html).not.toContain('role="tablist"');
+  });
+
   it('لا يرسم نموذج الاهتمام قبل الضغط (لا 77 نموذجًا في الصفحة)', () => {
     const html = renderToStaticMarkup(
-      <WorkshopCatalog offerings={[offering({})]} headerImages={headers} />,
+      <WorkshopCatalog offerings={[offering({})]} headerImages={headers} tabTexts={tabTexts} />,
     );
     expect(html).toContain('سجّل اهتمامك');
     expect(html).not.toContain('سجّل الدخول');

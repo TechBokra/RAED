@@ -12,6 +12,7 @@ import { requirePermission } from '@/lib/auth/session';
 import { IMPORT_STATUS_LABELS } from '@/lib/content-import/labels';
 import { kindById } from '@/lib/content-import/registry';
 import { formatCairoDateTime } from '@/lib/format';
+import { pageGroups } from '@/lib/site-texts/admin';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +45,39 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   );
 }
 
+/** نصوص الصفحات الأسهل تحريرها من الموقع نفسه مع معاينة؛ الملف للتحرير الجماعي والمراجعة خارج الموقع. */
+function OnSiteEditingNote() {
+  const groups = pageGroups();
+  return (
+    <aside
+      className={`${cardClass} border-raed-orange/40 bg-raed-orange/10`}
+      aria-labelledby="on-site"
+    >
+      <h2 id="on-site" className="text-lg font-bold">
+        الأفضل: عدّل النصوص من الموقع مباشرة
+      </h2>
+      <p className="mt-2 text-sm text-raed-green/85">
+        في «نصوص الموقع» تعدّل كل نص في مكانه وتنشره، وتعاين الصفحة بنصك غير المنشور قبل أن يراه
+        الزوار، ولا حاجة لملف. استعمل الملف أدناه فقط للتحرير الجماعي أو لإرسال النصوص لمراجعة لغوية
+        أو قانونية خارج الموقع.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Link
+          href="/admin/site-texts"
+          className="rounded-lg bg-raed-green px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-raed-green-light"
+        >
+          فتح نصوص الموقع
+        </Link>
+        {groups.map((g) => (
+          <Link key={g.page} href={`/admin/site-texts/${g.page}`} className={smallSecondaryButton}>
+            {g.label}
+          </Link>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
 export default async function ContentKindPage({ params }: { params: Promise<{ kind: string }> }) {
   await requirePermission('canManageContent');
   const { kind: kindParam } = await params;
@@ -71,6 +105,8 @@ export default async function ContentKindPage({ params }: { params: Promise<{ ki
             : 'تتحكم أنت في تفعيلها بعمود «نعم/لا»؛ الجديد يدخل موقوفًا ما لم تكتب «نعم».'}
         </p>
       </div>
+
+      {kind.id === 'pagetexts' ? <OnSiteEditingNote /> : null}
 
       <Step n={1} title="حمّل النموذج الفارغ">
         <p>

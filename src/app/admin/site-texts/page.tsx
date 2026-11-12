@@ -65,8 +65,8 @@ export default async function SiteTextsPage() {
         <h1 className="text-2xl font-bold">نصوص الموقع</h1>
         <p className="mt-1 text-sm text-raed-green/70">
           عدّل أي نص يراه الزائر: يُعرض النص الأصلي حتى تنشر نصًّا معدَّلًا. «معاينة الصفحة» تفتحها
-          بنصوصك غير المنشورة أيضًا دون أن يراها الزوار. للتحرير الجماعي أو المراجعة اللغوية
-          والقانونية خارج الموقع استعمل{' '}
+          بنصوصك غير المنشورة أيضًا دون أن يراها الزوار. للتحرير الجماعي أو للمراجعة اللغوية
+          والقانونية خارج الموقع يمكنك بدلًا من ذلك استعمال{' '}
           <Link
             href="/admin/content-import/kind/pagetexts"
             className="font-semibold text-raed-orange-deep underline"

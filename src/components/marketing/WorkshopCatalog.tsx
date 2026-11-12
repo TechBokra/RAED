@@ -1,7 +1,7 @@
 'use client';
 
 import { Clock, Search, Users } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type KeyboardEvent, type ReactNode, useState, useSyncExternalStore } from 'react';
 
 import { OfferingInterestSlot } from '@/components/forms/OfferingInterestSlot';
 import { WorkshopSessionsSlot } from '@/components/marketing/WorkshopSessionsSlot';
@@ -24,10 +24,28 @@ type Props = {
   offerings: OfferingCardData[];
   /** صورة رأس كل مجموعة (مفتاحها المحور أو _other)، تُرسم على الخادم من مساحات «صور الموقع». */
   headerImages: Record<string, ReactNode>;
+  /** نصوص التبويبات (مُدارة من «نصوص الموقع»). */
+  tabTexts: TabTexts;
 };
 
+type Kind = OfferingCardData['kind'];
+type TabTexts = Record<Kind, { label: string; lead: string }>;
+
 const AUDIENCES: AudienceGroup[] = ['under15', 'from15'];
-const KINDS = ['workshop', 'consultation'] as const;
+const KINDS: readonly Kind[] = ['workshop', 'consultation'];
+
+/** مرساة الرابط لكل تبويب، فيُشارَك رابط الخدمات الاستشارية مباشرة. */
+const TAB_HASH: Record<Kind, string> = { workshop: 'workshops', consultation: 'consultations' };
+const subscribeHash = (cb: () => void) => {
+  window.addEventListener('hashchange', cb);
+  return () => window.removeEventListener('hashchange', cb);
+};
+const currentHash = () => window.location.hash;
+const writeHash = (k: Kind) => {
+  window.location.hash = TAB_HASH[k];
+};
+const kindOfHash = (hash: string): Kind | null =>
+  KINDS.find((k) => `#${TAB_HASH[k]}` === hash) ?? null;
 
 const num = formatNumber;
 
@@ -164,50 +182,91 @@ function OfferingCard({ o }: { o: OfferingCardData }) {
 /** عدد البطاقات المعروضة لكل مجموعة قبل «عرض الكل»، ما دامت لا تصفية. */
 const PREVIEW = 4;
 
-/** كتالوج الورش والاستشارات: نوع وبحث وعمر ومحاور مصوَّرة، ثم مجموعات تُعرض مختصرة وتُفتح بطلب. */
-export function WorkshopCatalog({ offerings, headerImages }: Props) {
-  const [filter, setFilter] = useState<CatalogFilter>(NO_FILTER);
+/** كتالوج الورش والاستشارات: تبويبان (ورش / خدمات استشارية)، وفي كل تبويب بحث ومحاور مصوَّرة، ثم مجموعات تُعرض مختصرة وتُفتح بطلب. */
+export function WorkshopCatalog({ offerings, headerImages, tabTexts }: Props) {
+  const present = KINDS.filter((k) => offerings.some((o) => o.kind === k));
+  // التبويب يُقرأ من مرساة الرابط (#consultations): للخادم الفارغ، وبعد التحميل الحقيقي، فيعمل زر الرجوع أيضًا.
+  const hash = useSyncExternalStore(subscribeHash, currentHash, () => '');
+  const fromHash = kindOfHash(hash);
+  const tab: Kind = fromHash && present.includes(fromHash) ? fromHash : (present[0] ?? 'workshop');
+  // لكل تبويب تصفيته: محاور الورش لا تعني شيئًا في الاستشارات.
+  const [filters, setFilters] = useState<Record<Kind, CatalogFilter>>({
+    workshop: NO_FILTER,
+    consultation: NO_FILTER,
+  });
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
-  const set = (patch: Partial<CatalogFilter>) => setFilter((f) => ({ ...f, ...patch }));
+  const filter = filters[tab];
+  const setFilter = (f: CatalogFilter) => setFilters((all) => ({ ...all, [tab]: f }));
+  const set = (patch: Partial<CatalogFilter>) => setFilter({ ...filter, ...patch });
 
-  const shown = filterOfferings(offerings, filter);
-  const groups = groupOfferings(shown);
+  const selectTab = (k: Kind) => {
+    writeHash(k);
+  };
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || present.length < 2) return;
+    e.preventDefault();
+    const next = present.find((k) => k !== tab) ?? tab;
+    selectTab(next);
+    document.getElementById(`tab-${next}`)?.focus();
+  };
+
+  const inTab = offerings.filter((o) => o.kind === tab);
+  const effective: CatalogFilter = { ...filter, kind: tab };
+  const shown = filterOfferings(offerings, effective);
+  const groups = groupOfferings(shown, tab);
   const filtered = isFiltered(filter);
-  const counts = facetCounts(offerings, filter);
-  const kindTotal = Object.values(counts.kind).reduce((a, b) => a + b, 0);
+  const counts = facetCounts(offerings, effective);
+  const tabGroups = availableGroups(inTab);
+  const consult = tab === 'consultation';
+  const noun = consult ? 'الخدمات الاستشارية' : 'الورش';
 
   return (
     <div className="space-y-8">
-      <div className="space-y-5 rounded-2xl border border-raed-green/10 bg-white p-4 sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div
-            role="group"
-            aria-label="النوع"
-            className="grid flex-1 grid-cols-3 gap-1 rounded-xl bg-raed-sand p-1"
-          >
-            {[
-              { key: null, label: 'الكل', n: kindTotal },
-              ...KINDS.map((k) => ({
-                key: k,
-                label: k === 'workshop' ? 'ورش' : 'خدمات استشارية',
-                n: counts.kind[k] ?? 0,
-              })),
-            ].map((t) => (
-              <button
-                key={t.key ?? 'all'}
-                type="button"
-                aria-pressed={filter.kind === t.key}
-                onClick={() => set({ kind: t.key })}
-                className={`rounded-lg px-3 py-2 text-sm font-bold transition ${
-                  filter.kind === t.key ? 'bg-raed-green text-white shadow-xs' : 'hover:bg-white'
-                }`}
-              >
-                {t.label} <span className="font-semibold opacity-70">{num(t.n)}</span>
-              </button>
-            ))}
-          </div>
-          <label className="relative sm:w-64">
-            <span className="sr-only">ابحث بعنوان الورشة</span>
+      {present.length > 1 ? (
+        <div
+          role="tablist"
+          aria-label="الورش والخدمات الاستشارية"
+          className="grid grid-cols-2 gap-1 rounded-2xl bg-raed-sand p-1"
+        >
+          {present.map((k) => (
+            <button
+              key={k}
+              id={`tab-${k}`}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              aria-controls="catalog-panel"
+              tabIndex={tab === k ? 0 : -1}
+              onClick={() => selectTab(k)}
+              onKeyDown={onTabKey}
+              className={`rounded-xl px-3 py-3 text-base font-extrabold transition ${
+                tab === k ? 'bg-raed-green text-white shadow-xs' : 'hover:bg-white'
+              }`}
+            >
+              {tabTexts[k].label}{' '}
+              <span className="text-sm font-semibold opacity-70">
+                {num(offerings.filter((o) => o.kind === k).length)}
+              </span>
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      <div
+        id="catalog-panel"
+        role={present.length > 1 ? 'tabpanel' : undefined}
+        aria-labelledby={present.length > 1 ? `tab-${tab}` : undefined}
+        className="space-y-8"
+      >
+        <p className="max-w-3xl text-sm leading-relaxed text-raed-green/80 sm:text-base">
+          {tabTexts[tab].lead}
+        </p>
+
+        <div className="space-y-5 rounded-2xl border border-raed-green/10 bg-white p-4 sm:p-5">
+          <label className="relative block sm:max-w-sm">
+            <span className="sr-only">
+              {consult ? 'ابحث في الخدمات الاستشارية' : 'ابحث بعنوان الورشة'}
+            </span>
             <Search
               className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-raed-green/70"
               aria-hidden="true"
@@ -216,114 +275,130 @@ export function WorkshopCatalog({ offerings, headerImages }: Props) {
               type="search"
               value={filter.query}
               onChange={(e) => set({ query: e.target.value })}
-              placeholder="ابحث بعنوان الورشة"
+              placeholder={consult ? 'ابحث في الخدمات الاستشارية' : 'ابحث بعنوان الورشة'}
               className="w-full rounded-xl border border-raed-green/20 bg-white py-2 ps-9 pe-3 text-sm outline-none focus:border-raed-orange"
             />
           </label>
-        </div>
 
-        <div role="group" aria-label="عمر طفلك" className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold text-raed-green/70">عمر طفلك</span>
-          {([null, ...AUDIENCES] as const).map((a) => (
-            <Chip
-              key={a ?? 'all'}
-              active={filter.audience === a}
-              onClick={() => set({ audience: a })}
-            >
-              {a === null ? 'الكل' : AUDIENCE_LABELS[a]}
-            </Chip>
-          ))}
-        </div>
-
-        <div>
-          <p className="mb-2 text-sm font-semibold text-raed-green/70">المحور</p>
-          <div role="group" aria-label="المحور" className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {availableGroups(offerings).map((g) => {
-              const active = filter.group === g;
-              const n = counts.group[g] ?? 0;
-              return (
-                <button
-                  key={g}
-                  type="button"
-                  aria-pressed={active}
-                  disabled={n === 0 && !active}
-                  onClick={() => set({ group: active ? null : g })}
-                  className={`overflow-hidden rounded-xl border text-center transition disabled:opacity-40 ${
-                    active
-                      ? 'border-raed-orange ring-2 ring-raed-orange'
-                      : 'border-raed-green/15 hover:border-raed-orange'
-                  }`}
+          {consult ? null : (
+            <div role="group" aria-label="عمر طفلك" className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-semibold text-raed-green/70">عمر طفلك</span>
+              {([null, ...AUDIENCES] as const).map((a) => (
+                <Chip
+                  key={a ?? 'all'}
+                  active={filter.audience === a}
+                  onClick={() => set({ audience: a })}
                 >
-                  {headerImages[g]}
-                  <span className="block px-1 py-1.5 text-xs font-bold leading-tight">
-                    {groupTitle(g)
-                      .replace('المحور ', '')
-                      .replace('ورش عامة وخدمات استشارية', 'عامة')}{' '}
-                    <span className="font-semibold opacity-60">{num(n)}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  {a === null ? 'الكل' : AUDIENCE_LABELS[a]}
+                </Chip>
+              ))}
+            </div>
+          )}
 
-        <p className="flex flex-wrap items-center gap-3 text-sm text-raed-green/70" role="status">
-          <span>
-            يعرض {num(shown.length)} من {num(offerings.length)}
-          </span>
-          {filtered ? (
-            <button
-              type="button"
-              onClick={() => setFilter(NO_FILTER)}
-              className="font-bold text-raed-orange-deep hover:underline"
-            >
-              إزالة التصفية
-            </button>
-          ) : null}
-        </p>
-      </div>
-
-      {groups.length === 0 ? (
-        <div className="rounded-2xl border border-raed-green/15 bg-white p-8 text-center">
-          <p className="font-bold">لا توجد نتائج بهذه التصفية.</p>
-          <button
-            type="button"
-            onClick={() => setFilter(NO_FILTER)}
-            className="mt-3 text-sm font-bold text-raed-orange-deep hover:underline"
-          >
-            عرض كل الورش والخدمات
-          </button>
-        </div>
-      ) : (
-        groups.map((g) => {
-          const open = filtered || expanded.has(g.key);
-          const visible = open ? g.items : g.items.slice(0, PREVIEW);
-          return (
-            <section key={g.key} aria-labelledby={`grp-${g.key}`} className="space-y-4">
-              <h2 id={`grp-${g.key}`} className="text-xl font-extrabold sm:text-2xl">
-                {g.title}{' '}
-                <span className="text-sm font-semibold text-raed-green/70">
-                  {num(g.items.length)}
-                </span>
-              </h2>
-              <div className="grid items-stretch gap-4 md:grid-cols-2">
-                {visible.map((o) => (
-                  <OfferingCard key={o.id} o={o} />
-                ))}
+          {tabGroups.length > 1 ? (
+            <div>
+              <p className="mb-2 text-sm font-semibold text-raed-green/70">المحور</p>
+              <div
+                role="group"
+                aria-label="المحور"
+                className="grid grid-cols-3 gap-2 sm:grid-cols-6"
+              >
+                {tabGroups.map((g) => {
+                  const active = filter.group === g;
+                  const n = counts.group[g] ?? 0;
+                  return (
+                    <button
+                      key={g}
+                      type="button"
+                      aria-pressed={active}
+                      disabled={n === 0 && !active}
+                      onClick={() => set({ group: active ? null : g })}
+                      className={`overflow-hidden rounded-xl border text-center transition disabled:opacity-40 ${
+                        active
+                          ? 'border-raed-orange ring-2 ring-raed-orange'
+                          : 'border-raed-green/15 hover:border-raed-orange'
+                      }`}
+                    >
+                      {headerImages[g]}
+                      <span className="block px-1 py-1.5 text-xs font-bold leading-tight">
+                        {groupTitle(g, tab).replace('المحور ', '').replace('ورش عامة', 'عامة')}{' '}
+                        <span className="font-semibold opacity-60">{num(n)}</span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-              {visible.length < g.items.length ? (
-                <button
-                  type="button"
-                  onClick={() => setExpanded((prev) => new Set(prev).add(g.key))}
-                  className="w-full rounded-xl border border-raed-green/20 bg-white py-2.5 text-sm font-bold transition hover:border-raed-orange"
+            </div>
+          ) : null}
+
+          <p className="flex flex-wrap items-center gap-3 text-sm text-raed-green/70" role="status">
+            <span>
+              يعرض {num(shown.length)} من {num(inTab.length)}
+            </span>
+            {filtered ? (
+              <button
+                type="button"
+                onClick={() => setFilter(NO_FILTER)}
+                className="font-bold text-raed-orange-deep hover:underline"
+              >
+                إزالة التصفية
+              </button>
+            ) : null}
+          </p>
+        </div>
+
+        {groups.length === 0 ? (
+          <div className="rounded-2xl border border-raed-green/15 bg-white p-8 text-center">
+            <p className="font-bold">
+              {inTab.length === 0 ? `لا توجد ${noun} حاليًا.` : 'لا توجد نتائج بهذه التصفية.'}
+            </p>
+            {filtered ? (
+              <button
+                type="button"
+                onClick={() => setFilter(NO_FILTER)}
+                className="mt-3 text-sm font-bold text-raed-orange-deep hover:underline"
+              >
+                عرض كل {noun}
+              </button>
+            ) : null}
+          </div>
+        ) : (
+          groups.map((g) => {
+            const gKey = `${tab}:${g.key}`;
+            const open = filtered || expanded.has(gKey);
+            const visible = open ? g.items : g.items.slice(0, PREVIEW);
+            // مجموعة واحدة في تبويب الاستشارات: عنوانها مكرر للتبويب، فيبقى لقارئ الشاشة فقط.
+            const quiet = consult && groups.length === 1;
+            return (
+              <section key={gKey} aria-labelledby={`grp-${gKey}`} className="space-y-4">
+                <h2
+                  id={`grp-${gKey}`}
+                  className={quiet ? 'sr-only' : 'text-xl font-extrabold sm:text-2xl'}
                 >
-                  عرض كل {num(g.items.length)} في {g.title}
-                </button>
-              ) : null}
-            </section>
-          );
-        })
-      )}
+                  {g.title}{' '}
+                  <span className="text-sm font-semibold text-raed-green/70">
+                    {num(g.items.length)}
+                  </span>
+                </h2>
+                <div className="grid items-stretch gap-4 md:grid-cols-2">
+                  {visible.map((o) => (
+                    <OfferingCard key={o.id} o={o} />
+                  ))}
+                </div>
+                {visible.length < g.items.length ? (
+                  <button
+                    type="button"
+                    onClick={() => setExpanded((prev) => new Set(prev).add(gKey))}
+                    className="w-full rounded-xl border border-raed-green/20 bg-white py-2.5 text-sm font-bold transition hover:border-raed-orange"
+                  >
+                    عرض كل {num(g.items.length)} في {g.title}
+                  </button>
+                ) : null}
+              </section>
+            );
+          })
+        )}
+      </div>
     </div>
   );
 }
