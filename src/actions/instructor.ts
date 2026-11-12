@@ -3,13 +3,6 @@
 import { revalidatePath } from 'next/cache';
 
 import { requireRole } from '@/lib/auth/session';
-import {
-  CLOUDINARY_FOLDERS,
-  getCloudinaryConfig,
-  isOurCloudinaryImage,
-  type SignedUpload,
-  signUpload,
-} from '@/lib/cloudinary';
 import { cancelSwapSchema, swapRequestSchema } from '@/lib/curriculum/adaptation';
 import { dbFail } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';
@@ -17,6 +10,13 @@ import { buildSchedule } from '@/lib/instructor/availability';
 import { CHARTER_VERSION } from '@/lib/instructor/charter';
 import { profileRequestSchema } from '@/lib/instructor/profile';
 import { sessionReportSchema } from '@/lib/instructor/schemas';
+import {
+  CLOUDINARY_FOLDERS,
+  getCloudinaryConfig,
+  isOurCloudinaryImage,
+  type SignedUpload,
+  signUpload,
+} from '@/lib/integrations/cloudinary';
 import { cancelSessionSchema } from '@/lib/quality/supervision';
 import { type ActionState, fail, ok, type Result, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';

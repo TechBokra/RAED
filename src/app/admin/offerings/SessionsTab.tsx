@@ -7,7 +7,7 @@ import { ReasonActionForm } from '@/components/admin/ReasonActionForm';
 import { WorkshopSessionForm } from '@/components/admin/WorkshopSessionForm';
 import { EmptyState } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { type AdminWorkshopSession, type WorkshopHostOption } from '@/data/admin-offerings';
+import { type AdminWorkshopSession, type WorkshopHostOption } from '@/data/admin/offerings';
 import { isoToCairoLocal } from '@/lib/cairo-time';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';
 

@@ -12,7 +12,7 @@ vi.mock('@/lib/log', () => ({ log: { error: vi.fn(), warn: vi.fn(), info: vi.fn(
 
 const listRecordings = vi.fn();
 const deleteRecording = vi.fn();
-vi.mock('@/lib/daily-client', () => ({
+vi.mock('@/lib/integrations/daily-client', () => ({
   listRecordings: (...a: unknown[]) => listRecordings(...a),
   deleteRecording: (...a: unknown[]) => deleteRecording(...a),
 }));

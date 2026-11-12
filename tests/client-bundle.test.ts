@@ -93,7 +93,7 @@ describe('حزمة المتصفح', () => {
             s.startsWith('node:') ||
             s === 'server-only' ||
             s.startsWith('@supabase/') ||
-            s === '@/lib/cloudinary' ||
+            s === '@/lib/integrations/cloudinary' ||
             s === '@/lib/supabase/admin',
         ),
       ])

@@ -1,5 +1,5 @@
 import { PROTECTED_PATH_PREFIXES } from '@/lib/auth/roles';
-import { resolveSiteUrl } from '@/lib/public-site-url';
+import { resolveSiteUrl } from '@/lib/site/public-url';
 import type { SiteSections } from '@/lib/site/sections';
 
 /**

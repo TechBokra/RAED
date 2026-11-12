@@ -1,6 +1,6 @@
 import 'server-only';
 
-import type { PaymentInstructions } from '@/data/guardian-enrollment';
+import type { PaymentInstructions } from '@/data/guardian/enrollment';
 import { PAYMENT_SETTING_KEYS } from '@/lib/enrollment/schemas';
 import { log } from '@/lib/log';
 import type { WorkshopBookingStatus } from '@/lib/offerings/workshops';

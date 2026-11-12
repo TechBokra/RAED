@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import robots from '@/app/robots';
-import { PRIVATE_PATH_PREFIXES, PUBLIC_PAGES } from '@/lib/seo';
+import { PRIVATE_PATH_PREFIXES, PUBLIC_PAGES } from '@/lib/site/seo';
 
 afterEach(() => vi.unstubAllEnvs());
 

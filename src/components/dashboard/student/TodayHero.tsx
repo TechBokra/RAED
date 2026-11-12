@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/Card';
 import { Mascot } from '@/components/ui/Mascot';
-import type { StudentTone } from '@/lib/student-tone';
+import type { StudentTone } from '@/lib/student/tone';
 
 export interface TodayHeroProps {
   /** الاسم الأول فقط. */

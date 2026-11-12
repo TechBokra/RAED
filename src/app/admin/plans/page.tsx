@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
-import { setPlanActiveAction, updatePlanPriceAction } from '@/actions/admin-curriculum';
+import { setPlanActiveAction, updatePlanPriceAction } from '@/actions/admin/curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { PlanPriceForm } from '@/components/admin/PlanPriceForm';
 import { ProgramPicker } from '@/components/admin/ProgramPicker';
 import { LoadError } from '@/components/ui/PageStates';
-import { getCurriculumOverview } from '@/data/admin-curriculum';
+import { getCurriculumOverview } from '@/data/admin/curriculum';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { formatEgp } from '@/lib/format';
 

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
-import { assignInstructorAction } from '@/actions/admin-instructors';
-import { decideInstallmentAction, decidePaymentAction } from '@/actions/admin-payments';
+import { assignInstructorAction } from '@/actions/admin/instructors';
+import { decideInstallmentAction, decidePaymentAction } from '@/actions/admin/payments';
 import { AssignInstructorForm } from '@/components/admin/AssignInstructorForm';
 import { DecisionForm } from '@/components/admin/DecisionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getAdminEnrollments } from '@/data/admin-enrollments';
-import { getActiveInstructors, getInstructorSuggestions } from '@/data/admin-instructors';
+import { getAdminEnrollments } from '@/data/admin/enrollments';
+import { getActiveInstructors, getInstructorSuggestions } from '@/data/admin/instructors';
 import { getAdminInstallmentQueue } from '@/data/finance';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { cairoToday } from '@/lib/cairo-time';

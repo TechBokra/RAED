@@ -8,7 +8,7 @@ import {
   getWorkshopBookingsAdmin,
   getWorkshopHostOptions,
   getWorkshopSessionsAdmin,
-} from '@/data/admin-offerings';
+} from '@/data/admin/offerings';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 
 import { BookingsTab } from './BookingsTab';

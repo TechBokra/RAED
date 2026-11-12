@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { saveSiteSectionsAction } from '@/actions/admin-site-sections';
+import { saveSiteSectionsAction } from '@/actions/admin/site-sections';
 import { SiteSectionsForm } from '@/components/admin/SiteSectionsForm';
 import { cardClass } from '@/components/ui/styles';
 import { getAdminAds } from '@/data/ads';

@@ -6,7 +6,7 @@ import { IntakeForm } from '@/components/forms/IntakeForm';
 import { IntroRequestForm } from '@/components/forms/IntroRequestForm';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getChildIntake } from '@/data/guardian-intake';
+import { getChildIntake } from '@/data/guardian/intake';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 import { INTRO_STATUS_LABELS } from '@/lib/intake/schemas';

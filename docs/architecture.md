@@ -7,8 +7,10 @@
 ```
 src/
   app/                  صفحات ومسارات (App Router). عرض فقط. لكل دور مجموعة: account/ student/ instructor/ admin/
-  actions/              الكتابة ('use server'): تحقق ← صلاحية ← استدعاء القاعدة ← Result. ملف لكل مجال
-  data/                 القراءة فقط (استعلامات) وتحويلها لأشكال عرض. ملف لكل مجال
+  actions/              الكتابة ('use server'): تحقق ← صلاحية ← استدعاء القاعدة ← Result. ملف لكل مجال.
+                        ما يخص جمهورًا واحدًا في مجلد باسمه: actions/admin/ (مثل admin/kpis)، والمشترك في الجذر
+  data/                 القراءة فقط (استعلامات) وتحويلها لأشكال عرض. ملف لكل مجال، بالتجميع نفسه:
+                        data/admin/ و data/guardian/ و data/instructor/ تطابق مجموعات app/، والمشترك في الجذر
   components/
     ui/                 لبنات مشتركة: styles، Field، FormMessage/InlineMessage/FieldError، LoadError/EmptyState
     forms/ support/     نماذج أولياء الأمور والجلسات (useActionState)

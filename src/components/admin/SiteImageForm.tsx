@@ -10,7 +10,7 @@ import {
   smallPrimaryButton,
   smallSecondaryButton,
 } from '@/components/ui/styles';
-import { transformedImageUrl } from '@/lib/cloudinary-url';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 import type { FormAction } from '@/lib/result';
 import type { SiteImage, SiteImageSlot } from '@/lib/site/image-slots';
 

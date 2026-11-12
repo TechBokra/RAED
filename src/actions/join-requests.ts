@@ -23,7 +23,7 @@ import {
   UNEXPECTED_ERROR,
 } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
-import { loginUrl } from '@/lib/site-url';
+import { loginUrl } from '@/lib/site/origin';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
 

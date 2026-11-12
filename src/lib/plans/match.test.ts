@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { matchEquivalentPlan } from './plan-match';
+import { matchEquivalentPlan } from './match';
 
 const plans = [
   { id: 'a', sessionsCount: 12, durationMonths: 3, priceTotal: 7200 },

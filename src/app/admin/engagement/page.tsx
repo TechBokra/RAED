@@ -6,7 +6,7 @@ import {
   saveEngagementConfigAction,
   savePointsRuleAction,
   setPhraseActiveAction,
-} from '@/actions/admin-engagement';
+} from '@/actions/admin/engagement';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import {
   EngagementConfigForm,
@@ -16,7 +16,7 @@ import {
 import { LaunchReadiness } from '@/components/admin/LaunchReadiness';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { countSensitivePublishedChallenges, getAdminEngagement } from '@/data/admin-engagement';
+import { countSensitivePublishedChallenges, getAdminEngagement } from '@/data/admin/engagement';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { levelsToText } from '@/lib/engagement/engagement';

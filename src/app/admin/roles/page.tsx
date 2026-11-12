@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
-import { saveAdminRoleAction } from '@/actions/admin-users';
+import { saveAdminRoleAction } from '@/actions/admin/users';
 import { AdminRoleForm } from '@/components/admin/AdminRoleForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getAdminRoles } from '@/data/admin-users';
+import { getAdminRoles } from '@/data/admin/users';
 import { isSuperAdminUser, requirePermission } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'الأدوار الإدارية | إدارة رائد' };

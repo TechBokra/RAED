@@ -11,14 +11,14 @@ import {
 } from '@/components/dashboard/guardian';
 import { LoadError } from '@/components/ui/PageStates';
 import { getFeatureFlags } from '@/data/feature-flags';
-import { getGuardianDashboard } from '@/data/guardian-dashboard';
-import { getFamilyMissions } from '@/data/guardian-family-missions';
-import { getReferralSummary } from '@/data/guardian-referral';
+import { getGuardianDashboard } from '@/data/guardian/dashboard';
+import { getFamilyMissions } from '@/data/guardian/family-missions';
+import { getReferralSummary } from '@/data/guardian/referral';
 import { getPendingRequestsCount } from '@/data/purchase-requests';
 import { getCurrentProfile } from '@/lib/auth/session';
 import { formatCairoWeekdayDateTime } from '@/lib/format';
-import { buildDigest } from '@/lib/guardian-digest';
-import { siteOrigin } from '@/lib/site-url';
+import { buildDigest } from '@/lib/guardian/digest';
+import { siteOrigin } from '@/lib/site/origin';
 
 export const metadata: Metadata = { title: 'لوحة ولي الأمر | رائد' };
 

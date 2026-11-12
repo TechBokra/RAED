@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { submitSessionReportAction } from '@/actions/instructor';
 import { SessionReportForm } from '@/components/forms/SessionReportForm';
-import { getSessionForReport } from '@/data/instructor-dashboard';
+import { getSessionForReport } from '@/data/instructor/dashboard';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 

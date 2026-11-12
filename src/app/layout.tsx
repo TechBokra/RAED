@@ -2,8 +2,8 @@ import './globals.css';
 
 import type { Metadata, Viewport } from 'next';
 
-import { resolveSiteUrl } from '@/lib/public-site-url';
-import { jsonLdScript, organizationJsonLd, seoBaseUrl } from '@/lib/seo';
+import { resolveSiteUrl } from '@/lib/site/public-url';
+import { jsonLdScript, organizationJsonLd, seoBaseUrl } from '@/lib/site/seo';
 
 const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 // بيانات المؤسسة المنظَّمة للبحث: لا تُكتب إلا مع فتح الفهرسة (SEO_INDEXING=on).

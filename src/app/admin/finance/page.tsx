@@ -7,7 +7,7 @@ import {
   saveInstallmentsAction,
   savePaymentsAction,
   setSchemeActiveAction,
-} from '@/actions/admin-finance';
+} from '@/actions/admin/finance';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import {
   CostsForm,

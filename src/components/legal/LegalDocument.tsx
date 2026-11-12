@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { MarketingShell } from '@/components/MarketingShell';
 import { CollapsibleNav } from '@/components/ui/CollapsibleNav';
+import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
 import { DRAFT_NOTICE, PLATFORM_NAME, REVIEW_STATUS, UPDATED_AT, VERSION } from '@/lib/legal/meta';
 import { renderLegalDoc } from '@/lib/legal/render';
@@ -13,7 +14,6 @@ import {
 } from '@/lib/settings/platform';
 import { applyLegalTexts, type Overrides } from '@/lib/site-texts/resolve';
 import { getSupportEmail } from '@/lib/support';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 function Block({ block }: { block: LegalBlock }) {
   if (typeof block === 'string') {

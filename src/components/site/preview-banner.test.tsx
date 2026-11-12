@@ -8,7 +8,7 @@ vi.mock('next/headers', () => ({
     return { isEnabled: state.enabled };
   },
 }));
-vi.mock('@/actions/admin-site-texts', () => ({ exitSitePreviewAction: async () => {} }));
+vi.mock('@/actions/admin/site-texts', () => ({ exitSitePreviewAction: async () => {} }));
 
 import { PreviewBanner } from './PreviewBanner';
 

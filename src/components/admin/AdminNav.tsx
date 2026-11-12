@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-import type { AdminBadges } from '@/data/admin-nav';
+import type { AdminBadges } from '@/data/admin/nav';
 import { activeNavHref, type AdminNavGroup } from '@/lib/admin/nav';
 
 function Badge({ count, urgent }: { count: number; urgent: boolean }) {

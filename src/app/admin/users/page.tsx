@@ -5,12 +5,12 @@ import {
   createUserAction,
   resetUserPasswordAction,
   setUserSuspendedAction,
-} from '@/actions/admin-users';
+} from '@/actions/admin/users';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { AssignAdminRoleForm } from '@/components/admin/AssignAdminRoleForm';
 import { CreateUserForm } from '@/components/admin/CreateUserForm';
 import { LoadError } from '@/components/ui/PageStates';
-import { getAdminUsers } from '@/data/admin-users';
+import { getAdminUsers } from '@/data/admin/users';
 import { isSuperAdminUser, requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { ROLE_LABELS } from '@/lib/labels';

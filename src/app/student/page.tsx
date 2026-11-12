@@ -17,8 +17,8 @@ import { getCoachMessages } from '@/data/messages';
 import { getStudentDashboard } from '@/data/student-dashboard';
 import { getWeeklyPath } from '@/data/weekly-path';
 import { DOMAIN_LABELS } from '@/lib/labels';
-import { isCelebrating, type TodayState, todaySubtitle } from '@/lib/student-today';
-import { studentTone } from '@/lib/student-tone';
+import { isCelebrating, type TodayState, todaySubtitle } from '@/lib/student/today';
+import { studentTone } from '@/lib/student/tone';
 
 export const metadata: Metadata = { title: 'اليوم | رائد' };
 

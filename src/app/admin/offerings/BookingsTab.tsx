@@ -6,7 +6,7 @@ import { ReasonActionForm } from '@/components/admin/ReasonActionForm';
 import { EmptyState } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
-import { type AdminWorkshopBooking } from '@/data/admin-offerings';
+import { type AdminWorkshopBooking } from '@/data/admin/offerings';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';
 import {
   WORKSHOP_BOOKING_STATUS_LABELS,

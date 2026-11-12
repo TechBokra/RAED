@@ -4,7 +4,7 @@ import { StatCard } from '@/components/admin/StatCard';
 import { DataMapExplorer } from '@/components/data-map/DataMapExplorer';
 import { RescanButton } from '@/components/data-map/RescanButton';
 import { LoadError } from '@/components/ui/PageStates';
-import { getDataMapScan } from '@/data/admin-data-map';
+import { getDataMapScan } from '@/data/admin/data-map';
 import { requirePermission } from '@/lib/auth/session';
 import { deriveCards, deriveFindings, formatBytes, formatCount } from '@/lib/data-map/scan';
 import { formatCairoDateTime } from '@/lib/format';

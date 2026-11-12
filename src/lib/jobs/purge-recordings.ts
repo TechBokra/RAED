@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { deleteRecording, listRecordings } from '@/lib/daily-client';
+import { deleteRecording, listRecordings } from '@/lib/integrations/daily-client';
 import { log } from '@/lib/log';
 import {
   expiredRecordings,

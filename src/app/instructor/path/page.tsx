@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { acceptCharterAction } from '@/actions/instructor';
 import { CharterSignForm } from '@/components/trainer/CharterSignForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getMyPipeline } from '@/data/instructor-dashboard';
+import { getMyPipeline } from '@/data/instructor/dashboard';
 import { formatCairoDateTime } from '@/lib/format';
 import { CHARTER_CLAUSES, CHARTER_VERSION, isCharterCurrent } from '@/lib/instructor/charter';
 import {

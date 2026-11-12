@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { ProgramOption } from '@/data/admin-curriculum';
+import type { ProgramOption } from '@/data/admin/curriculum';
 
 /** تبويبات اختيار البرنامج (الفئة العمرية) عبر ?program= في الصفحة الحالية. */
 export function ProgramPicker({

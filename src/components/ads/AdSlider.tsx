@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 import type { PublicAd } from '@/data/ads';
-import { transformedImageUrl } from '@/lib/cloudinary-url';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 
 const ROTATE_MS = 6000;
 

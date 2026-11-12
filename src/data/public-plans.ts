@@ -3,7 +3,7 @@ import 'server-only';
 import { cache } from 'react';
 
 import type { AgeBand } from '@/lib/age';
-import type { OutlineSession } from '@/lib/plan-detail';
+import type { OutlineSession } from '@/lib/plans/detail';
 import { cachedPublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { createPublicSupabase } from '@/lib/supabase/public';
 

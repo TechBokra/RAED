@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { startSitePreviewAction } from '@/actions/admin-site-texts';
+import { startSitePreviewAction } from '@/actions/admin/site-texts';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass, smallSecondaryButton } from '@/components/ui/styles';
-import { getSiteTextStates } from '@/data/admin-site-texts';
+import { getSiteTextStates } from '@/data/admin/site-texts';
 import { requirePermission } from '@/lib/auth/session';
 import { type PageGroup, pageGroups } from '@/lib/site-texts/admin';
 

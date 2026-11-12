@@ -4,7 +4,7 @@ import { acceptJoinRequestAction, reviewJoinRequestAction } from '@/actions/join
 import { JoinRequestActions } from '@/components/admin/JoinRequestActions';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
-import { getJoinRequests, type JoinRequestRow } from '@/data/admin-join-requests';
+import { getJoinRequests, type JoinRequestRow } from '@/data/admin/join-requests';
 import { ageBandLabel } from '@/lib/age';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDate } from '@/lib/format';

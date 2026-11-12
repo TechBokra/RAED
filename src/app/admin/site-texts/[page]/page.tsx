@@ -6,7 +6,7 @@ import {
   restoreSiteTextVersionAction,
   saveSiteTextAction,
   startSitePreviewAction,
-} from '@/actions/admin-site-texts';
+} from '@/actions/admin/site-texts';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { SiteTextForm } from '@/components/admin/SiteTextForm';
 import { LoadError } from '@/components/ui/PageStates';
@@ -15,7 +15,7 @@ import {
   getSiteTextStates,
   getSiteTextVersionsFor,
   type SiteTextState,
-} from '@/data/admin-site-texts';
+} from '@/data/admin/site-texts';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { pageGroupById, sectionsOf } from '@/lib/site-texts/admin';

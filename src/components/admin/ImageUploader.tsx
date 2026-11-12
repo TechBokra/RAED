@@ -2,9 +2,9 @@
 
 import { useId, useState } from 'react';
 
-import { signImageUploadAction } from '@/actions/admin-uploads';
+import { signImageUploadAction } from '@/actions/admin/uploads';
 import { smallSecondaryButton } from '@/components/ui/styles';
-import type { SignedUpload } from '@/lib/cloudinary';
+import type { SignedUpload } from '@/lib/integrations/cloudinary';
 import type { Result } from '@/lib/result';
 
 const MAX_BYTES = 5 * 1024 * 1024;

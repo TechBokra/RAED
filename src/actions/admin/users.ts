@@ -28,7 +28,7 @@ import {
   SERVICE_UNAVAILABLE,
   UNEXPECTED_ERROR,
 } from '@/lib/result';
-import { loginUrl } from '@/lib/site-url';
+import { loginUrl } from '@/lib/site/origin';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
 

@@ -1,5 +1,5 @@
 import { DOMAIN_LABELS } from '@/lib/labels';
-import { type PricedPlan, pricePerSession } from '@/lib/pricing';
+import { type PricedPlan, pricePerSession } from '@/lib/plans/pricing';
 
 /** مدة الجلسة الفردية بالدقائق (ثابت المنتج: هيكل الجلسة 40 دقيقة). */
 export const SESSION_MINUTES = 40;

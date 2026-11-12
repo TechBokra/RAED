@@ -8,7 +8,7 @@ import { MeasurementCard } from '@/components/measurement/MeasurementCard';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { getFeatureFlags } from '@/data/feature-flags';
-import { getGuardianDashboard } from '@/data/guardian-dashboard';
+import { getGuardianDashboard } from '@/data/guardian/dashboard';
 import { getCurrentProfile } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'الأبناء | رائد' };

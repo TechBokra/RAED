@@ -5,7 +5,7 @@ import {
   openRecordingAction,
   purgeNowAction,
   saveRecordingSettingsAction,
-} from '@/actions/admin-recordings';
+} from '@/actions/admin/recordings';
 import { RecordingSettingsForm } from '@/components/admin/RecordingSettingsForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass, smallPrimaryButton, smallSecondaryButton } from '@/components/ui/styles';

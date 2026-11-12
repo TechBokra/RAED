@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { saveAvailabilityAction } from '@/actions/instructor';
 import { AvailabilityForm } from '@/components/forms/AvailabilityForm';
 import { LoadError } from '@/components/ui/PageStates';
-import { getMyAvailability } from '@/data/instructor-dashboard';
+import { getMyAvailability } from '@/data/instructor/dashboard';
 
 export const metadata: Metadata = { title: 'أوقاتي المتاحة | رائد' };
 

@@ -7,7 +7,7 @@ import { redirect } from 'next/navigation';
 
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { getGatewayAvailability } from '@/data/finance';
-import { hasCurrentConsents } from '@/data/guardian-consents';
+import { hasCurrentConsents } from '@/data/guardian/consents';
 import { getRecordingConfig } from '@/data/recording';
 import { requireGuardianAccount } from '@/lib/auth/session';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
@@ -24,7 +24,7 @@ import { log } from '@/lib/log';
 import { createCheckoutSession } from '@/lib/payments/xpay-client';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
-import { siteOrigin } from '@/lib/site-url';
+import { siteOrigin } from '@/lib/site/origin';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 /** إنشاء اشتراك. المبلغ والحالة تفرضهما القاعدة؛ لا نرسل أيًّا منهما. */

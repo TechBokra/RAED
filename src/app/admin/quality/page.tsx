@@ -7,7 +7,7 @@ import {
   saveAdaptationSettingAction,
   saveSupervisionAction,
   setAbsenceJustifiedAction,
-} from '@/actions/admin-quality';
+} from '@/actions/admin/quality';
 import { AdaptationSettingForm } from '@/components/admin/AdaptationSettingForm';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { NoShowForm } from '@/components/admin/NoShowForm';
@@ -16,7 +16,7 @@ import { StatCard } from '@/components/admin/StatCard';
 import { SupervisionForm } from '@/components/admin/SupervisionForm';
 import { SwapDecisionForm } from '@/components/admin/SwapDecisionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getQualityOverview, getSupervisionData } from '@/data/admin-quality';
+import { getQualityOverview, getSupervisionData } from '@/data/admin/quality';
 import { getAdaptationMaxPercent, getPendingSwaps } from '@/data/session-adaptation';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { SWAP_KIND_LABELS } from '@/lib/curriculum/adaptation';

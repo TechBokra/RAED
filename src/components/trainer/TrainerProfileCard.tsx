@@ -1,7 +1,7 @@
 import { Compass } from 'lucide-react';
 import Image from 'next/image';
 
-import { transformedImageUrl } from '@/lib/cloudinary-url';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 import { DOMAIN_LABELS } from '@/lib/labels';
 
 export type TrainerCardData = {

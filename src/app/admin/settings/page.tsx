@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 
-import { updateFeatureFlagsAction } from '@/actions/admin-features';
-import { updatePaymentSettingsAction } from '@/actions/admin-payments';
-import { updatePlatformSettingsAction } from '@/actions/admin-platform-settings';
+import { updateFeatureFlagsAction } from '@/actions/admin/features';
+import { updatePaymentSettingsAction } from '@/actions/admin/payments';
+import { updatePlatformSettingsAction } from '@/actions/admin/platform-settings';
 import { FeatureFlagsForm } from '@/components/admin/FeatureFlagsForm';
 import { PaymentSettingsForm } from '@/components/admin/PaymentSettingsForm';
 import { PlatformSettingsForm } from '@/components/admin/PlatformSettingsForm';
 import { LoadError } from '@/components/ui/PageStates';
-import { getPaymentSettings } from '@/data/admin-enrollments';
+import { getPaymentSettings } from '@/data/admin/enrollments';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getPlatformSettings } from '@/data/platform-settings';
 import { requirePermission } from '@/lib/auth/session';

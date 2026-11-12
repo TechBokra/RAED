@@ -1,4 +1,4 @@
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 
 /** رقم هاتف يفتح محادثة واتساب برسالة جاهزة (يُعرض بصيغة +الرقم من اليسار). */
 export function WhatsAppLink({

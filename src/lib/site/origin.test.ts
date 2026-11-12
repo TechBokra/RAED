@@ -5,7 +5,7 @@ vi.mock('server-only', () => ({}));
 let hdrs = new Headers();
 vi.mock('next/headers', () => ({ headers: async () => hdrs }));
 
-import { loginUrl, siteOrigin } from './site-url';
+import { loginUrl, siteOrigin } from './origin';
 
 const set = (o: Record<string, string>) => {
   hdrs = new Headers(o);
