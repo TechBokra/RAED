@@ -5,7 +5,7 @@ import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { EMPTY_FAQ, FaqForm } from '@/components/admin/FaqForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getAdminFaq } from '@/data/faq';
+import { getAdminFaq } from '@/data/site/faq';
 import { requirePermission } from '@/lib/auth/session';
 import { FAQ_CATEGORIES } from '@/lib/site/faq-categories';
 

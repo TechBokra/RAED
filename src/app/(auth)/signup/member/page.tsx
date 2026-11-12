@@ -3,8 +3,8 @@ import Link from 'next/link';
 
 import { signUpMemberAction } from '@/actions/auth';
 import { AuthForm } from '@/components/forms/AuthForm';
-import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
-import { isFeatureEnabled } from '@/data/feature-flags';
+import { SiteFooter, SiteNavbar } from '@/components/site/SiteChrome';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { getSupportEmail } from '@/lib/support';
 

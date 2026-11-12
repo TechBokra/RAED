@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 import { LegalDocument } from '@/components/legal/LegalDocument';
-import { getPlatformSettings } from '@/data/platform-settings';
-import { getSiteTextOverrides } from '@/data/site-texts';
+import { getPlatformSettings } from '@/data/site/platform-settings';
+import { getSiteTextOverrides } from '@/data/site/site-texts';
 import { LEGAL_DOCS } from '@/lib/legal';
 
 const doc = LEGAL_DOCS['refund'];

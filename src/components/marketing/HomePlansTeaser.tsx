@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-import type { PublicPlan } from '@/data/public-plans';
+import type { PublicPlan } from '@/data/commerce/public-plans';
 import { formatEgp } from '@/lib/format';
 import { lowestPerSession } from '@/lib/plans/pricing';
 import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';

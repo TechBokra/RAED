@@ -10,7 +10,7 @@ src/
   actions/              الكتابة ('use server'): تحقق ← صلاحية ← استدعاء القاعدة ← Result. ملف لكل مجال.
                         ما يخص جمهورًا واحدًا في مجلد باسمه: actions/admin/ (مثل admin/kpis)، والمشترك في الجذر
   data/                 القراءة فقط (استعلامات) وتحويلها لأشكال عرض. ملف لكل مجال، بالتجميع نفسه:
-                        data/admin/ و data/guardian/ و data/instructor/ تطابق مجموعات app/، والمشترك في الجذر
+                        data/admin/ و data/guardian/ و data/instructor/ تطابق مجموعات app/، وبقية المجالات في مجلدات: site و student و commerce و sessions و messages و content-import
   components/
     ui/                 لبنات مشتركة: styles، Field، FormMessage/InlineMessage/FieldError، LoadError/EmptyState
     forms/ support/     نماذج أولياء الأمور والجلسات (useActionState)

@@ -4,8 +4,8 @@ import { saveSafeguardingAction, saveTeenPrivacyAction } from '@/actions/admin/s
 import { SafeguardingForm } from '@/components/admin/SafeguardingForm';
 import { TeenPrivacyForm } from '@/components/admin/TeenPrivacyForm';
 import { cardClass } from '@/components/ui/styles';
-import { getOfficerOptions, getSafeguardingConfig } from '@/data/safeguarding';
-import { getTeenPrivacyConfig } from '@/data/teen-privacy';
+import { getOfficerOptions, getSafeguardingConfig } from '@/data/sessions/safeguarding';
+import { getTeenPrivacyConfig } from '@/data/student/teen-privacy';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { teenNoticeForGuardian, teenNoticeForTeen } from '@/lib/privacy/teen-policy';
 import { HOTLINES, REFERRAL_LEVEL_INFO, REFERRAL_LEVELS } from '@/lib/safeguarding/policy';

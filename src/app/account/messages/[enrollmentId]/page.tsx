@@ -7,8 +7,8 @@ import { MarkReadOnMount } from '@/components/forms/MarkReadOnMount';
 import { TrainerMessageForm } from '@/components/forms/TrainerMessageForm';
 import { MessageThread } from '@/components/messages/MessageThread';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getThread } from '@/data/messages';
+import { getThread } from '@/data/messages/messages';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { isUuid } from '@/lib/ids';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 

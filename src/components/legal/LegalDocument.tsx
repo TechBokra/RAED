@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { MarketingShell } from '@/components/MarketingShell';
+import { MarketingShell } from '@/components/site/MarketingShell';
 import { CollapsibleNav } from '@/components/ui/CollapsibleNav';
 import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';

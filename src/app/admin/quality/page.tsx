@@ -17,7 +17,7 @@ import { SupervisionForm } from '@/components/admin/SupervisionForm';
 import { SwapDecisionForm } from '@/components/admin/SwapDecisionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getQualityOverview, getSupervisionData } from '@/data/admin/quality';
-import { getAdaptationMaxPercent, getPendingSwaps } from '@/data/session-adaptation';
+import { getAdaptationMaxPercent, getPendingSwaps } from '@/data/sessions/session-adaptation';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { SWAP_KIND_LABELS } from '@/lib/curriculum/adaptation';
 import { formatCairoDateTime } from '@/lib/format';

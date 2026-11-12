@@ -12,10 +12,10 @@ import {
   WeeklyPathCard,
 } from '@/components/dashboard/student';
 import { LoadError } from '@/components/ui/PageStates';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getCoachMessages } from '@/data/messages';
-import { getStudentDashboard } from '@/data/student-dashboard';
-import { getWeeklyPath } from '@/data/weekly-path';
+import { getCoachMessages } from '@/data/messages/messages';
+import { getFeatureFlags } from '@/data/site/feature-flags';
+import { getStudentDashboard } from '@/data/student/student-dashboard';
+import { getWeeklyPath } from '@/data/student/weekly-path';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import { isCelebrating, type TodayState, todaySubtitle } from '@/lib/student/today';
 import { studentTone } from '@/lib/student/tone';

@@ -8,14 +8,14 @@ vi.mock('@/components/site/SlotImage', () => ({ SlotImage: () => null }));
 vi.mock('next/navigation', () => ({ usePathname: () => '/', useRouter: () => ({}) }));
 vi.mock('next/image', () => ({ default: () => null }));
 
-import { AssessmentJourneySection } from '@/components/AssessmentJourneySection';
-import { DualInteractionSection } from '@/components/DualInteractionSection';
-import { ExpansionSection } from '@/components/ExpansionSection';
-import { Footer } from '@/components/Footer';
-import { FoundationsSection } from '@/components/FoundationsSection';
-import { Navbar } from '@/components/Navbar';
-import { PillarsSection } from '@/components/PillarsSection';
-import { QualityAndCoachesSection } from '@/components/QualityAndCoachesSection';
+import { AssessmentJourneySection } from '@/components/marketing/AssessmentJourneySection';
+import { DualInteractionSection } from '@/components/marketing/DualInteractionSection';
+import { ExpansionSection } from '@/components/marketing/ExpansionSection';
+import { FoundationsSection } from '@/components/marketing/FoundationsSection';
+import { PillarsSection } from '@/components/marketing/PillarsSection';
+import { QualityAndCoachesSection } from '@/components/marketing/QualityAndCoachesSection';
+import { Footer } from '@/components/site/Footer';
+import { Navbar } from '@/components/site/Navbar';
 import { MARKETING_SLOTS } from '@/lib/site-texts/marketing';
 import { DEFAULT_TEXTS, makeTexts, textsFor } from '@/lib/site-texts/resolve';
 
@@ -23,14 +23,14 @@ import { DEFAULT_TEXTS, makeTexts, textsFor } from '@/lib/site-texts/resolve';
 const FILES: Record<string, string> = {
   'how.': 'src/app/how-it-works/page.tsx',
   'trainer.': 'src/app/become-a-trainer/page.tsx',
-  'foundations.': 'src/components/FoundationsSection.tsx',
-  'quality.': 'src/components/QualityAndCoachesSection.tsx',
-  'expansion.': 'src/components/ExpansionSection.tsx',
-  'pillars-detail.': 'src/components/PillarsSection.tsx',
-  'dual.': 'src/components/DualInteractionSection.tsx',
-  'journey.': 'src/components/AssessmentJourneySection.tsx',
-  'nav.': 'src/components/Navbar.tsx',
-  'footer.': 'src/components/Footer.tsx',
+  'foundations.': 'src/components/marketing/FoundationsSection.tsx',
+  'quality.': 'src/components/marketing/QualityAndCoachesSection.tsx',
+  'expansion.': 'src/components/marketing/ExpansionSection.tsx',
+  'pillars-detail.': 'src/components/marketing/PillarsSection.tsx',
+  'dual.': 'src/components/marketing/DualInteractionSection.tsx',
+  'journey.': 'src/components/marketing/AssessmentJourneySection.tsx',
+  'nav.': 'src/components/site/Navbar.tsx',
+  'footer.': 'src/components/site/Footer.tsx',
 };
 
 const used = (file: string): Set<string> =>

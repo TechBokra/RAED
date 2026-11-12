@@ -5,8 +5,8 @@ import { BadgeGallery } from '@/components/dashboard/student';
 import { MeasurementCard } from '@/components/measurement/MeasurementCard';
 import { ProgressView } from '@/components/progress/ProgressView';
 import { LoadError } from '@/components/ui/PageStates';
-import { getChildProgress, getOwnChildId } from '@/data/child-progress';
-import { getStudentDashboard } from '@/data/student-dashboard';
+import { getChildProgress, getOwnChildId } from '@/data/student/child-progress';
+import { getStudentDashboard } from '@/data/student/student-dashboard';
 
 export const metadata: Metadata = { title: 'تقدّمي | رائد' };
 

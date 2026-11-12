@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react';
 
-import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/site/Footer';
+import { Navbar } from '@/components/site/Navbar';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
-import { getSiteTexts } from '@/data/site-texts';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { textsFor } from '@/lib/site-texts/resolve';
 
 /**

@@ -15,10 +15,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { AdSlot } from '@/components/ads/AdSlot';
-import { DualInteractionSection } from '@/components/DualInteractionSection';
-import { MarketingShell } from '@/components/MarketingShell';
+import { DualInteractionSection } from '@/components/marketing/DualInteractionSection';
+import { MarketingShell } from '@/components/site/MarketingShell';
 import { SlotImage } from '@/components/site/SlotImage';
-import { getSiteTexts } from '@/data/site-texts';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { textsFor } from '@/lib/site-texts/resolve';
 
 export const metadata: Metadata = {

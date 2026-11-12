@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { getUnreadCount } from '@/data/notifications';
+import { getUnreadCount } from '@/data/messages/notifications';
 
 /** رابط الإشعارات مع عدّاد غير المقروء. مكوّن خادم: العدد من القاعدة لا من الذاكرة. */
 export async function NotificationBell() {

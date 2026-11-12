@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getThreadSummaries } from '@/data/messages';
+import { getThreadSummaries } from '@/data/messages/messages';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { formatCairoDateTime } from '@/lib/format';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 

@@ -11,10 +11,10 @@ import type { Metadata } from 'next';
 
 import { submitJoinRequestAction } from '@/actions/join-requests';
 import { JoinRequestForm } from '@/components/forms/JoinRequestForm';
-import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
-import { isFeatureEnabled } from '@/data/feature-flags';
-import { getPlatformSettings } from '@/data/platform-settings';
-import { getSiteTexts } from '@/data/site-texts';
+import { SiteFooter, SiteNavbar } from '@/components/site/SiteChrome';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
+import { getPlatformSettings } from '@/data/site/platform-settings';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { formatInternational } from '@/lib/settings/platform';

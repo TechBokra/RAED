@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 
 import { AppHeader } from '@/components/ui/AppHeader';
 import { DashboardNav } from '@/components/ui/DashboardNav';
-import { getOwnChildId } from '@/data/child-progress';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { hasSeparateGuardian } from '@/data/purchase-requests';
+import { hasSeparateGuardian } from '@/data/commerce/purchase-requests';
+import { getFeatureFlags } from '@/data/site/feature-flags';
+import { getOwnChildId } from '@/data/student/child-progress';
 import { requireRole } from '@/lib/auth/session';
 import { studentNavItems } from '@/lib/dashboard-nav';
 

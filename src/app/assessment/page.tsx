@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
-import { AssessmentJourneySection } from '@/components/AssessmentJourneySection';
+import { AssessmentJourneySection } from '@/components/marketing/AssessmentJourneySection';
 import { PageHero } from '@/components/marketing/PageHero';
-import { MarketingShell } from '@/components/MarketingShell';
-import { getSiteTexts } from '@/data/site-texts';
+import { MarketingShell } from '@/components/site/MarketingShell';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { textsFor } from '@/lib/site-texts/resolve';
 
 export const metadata: Metadata = {

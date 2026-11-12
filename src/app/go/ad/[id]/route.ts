@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { registerAdClick } from '@/data/ads';
-import { isSectionEnabled } from '@/data/site-sections';
+import { registerAdClick } from '@/data/site/ads';
+import { isSectionEnabled } from '@/data/site/site-sections';
 import { allowRequest, clientKey } from '@/lib/rate-limit';
 
 /**

@@ -20,7 +20,7 @@ import { secondaryButton } from '@/components/ui/styles';
 import { cardClass } from '@/components/ui/styles';
 import { getChildIntakeForInstructor } from '@/data/instructor/child';
 import { cancelMode, getSessionForReport } from '@/data/instructor/dashboard';
-import { getSwapPanel } from '@/data/session-adaptation';
+import { getSwapPanel } from '@/data/sessions/session-adaptation';
 import { SWAP_KIND_LABELS, SWAP_STATUS_LABELS } from '@/lib/curriculum/adaptation';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';

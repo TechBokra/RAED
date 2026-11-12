@@ -2,9 +2,9 @@ import { Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 
 import { PageHero } from '@/components/marketing/PageHero';
-import { MarketingShell } from '@/components/MarketingShell';
-import { PillarsSection } from '@/components/PillarsSection';
-import { getSiteTexts } from '@/data/site-texts';
+import { PillarsSection } from '@/components/marketing/PillarsSection';
+import { MarketingShell } from '@/components/site/MarketingShell';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { textsFor } from '@/lib/site-texts/resolve';
 
 export const metadata: Metadata = {

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { ProgressView } from '@/components/progress/ProgressView';
 import { LoadError } from '@/components/ui/PageStates';
-import { getChildName, getChildProgress } from '@/data/child-progress';
+import { getChildName, getChildProgress } from '@/data/student/child-progress';
 import { firstName } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 

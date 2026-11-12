@@ -5,8 +5,8 @@ import { cancelPurchaseRequestAction } from '@/actions/purchase-requests';
 import { CancelRequestForm } from '@/components/requests/CancelRequestForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { isFeatureEnabled } from '@/data/feature-flags';
-import { getMyRequests, hasSeparateGuardian } from '@/data/purchase-requests';
+import { getMyRequests, hasSeparateGuardian } from '@/data/commerce/purchase-requests';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
 import { requireRole } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import {

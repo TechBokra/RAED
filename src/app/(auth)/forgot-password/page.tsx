@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import { requestPasswordResetAction } from '@/actions/auth';
 import { PasswordForm } from '@/components/forms/PasswordForm';
-import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
+import { SiteFooter, SiteNavbar } from '@/components/site/SiteChrome';
 import { getSupportEmail } from '@/lib/support';
 
 export const metadata: Metadata = { title: 'نسيت كلمة المرور | رائد' };

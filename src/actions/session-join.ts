@@ -3,8 +3,8 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 
-import { getSessionRecordingState } from '@/data/recording';
-import { getSessionJoinView } from '@/data/session-join';
+import { getSessionRecordingState } from '@/data/sessions/recording';
+import { getSessionJoinView } from '@/data/sessions/session-join';
 import { requireUser } from '@/lib/auth/session';
 import { createMeetingToken, ensureRoom } from '@/lib/integrations/daily-client';
 import { log } from '@/lib/log';

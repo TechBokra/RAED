@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { getFeatureFlags, isFeatureEnabled } from '@/data/feature-flags';
+import { getFeatureFlags, isFeatureEnabled } from '@/data/site/feature-flags';
 import { actionAllowed, TOO_MANY_ATTEMPTS } from '@/lib/action-rate-limit';
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';

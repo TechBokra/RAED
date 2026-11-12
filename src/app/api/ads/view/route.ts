@@ -1,5 +1,5 @@
-import { registerAdView } from '@/data/ads';
-import { isSectionEnabled } from '@/data/site-sections';
+import { registerAdView } from '@/data/site/ads';
+import { isSectionEnabled } from '@/data/site/site-sections';
 import { allowRequest, clientKey } from '@/lib/rate-limit';
 
 /**

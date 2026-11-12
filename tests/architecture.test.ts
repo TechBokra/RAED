@@ -201,7 +201,7 @@ describe('الصفحات العامة (التسويق)', () => {
 
   it('كل رابط داخلي في القائمة والتذييل له صفحة فعلية', () => {
     const links = new Set<string>();
-    for (const f of ['src/components/Navbar.tsx', 'src/components/Footer.tsx']) {
+    for (const f of ['src/components/site/Navbar.tsx', 'src/components/site/Footer.tsx']) {
       for (const m of read(join(ROOT, f)).matchAll(/href[:=]\s*['"{]*['"](\/[a-z-]*)['"]/g)) {
         if (m[1]) links.add(m[1]);
       }

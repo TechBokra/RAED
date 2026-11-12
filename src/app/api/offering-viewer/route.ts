@@ -1,4 +1,4 @@
-import { getOfferingViewer } from '@/data/offerings';
+import { getOfferingViewer } from '@/data/commerce/offerings';
 
 // يتبع جلسة الزائر، فلا يُخزَّن أبدًا؛ تستدعيه جزيرة العميل في صفحة الورش فقط عند وجود جلسة.
 export const dynamic = 'force-dynamic';

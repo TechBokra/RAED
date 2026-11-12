@@ -7,7 +7,7 @@ import { IncidentStatusForm } from '@/components/admin/IncidentStatusForm';
 import { IncidentTriageForm } from '@/components/admin/IncidentTriageForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { getAdminIncidents } from '@/data/admin/support';
-import { getSafeguardingConfig } from '@/data/safeguarding';
+import { getSafeguardingConfig } from '@/data/sessions/safeguarding';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { ROLE_BY_PARTY } from '@/lib/labels';

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { StatCard } from '@/components/admin/StatCard';
 import { LoadError } from '@/components/ui/PageStates';
 import { getAdminKpis, getSignupSources } from '@/data/admin/kpis';
-import { getFeatureFlags } from '@/data/feature-flags';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import {

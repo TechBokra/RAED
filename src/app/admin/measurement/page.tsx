@@ -13,7 +13,7 @@ import {
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { AddItemsForm, EditItemForm, ThresholdForm } from '@/components/admin/MeasurementForms';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getMeasurementAdmin, getReviewQueue } from '@/data/measurement';
+import { getMeasurementAdmin, getReviewQueue } from '@/data/student/measurement';
 import { ageBandLabel } from '@/lib/age';
 import { hasPermission, requireRole } from '@/lib/auth/session';
 import { DOMAIN_LABELS } from '@/lib/labels';

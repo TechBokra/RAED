@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { isFeatureEnabled } from '@/data/feature-flags';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
 import { actionAllowed, TOO_MANY_ATTEMPTS } from '@/lib/action-rate-limit';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { generatePassword } from '@/lib/children/credentials';

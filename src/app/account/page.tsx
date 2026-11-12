@@ -10,11 +10,11 @@ import {
   WeeklyReportCard,
 } from '@/components/dashboard/guardian';
 import { LoadError } from '@/components/ui/PageStates';
-import { getFeatureFlags } from '@/data/feature-flags';
+import { getPendingRequestsCount } from '@/data/commerce/purchase-requests';
 import { getGuardianDashboard } from '@/data/guardian/dashboard';
 import { getFamilyMissions } from '@/data/guardian/family-missions';
 import { getReferralSummary } from '@/data/guardian/referral';
-import { getPendingRequestsCount } from '@/data/purchase-requests';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { getCurrentProfile } from '@/lib/auth/session';
 import { formatCairoWeekdayDateTime } from '@/lib/format';
 import { buildDigest } from '@/lib/guardian/digest';

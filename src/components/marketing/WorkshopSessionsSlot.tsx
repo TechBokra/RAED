@@ -8,7 +8,7 @@ import { useActionState, useEffect, useState } from 'react';
 import { bookWorkshopAction } from '@/actions/workshop-booking';
 import { FormMessage } from '@/components/ui/FormMessage';
 import { inputClass, primaryButton } from '@/components/ui/styles';
-import type { PublicWorkshopSession } from '@/data/workshop-sessions';
+import type { PublicWorkshopSession } from '@/data/commerce/workshop-sessions';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';
 import { useOfferingViewer } from '@/lib/offerings/viewer-client';
 

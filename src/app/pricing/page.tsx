@@ -15,11 +15,11 @@ import Link from 'next/link';
 import { AdSlot } from '@/components/ads/AdSlot';
 import { PageHero } from '@/components/marketing/PageHero';
 import { PlanExplorer } from '@/components/marketing/PlanExplorer';
-import { MarketingShell } from '@/components/MarketingShell';
+import { MarketingShell } from '@/components/site/MarketingShell';
 import { SlotImage } from '@/components/site/SlotImage';
 import { LoadError } from '@/components/ui/PageStates';
-import { getPlanOutlines, getPublicPlans } from '@/data/public-plans';
-import { getSiteTexts } from '@/data/site-texts';
+import { getPlanOutlines, getPublicPlans } from '@/data/commerce/public-plans';
+import { getSiteTexts } from '@/data/site/site-texts';
 
 export const metadata: Metadata = {
   title: 'الباقات والأسعار | رائد',

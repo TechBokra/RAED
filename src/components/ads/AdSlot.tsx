@@ -1,5 +1,5 @@
 import { AdSlider } from '@/components/ads/AdSlider';
-import { getAdsForPlacement } from '@/data/ads';
+import { getAdsForPlacement } from '@/data/site/ads';
 import { type AdPageId, placementKey } from '@/lib/ads/placements';
 
 /**

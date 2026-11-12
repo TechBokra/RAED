@@ -12,10 +12,10 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { PageHero } from '@/components/marketing/PageHero';
-import { MarketingShell } from '@/components/MarketingShell';
+import { MarketingShell } from '@/components/site/MarketingShell';
 import { TrainerProfileCard } from '@/components/trainer/TrainerProfileCard';
-import { getPublicTrainers } from '@/data/public-trainers';
-import { getSiteTexts } from '@/data/site-texts';
+import { getPublicTrainers } from '@/data/site/public-trainers';
+import { getSiteTexts } from '@/data/site/site-texts';
 
 export const metadata: Metadata = {
   title: 'مدربو رائد: كيف نختارهم ونعتمدهم | رائد',

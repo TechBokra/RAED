@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { setMessageHiddenAction } from '@/actions/messages';
 import { HideMessageForm } from '@/components/forms/HideMessageForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getAdminMessages } from '@/data/messages';
+import { getAdminMessages } from '@/data/messages/messages';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 

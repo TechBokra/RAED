@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { createLinkCodeAction, startIndependentAction } from '@/actions/member';
 import { LoadError } from '@/components/ui/PageStates';
 import { primaryButton, secondaryButton } from '@/components/ui/styles';
-import { getMemberLinkState } from '@/data/member';
+import { getMemberLinkState } from '@/data/student/member';
 import { formatDayMonth } from '@/lib/format';
 import { formatLinkCode } from '@/lib/members/link-code';
 
