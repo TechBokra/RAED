@@ -53,6 +53,34 @@ body {
   scroll-behavior: smooth;
 }
 
+/* انزلاق خفيف عند التمرير: تحسين تدريجي بلا JavaScript. الحالة الأولية مقروءة دائمًا (شفافية 0.75 فقط) فلا يختفي محتوى في لقطة أو طباعة؛ ومن لا يدعمه أو فعّل «تقليل الحركة» يراه كاملًا فورًا. */
+@keyframes reveal-up {
+  from {
+    opacity: 0.75;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    scroll-behavior: auto;
+  }
+}
+
 ::selection {
   background-color: #e8892b;
   color: #ffffff;

@@ -61,6 +61,11 @@ export const formatCairoWeekdayDateTime = (iso: string): string =>
 /** «١٠ نوفمبر ٢٠٢٦» بشهر مختصر بتوقيت القاهرة؛ فارغ إن كان النص غير صالح. */
 export const formatCairoShortDate = (iso: string): string => viaFormat(CAIRO_SHORT_DATE, iso);
 
+const ARABIC_NUMBER = new Intl.NumberFormat('ar-EG');
+
+/** عدد بأرقام عربية («١٢٣٤»). مُنسِّق واحد مشترك بدل إنشاء واحد في كل ملف. */
+export const formatNumber = (n: number): string => ARABIC_NUMBER.format(n);
+
 /** مبلغ بالجنيه المصري بأرقام عربية مفصولة. */
 export function formatEgp(amount: number): string {
   return `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2 }).format(amount)} جنيه`;

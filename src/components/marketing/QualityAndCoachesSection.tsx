@@ -142,7 +142,7 @@ export function QualityAndCoachesSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
             {coachCriteria.map((col, idx) => (
               <div
                 key={col.title}
-                className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs flex flex-col justify-between"
+                className="rounded-2xl bg-white/10 p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="text-xs font-bold text-[#e8892b] mb-1">

@@ -8,6 +8,7 @@ import {
   formatCairoWeekdayDateTime,
   formatDayMonth,
   formatEgp,
+  formatNumber,
 } from './format';
 
 describe('formatCairoDateTime', () => {
@@ -59,5 +60,13 @@ describe('منسّقات التاريخ بتوقيت القاهرة (اليوم 
     expect(formatCairoWeekdayDate('x')).toBe('');
     expect(formatCairoWeekdayDateTime('x')).toBe('');
     expect(formatCairoShortDate('x')).toBe('');
+  });
+});
+
+describe('formatNumber', () => {
+  it('أرقام عربية مع فاصل الآلاف', () => {
+    expect(formatNumber(1234)).toBe(new Intl.NumberFormat('ar-EG').format(1234));
+    expect(formatNumber(0)).toBe('٠');
+    expect(formatNumber(15)).toBe('١٥');
   });
 });

@@ -2,6 +2,7 @@ import { ArrowLeft, Route } from 'lucide-react';
 import Link from 'next/link';
 
 import { SlotImage } from '@/components/site/SlotImage';
+import { formatNumber } from '@/lib/format';
 import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
 
 const STEPS = ['s1', 's2', 's3', 's4'] as const;
@@ -16,11 +17,14 @@ export function HomeJourney({ t = DEFAULT_TEXTS }: { t?: Texts }) {
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_22rem]">
           <ol className="grid gap-5 sm:grid-cols-2">
             {STEPS.map((step, i) => (
-              <li key={step} className="rounded-2xl border border-raed-green/10 bg-white p-5">
-                <span className="text-sm font-bold tabular-nums text-raed-orange-deep">
-                  {new Intl.NumberFormat('ar-EG').format(i + 1)}
+              <li
+                key={step}
+                className="reveal rounded-2xl border border-raed-green/10 bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-raed-orange/15 text-sm font-bold tabular-nums text-raed-orange-deep">
+                  {formatNumber(i + 1)}
                 </span>
-                <h3 className="mt-1 text-base font-bold">{t(`home.journey.${step}.title`)}</h3>
+                <h3 className="mt-2 text-base font-bold">{t(`home.journey.${step}.title`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-raed-green/75">
                   {t(`home.journey.${step}.text`)}
                 </p>

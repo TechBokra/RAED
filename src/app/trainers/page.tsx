@@ -16,6 +16,7 @@ import { MarketingShell } from '@/components/site/MarketingShell';
 import { TrainerProfileCard } from '@/components/trainer/TrainerProfileCard';
 import { getPublicTrainers } from '@/data/site/public-trainers';
 import { getSiteTexts } from '@/data/site/site-texts';
+import { formatNumber } from '@/lib/format';
 
 export const metadata: Metadata = {
   title: 'مدربو رائد: كيف نختارهم ونعتمدهم | رائد',
@@ -68,8 +69,7 @@ const AFTER = [
 ];
 
 export default async function TrainersPage() {
-  const t = await getSiteTexts();
-  const trainers = await getPublicTrainers();
+  const [t, trainers] = await Promise.all([getSiteTexts(), getPublicTrainers()]);
   return (
     <MarketingShell>
       <PageHero
@@ -114,7 +114,7 @@ export default async function TrainersPage() {
                       {s.icon}
                     </span>
                     <span className="text-xl font-black text-raed-orange-deep">
-                      {new Intl.NumberFormat('ar-EG').format(i + 1)}
+                      {formatNumber(i + 1)}
                     </span>
                   </div>
                   <h3 className="mt-3 text-base font-extrabold">{s.title}</h3>

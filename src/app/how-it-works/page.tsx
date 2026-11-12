@@ -288,7 +288,7 @@ export default async function HowItWorksPage() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
+              <div className="rounded-2xl bg-white/10 p-4 flex items-start gap-3">
                 <Lock className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading2')}</h4>
@@ -296,7 +296,7 @@ export default async function HowItWorksPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
+              <div className="rounded-2xl bg-white/10 p-4 flex items-start gap-3">
                 <CheckCircle2 className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading3')}</h4>
@@ -304,7 +304,7 @@ export default async function HowItWorksPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
+              <div className="rounded-2xl bg-white/10 p-4 flex items-start gap-3">
                 <Compass className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading4')}</h4>
@@ -312,7 +312,7 @@ export default async function HowItWorksPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs flex items-start gap-3">
+              <div className="rounded-2xl bg-white/10 p-4 flex items-start gap-3">
                 <ShieldCheck className="h-5 w-5 text-raed-orange shrink-0 mt-0.5" />
                 <div>
                   <h4 className="text-sm font-bold text-white mb-1">{t('how.s4.heading5')}</h4>

@@ -34,7 +34,7 @@ export function Navbar({ texts, logoUrl, hiddenHrefs = [] }: NavbarProps & { tex
   const links = allLinks.filter((l) => !hiddenHrefs.includes(l.href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-raed-green/10 bg-raed-cream/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-raed-green/10 bg-raed-cream/95">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 group">

@@ -1,3 +1,4 @@
+import { formatNumber } from '@/lib/format';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import { type PricedPlan, pricePerSession } from '@/lib/plans/pricing';
 
@@ -17,8 +18,7 @@ const DOMAIN_DEFINITE: Record<string, string> = {
   personal: 'الشخصي',
 };
 
-const arabic = new Intl.NumberFormat('ar-EG');
-const num = (n: number) => arabic.format(n);
+const num = formatNumber;
 
 export type DomainCoverage = {
   domain: string;

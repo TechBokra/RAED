@@ -6,6 +6,7 @@ import { type ReactNode, useState } from 'react';
 import { OfferingInterestSlot } from '@/components/forms/OfferingInterestSlot';
 import { WorkshopSessionsSlot } from '@/components/marketing/WorkshopSessionsSlot';
 import { AUDIENCE_LABELS, type AudienceGroup, audienceGroupOfRange } from '@/lib/age';
+import { formatNumber } from '@/lib/format';
 import {
   availableGroups,
   type CatalogFilter,
@@ -28,8 +29,7 @@ type Props = {
 const AUDIENCES: AudienceGroup[] = ['under15', 'from15'];
 const KINDS = ['workshop', 'consultation'] as const;
 
-const arabic = new Intl.NumberFormat('ar-EG');
-const num = (n: number) => arabic.format(n);
+const num = formatNumber;
 
 function Chip({
   active,

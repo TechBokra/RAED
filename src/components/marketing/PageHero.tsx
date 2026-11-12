@@ -22,7 +22,9 @@ export function PageHero({ eyebrow, title, lead, children, slot, icon }: Props) 
           {eyebrow}
         </span>
       ) : null}
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+        {title}
+      </h1>
       <p
         className={`mt-4 max-w-2xl text-sm leading-relaxed text-raed-green/75 sm:text-base ${slot ? 'mx-auto lg:mx-0' : 'mx-auto'}`}
       >
