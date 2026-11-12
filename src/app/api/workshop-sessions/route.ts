@@ -1,4 +1,4 @@
-import { getPublicWorkshopSessions } from '@/data/workshop-sessions';
+import { getPublicWorkshopSessions } from '@/data/commerce/workshop-sessions';
 
 // المقاعد المتبقية تتغير مع كل حجز، فلا يُخزَّن الرد؛ تستدعيه جزيرة العميل في صفحة الورش.
 export const dynamic = 'force-dynamic';

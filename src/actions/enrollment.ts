@@ -5,10 +5,10 @@ import { randomUUID } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { isFeatureEnabled } from '@/data/feature-flags';
-import { getGatewayAvailability } from '@/data/finance';
+import { getGatewayAvailability } from '@/data/commerce/finance';
 import { hasCurrentConsents } from '@/data/guardian/consents';
-import { getRecordingConfig } from '@/data/recording';
+import { getRecordingConfig } from '@/data/sessions/recording';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
 import { requireGuardianAccount } from '@/lib/auth/session';
 import { dbFail, dbUserMessage } from '@/lib/db-errors';
 import {

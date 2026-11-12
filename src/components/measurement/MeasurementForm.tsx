@@ -4,7 +4,7 @@ import { useActionState } from 'react';
 
 import { FormMessage } from '@/components/ui/FormMessage';
 import { primaryButton } from '@/components/ui/styles';
-import type { FormItem } from '@/data/measurement';
+import type { FormItem } from '@/data/student/measurement';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import {
   ANSWER_CHOICES,

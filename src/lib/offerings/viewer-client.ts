@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-import type { OfferingViewer } from '@/data/offerings';
+import type { OfferingViewer } from '@/data/commerce/offerings';
 
 // طلب واحد مشترك بين كل بطاقات الصفحة، لا طلب لكل بطاقة.
 let pending: Promise<OfferingViewer> | null = null;

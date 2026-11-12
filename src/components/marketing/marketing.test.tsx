@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { PublicPlan } from '@/data/public-plans';
+import type { PublicPlan } from '@/data/commerce/public-plans';
 import type { OfferingCardData } from '@/lib/offerings/types';
 
 // نموذج الاهتمام يستورد إجراء خادم؛ لا حاجة له في رسم الكتالوج ساكنًا.
@@ -11,7 +11,7 @@ vi.mock('@/components/marketing/WorkshopSessionsSlot', () => ({
   WorkshopSessionsSlot: () => null,
 }));
 
-import { HeroSection } from '@/components/HeroSection';
+import { HeroSection } from '@/components/marketing/HeroSection';
 import { makeTexts } from '@/lib/site-texts/resolve';
 
 import { HomePlansTeaser } from './HomePlansTeaser';

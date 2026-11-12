@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
-import { Footer } from '@/components/Footer';
-import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/site/Footer';
+import { Navbar } from '@/components/site/Navbar';
 import { PreviewBanner } from '@/components/site/PreviewBanner';
-import { getPublicWhatsapp } from '@/data/site-contact';
-import { getSiteImages } from '@/data/site-images';
-import { getSiteSections } from '@/data/site-sections';
-import { getSiteTexts } from '@/data/site-texts';
+import { getPublicWhatsapp } from '@/data/site/site-contact';
+import { getSiteImages } from '@/data/site/site-images';
+import { getSiteSections } from '@/data/site/site-sections';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 import { hiddenNavHrefs } from '@/lib/site/sections';
 import { textsFor } from '@/lib/site-texts/resolve';

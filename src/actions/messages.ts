@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
-import { isFeatureEnabled } from '@/data/feature-flags';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
 import { requirePermission, requireRole } from '@/lib/auth/session';
 import { dbFail } from '@/lib/db-errors';
 import { formString, parseInput } from '@/lib/forms';

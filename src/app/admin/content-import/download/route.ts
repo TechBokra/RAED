@@ -1,4 +1,4 @@
-import { exportContent, loadAuthoringPlan } from '@/data/content-import-export';
+import { exportContent, loadAuthoringPlan } from '@/data/content-import/content-import-export';
 import { requirePermission } from '@/lib/auth/session';
 import { summarizeAuthoring } from '@/lib/content-import/authoring';
 import { challengesKind } from '@/lib/content-import/kinds/curriculum';

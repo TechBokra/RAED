@@ -4,10 +4,10 @@ import { notFound } from 'next/navigation';
 
 import { ProgressView } from '@/components/progress/ProgressView';
 import { LoadError } from '@/components/ui/PageStates';
-import { getChildName, getChildProgress } from '@/data/child-progress';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getCoachMessages } from '@/data/messages';
-import { getChildAge, getTeenPrivacyConfig } from '@/data/teen-privacy';
+import { getCoachMessages } from '@/data/messages/messages';
+import { getFeatureFlags } from '@/data/site/feature-flags';
+import { getChildName, getChildProgress } from '@/data/student/child-progress';
+import { getChildAge, getTeenPrivacyConfig } from '@/data/student/teen-privacy';
 import { formatDayMonth } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 import { teenNoticeForGuardian, teenPrivacyApplies } from '@/lib/privacy/teen-policy';

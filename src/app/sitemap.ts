@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { getSiteSections } from '@/data/site-sections';
+import { getSiteSections } from '@/data/site/site-sections';
 import { buildSitemapEntries, seoBaseUrl } from '@/lib/site/seo';
 
 // الأقسام تُقرأ من القاعدة (مخزَّنة بوسم): تحديث الإدارة لها يصل الخريطة خلال دقائق.

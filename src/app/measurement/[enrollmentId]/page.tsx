@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { submitMeasurementAction } from '@/actions/measurement';
 import { MeasurementForm } from '@/components/measurement/MeasurementForm';
 import { EmptyState } from '@/components/ui/PageStates';
-import { getMeasurementView } from '@/data/measurement';
+import { getMeasurementView } from '@/data/student/measurement';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
 import { isUuid } from '@/lib/ids';

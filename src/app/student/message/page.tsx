@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { markCoachMessageReadAction } from '@/actions/messages';
 import { MarkReadOnMount } from '@/components/forms/MarkReadOnMount';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getCoachMessages } from '@/data/messages';
+import { getCoachMessages } from '@/data/messages/messages';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { formatDayMonth } from '@/lib/format';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 

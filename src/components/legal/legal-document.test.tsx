@@ -8,7 +8,7 @@ import { DEFAULT_POLICY } from '@/lib/settings/platform';
 import { LegalDocument } from './LegalDocument';
 
 // الإطار يقرأ من القاعدة (الشعار والأقسام والإعلانات) وهو مكوّن خادم غير متزامن؛ المختبَر هنا محتوى الوثيقة.
-vi.mock('@/components/MarketingShell', () => ({
+vi.mock('@/components/site/MarketingShell', () => ({
   MarketingShell: ({ children }: { children: ReactNode }) => <main>{children}</main>,
 }));
 

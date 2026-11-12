@@ -1,5 +1,5 @@
 import { cardClass } from '@/components/ui/styles';
-import type { WeeklyReportRow } from '@/data/weekly-reports';
+import type { WeeklyReportRow } from '@/data/messages/weekly-reports';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import { weekEnd } from '@/lib/reports/weekly';
 

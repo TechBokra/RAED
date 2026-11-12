@@ -5,7 +5,7 @@ import { publishWeeklyReportAction } from '@/actions/weekly-reports';
 import { PublishReportForm } from '@/components/forms/PublishReportForm';
 import { WeeklyReportView } from '@/components/reports/WeeklyReportView';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getWeeklyReports } from '@/data/weekly-reports';
+import { getWeeklyReports } from '@/data/messages/weekly-reports';
 
 export const metadata: Metadata = { title: 'التقارير الأسبوعية | رائد' };
 

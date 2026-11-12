@@ -4,7 +4,7 @@ import { useActionState, useState } from 'react';
 
 import { InlineMessage } from '@/components/ui/FormMessage';
 import { compactInputClass, smallPrimaryButton } from '@/components/ui/styles';
-import type { SwapOption } from '@/data/session-adaptation';
+import type { SwapOption } from '@/data/sessions/session-adaptation';
 import type { FormAction } from '@/lib/result';
 
 /** المدرب يقترح بديلًا من المنهج نفسه والمحور نفسه. الاختيار يشرح أثره (استبدال أو تبديل) والسبب إلزامي. */

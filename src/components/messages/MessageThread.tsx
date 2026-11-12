@@ -1,4 +1,4 @@
-import type { ThreadMessage } from '@/data/messages';
+import type { ThreadMessage } from '@/data/messages/messages';
 import { formatCairoDateTime } from '@/lib/format';
 import { MESSAGE_KIND_LABELS } from '@/lib/messages/schemas';
 

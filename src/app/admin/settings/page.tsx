@@ -8,8 +8,8 @@ import { PaymentSettingsForm } from '@/components/admin/PaymentSettingsForm';
 import { PlatformSettingsForm } from '@/components/admin/PlatformSettingsForm';
 import { LoadError } from '@/components/ui/PageStates';
 import { getPaymentSettings } from '@/data/admin/enrollments';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getPlatformSettings } from '@/data/platform-settings';
+import { getFeatureFlags } from '@/data/site/feature-flags';
+import { getPlatformSettings } from '@/data/site/platform-settings';
 import { requirePermission } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'الإعدادات | إدارة رائد' };

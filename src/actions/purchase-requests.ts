@@ -3,8 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { isFeatureEnabled } from '@/data/feature-flags';
-import { hasSeparateGuardian } from '@/data/purchase-requests';
+import { hasSeparateGuardian } from '@/data/commerce/purchase-requests';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
 import { requireGuardianAccount, requireRole } from '@/lib/auth/session';
 import { dbFail } from '@/lib/db-errors';
 import { formOptional, formString, parseInput } from '@/lib/forms';

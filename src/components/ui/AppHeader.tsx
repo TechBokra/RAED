@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { signOutAction } from '@/actions/auth';
-import { NotificationBell } from '@/components/NotificationBell';
+import { NotificationBell } from '@/components/site/NotificationBell';
 
 type Props = {
   /** اسم الشريط (يظهر يمينًا): «رائد»، «رائد · الإدارة»… */

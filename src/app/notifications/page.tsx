@@ -6,7 +6,7 @@ import {
   markNotificationReadAction,
 } from '@/actions/notifications';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getNotifications } from '@/data/notifications';
+import { getNotifications } from '@/data/messages/notifications';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';

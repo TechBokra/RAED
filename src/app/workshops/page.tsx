@@ -6,12 +6,12 @@ import type { ReactNode } from 'react';
 
 import { PageHero } from '@/components/marketing/PageHero';
 import { WorkshopCatalog } from '@/components/marketing/WorkshopCatalog';
-import { MarketingShell } from '@/components/MarketingShell';
+import { MarketingShell } from '@/components/site/MarketingShell';
 import { SlotImage } from '@/components/site/SlotImage';
 import { LoadError } from '@/components/ui/PageStates';
-import { getPublishedOfferings } from '@/data/offerings';
-import { getSiteSections } from '@/data/site-sections';
-import { getSiteTexts } from '@/data/site-texts';
+import { getPublishedOfferings } from '@/data/commerce/offerings';
+import { getSiteSections } from '@/data/site/site-sections';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { OTHER_GROUP } from '@/lib/offerings/catalog';
 import type { SiteImageKey } from '@/lib/site/image-slots';
 

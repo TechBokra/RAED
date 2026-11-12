@@ -3,8 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
-import { applyPlans, type KindResult } from '@/data/content-import-apply';
-import { planUpload, type StoredSheet, summarize } from '@/data/content-import-plan';
+import { applyPlans, type KindResult } from '@/data/content-import/content-import-apply';
+import { planUpload, type StoredSheet, summarize } from '@/data/content-import/content-import-plan';
 import { requirePermission } from '@/lib/auth/session';
 import { kindById } from '@/lib/content-import/registry';
 import { readUpload } from '@/lib/content-import/workbook';

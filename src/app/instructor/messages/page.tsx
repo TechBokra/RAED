@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { sendCoachMessageAction } from '@/actions/messages';
 import { CoachMessageForm } from '@/components/forms/CoachMessageForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getCoachBoard, getThreadSummaries } from '@/data/messages';
+import { getCoachBoard, getThreadSummaries } from '@/data/messages/messages';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { formatCairoDateTime } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'الرسائل | رائد' };

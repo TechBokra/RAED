@@ -4,7 +4,7 @@ import { CheckCircle2, Sparkles } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
 import { PlanCta } from '@/components/marketing/PlanCta';
-import type { PublicPlan } from '@/data/public-plans';
+import type { PublicPlan } from '@/data/commerce/public-plans';
 import { AUDIENCE_LABELS, type AudienceGroup, audienceGroupOfBand } from '@/lib/age';
 import { formatEgp } from '@/lib/format';
 import {

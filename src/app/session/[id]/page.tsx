@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { joinSessionAction } from '@/actions/session-join';
-import { getSessionRecordingState } from '@/data/recording';
-import { getSessionJoinView, isDailyConfigured } from '@/data/session-join';
+import { getSessionRecordingState } from '@/data/sessions/recording';
+import { getSessionJoinView, isDailyConfigured } from '@/data/sessions/session-join';
 import { homePathForRole } from '@/lib/auth/roles';
 import { requireUser } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';

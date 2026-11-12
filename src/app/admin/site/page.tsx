@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { saveSiteSectionsAction } from '@/actions/admin/site-sections';
 import { SiteSectionsForm } from '@/components/admin/SiteSectionsForm';
 import { cardClass } from '@/components/ui/styles';
-import { getAdminAds } from '@/data/ads';
-import { getAdminFaq } from '@/data/faq';
-import { getSiteImages } from '@/data/site-images';
-import { getSiteSections } from '@/data/site-sections';
+import { getAdminAds } from '@/data/site/ads';
+import { getAdminFaq } from '@/data/site/faq';
+import { getSiteImages } from '@/data/site/site-images';
+import { getSiteSections } from '@/data/site/site-sections';
 import { requirePermission } from '@/lib/auth/session';
 import { SITE_IMAGE_SLOTS } from '@/lib/site/image-slots';
 

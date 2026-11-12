@@ -16,7 +16,7 @@ import {
   SchemeForm,
 } from '@/components/admin/FinanceForms';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getFinanceAdminView, getPlanPrices } from '@/data/finance';
+import { getFinanceAdminView, getPlanPrices } from '@/data/commerce/finance';
 import { requirePermission } from '@/lib/auth/session';
 import { DEFAULT_COSTS, planMargin, splitInstallments } from '@/lib/finance/model';
 import { formatEgp } from '@/lib/format';

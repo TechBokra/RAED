@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import { signInAction } from '@/actions/auth';
 import { AuthForm } from '@/components/forms/AuthForm';
-import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
+import { SiteFooter, SiteNavbar } from '@/components/site/SiteChrome';
 import { getSupportEmail } from '@/lib/support';
 
 export const metadata: Metadata = { title: 'تسجيل الدخول | رائد' };

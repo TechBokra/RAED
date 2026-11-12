@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation';
 
 import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
-import { isFeatureEnabled } from '@/data/feature-flags';
-import { getAvailableSchemes } from '@/data/finance';
+import { getAvailableSchemes } from '@/data/commerce/finance';
+import { getPublicPlans } from '@/data/commerce/public-plans';
 import { hasCurrentConsents } from '@/data/guardian/consents';
 import { getEnrollOptions } from '@/data/guardian/enrollment';
-import { getPublicPlans } from '@/data/public-plans';
-import { getRecordingConfig } from '@/data/recording';
+import { getRecordingConfig } from '@/data/sessions/recording';
+import { isFeatureEnabled } from '@/data/site/feature-flags';
 import { isUuid } from '@/lib/ids';
 import { planBenefits, planCoverage } from '@/lib/plans/detail';
 import { matchEquivalentPlan } from '@/lib/plans/match';

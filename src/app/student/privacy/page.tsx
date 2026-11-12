@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { cardClass } from '@/components/ui/styles';
-import { getTeenPrivacyConfig } from '@/data/teen-privacy';
+import { getTeenPrivacyConfig } from '@/data/student/teen-privacy';
 import { teenNoticeForTeen } from '@/lib/privacy/teen-policy';
 
 export const metadata: Metadata = { title: 'ما الذي يراه ولي أمرك | رائد' };

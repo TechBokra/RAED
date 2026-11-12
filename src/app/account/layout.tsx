@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 
 import { AppHeader } from '@/components/ui/AppHeader';
 import { DashboardNav } from '@/components/ui/DashboardNav';
-import { getFeatureFlags } from '@/data/feature-flags';
-import { getPendingRequestsCount } from '@/data/purchase-requests';
+import { getPendingRequestsCount } from '@/data/commerce/purchase-requests';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { requireGuardianAccount } from '@/lib/auth/session';
 import { guardianNavItems } from '@/lib/dashboard-nav';
 

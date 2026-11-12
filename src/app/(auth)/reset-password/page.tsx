@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { updatePasswordAction } from '@/actions/auth';
 import { PasswordForm } from '@/components/forms/PasswordForm';
-import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
+import { SiteFooter, SiteNavbar } from '@/components/site/SiteChrome';
 import { requireUser } from '@/lib/auth/session';
 import { getSupportEmail } from '@/lib/support';
 

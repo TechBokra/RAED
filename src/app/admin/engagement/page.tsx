@@ -17,7 +17,7 @@ import { LaunchReadiness } from '@/components/admin/LaunchReadiness';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { countSensitivePublishedChallenges, getAdminEngagement } from '@/data/admin/engagement';
-import { getFeatureFlags } from '@/data/feature-flags';
+import { getFeatureFlags } from '@/data/site/feature-flags';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { levelsToText } from '@/lib/engagement/engagement';
 import {

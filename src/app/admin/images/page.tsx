@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { saveSiteImageAction } from '@/actions/admin/site-images';
 import { SiteImageForm } from '@/components/admin/SiteImageForm';
 import { cardClass } from '@/components/ui/styles';
-import { getSiteImages } from '@/data/site-images';
+import { getSiteImages } from '@/data/site/site-images';
 import { requirePermission } from '@/lib/auth/session';
 import { SITE_IMAGE_GROUP_LABELS, SITE_IMAGE_SLOTS } from '@/lib/site/image-slots';
 

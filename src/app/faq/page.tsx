@@ -3,12 +3,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { PageHero } from '@/components/marketing/PageHero';
-import { MarketingShell } from '@/components/MarketingShell';
+import { MarketingShell } from '@/components/site/MarketingShell';
 import { LoadError } from '@/components/ui/PageStates';
-import { getPublishedFaq } from '@/data/faq';
-import { getPublicWhatsapp } from '@/data/site-contact';
-import { getSiteSections } from '@/data/site-sections';
-import { getSiteTexts } from '@/data/site-texts';
+import { getPublishedFaq } from '@/data/site/faq';
+import { getPublicWhatsapp } from '@/data/site/site-contact';
+import { getSiteSections } from '@/data/site/site-sections';
+import { getSiteTexts } from '@/data/site/site-texts';
 import { getSupportEmail } from '@/lib/support';
 
 import { FaqClient } from './FaqClient';

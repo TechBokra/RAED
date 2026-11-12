@@ -1,6 +1,6 @@
 import 'server-only';
 
-import type { KindSummary } from '@/data/content-import-plan';
+import type { KindSummary } from '@/data/content-import/content-import-plan';
 import { log } from '@/lib/log';
 import { createServerSupabase } from '@/lib/supabase/server';
 

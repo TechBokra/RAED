@@ -9,7 +9,7 @@ import {
 import { RecordingSettingsForm } from '@/components/admin/RecordingSettingsForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass, smallPrimaryButton, smallSecondaryButton } from '@/components/ui/styles';
-import { getAdminRecordingsView } from '@/data/recording';
+import { getAdminRecordingsView } from '@/data/sessions/recording';
 import { hasPermission, isSuperAdminUser, requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { recordingNotice, retentionLabel } from '@/lib/recording/policy';

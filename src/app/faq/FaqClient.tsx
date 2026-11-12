@@ -3,7 +3,7 @@
 import { ChevronDown, ChevronUp, Mail, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 
-import type { FaqEntry } from '@/data/faq';
+import type { FaqEntry } from '@/data/site/faq';
 import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 import { FAQ_CATEGORIES } from '@/lib/site/faq-categories';
 

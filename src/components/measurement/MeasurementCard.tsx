@@ -1,7 +1,7 @@
 import { ClipboardList } from 'lucide-react';
 import Link from 'next/link';
 
-import { getMeasurementStatus } from '@/data/measurement';
+import { getMeasurementStatus } from '@/data/student/measurement';
 import { POINT_LABELS } from '@/lib/measurement/schemas';
 
 /**
