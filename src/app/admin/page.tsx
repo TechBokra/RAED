@@ -3,8 +3,8 @@ import Link from 'next/link';
 
 import { StatCard } from '@/components/admin/StatCard';
 import { LoadError } from '@/components/ui/PageStates';
-import { getAdminNavContext } from '@/data/admin-nav';
-import { getAdminOverview } from '@/data/admin-overview';
+import { getAdminNavContext } from '@/data/admin/nav';
+import { getAdminOverview } from '@/data/admin/overview';
 import { ENROLLMENT_STATUS_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'لوحة الإدارة | رائد' };

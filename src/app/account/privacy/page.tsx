@@ -5,7 +5,7 @@ import { requestDataAction } from '@/actions/privacy';
 import { DataRequestForm } from '@/components/forms/DataRequestForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getPrivacyOverview } from '@/data/guardian-privacy';
+import { getPrivacyOverview } from '@/data/guardian/privacy';
 import { formatCairoDate } from '@/lib/format';
 import { CONSENT_KIND_LABELS, type ConsentKind } from '@/lib/legal/consent';
 import { DATA_REQUEST_KIND_LABELS, DATA_REQUEST_STATUS_LABELS } from '@/lib/privacy/schemas';

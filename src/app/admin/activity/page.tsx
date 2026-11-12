@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getRecentActivity } from '@/data/admin-activity';
+import { getRecentActivity } from '@/data/admin/activity';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { ENTITY_LABELS, FIELD_LABELS } from '@/lib/labels';

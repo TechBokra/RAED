@@ -2,7 +2,7 @@ import { importOfferingsAction, setOfferingStatusAction } from '@/actions/offeri
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { EmptyState } from '@/components/ui/PageStates';
 import { compactInputClass, smallPrimaryButton } from '@/components/ui/styles';
-import { type AdminOffering } from '@/data/admin-offerings';
+import { type AdminOffering } from '@/data/admin/offerings';
 import { DOMAIN_LABELS } from '@/lib/labels';
 import { OFFERING_KIND_LABELS } from '@/lib/offerings/kind-labels';
 import { ageRangeLabel } from '@/lib/offerings/schemas';

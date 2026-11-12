@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 
-import { saveBadgeAction, setBadgeActiveAction } from '@/actions/admin-badges';
+import { saveBadgeAction, setBadgeActiveAction } from '@/actions/admin/badges';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { BadgeForm, EMPTY_BADGE } from '@/components/admin/BadgeForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getAdminBadges } from '@/data/admin-badges';
-import { getAdminSeasons } from '@/data/admin-seasons';
+import { getAdminBadges } from '@/data/admin/badges';
+import { getAdminSeasons } from '@/data/admin/seasons';
 import { requirePermission } from '@/lib/auth/session';
 import { describeBadgeRule } from '@/lib/badges/badges';
 

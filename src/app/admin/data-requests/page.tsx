@@ -5,7 +5,7 @@ import { DataRequestActions } from '@/components/admin/DataRequestActions';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
-import { getDataRequests } from '@/data/admin-data-requests';
+import { getDataRequests } from '@/data/admin/data-requests';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDate } from '@/lib/format';
 import { DATA_REQUEST_KIND_LABELS, DATA_REQUEST_STATUS_LABELS } from '@/lib/privacy/schemas';

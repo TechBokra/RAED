@@ -1,8 +1,8 @@
 'use server';
 
 import { requirePermission } from '@/lib/auth/session';
-import type { SignedUpload } from '@/lib/cloudinary';
-import { CLOUDINARY_FOLDERS, getCloudinaryConfig, signUpload } from '@/lib/cloudinary';
+import type { SignedUpload } from '@/lib/integrations/cloudinary';
+import { CLOUDINARY_FOLDERS, getCloudinaryConfig, signUpload } from '@/lib/integrations/cloudinary';
 import { fail, ok, type Result } from '@/lib/result';
 
 /** مجلدات الرفع من لوحة الإدارة: صور الموقع والإعلانات فقط. */

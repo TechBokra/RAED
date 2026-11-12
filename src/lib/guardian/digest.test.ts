@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildDigest, type DigestEnrollment } from './guardian-digest';
+import { buildDigest, type DigestEnrollment } from './digest';
 
 const formatWhen = (iso: string) => `في ${iso}`;
 const enr = (over: Partial<DigestEnrollment> = {}): DigestEnrollment => ({

@@ -9,7 +9,7 @@ import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { ReceiptForm } from '@/components/forms/ReceiptForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getMyWorkshopBookings, type MyWorkshopBooking } from '@/data/guardian-workshops';
+import { getMyWorkshopBookings, type MyWorkshopBooking } from '@/data/guardian/workshops';
 import { requireGuardianAccount } from '@/lib/auth/session';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';
 import { WORKSHOP_BOOKING_STATUS_LABELS } from '@/lib/offerings/workshops';

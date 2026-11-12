@@ -3,7 +3,7 @@ import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { EmptyState } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
-import { type getOfferingsAdminData } from '@/data/admin-offerings';
+import { type getOfferingsAdminData } from '@/data/admin/offerings';
 import { formatCairoDate } from '@/lib/format';
 import { INTEREST_STATUS_LABELS } from '@/lib/offerings/schemas';
 

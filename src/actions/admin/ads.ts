@@ -4,9 +4,9 @@ import { revalidatePath } from 'next/cache';
 
 import { adFormSchema } from '@/lib/ads/placements';
 import { requirePermission } from '@/lib/auth/session';
-import { getCloudinaryConfig, isOurCloudinaryImage } from '@/lib/cloudinary';
 import { dbFail } from '@/lib/db-errors';
 import { formOptional, formString, formStrings, parseInput } from '@/lib/forms';
+import { getCloudinaryConfig, isOurCloudinaryImage } from '@/lib/integrations/cloudinary';
 import { invalidatePublic, PUBLIC_TAGS } from '@/lib/public-cache';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';
 import { createServerSupabase } from '@/lib/supabase/server';

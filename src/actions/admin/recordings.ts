@@ -4,9 +4,9 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 import { isSuperAdminUser, requirePermission } from '@/lib/auth/session';
-import { deleteRecording, getRecordingLink, listRecordings } from '@/lib/daily-client';
 import { dbFail } from '@/lib/db-errors';
 import { formString, parseInput } from '@/lib/forms';
+import { deleteRecording, getRecordingLink, listRecordings } from '@/lib/integrations/daily-client';
 import { purgeRecordings } from '@/lib/jobs/purge-recordings';
 import { RECORDING_KEY, recordingFormSchema, sessionIdFromRoom } from '@/lib/recording/policy';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE } from '@/lib/result';

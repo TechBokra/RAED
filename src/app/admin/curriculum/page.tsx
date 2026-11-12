@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { setSessionStatusAction } from '@/actions/admin-curriculum';
+import { setSessionStatusAction } from '@/actions/admin/curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { ProgramPicker } from '@/components/admin/ProgramPicker';
 import { LoadError } from '@/components/ui/PageStates';
-import { getCurriculumOverview } from '@/data/admin-curriculum';
+import { getCurriculumOverview } from '@/data/admin/curriculum';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { DOMAIN_LABELS } from '@/lib/labels';
 

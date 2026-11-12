@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildWhatsAppLink, credentialsMessage } from '@/lib/whatsapp';
+import { buildWhatsAppLink, credentialsMessage } from '@/lib/integrations/whatsapp';
 
 describe('buildWhatsAppLink', () => {
   it('يبني رابط wa.me برقم دولي ونص مرمّز', () => {

@@ -6,7 +6,7 @@ import { CoachObservationForm } from '@/components/forms/CoachObservationForm';
 import { IntakeSummary } from '@/components/intake/IntakeSummary';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getInstructorIntros } from '@/data/instructor-intro';
+import { getInstructorIntros } from '@/data/instructor/intro';
 import { formatCairoDateTime } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'الجلسات التعريفية | رائد' };

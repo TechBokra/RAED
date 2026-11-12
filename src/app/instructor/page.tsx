@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { TodaySessionCard } from '@/components/dashboard/instructor';
 import { LinkButton } from '@/components/ui/Button';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getInstructorSessions } from '@/data/instructor-dashboard';
+import { getInstructorSessions } from '@/data/instructor/dashboard';
 import { formatCairoDateTime, formatCairoWeekdayDate } from '@/lib/format';
 import { planDay } from '@/lib/instructor/day';
 

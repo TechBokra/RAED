@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import { Card } from '@/components/ui/Card';
-import type { DigestItem } from '@/lib/guardian-digest';
+import type { DigestItem } from '@/lib/guardian/digest';
 
 export interface WeekDigestCardProps {
   items: readonly DigestItem[];

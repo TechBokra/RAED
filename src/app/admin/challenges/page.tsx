@@ -5,11 +5,11 @@ import {
   setChallengeScopeStatusAction,
   setChallengeStatusAction,
   updateChallengeAction,
-} from '@/actions/admin-curriculum';
+} from '@/actions/admin/curriculum';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { ChallengeEditForm } from '@/components/admin/ChallengeEditForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getChallengeBank, getChallengeMatrix } from '@/data/admin-challenges';
+import { getChallengeBank, getChallengeMatrix } from '@/data/admin/challenges';
 import { ageBandLabel } from '@/lib/age';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 import { DOMAIN_LABELS } from '@/lib/labels';

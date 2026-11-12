@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { deleteFaqAction, saveFaqAction, setFaqPublishedAction } from '@/actions/admin-faq';
+import { deleteFaqAction, saveFaqAction, setFaqPublishedAction } from '@/actions/admin/faq';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { EMPTY_FAQ, FaqForm } from '@/components/admin/FaqForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';

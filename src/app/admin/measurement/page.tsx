@@ -9,7 +9,7 @@ import {
   saveMeasurementThresholdAction,
   setMeasurementEnabledAction,
   updateMeasurementItemAction,
-} from '@/actions/admin-measurement';
+} from '@/actions/admin/measurement';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { AddItemsForm, EditItemForm, ThresholdForm } from '@/components/admin/MeasurementForms';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';

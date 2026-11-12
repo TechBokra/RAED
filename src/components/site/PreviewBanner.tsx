@@ -1,6 +1,6 @@
 import { draftMode } from 'next/headers';
 
-import { exitSitePreviewAction } from '@/actions/admin-site-texts';
+import { exitSitePreviewAction } from '@/actions/admin/site-texts';
 
 /** شريط ثابت أعلى الصفحة العامة أثناء معاينة نصوص الموقع (ما تراه يشمل النصوص غير المنشورة). */
 export async function PreviewBanner() {

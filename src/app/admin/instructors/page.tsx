@@ -9,8 +9,8 @@ import {
   reviewProfileRequestAction,
   setAccreditationAction,
   setInstructorStatusAction,
-} from '@/actions/admin-instructors';
-import { createUserAction } from '@/actions/admin-users';
+} from '@/actions/admin/instructors';
+import { createUserAction } from '@/actions/admin/users';
 import { AddInstructorForm } from '@/components/admin/AddInstructorForm';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { DecisionForm } from '@/components/admin/DecisionForm';
@@ -21,9 +21,8 @@ import {
   getInstructorsAdmin,
   type InstructorRow,
   type ProfileRequestRow,
-} from '@/data/admin-instructors';
+} from '@/data/admin/instructors';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
-import { transformedImageUrl } from '@/lib/cloudinary-url';
 import { formatCairoDateTime } from '@/lib/format';
 import { isCharterCurrent } from '@/lib/instructor/charter';
 import {
@@ -32,6 +31,7 @@ import {
   PIPELINE_STEPS,
   pipelineProgress,
 } from '@/lib/instructor/pipeline';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 import { DOMAIN_LABELS } from '@/lib/labels';
 
 export const metadata: Metadata = { title: 'المدربون | إدارة رائد' };

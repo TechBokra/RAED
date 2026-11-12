@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { buildRoomRequest, buildTokenRequest } from '@/lib/daily';
+import { buildRoomRequest, buildTokenRequest } from '@/lib/integrations/daily';
 import { log } from '@/lib/log';
 
 const API = 'https://api.daily.co/v1';

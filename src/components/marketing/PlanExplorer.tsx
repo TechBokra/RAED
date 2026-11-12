@@ -19,8 +19,8 @@ import {
   savingPercent,
   SESSION_MINUTES,
   tierSlotIndex,
-} from '@/lib/plan-detail';
-import { bestValueIndex, pricePerSession } from '@/lib/pricing';
+} from '@/lib/plans/detail';
+import { bestValueIndex, pricePerSession } from '@/lib/plans/pricing';
 
 type Props = {
   plans: PublicPlan[];

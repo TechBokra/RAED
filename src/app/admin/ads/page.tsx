@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
-import { deleteAdAction, saveAdAction, setAdActiveAction } from '@/actions/admin-ads';
+import { deleteAdAction, saveAdAction, setAdActiveAction } from '@/actions/admin/ads';
 import { AdForm, EMPTY_AD } from '@/components/admin/AdForm';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
@@ -12,8 +12,8 @@ import { AD_PLACEMENTS, AD_STATUS_LABELS, placementPageLabel } from '@/lib/ads/p
 import { type AdTotals, clickRate, NO_STATS } from '@/lib/ads/stats';
 import { requirePermission } from '@/lib/auth/session';
 import { isoToCairoLocal } from '@/lib/cairo-time';
-import { transformedImageUrl } from '@/lib/cloudinary-url';
 import { formatCairoDateTime } from '@/lib/format';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 
 export const metadata: Metadata = { title: 'الإعلانات | إدارة رائد' };
 

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { triageIncidentAction } from '@/actions/admin-safeguarding';
-import { updateIncidentAction } from '@/actions/admin-support';
+import { triageIncidentAction } from '@/actions/admin/safeguarding';
+import { updateIncidentAction } from '@/actions/admin/support';
 import { IncidentStatusForm } from '@/components/admin/IncidentStatusForm';
 import { IncidentTriageForm } from '@/components/admin/IncidentTriageForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getAdminIncidents } from '@/data/admin-support';
+import { getAdminIncidents } from '@/data/admin/support';
 import { getSafeguardingConfig } from '@/data/safeguarding';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';

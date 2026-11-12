@@ -8,8 +8,8 @@ import { ImageUploader } from '@/components/admin/ImageUploader';
 import { Field, fieldProps } from '@/components/ui/Field';
 import { fieldErrorOf, FormMessage } from '@/components/ui/FormMessage';
 import { inputClass, primaryButton } from '@/components/ui/styles';
-import { transformedImageUrl } from '@/lib/cloudinary-url';
 import { BIO_MAX, BIO_MIN, safeAvatarUrl, SPECIALTIES_MAX } from '@/lib/instructor/profile';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 import type { FormAction } from '@/lib/result';
 
 type Props = {

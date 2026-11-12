@@ -7,7 +7,7 @@ import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { getOwnChildId } from '@/data/child-progress';
 import { isFeatureEnabled } from '@/data/feature-flags';
-import { getEnrollOptions } from '@/data/guardian-enrollment';
+import { getEnrollOptions } from '@/data/guardian/enrollment';
 import { getPublishedOfferings } from '@/data/offerings';
 import { getPublicPlans } from '@/data/public-plans';
 import { hasSeparateGuardian } from '@/data/purchase-requests';
@@ -15,7 +15,7 @@ import { getPublicWorkshopSessions } from '@/data/workshop-sessions';
 import { requireRole } from '@/lib/auth/session';
 import { formatCairoDateTime, formatEgp } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
-import { matchEquivalentPlan } from '@/lib/plan-match';
+import { matchEquivalentPlan } from '@/lib/plans/match';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 
 export const metadata: Metadata = { title: 'طلب جديد | رائد' };

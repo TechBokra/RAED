@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveSiteUrl } from './public-site-url';
+import { resolveSiteUrl } from './public-url';
 
 describe('resolveSiteUrl', () => {
   it('يقصّ المسافات والشرطة الأخيرة', () => {

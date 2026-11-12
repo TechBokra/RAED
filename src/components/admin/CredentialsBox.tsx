@@ -1,5 +1,5 @@
+import { buildWhatsAppLink, credentialsMessage } from '@/lib/integrations/whatsapp';
 import type { OneTimeCredentials } from '@/lib/result';
-import { buildWhatsAppLink, credentialsMessage } from '@/lib/whatsapp';
 
 /** رابط واتساب برسالة بيانات الدخول (يفتح محادثة صاحب الحساب إن عُرف رقمه، وإلا يترك الاختيار للإدارة). */
 export function credentialsWhatsAppLink(c: OneTimeCredentials): string {

@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { listRecordings } from '@/lib/daily-client';
+import { listRecordings } from '@/lib/integrations/daily-client';
 import { log } from '@/lib/log';
 import {
   parseRecordingConfig,

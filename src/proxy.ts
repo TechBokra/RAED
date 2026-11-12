@@ -5,7 +5,7 @@ import {
   ATTRIBUTION_MAX_AGE_SECONDS,
   attributionFromParams,
   encodeAttribution,
-} from '@/lib/attribution';
+} from '@/lib/growth/attribution';
 import { updateSession } from '@/lib/supabase/proxy-session';
 
 export async function proxy(request: NextRequest) {

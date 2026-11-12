@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isCelebrating, todaySubtitle } from './student-today';
+import { isCelebrating, todaySubtitle } from './today';
 
 describe('todaySubtitle (مسار الأسبوع)', () => {
   it('تحقق الهدف: تهنئة', () => {

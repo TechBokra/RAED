@@ -13,7 +13,7 @@ import { ChangeRequestForm } from '@/components/support/ChangeRequestForm';
 import { FeedbackForm } from '@/components/support/FeedbackForm';
 import { IncidentForm } from '@/components/support/IncidentForm';
 import { cardClass } from '@/components/ui/styles';
-import { getGuardianSession } from '@/data/guardian-sessions';
+import { getGuardianSession } from '@/data/guardian/sessions';
 import { formatCairoDateTime } from '@/lib/format';
 import { isUuid } from '@/lib/ids';
 import { SESSION_STATUS_LABELS } from '@/lib/labels';

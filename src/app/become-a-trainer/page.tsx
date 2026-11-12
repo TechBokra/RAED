@@ -15,10 +15,10 @@ import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { getPlatformSettings } from '@/data/platform-settings';
 import { getSiteTexts } from '@/data/site-texts';
+import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { formatInternational } from '@/lib/settings/platform';
 import { getSupportEmail } from '@/lib/support';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
   title: 'انضم كمدرب | رائد',

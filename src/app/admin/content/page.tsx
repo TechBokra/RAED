@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { importProgramAction } from '@/actions/admin-content';
+import { importProgramAction } from '@/actions/admin/content';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { LoadError } from '@/components/ui/PageStates';
-import { getContentReadiness, type ProgramReadiness } from '@/data/admin-content';
+import { getContentReadiness, type ProgramReadiness } from '@/data/admin/content';
 import { hasPermission, requirePermission } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'جاهزية المحتوى | إدارة رائد' };

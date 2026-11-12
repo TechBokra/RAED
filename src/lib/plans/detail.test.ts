@@ -11,7 +11,7 @@ import {
   planCoverage,
   savingPercent,
   tierSlotIndex,
-} from './plan-detail';
+} from './detail';
 
 // منهج اختبار صريح داخل الاختبار فقط: 1–4 نفسي/اجتماعي، 5–6 ديني وصحي.
 const outline: OutlineSession[] = [

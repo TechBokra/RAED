@@ -5,7 +5,6 @@ import { redirect } from 'next/navigation';
 
 import { getFeatureFlags, isFeatureEnabled } from '@/data/feature-flags';
 import { actionAllowed, TOO_MANY_ATTEMPTS } from '@/lib/action-rate-limit';
-import { ATTRIBUTION_COOKIE, attributionMetadata, decodeAttribution } from '@/lib/attribution';
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
 import {
@@ -16,10 +15,15 @@ import {
   signUpSchema,
 } from '@/lib/auth/schemas';
 import { formString, parseInput } from '@/lib/forms';
+import {
+  ATTRIBUTION_COOKIE,
+  attributionMetadata,
+  decodeAttribution,
+} from '@/lib/growth/attribution';
 import { log } from '@/lib/log';
-import { resolveSiteUrl } from '@/lib/public-site-url';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
+import { resolveSiteUrl } from '@/lib/site/public-url';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 function siteUrl(): string | null {

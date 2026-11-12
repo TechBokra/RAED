@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { unlinkMemberAction } from '@/actions/member';
 import { UnlinkMemberForm } from '@/components/forms/UnlinkMemberForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getAdminMembers } from '@/data/admin-members';
+import { getAdminMembers } from '@/data/admin/members';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 

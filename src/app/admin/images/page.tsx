@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { saveSiteImageAction } from '@/actions/admin-site-images';
+import { saveSiteImageAction } from '@/actions/admin/site-images';
 import { SiteImageForm } from '@/components/admin/SiteImageForm';
 import { cardClass } from '@/components/ui/styles';
 import { getSiteImages } from '@/data/site-images';

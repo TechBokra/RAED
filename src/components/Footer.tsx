@@ -1,10 +1,10 @@
 import { Compass, Mail, MessageCircle, Shield } from 'lucide-react';
 import Link from 'next/link';
 
+import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
 import { formatInternational } from '@/lib/settings/platform';
 import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 interface FooterProps {
   supportEmail: string | null;

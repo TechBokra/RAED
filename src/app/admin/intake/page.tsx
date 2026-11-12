@@ -6,7 +6,7 @@ import { ScheduleIntroForm } from '@/components/admin/ScheduleIntroForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
-import { getIntakeAdminData } from '@/data/admin-intake';
+import { getIntakeAdminData } from '@/data/admin/intake';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { INTRO_STATUS_LABELS } from '@/lib/intake/schemas';

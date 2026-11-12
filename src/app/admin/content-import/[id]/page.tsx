@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { applyContentImportAction } from '@/actions/admin-content-import';
+import { applyContentImportAction } from '@/actions/admin/content-import';
 import { ContentImportApplyForm } from '@/components/admin/ContentImportForms';
 import { LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getImportDetail } from '@/data/admin-content-import';
+import { getImportDetail } from '@/data/admin/content-import';
 import { requirePermission } from '@/lib/auth/session';
 import { IMPORT_STATUS_LABELS, TOTAL_LABELS } from '@/lib/content-import/labels';
 import { kindById } from '@/lib/content-import/registry';

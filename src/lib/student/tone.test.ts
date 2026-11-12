@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { studentTone } from './student-tone';
+import { studentTone } from './tone';
 
 describe('studentTone', () => {
   it('6–9 فقط ثيم الطفل', () => {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { saveSafeguardingAction, saveTeenPrivacyAction } from '@/actions/admin-safeguarding';
+import { saveSafeguardingAction, saveTeenPrivacyAction } from '@/actions/admin/safeguarding';
 import { SafeguardingForm } from '@/components/admin/SafeguardingForm';
 import { TeenPrivacyForm } from '@/components/admin/TeenPrivacyForm';
 import { cardClass } from '@/components/ui/styles';

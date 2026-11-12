@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { deleteEngagementItemAction, saveEngagementItemAction } from '@/actions/admin-engagement';
+import { deleteEngagementItemAction, saveEngagementItemAction } from '@/actions/admin/engagement';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { EngagementItemForm } from '@/components/admin/EngagementForms';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { type Band, BANDS, getEngagementTexts } from '@/data/admin-engagement-texts';
+import { type Band, BANDS, getEngagementTexts } from '@/data/admin/engagement-texts';
 import { requirePermission } from '@/lib/auth/session';
 import { ITEM_KIND_LABELS } from '@/lib/engagement/engagement';
 import { DOMAIN_LABELS } from '@/lib/labels';

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { submitProfileRequestAction } from '@/actions/instructor';
 import { InstructorProfileForm } from '@/components/forms/InstructorProfileForm';
 import { LoadError } from '@/components/ui/PageStates';
-import { getMyProfile } from '@/data/instructor-profile';
+import { getMyProfile } from '@/data/instructor/profile';
 import { formatCairoDateTime } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'ملفي العام | رائد' };

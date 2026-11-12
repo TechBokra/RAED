@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { AdminNav } from '@/components/admin/AdminNav';
 import { AppHeader } from '@/components/ui/AppHeader';
 import { CollapsibleNav } from '@/components/ui/CollapsibleNav';
-import { getAdminNavContext } from '@/data/admin-nav';
+import { getAdminNavContext } from '@/data/admin/nav';
 import { requireRole } from '@/lib/auth/session';
 import { ROLE_LABELS } from '@/lib/labels';
 

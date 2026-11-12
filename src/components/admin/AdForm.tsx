@@ -8,7 +8,7 @@ import { Field, fieldProps } from '@/components/ui/Field';
 import { fieldErrorOf, FormMessage } from '@/components/ui/FormMessage';
 import { inputClass, primaryButton } from '@/components/ui/styles';
 import { AD_PLACEMENTS } from '@/lib/ads/placements';
-import { transformedImageUrl } from '@/lib/cloudinary-url';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 import type { FormAction } from '@/lib/result';
 
 export type AdFormInitial = {

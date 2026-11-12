@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
-import { decideSessionChangeAction } from '@/actions/admin-support';
+import { decideSessionChangeAction } from '@/actions/admin/support';
 import { DecisionForm } from '@/components/admin/DecisionForm';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getAdminChangeRequests } from '@/data/admin-support';
+import { getAdminChangeRequests } from '@/data/admin/support';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import { ROLE_BY_PARTY } from '@/lib/labels';

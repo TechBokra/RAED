@@ -14,7 +14,7 @@ import { RecordingConsentCard } from '@/components/forms/RecordingConsentCard';
 import { TrainerProfileCard } from '@/components/trainer/TrainerProfileCard';
 import { cardClass } from '@/components/ui/styles';
 import { getEnrollmentInstallments, getGatewayAvailability } from '@/data/finance';
-import { getEnrollmentTrainer, getEnrollmentView } from '@/data/guardian-enrollment';
+import { getEnrollmentTrainer, getEnrollmentView } from '@/data/guardian/enrollment';
 import { getRecordingConfig } from '@/data/recording';
 import { cairoToday } from '@/lib/cairo-time';
 import { INSTALLMENT_STATUS_LABELS, isOverdue } from '@/lib/finance/model';

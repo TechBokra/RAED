@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { saveSeasonAction, setSeasonActiveAction } from '@/actions/admin-engagement';
+import { saveSeasonAction, setSeasonActiveAction } from '@/actions/admin/engagement';
 import { AdminActionForm } from '@/components/admin/AdminActionForm';
 import { SeasonForm } from '@/components/admin/EngagementForms';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
 import { cardClass } from '@/components/ui/styles';
-import { getAdminSeasons } from '@/data/admin-seasons';
+import { getAdminSeasons } from '@/data/admin/seasons';
 import { requirePermission } from '@/lib/auth/session';
 import { cairoToday } from '@/lib/cairo-time';
 import { SEASON_STATE_LABELS, seasonState } from '@/lib/engagement/seasons';

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getChallengePoolHealth } from '@/data/admin-challenge-health';
+import { getChallengePoolHealth } from '@/data/admin/challenge-health';
 import { ageBandLabel } from '@/lib/age';
 import { requirePermission } from '@/lib/auth/session';
 import { planCoverage } from '@/lib/challenges/pool-health';

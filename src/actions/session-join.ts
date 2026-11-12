@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { getSessionRecordingState } from '@/data/recording';
 import { getSessionJoinView } from '@/data/session-join';
 import { requireUser } from '@/lib/auth/session';
-import { createMeetingToken, ensureRoom } from '@/lib/daily-client';
+import { createMeetingToken, ensureRoom } from '@/lib/integrations/daily-client';
 import { log } from '@/lib/log';
 import { createAdminSupabase } from '@/lib/supabase/admin';
 

@@ -7,7 +7,7 @@ import { getPublicWhatsapp } from '@/data/site-contact';
 import { getSiteImages } from '@/data/site-images';
 import { getSiteSections } from '@/data/site-sections';
 import { getSiteTexts } from '@/data/site-texts';
-import { transformedImageUrl } from '@/lib/cloudinary-url';
+import { transformedImageUrl } from '@/lib/integrations/cloudinary-url';
 import { hiddenNavHrefs } from '@/lib/site/sections';
 import { textsFor } from '@/lib/site-texts/resolve';
 import { getSupportEmail } from '@/lib/support';

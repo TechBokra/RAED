@@ -6,13 +6,13 @@ import { createEnrollmentAction } from '@/actions/enrollment';
 import { EnrollForm } from '@/components/forms/EnrollForm';
 import { isFeatureEnabled } from '@/data/feature-flags';
 import { getAvailableSchemes } from '@/data/finance';
-import { hasCurrentConsents } from '@/data/guardian-consents';
-import { getEnrollOptions } from '@/data/guardian-enrollment';
+import { hasCurrentConsents } from '@/data/guardian/consents';
+import { getEnrollOptions } from '@/data/guardian/enrollment';
 import { getPublicPlans } from '@/data/public-plans';
 import { getRecordingConfig } from '@/data/recording';
 import { isUuid } from '@/lib/ids';
-import { planBenefits, planCoverage } from '@/lib/plan-detail';
-import { matchEquivalentPlan } from '@/lib/plan-match';
+import { planBenefits, planCoverage } from '@/lib/plans/detail';
+import { matchEquivalentPlan } from '@/lib/plans/match';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 
 export const metadata: Metadata = { title: 'اشتراك جديد | رائد' };
