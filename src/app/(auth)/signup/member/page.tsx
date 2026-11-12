@@ -56,7 +56,7 @@ export default async function MemberSignUpPage() {
           لديك حساب؟{' '}
           <Link
             href="/login"
-            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+            className="inline-block py-1.5 font-bold text-raed-orange-deep hover:underline"
           >
             سجّل الدخول
           </Link>

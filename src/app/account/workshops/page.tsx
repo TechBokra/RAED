@@ -37,7 +37,7 @@ export default async function WorkshopBookingsPage() {
         <h1 className="text-2xl font-bold">حجوزات الورش</h1>
         <p className="text-sm text-raed-green/70">
           المقعد المحجوز بانتظار الدفع يبقى لك 24 ساعة، ثم يعود للمتاحين إن لم يصلنا إيصال.{' '}
-          <Link href="/workshops" className="font-bold text-raed-orange hover:underline">
+          <Link href="/workshops" className="font-bold text-raed-orange-deep hover:underline">
             تصفح الورش
           </Link>
         </p>

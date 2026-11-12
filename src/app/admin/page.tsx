@@ -70,7 +70,10 @@ export default async function AdminHome() {
       {nextStep ? (
         <div className="rounded-2xl border border-raed-orange/30 bg-raed-orange-light p-5">
           <p className="mb-1 text-sm font-bold">الخطوة التالية لفتح الاشتراك</p>
-          <Link href={nextStep.href} className="font-semibold text-raed-orange hover:underline">
+          <Link
+            href={nextStep.href}
+            className="font-semibold text-raed-orange-deep hover:underline"
+          >
             {nextStep.text}
           </Link>
         </div>
@@ -108,7 +111,10 @@ export default async function AdminHome() {
               <ul className="space-y-2 text-sm">
                 {g.items.map((i) => (
                   <li key={i.href}>
-                    <Link href={i.href} className="font-semibold text-raed-orange hover:underline">
+                    <Link
+                      href={i.href}
+                      className="font-semibold text-raed-orange-deep hover:underline"
+                    >
                       {i.label}
                     </Link>
                     <span className="block text-raed-green/70">{i.hint}</span>

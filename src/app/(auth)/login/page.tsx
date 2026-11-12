@@ -34,7 +34,7 @@ export default async function LoginPage({ searchParams }: Props) {
         <p className="mt-6 text-sm">
           <Link
             href="/forgot-password"
-            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+            className="inline-block py-1.5 font-bold text-raed-orange-deep hover:underline"
           >
             نسيت كلمة المرور؟
           </Link>
@@ -43,7 +43,7 @@ export default async function LoginPage({ searchParams }: Props) {
           ليس لديك حساب؟{' '}
           <Link
             href="/signup"
-            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+            className="inline-block py-1.5 font-bold text-raed-orange-deep hover:underline"
           >
             أنشئ حساب ولي أمر
           </Link>
@@ -52,7 +52,7 @@ export default async function LoginPage({ searchParams }: Props) {
           عمرك من 15 إلى 18 سنة وتريد التسجيل بنفسك؟{' '}
           <Link
             href="/signup/member"
-            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+            className="inline-block py-1.5 font-bold text-raed-orange-deep hover:underline"
           >
             أنشئ حساب مستخدم
           </Link>

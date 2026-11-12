@@ -14,7 +14,7 @@ export async function PreviewBanner() {
   return (
     <div
       role="status"
-      className="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-3 bg-raed-orange px-4 py-2 text-sm font-semibold text-white"
+      className="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-3 bg-raed-orange px-4 py-2 text-sm font-semibold text-raed-green"
     >
       <span>وضع معاينة نصوص الموقع: تظهر هنا النصوص غير المنشورة أيضًا، ولا يراها الزوار.</span>
       <form action={exitSitePreviewAction}>

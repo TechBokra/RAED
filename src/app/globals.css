@@ -17,6 +17,25 @@
 :root {
   --raed-green: #0f3d2e;
   --raed-orange: #e8892b;
+
+  /* ثيمات الواجهة (ADR 0021): البالغ هو الأصل، ويُعاد ضبط ثلاثة أرقام فقط للطفل والمراهق */
+  --card-radius: 1rem;
+  --tap-min: 2.75rem;
+  --btn-text: 0.875rem;
+}
+
+/* 6–9 سنوات: أركان أكبر وأهداف لمس ≥ 56px وخط أزرار أكبر */
+[data-theme='kid'] {
+  --card-radius: 1.75rem;
+  --tap-min: 3.5rem;
+  --btn-text: 1.0625rem;
+}
+
+/* 10 سنوات فأكثر: أهدأ وأقل «طفولية» لكن بهدف لمس مريح */
+[data-theme='teen'] {
+  --card-radius: 1.25rem;
+  --tap-min: 3rem;
+  --btn-text: 0.9375rem;
 }
 
 body {

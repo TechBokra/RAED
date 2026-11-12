@@ -38,7 +38,7 @@ export function DashboardNav({ label, root, items, width }: Props) {
               >
                 {i.label}
                 {i.badge ? (
-                  <span className="min-w-[1.25rem] rounded-full bg-raed-orange px-1.5 text-center text-xs font-bold tabular-nums text-white">
+                  <span className="min-w-[1.25rem] rounded-full bg-raed-orange px-1.5 text-center text-xs font-bold tabular-nums text-raed-green">
                     <span className="sr-only">بانتظارك: </span>
                     {i.badge}
                   </span>

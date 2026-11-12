@@ -18,7 +18,7 @@ export default async function StudentPrivacyPage() {
           href="/student"
           className="text-sm font-semibold text-raed-orange-deep hover:underline"
         >
-          ← لوحتي
+          ← اليوم
         </Link>
         <h1 className="mt-2 text-2xl font-bold">ما الذي يراه ولي أمرك؟</h1>
         <p className="mt-1 text-sm text-raed-green/70">

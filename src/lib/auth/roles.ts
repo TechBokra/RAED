@@ -42,6 +42,9 @@ const PROTECTED_PREFIXES: ReadonlyArray<{ prefix: string; roles: readonly UserRo
   { prefix: '/admin', roles: ['general_supervisor', 'super_admin'] },
 ];
 
+/** البادئات المحمية فقط (للـrobots وما يحتاج قائمتها دون الأدوار). */
+export const PROTECTED_PATH_PREFIXES: readonly string[] = PROTECTED_PREFIXES.map((p) => p.prefix);
+
 export function protectedPrefixFor(pathname: string) {
   return PROTECTED_PREFIXES.find(
     ({ prefix }) => pathname === prefix || pathname.startsWith(prefix + '/'),

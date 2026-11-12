@@ -4,15 +4,21 @@ import Link from 'next/link';
 import {
   EnrollmentCard,
   FamilyMissionsCard,
+  InviteFriendCard,
   UpcomingSessionCard,
+  WeekDigestCard,
   WeeklyReportCard,
 } from '@/components/dashboard/guardian';
 import { LoadError } from '@/components/ui/PageStates';
 import { getFeatureFlags } from '@/data/feature-flags';
 import { getGuardianDashboard } from '@/data/guardian-dashboard';
 import { getFamilyMissions } from '@/data/guardian-family-missions';
+import { getReferralSummary } from '@/data/guardian-referral';
 import { getPendingRequestsCount } from '@/data/purchase-requests';
 import { getCurrentProfile } from '@/lib/auth/session';
+import { formatCairoWeekdayDateTime } from '@/lib/format';
+import { buildDigest } from '@/lib/guardian-digest';
+import { siteOrigin } from '@/lib/site-url';
 
 export const metadata: Metadata = { title: 'لوحة ولي الأمر | رائد' };
 
@@ -40,6 +46,26 @@ export default async function AccountPage() {
     (e) => e.status === 'pending_payment' || e.status === 'awaiting_verification',
   );
   const latestReport = data.reports[0];
+  const digest = independent
+    ? []
+    : buildDigest({
+        enrollments: data.enrollments,
+        latestReport: latestReport
+          ? {
+              sessionDate: latestReport.sessionDate,
+              attended: latestReport.attended,
+              skill: latestReport.skill,
+              homeRecommendation: latestReport.homeRecommendation,
+            }
+          : null,
+        formatWhen: formatCairoWeekdayDateTime,
+      });
+  // دعوة صديق لأولياء الأمور فقط (لا «مستخدم» راشد المسار)، وبمفتاحها؛ فشل القراءة لا يُسقط اللوحة.
+  const referral =
+    flags['growth.invite_friend'] && !independent && me?.role === 'guardian'
+      ? await getReferralSummary()
+      : null;
+  const origin = referral ? await siteOrigin() : undefined;
 
   return (
     <div className="space-y-8">
@@ -55,12 +81,14 @@ export default async function AccountPage() {
         ) : null}
       </div>
 
+      <WeekDigestCard items={digest} />
+
       {pendingRequests > 0 ? (
         <Link
           href="/account/requests"
           className="flex items-center gap-3 rounded-2xl border border-raed-orange/40 bg-white p-4 font-bold transition hover:border-raed-orange"
         >
-          <span className="rounded-full bg-raed-orange px-2.5 py-0.5 text-sm text-white tabular-nums">
+          <span className="rounded-full bg-raed-orange px-2.5 py-0.5 text-sm text-raed-green tabular-nums">
             {pendingRequests}
           </span>
           {pendingRequests === 1 ? 'طلب من ابنك ينتظر ردّك' : 'طلبات من أبنائك تنتظر ردّك'}
@@ -78,7 +106,7 @@ export default async function AccountPage() {
               <li key={e.id}>
                 <Link
                   href={`/account/enrollments/${e.id}`}
-                  className="font-bold text-raed-orange hover:underline"
+                  className="font-bold text-raed-orange-deep hover:underline"
                 >
                   {e.status === 'pending_payment' ? 'أكمل الدفع' : 'متابعة حالة الدفع'} ·{' '}
                   {e.childName}
@@ -89,7 +117,7 @@ export default async function AccountPage() {
               <li key={c.id}>
                 <Link
                   href={`/account/enroll?child=${c.id}`}
-                  className="font-bold text-raed-orange hover:underline"
+                  className="font-bold text-raed-orange-deep hover:underline"
                 >
                   اشتراك جديد لـ {c.fullName}
                 </Link>
@@ -154,7 +182,7 @@ export default async function AccountPage() {
             <h2 className="text-lg font-bold">آخر تقرير جلسة</h2>
             <Link
               href="/account/reports"
-              className="text-sm font-bold text-raed-orange hover:underline"
+              className="text-sm font-bold text-raed-orange-deep hover:underline"
             >
               كل التقارير
             </Link>
@@ -172,6 +200,10 @@ export default async function AccountPage() {
             }}
           />
         </section>
+      ) : null}
+
+      {referral ? (
+        <InviteFriendCard code={referral.code} invited={referral.invited} origin={origin} />
       ) : null}
     </div>
   );

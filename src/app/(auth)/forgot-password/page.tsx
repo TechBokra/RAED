@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
         </p>
         <PasswordForm mode="request" action={requestPasswordResetAction} />
         <p className="mt-6 text-sm">
-          <Link href="/login" className="font-bold text-raed-orange hover:underline">
+          <Link href="/login" className="font-bold text-raed-orange-deep hover:underline">
             رجوع لتسجيل الدخول
           </Link>
         </p>

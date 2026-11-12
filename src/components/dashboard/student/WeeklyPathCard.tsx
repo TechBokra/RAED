@@ -1,5 +1,8 @@
 import { BookOpenCheck, CheckCircle2, Compass, Home, Moon } from 'lucide-react';
 
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+
 import { DailyChallengeCard } from './DailyChallengeCard';
 import type { PathActivityView } from './types';
 
@@ -88,10 +91,7 @@ function ActivityBody({
 
   const Icon = activity.slot === 'mission' ? Home : Compass;
   return (
-    <section
-      aria-labelledby={`${idPrefix}-heading`}
-      className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-    >
+    <Card labelledBy={`${idPrefix}-heading`}>
       <div className="flex items-start gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-raed-orange/15 text-raed-orange">
           <Icon className="h-6 w-6" aria-hidden="true" />
@@ -119,16 +119,13 @@ function ActivityBody({
       ) : completeAction ? (
         <form action={completeAction} className="mt-5 flex justify-end">
           <input type="hidden" name="activityId" value={activity.id} />
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-6 py-3 text-sm font-bold text-white shadow-xs transition-all hover:bg-raed-orange-hover focus:outline-none focus:ring-2 focus:ring-raed-orange/40"
-          >
+          <Button type="submit">
             <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
             <span>{COMPLETE_TEXT[activity.slot]}</span>
-          </button>
+          </Button>
         </form>
       ) : null}
-    </section>
+    </Card>
   );
 }
 
@@ -146,10 +143,7 @@ export function WeeklyPathCard({
 }: WeeklyPathCardProps) {
   return (
     <div className="space-y-4">
-      <section
-        aria-labelledby="weekly-path-heading"
-        className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-      >
+      <Card labelledBy="weekly-path-heading">
         <h2 id="weekly-path-heading" className="text-lg font-bold text-raed-green">
           رحلتك هذا الأسبوع
         </h2>
@@ -169,11 +163,13 @@ export function WeeklyPathCard({
         </div>
         {phrase ? (
           <p className="mt-4 text-sm leading-relaxed text-raed-green/85">
-            {guideName ? <span className="font-bold text-raed-orange">{guideName}: </span> : null}
+            {guideName ? (
+              <span className="font-bold text-raed-orange-deep">{guideName}: </span>
+            ) : null}
             {phrase}
           </p>
         ) : null}
-      </section>
+      </Card>
 
       {today ? (
         <ActivityBody
@@ -183,9 +179,9 @@ export function WeeklyPathCard({
           idPrefix={`path-${today.id}`}
         />
       ) : (
-        <section
-          aria-labelledby="path-rest-heading"
-          className="flex flex-col items-center rounded-2xl border border-raed-green/10 bg-white p-6 py-10 text-center shadow-xs"
+        <Card
+          labelledBy="path-rest-heading"
+          className="flex flex-col items-center py-10 text-center"
         >
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-raed-sand/50 text-raed-green/70">
             <Moon className="h-6 w-6" aria-hidden="true" />
@@ -196,7 +192,7 @@ export function WeeklyPathCard({
           <p className="mt-2 text-sm text-raed-green/70">
             خذ استراحتك، وسنكمل الرحلة في الموعد القادم.
           </p>
-        </section>
+        </Card>
       )}
 
       {earlier.length > 0 ? (

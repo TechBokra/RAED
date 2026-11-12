@@ -13,7 +13,7 @@ export default function NewChildPage() {
       <p className="mb-8 text-raed-green/70">أضف ملف طفلك لنحدد البرنامج المناسب لعمره.</p>
       <AddChildForm action={addChildAction} />
       <p className="mt-6 text-sm">
-        <Link href="/account" className="font-bold text-raed-orange hover:underline">
+        <Link href="/account" className="font-bold text-raed-orange-deep hover:underline">
           رجوع للوحة
         </Link>
       </p>

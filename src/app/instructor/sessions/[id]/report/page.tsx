@@ -21,7 +21,7 @@ export default async function ReportPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <p className="text-sm">
-        <Link href="/instructor" className="font-semibold text-raed-orange hover:underline">
+        <Link href="/instructor" className="font-semibold text-raed-orange-deep hover:underline">
           ← جلساتي
         </Link>
       </p>

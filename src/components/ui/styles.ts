@@ -10,7 +10,7 @@ export const compactInputClass =
 
 /** زر الإجراء الرئيسي (برتقالي) بعرض المحتوى. */
 export const primaryButton =
-  'rounded-xl bg-raed-orange px-5 py-2.5 text-sm font-bold text-white transition hover:bg-raed-orange-hover disabled:cursor-not-allowed disabled:opacity-50';
+  'rounded-xl bg-raed-orange px-5 py-2.5 text-sm font-bold text-raed-green transition hover:bg-raed-orange/90 disabled:cursor-not-allowed disabled:opacity-50';
 
 /** زر الإجراء الرئيسي بعرض كامل (نماذج الدخول والتسجيل). */
 export const primaryButtonBlock = `${primaryButton} w-full px-4 py-3 text-base`;

@@ -26,7 +26,7 @@ export function ChildrenList({ childrenList, addChildHref }: ChildrenListProps) 
           <div className="mt-6">
             <Link
               href={addChildHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-raed-orange px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-raed-orange-hover focus:outline-none focus:ring-2 focus:ring-raed-orange focus:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-xl bg-raed-orange px-5 py-2.5 text-sm font-semibold text-raed-green shadow-sm transition hover:bg-raed-orange/90 focus:outline-none focus:ring-2 focus:ring-raed-orange focus:ring-offset-2"
             >
               <UserPlus className="h-4 w-4" aria-hidden="true" />
               <span>إضافة ابن</span>
@@ -51,7 +51,7 @@ export function ChildrenList({ childrenList, addChildHref }: ChildrenListProps) 
         </div>
         <Link
           href={addChildHref}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-raed-orange-hover focus:outline-none focus:ring-2 focus:ring-raed-orange focus:ring-offset-2"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-4 py-2 text-sm font-semibold text-raed-green shadow-sm transition hover:bg-raed-orange/90 focus:outline-none focus:ring-2 focus:ring-raed-orange focus:ring-offset-2"
         >
           <UserPlus className="h-4 w-4" aria-hidden="true" />
           <span>إضافة ابن</span>

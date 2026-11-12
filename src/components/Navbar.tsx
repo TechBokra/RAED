@@ -102,7 +102,7 @@ export function Navbar({ texts, logoUrl, hiddenHrefs = [] }: NavbarProps & { tex
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center gap-2 rounded-lg bg-raed-orange px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-raed-orange-hover"
+                className="inline-flex items-center gap-2 rounded-lg bg-raed-orange px-4 py-2 text-xs font-bold text-raed-green shadow-xs transition-all hover:bg-raed-orange/90"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 <span>{t('nav.top.label4')}</span>
@@ -159,7 +159,7 @@ export function Navbar({ texts, logoUrl, hiddenHrefs = [] }: NavbarProps & { tex
                 <Link
                   href="/signup"
                   onClick={() => setIsOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-raed-orange py-2.5 text-xs font-bold text-white shadow-xs hover:bg-raed-orange-hover"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-raed-orange py-2.5 text-xs font-bold text-raed-green shadow-xs hover:bg-raed-orange/90"
                 >
                   <UserPlus className="h-3.5 w-3.5" />
                   <span>{t('nav.top.label7')}</span>

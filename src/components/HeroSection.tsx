@@ -6,7 +6,7 @@ import { DEFAULT_TEXTS, type Texts } from '@/lib/site-texts/resolve';
 
 const HIGHLIGHTS = [
   { icon: Target, id: 'h1', tone: 'bg-raed-green/10 text-raed-green' },
-  { icon: Users, id: 'h2', tone: 'bg-raed-orange/15 text-raed-orange' },
+  { icon: Users, id: 'h2', tone: 'bg-raed-orange/15 text-raed-orange-deep' },
   { icon: Award, id: 'h3', tone: 'bg-raed-green/10 text-raed-green' },
 ] as const;
 
@@ -21,13 +21,13 @@ export function HeroSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div className="text-center lg:text-start">
             <div className="inline-flex items-center gap-2 rounded-full border border-raed-green/15 bg-white px-4 py-1.5 shadow-xs">
-              <Sparkles className="h-4 w-4 text-raed-orange" />
+              <Sparkles className="h-4 w-4 text-raed-orange-deep" />
               <span className="text-xs font-semibold sm:text-sm">{t('home.hero.badge')}</span>
             </div>
 
             <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
               {t('home.hero.title')}{' '}
-              <span className="text-raed-orange">{t('home.hero.title-accent')}</span>
+              <span className="text-raed-orange-deep">{t('home.hero.title-accent')}</span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base lg:mx-0 leading-relaxed text-raed-green/80 sm:text-lg">
@@ -37,7 +37,7 @@ export function HeroSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-raed-orange-hover hover:shadow-lg"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-7 py-3.5 text-sm font-bold text-raed-green shadow-md transition-all hover:-translate-y-0.5 hover:bg-raed-orange/90 hover:shadow-lg"
               >
                 <span>{t('home.hero.cta-primary')}</span>
                 <ArrowLeft className="h-4 w-4" />

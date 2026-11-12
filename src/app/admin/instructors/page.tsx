@@ -85,7 +85,7 @@ export default async function InstructorsPage() {
               رابط التقديم العام:{' '}
               <a
                 href="/become-a-trainer"
-                className="font-bold text-raed-orange hover:underline"
+                className="font-bold text-raed-orange-deep hover:underline"
                 dir="ltr"
               >
                 /become-a-trainer
@@ -93,7 +93,7 @@ export default async function InstructorsPage() {
               (موجود في تذييل الموقع). طلباته تصلك في{' '}
               <Link
                 href="/admin/join-requests"
-                className="font-bold text-raed-orange hover:underline"
+                className="font-bold text-raed-orange-deep hover:underline"
               >
                 طلبات المدربين
               </Link>{' '}

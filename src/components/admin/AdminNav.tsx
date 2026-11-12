@@ -12,7 +12,7 @@ function Badge({ count, urgent }: { count: number; urgent: boolean }) {
   return (
     <span
       className={`ms-auto min-w-[1.5rem] rounded-full px-2 py-0.5 text-center text-xs font-bold tabular-nums ${
-        urgent ? 'bg-red-600 text-white' : 'bg-raed-orange text-white'
+        urgent ? 'bg-red-600 text-white' : 'bg-raed-orange text-raed-green'
       }`}
     >
       <span className="sr-only">{urgent ? 'عاجل: ' : 'بانتظار: '}</span>

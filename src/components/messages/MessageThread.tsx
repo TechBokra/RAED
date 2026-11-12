@@ -29,7 +29,7 @@ export function MessageThread({ messages, viewer }: Props) {
               }`}
             >
               {m.kind === 'meeting_request' ? (
-                <span className="mb-1 inline-block rounded-full bg-raed-orange px-2 py-0.5 text-xs font-bold text-white">
+                <span className="mb-1 inline-block rounded-full bg-raed-orange px-2 py-0.5 text-xs font-bold text-raed-green">
                   {MESSAGE_KIND_LABELS.meeting_request}
                 </span>
               ) : null}

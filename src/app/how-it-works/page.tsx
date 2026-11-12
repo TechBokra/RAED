@@ -73,7 +73,7 @@ export default async function HowItWorksPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-raed-green">
-            {t('how.s1.h11')} <span className="text-raed-orange">{t('how.s1.label2')}</span>؟
+            {t('how.s1.h11')} <span className="text-raed-orange-deep">{t('how.s1.label2')}</span>؟
           </h1>
 
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-raed-green/85 max-w-2xl mx-auto">
@@ -159,7 +159,7 @@ export default async function HowItWorksPage() {
             <div className="rounded-3xl border border-raed-orange/30 bg-white p-7 shadow-xs flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-raed-orange text-white">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-raed-orange text-raed-green">
                     <Trophy className="h-6 w-6" />
                   </div>
                   <span className="rounded-full bg-raed-orange/15 px-3 py-1 text-xs font-bold text-raed-orange-deep">
@@ -246,7 +246,7 @@ export default async function HowItWorksPage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl font-black text-raed-orange">{step.num}</span>
+                    <span className="text-2xl font-black text-raed-orange-deep">{step.num}</span>
                     <span className="rounded-full bg-raed-cream px-2.5 py-0.5 text-[11px] font-bold text-raed-green border border-raed-green/10">
                       {step.subtitle}
                     </span>

@@ -48,7 +48,10 @@ export default async function GuardianChildProgressPage({
         <h1 className="mt-2 text-2xl font-bold">تقدّم {name}</h1>
         <p className="mt-1 text-sm text-raed-green/70">
           أرقام حقيقية من جلساته وتحدياته ونقاطه. التفاصيل الأسبوعية في{' '}
-          <Link href="/account/reports" className="font-semibold text-raed-orange hover:underline">
+          <Link
+            href="/account/reports"
+            className="font-semibold text-raed-orange-deep hover:underline"
+          >
             التقارير الأسبوعية
           </Link>
           .

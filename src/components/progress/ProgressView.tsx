@@ -23,7 +23,7 @@ function Stat({
 }) {
   return (
     <div className="flex items-center gap-3 rounded-xl border border-raed-green/10 bg-raed-cream/60 p-4">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-raed-orange/15 text-raed-orange">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-raed-orange/15 text-raed-orange-deep">
         {icon}
       </div>
       <div>
@@ -94,7 +94,7 @@ export function ProgressView({ progress, audience }: Props) {
         className="rounded-2xl border border-raed-green/10 bg-white p-6"
       >
         <div className="flex items-center gap-2">
-          <CalendarCheck className="h-5 w-5 text-raed-orange" aria-hidden="true" />
+          <CalendarCheck className="h-5 w-5 text-raed-orange-deep" aria-hidden="true" />
           <h2 className="text-lg font-bold">رحلة الجلسات</h2>
         </div>
         {enrollment ? (

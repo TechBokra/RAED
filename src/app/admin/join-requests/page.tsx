@@ -18,7 +18,7 @@ import { DOMAIN_LABELS } from '@/lib/labels';
 export const metadata: Metadata = { title: 'طلبات انضمام المدربين | إدارة رائد' };
 
 const STATUS_TONE: Record<string, string> = {
-  new: 'bg-raed-orange/15 text-raed-orange',
+  new: 'bg-raed-orange/15 text-raed-orange-deep',
   reviewing: 'bg-raed-sand text-raed-green',
   accepted: 'bg-raed-green text-white',
   rejected: 'bg-red-100 text-red-700',

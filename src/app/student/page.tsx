@@ -8,6 +8,7 @@ import {
   NextSessionCard,
   PassportCard,
   PointsSummary,
+  TodayHero,
   WeeklyPathCard,
 } from '@/components/dashboard/student';
 import { LoadError } from '@/components/ui/PageStates';
@@ -16,8 +17,10 @@ import { getCoachMessages } from '@/data/messages';
 import { getStudentDashboard } from '@/data/student-dashboard';
 import { getWeeklyPath } from '@/data/weekly-path';
 import { DOMAIN_LABELS } from '@/lib/labels';
+import { isCelebrating, type TodayState, todaySubtitle } from '@/lib/student-today';
+import { studentTone } from '@/lib/student-tone';
 
-export const metadata: Metadata = { title: 'لوحتي | رائد' };
+export const metadata: Metadata = { title: 'اليوم | رائد' };
 
 const ERRORS: Record<string, string> = {
   choice: 'اختر إجابة أولًا.',
@@ -27,6 +30,10 @@ const ERRORS: Record<string, string> = {
 
 type Props = { searchParams: Promise<{ e?: string }> };
 
+/**
+ * شاشة «اليوم»: ما يخص الطفل الآن أولًا (نشاط اليوم)، ثم جلسته القادمة، ثم تقدّمه (الجواز والنقاط).
+ * الثيم (kid/teen) يتبع فئته العمرية وتُحدّده الصفحة لا التخطيط، فتبقى بقية صفحات الطالب كما هي.
+ */
 export default async function StudentPage({ searchParams }: Props) {
   const [{ e }, data, flags] = await Promise.all([
     searchParams,
@@ -47,10 +54,28 @@ export default async function StudentPage({ searchParams }: Props) {
   }
 
   const earnedCount = data.badges.filter((b) => b.earned).length;
+  const tone = studentTone(data.ageBand);
+
+  const today: TodayState = weekly
+    ? {
+        mode: 'weekly',
+        weekDone: weekly.weekDone,
+        goal: weekly.config.weeklyGoal,
+        hasActivityToday: weekly.today !== null,
+      }
+    : {
+        mode: 'daily',
+        challenge: !data.challenge ? 'none' : data.challenge.answered ? 'answered' : 'pending',
+      };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">أهلًا يا {data.childName.split(' ')[0]}</h1>
+    <div data-theme={tone} className="space-y-6">
+      <TodayHero
+        firstName={data.childName.split(' ')[0] ?? data.childName}
+        tone={tone}
+        subtitle={todaySubtitle(today)}
+        celebrating={isCelebrating(today)}
+      />
       {e && ERRORS[e] ? (
         <p role="alert" className="rounded-xl bg-raed-orange-light px-4 py-3 text-sm">
           {ERRORS[e]}
@@ -59,47 +84,24 @@ export default async function StudentPage({ searchParams }: Props) {
       {latestMessage && !latestMessage.read ? (
         <Link
           href="/student/message"
-          className="flex items-center gap-3 rounded-2xl border border-raed-orange/40 bg-white p-4 font-bold transition hover:border-raed-orange"
+          className="flex min-h-(--tap-min) items-center gap-3 rounded-(--card-radius) border border-raed-orange/40 bg-white p-4 font-bold transition hover:border-raed-orange"
         >
-          <MessageCircleHeart className="h-6 w-6 text-raed-orange" aria-hidden="true" />
+          <MessageCircleHeart className="h-6 w-6 text-raed-orange-deep" aria-hidden="true" />
           عندك رسالة جديدة من مدربك
         </Link>
       ) : null}
-      <PointsSummary points={data.points} badgesCount={earnedCount} />
       {weekly ? (
-        <>
-          <WeeklyPathCard
-            today={weekly.today}
-            earlier={weekly.earlier}
-            weekDone={weekly.weekDone}
-            goal={weekly.config.weeklyGoal}
-            phrase={weekly.phrase}
-            guideName={weekly.config.guideName}
-            season={weekly.season}
-            answerAction={submitChallengeAnswerAction}
-            completeAction={completeActivityAction}
-          />
-          <PassportCard
-            passport={
-              weekly.passport
-                ? {
-                    stamps: weekly.passport.stamps,
-                    planSessions: weekly.passport.plan_sessions,
-                    percent: weekly.passport.percent,
-                    levelName: weekly.passport.level.name,
-                    levelIndex: weekly.passport.level.index,
-                    levelCount: weekly.passport.level.of,
-                    nextLevelName: weekly.passport.next_level?.name ?? null,
-                    nextLevelPercent: weekly.passport.next_level?.min_percent ?? null,
-                    byDomain: weekly.passport.by_domain.map((d) => ({
-                      label: DOMAIN_LABELS[d.domain] ?? d.domain,
-                      stamps: d.stamps,
-                    })),
-                  }
-                : null
-            }
-          />
-        </>
+        <WeeklyPathCard
+          today={weekly.today}
+          earlier={weekly.earlier}
+          weekDone={weekly.weekDone}
+          goal={weekly.config.weeklyGoal}
+          phrase={weekly.phrase}
+          guideName={weekly.config.guideName}
+          season={weekly.season}
+          answerAction={submitChallengeAnswerAction}
+          completeAction={completeActivityAction}
+        />
       ) : (
         <DailyChallengeCard
           {...(data.challenge
@@ -122,6 +124,29 @@ export default async function StudentPage({ searchParams }: Props) {
         }
         {...(data.nextSessionId ? { sessionHref: `/session/${data.nextSessionId}` } : {})}
       />
+      {weekly ? (
+        <PassportCard
+          passport={
+            weekly.passport
+              ? {
+                  stamps: weekly.passport.stamps,
+                  planSessions: weekly.passport.plan_sessions,
+                  percent: weekly.passport.percent,
+                  levelName: weekly.passport.level.name,
+                  levelIndex: weekly.passport.level.index,
+                  levelCount: weekly.passport.level.of,
+                  nextLevelName: weekly.passport.next_level?.name ?? null,
+                  nextLevelPercent: weekly.passport.next_level?.min_percent ?? null,
+                  byDomain: weekly.passport.by_domain.map((d) => ({
+                    label: DOMAIN_LABELS[d.domain] ?? d.domain,
+                    stamps: d.stamps,
+                  })),
+                }
+              : null
+          }
+        />
+      ) : null}
+      <PointsSummary points={data.points} badgesCount={earnedCount} />
     </div>
   );
 }

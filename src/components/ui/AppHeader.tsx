@@ -45,7 +45,10 @@ export function AppHeader({
             <NotificationBell />
           </span>
           <form action={signOutAction}>
-            <button type="submit" className="py-2 font-semibold text-raed-orange hover:underline">
+            <button
+              type="submit"
+              className="py-2 font-semibold text-raed-orange-deep hover:underline"
+            >
               {signOutLabel}
             </button>
           </form>

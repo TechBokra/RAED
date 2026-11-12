@@ -210,7 +210,7 @@ export function EnrollForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-xl bg-raed-orange px-4 py-3 font-bold text-white transition hover:bg-raed-orange-hover disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl bg-raed-orange px-4 py-3 font-bold text-raed-green transition hover:bg-raed-orange/90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? 'لحظة…' : 'متابعة إلى الدفع'}
       </button>

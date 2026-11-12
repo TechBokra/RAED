@@ -39,6 +39,8 @@ export const TABLE_GROUPS = {
       'child_profiles',
       'guardian_consents',
       'member_link_codes',
+      'signup_attributions',
+      'referral_codes',
       'link_code_attempts',
       'data_requests',
     ],

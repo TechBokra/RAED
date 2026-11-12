@@ -94,7 +94,7 @@ export default async function AdminOfferingsPage({ searchParams }: Props) {
             {t.count ? (
               <span
                 className={`ms-1.5 rounded-full px-1.5 text-xs ${
-                  t.alert ? 'bg-raed-orange text-white' : 'bg-raed-sand text-raed-green'
+                  t.alert ? 'bg-raed-orange text-raed-green' : 'bg-raed-sand text-raed-green'
                 }`}
               >
                 {t.count}

@@ -31,7 +31,7 @@ export function FamilyMissionsCard({ items, goal }: FamilyMissionsCardProps) {
             className="rounded-2xl border border-raed-green/10 bg-white p-5 shadow-xs"
           >
             <div className="flex items-center gap-2">
-              <Home className="h-5 w-5 text-raed-orange" aria-hidden="true" />
+              <Home className="h-5 w-5 text-raed-orange-deep" aria-hidden="true" />
               <h3 className="font-bold text-raed-green">{c.childName}</h3>
             </div>
             <p className="mt-2 text-sm text-raed-green/80">
@@ -45,7 +45,7 @@ export function FamilyMissionsCard({ items, goal }: FamilyMissionsCardProps) {
                 </p>
                 {c.missionDone ? (
                   <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-raed-green">
-                    <CheckCircle2 className="h-4 w-4 text-raed-orange" aria-hidden="true" />
+                    <CheckCircle2 className="h-4 w-4 text-raed-orange-deep" aria-hidden="true" />
                     جرّبها هذا الأسبوع
                   </p>
                 ) : (

@@ -1,9 +1,11 @@
 'use server';
 
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-import { isFeatureEnabled } from '@/data/feature-flags';
+import { getFeatureFlags, isFeatureEnabled } from '@/data/feature-flags';
 import { actionAllowed, TOO_MANY_ATTEMPTS } from '@/lib/action-rate-limit';
+import { ATTRIBUTION_COOKIE, attributionMetadata, decodeAttribution } from '@/lib/attribution';
 import { authErrorMessage } from '@/lib/auth/errors';
 import { homePathForRole, safeNextPath } from '@/lib/auth/roles';
 import {
@@ -15,19 +17,20 @@ import {
 } from '@/lib/auth/schemas';
 import { formString, parseInput } from '@/lib/forms';
 import { log } from '@/lib/log';
+import { resolveSiteUrl } from '@/lib/public-site-url';
 import { type ActionState, fail, ok, SERVICE_UNAVAILABLE, UNEXPECTED_ERROR } from '@/lib/result';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { createServerSupabase } from '@/lib/supabase/server';
 
 function siteUrl(): string | null {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '');
-  return raw && raw.startsWith('http') ? raw : null;
+  return resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 }
 
 /** تسجيل ولي أمر. الدور guardian يفرضه مُشغِّل القاعدة دائمًا، لا يُرسَل من هنا. */
 export async function signUpAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   if (!(await actionAllowed('signUp'))) return fail(TOO_MANY_ATTEMPTS);
-  if (!(await isFeatureEnabled('signup.open'))) return fail(FEATURE_CLOSED_MESSAGES['signup.open']);
+  const flags = await getFeatureFlags();
+  if (!flags['signup.open']) return fail(FEATURE_CLOSED_MESSAGES['signup.open']);
   const parsed = parseInput(signUpSchema, {
     fullName: formString(formData, 'fullName'),
     email: formString(formData, 'email'),
@@ -38,12 +41,18 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
   const supabase = await createServerSupabase();
   if (!supabase) return fail(SERVICE_UNAVAILABLE);
 
+  // قناة الوصول وكود الدعوة: كلٌّ بمفتاحه، والمغلق لا يمرّ منه شيء. لا تُطبَّق على حساب «مستخدم» (قاصر).
+  const attribution = attributionMetadata(
+    decodeAttribution((await cookies()).get(ATTRIBUTION_COOKIE)?.value),
+    { tracking: flags['growth.source_tracking'], invite: flags['growth.invite_friend'] },
+  );
+
   const base = siteUrl();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      data: { full_name: parsed.data.fullName },
+      data: { full_name: parsed.data.fullName, ...attribution },
       ...(base ? { emailRedirectTo: `${base}/auth/callback` } : {}),
     },
   });

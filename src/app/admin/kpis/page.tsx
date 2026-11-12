@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 
 import { StatCard } from '@/components/admin/StatCard';
 import { LoadError } from '@/components/ui/PageStates';
-import { getAdminKpis } from '@/data/admin-kpis';
+import { getAdminKpis, getSignupSources } from '@/data/admin-kpis';
+import { getFeatureFlags } from '@/data/feature-flags';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
 import {
@@ -12,6 +13,7 @@ import {
   funnelSteps,
   wantsContinueRate,
 } from '@/lib/kpis/kpis';
+import { sourceLabel, trackedShare } from '@/lib/kpis/sources';
 
 export const metadata: Metadata = { title: 'مؤشرات الأداء | إدارة رائد' };
 export const dynamic = 'force-dynamic';
@@ -24,7 +26,11 @@ const avg = (n: number | null) => (n === null ? '—' : `${nf.format(n)} من ٥
 
 export default async function KpisPage() {
   await requirePermission('canViewReports');
-  const k = await getAdminKpis();
+  const [k, sources, flags] = await Promise.all([
+    getAdminKpis(),
+    getSignupSources(30),
+    getFeatureFlags(),
+  ]);
   if (!k) return <LoadError what="مؤشرات الأداء" />;
 
   const steps = funnelSteps(k);
@@ -85,6 +91,65 @@ export default async function KpisPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-label="مصادر التسجيل" className="space-y-3">
+        <h2 className="text-lg font-bold">من أين يأتي أولياء الأمور (آخر ٣٠ يومًا)</h2>
+        {sources === null ? (
+          <p role="alert" className="text-sm text-red-800">
+            تعذّر تحميل مصادر التسجيل. أعد المحاولة بعد قليل.
+          </p>
+        ) : sources.tracked === 0 ? (
+          <p className="rounded-2xl border border-raed-green/10 bg-white p-4 text-sm leading-7 text-raed-green/80">
+            لا توجد مصادر محفوظة بعد.{' '}
+            {flags['growth.source_tracking']
+              ? 'التتبع مفتوح: يظهر المصدر لمن يسجّل عبر رابط فيه وسوم (مثل ?utm_source=facebook&utm_medium=cpc).'
+              : 'التتبع مغلق؛ افتح «تسجيل قناة وصول ولي الأمر» من مفاتيح الإطلاق بعد اعتماد سياسة الخصوصية.'}
+          </p>
+        ) : (
+          <>
+            <p className="text-sm text-raed-green/80">
+              عُرف مصدر {num(sources.tracked)} من {num(sources.signups)} تسجيلًا (
+              {pct(trackedShare(sources))}). الباقي وصل مباشرة أو قبل تفعيل التتبع.
+              {sources.referred > 0 ? ` منهم ${num(sources.referred)} بدعوة صديق.` : ''}
+            </p>
+            <div className="overflow-x-auto rounded-2xl border border-raed-green/10 bg-white">
+              <table className="w-full min-w-[28rem] text-sm">
+                <caption className="sr-only">تسجيلات أولياء الأمور حسب القناة</caption>
+                <thead className="bg-raed-sand/40 text-start">
+                  <tr>
+                    <th scope="col" className="p-3 text-start font-semibold">
+                      القناة
+                    </th>
+                    <th scope="col" className="p-3 text-start font-semibold">
+                      تسجيلات
+                    </th>
+                    <th scope="col" className="p-3 text-start font-semibold">
+                      دفعوا
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sources.rows.map((r) => (
+                    <tr
+                      key={`${r.source}|${r.medium}|${r.campaign}`}
+                      className="border-t border-raed-green/10"
+                    >
+                      <th scope="row" className="p-3 text-start font-medium" dir="ltr">
+                        {sourceLabel(r)}
+                      </th>
+                      <td className="p-3 tabular-nums">{num(r.signups)}</td>
+                      <td className="p-3 tabular-nums">{num(r.paid)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-raed-green/70">
+              «دفعوا» = أولياء أمور لهم اشتراك مؤكد الدفع الآن، مهما كان تاريخ الدفع.
+            </p>
+          </>
+        )}
       </section>
 
       <section aria-label="الإيراد" className="space-y-3">

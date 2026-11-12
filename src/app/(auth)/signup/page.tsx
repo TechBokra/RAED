@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { signUpAction } from '@/actions/auth';
 import { AuthForm } from '@/components/forms/AuthForm';
 import { SiteFooter, SiteNavbar } from '@/components/SiteChrome';
-import { isFeatureEnabled } from '@/data/feature-flags';
+import { getFeatureFlags } from '@/data/feature-flags';
 import { FEATURE_CLOSED_MESSAGES } from '@/lib/settings/features';
 import { getSupportEmail } from '@/lib/support';
 
@@ -13,7 +13,8 @@ export const metadata: Metadata = { title: 'إنشاء حساب ولي أمر | 
 export const dynamic = 'force-dynamic';
 
 export default async function SignUpPage() {
-  const open = await isFeatureEnabled('signup.open');
+  const flags = await getFeatureFlags();
+  const open = flags['signup.open'];
   return (
     <div className="flex min-h-screen flex-col bg-raed-cream text-raed-green">
       <SiteNavbar />
@@ -44,11 +45,17 @@ export default async function SignUpPage() {
           </Link>
           .
         </p>
+        {flags['growth.source_tracking'] || flags['growth.invite_friend'] ? (
+          <p className="mt-3 text-xs leading-6 text-raed-green/70">
+            نحفظ مع حسابك القناة التي وصلت منها (مثل إعلان أو دعوة صديق) لنعرف ما يفيد الأسر. لا
+            نشاركها مع أي جهة أخرى.
+          </p>
+        ) : null}
         <p className="mt-6 text-sm leading-7">
           عمرك من 15 إلى 18 سنة وتريد التسجيل بنفسك؟{' '}
           <Link
             href="/signup/member"
-            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+            className="inline-block py-1.5 font-bold text-raed-orange-deep hover:underline"
           >
             أنشئ حساب مستخدم
           </Link>
@@ -57,7 +64,7 @@ export default async function SignUpPage() {
           لديك حساب؟{' '}
           <Link
             href="/login"
-            className="inline-block py-1.5 font-bold text-raed-orange hover:underline"
+            className="inline-block py-1.5 font-bold text-raed-orange-deep hover:underline"
           >
             سجّل الدخول
           </Link>

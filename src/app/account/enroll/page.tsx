@@ -89,7 +89,7 @@ export default async function EnrollPage({ searchParams }: Props) {
       )}
 
       <p className="mt-6 text-sm">
-        <Link href="/account" className="font-bold text-raed-orange hover:underline">
+        <Link href="/account" className="font-bold text-raed-orange-deep hover:underline">
           رجوع للوحة
         </Link>
       </p>

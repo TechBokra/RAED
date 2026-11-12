@@ -49,7 +49,7 @@ export default async function StudentRequestsPage({ searchParams }: Props) {
         <p className="flex flex-wrap gap-2 text-sm">
           <Link
             href="/pricing"
-            className="rounded-xl bg-raed-orange px-4 py-2 font-bold text-white transition hover:bg-raed-orange-hover"
+            className="rounded-xl bg-raed-orange px-4 py-2 font-bold text-raed-green transition hover:bg-raed-orange/90"
           >
             تصفّح الباقات
           </Link>

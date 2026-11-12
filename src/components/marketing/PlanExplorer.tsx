@@ -112,7 +112,7 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
               <div className="relative">
                 {image}
                 {best === i ? (
-                  <span className="absolute top-3 right-3 rounded-full bg-raed-orange px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  <span className="absolute top-3 right-3 rounded-full bg-raed-orange px-3 py-1 text-xs font-bold text-raed-green shadow-sm">
                     الأقل تكلفة للجلسة
                   </span>
                 ) : null}
@@ -145,7 +145,7 @@ export function PlanExplorer({ plans, outlines, images }: Props) {
                 ) : null}
 
                 <div className="mt-5 border-t border-raed-green/10 pt-5">
-                  <p className="text-3xl font-extrabold text-raed-orange">
+                  <p className="text-3xl font-extrabold text-raed-orange-deep">
                     {formatEgp(plan.priceTotal)}
                   </p>
                   <p className="mt-1 text-sm text-raed-green/75">

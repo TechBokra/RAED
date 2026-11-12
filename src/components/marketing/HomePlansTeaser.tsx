@@ -28,7 +28,7 @@ export function HomePlansTeaser({
                 i === 0
                   ? [part]
                   : [
-                      <strong key={`p${i}`} className="text-raed-orange">
+                      <strong key={`p${i}`} className="text-raed-orange-deep">
                         {formatEgp(lowest)}
                       </strong>,
                       part,
