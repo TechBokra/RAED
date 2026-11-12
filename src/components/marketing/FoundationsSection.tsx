@@ -67,7 +67,7 @@ export function FoundationsSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
           {/* Vision */}
           <div className="relative overflow-hidden rounded-3xl border border-[#0f3d2e]/15 bg-linear-to-br from-[#0f3d2e] to-[#195e47] p-8 text-white shadow-md">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-xs text-[#e8892b]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-[#e8892b]">
                 <Eye className="h-6 w-6" />
               </div>
               <div>

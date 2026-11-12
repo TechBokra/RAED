@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { formatNumber } from '@/lib/format';
+
 import { type GroupId, groupOfTable } from './graph';
 
 /** ناتج دالة القاعدة `admin_data_map_scan` (قياس حقيقي لحظة الاستدعاء). */
@@ -27,8 +29,7 @@ export function parseScan(raw: unknown): Scan | null {
   return parsed.success ? parsed.data : null;
 }
 
-const numberFormat = new Intl.NumberFormat('ar-EG');
-export const formatCount = (n: number) => numberFormat.format(n);
+export const formatCount = (n: number) => formatNumber(n);
 
 /** حجم بالبايت بصيغة مقروءة (KB/MB/GB) بأرقام عربية. */
 export function formatBytes(bytes: number): string {
@@ -40,7 +41,7 @@ export function formatBytes(bytes: number): string {
     i += 1;
   }
   const shown = i === 0 ? String(Math.round(value)) : value.toFixed(value >= 100 ? 0 : 1);
-  return `${numberFormat.format(Number(shown))} ${units[i]}`;
+  return `${formatNumber(Number(shown))} ${units[i]}`;
 }
 
 /** عمر بالساعات بصيغة بشرية («أقل من ساعة»، «٢٦ ساعة»، «٣ أيام»). */

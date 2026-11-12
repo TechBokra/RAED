@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { MarketingShell } from '@/components/site/MarketingShell';
 import { CollapsibleNav } from '@/components/ui/CollapsibleNav';
+import { formatNumber } from '@/lib/format';
 import { buildWhatsAppLink } from '@/lib/integrations/whatsapp';
 import { LEGAL_DOCS, LEGAL_ORDER } from '@/lib/legal';
 import { DRAFT_NOTICE, PLATFORM_NAME, REVIEW_STATUS, UPDATED_AT, VERSION } from '@/lib/legal/meta';
@@ -100,7 +101,7 @@ export function LegalDocument({
             <section key={s.id} id={s.id} className="scroll-mt-24 space-y-3">
               <h2 className="text-xl font-extrabold sm:text-2xl">
                 <span className="me-2 text-raed-orange-deep tabular-nums">
-                  {new Intl.NumberFormat('ar-EG').format(i + 1)}.
+                  {formatNumber(i + 1)}.
                 </span>
                 {s.heading}
               </h2>

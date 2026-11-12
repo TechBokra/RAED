@@ -36,8 +36,10 @@ type Props = {
 export default async function AdminOfferingsPage({ searchParams }: Props) {
   await requirePermission('canManageContent');
   const sp = await searchParams;
-  const canPay = await hasPermission('canConfirmPayments');
-  const canUsers = await hasPermission('canManageUsers');
+  const [canPay, canUsers] = await Promise.all([
+    hasPermission('canConfirmPayments'),
+    hasPermission('canManageUsers'),
+  ]);
 
   const [data, sessions, bookings, hostOptions] = await Promise.all([
     getOfferingsAdminData(),

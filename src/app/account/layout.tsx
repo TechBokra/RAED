@@ -8,8 +8,7 @@ import { requireGuardianAccount } from '@/lib/auth/session';
 import { guardianNavItems } from '@/lib/dashboard-nav';
 
 export default async function AccountLayout({ children }: { children: ReactNode }) {
-  const profile = await requireGuardianAccount();
-  const flags = await getFeatureFlags();
+  const [profile, flags] = await Promise.all([requireGuardianAccount(), getFeatureFlags()]);
   const requestsOpen = flags['requests.student_open'];
   const items = guardianNavItems({
     independent: profile.role === 'member',

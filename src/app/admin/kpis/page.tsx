@@ -6,6 +6,7 @@ import { getAdminKpis, getSignupSources } from '@/data/admin/kpis';
 import { getFeatureFlags } from '@/data/site/feature-flags';
 import { requirePermission } from '@/lib/auth/session';
 import { formatCairoDateTime } from '@/lib/format';
+import { formatNumber } from '@/lib/format';
 import {
   adsCtr,
   attendanceRate,
@@ -18,11 +19,10 @@ import { sourceLabel, trackedShare } from '@/lib/kpis/sources';
 export const metadata: Metadata = { title: 'مؤشرات الأداء | إدارة رائد' };
 export const dynamic = 'force-dynamic';
 
-const nf = new Intl.NumberFormat('ar-EG');
-const num = (n: number) => nf.format(n);
-const egp = (n: number) => `${nf.format(Math.round(n))} جنيه`;
-const pct = (n: number | null) => (n === null ? '—' : `${nf.format(n)}٪`);
-const avg = (n: number | null) => (n === null ? '—' : `${nf.format(n)} من ٥`);
+const num = (n: number) => formatNumber(n);
+const egp = (n: number) => `${formatNumber(Math.round(n))} جنيه`;
+const pct = (n: number | null) => (n === null ? '—' : `${formatNumber(n)}٪`);
+const avg = (n: number | null) => (n === null ? '—' : `${formatNumber(n)} من ٥`);
 
 export default async function KpisPage() {
   await requirePermission('canViewReports');
@@ -214,7 +214,7 @@ export default async function KpisPage() {
           <StatCard label="نقرات" value={num(k.ads.clicks_30d)} />
           <StatCard
             label="نسبة النقر"
-            value={adsCtr(k) === null ? '—' : `${nf.format(adsCtr(k) ?? 0)}٪`}
+            value={adsCtr(k) === null ? '—' : `${formatNumber(adsCtr(k) ?? 0)}٪`}
           />
         </div>
       </section>

@@ -7,6 +7,7 @@ import { PlanCta } from '@/components/marketing/PlanCta';
 import type { PublicPlan } from '@/data/commerce/public-plans';
 import { AUDIENCE_LABELS, type AudienceGroup, audienceGroupOfBand } from '@/lib/age';
 import { formatEgp } from '@/lib/format';
+import { formatNumber } from '@/lib/format';
 import {
   bandNote,
   dedupePlans,
@@ -30,8 +31,7 @@ type Props = {
   images: readonly [ReactNode, ReactNode, ReactNode];
 };
 
-const arabic = new Intl.NumberFormat('ar-EG');
-const num = (n: number) => arabic.format(n);
+const num = formatNumber;
 
 /** يجمع الباقات في «أقل من 15» و«15 فأكثر» (بهذا الترتيب)، وفي كل مجموعة بترتيب عدد الجلسات. */
 function groupByAudience(

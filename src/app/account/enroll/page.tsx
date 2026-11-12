@@ -25,9 +25,12 @@ export default async function EnrollPage({ searchParams }: Props) {
 
   const options = await getEnrollOptions(child);
   if (!options) notFound();
-  const needsConsent = (await hasCurrentConsents()) !== true;
-  const enrollmentOpen = await isFeatureEnabled('enrollment.open');
-  const recording = await getRecordingConfig();
+  const [consents, enrollmentOpen, recording] = await Promise.all([
+    hasCurrentConsents(),
+    isFeatureEnabled('enrollment.open'),
+    getRecordingConfig(),
+  ]);
+  const needsConsent = consents !== true;
   // رابط الباقة من الموقع قد يحمل معرّف باقة فئة أخرى (تُعرض مدموجة): نختار المكافئة لفئة الابن.
   const wantedId = plan && isUuid(plan) ? plan : undefined;
   const wanted = wantedId ? (await getPublicPlans())?.find((p) => p.id === wantedId) : undefined;

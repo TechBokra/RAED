@@ -218,19 +218,19 @@ export function AssessmentJourneySection({ texts }: { texts: TextBag }) {
           </div>
 
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
+            <div className="rounded-2xl bg-white/10 p-5">
               <div className="text-xs font-bold text-[#e8892b] mb-1">{t('journey.s1.text3')}</div>
               <h4 className="text-sm font-bold mb-2">{t('journey.s1.heading1')}</h4>
               <p className="text-xs text-white/80 leading-relaxed">{t('journey.s1.text4')}</p>
             </div>
 
-            <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
+            <div className="rounded-2xl bg-white/10 p-5">
               <div className="text-xs font-bold text-[#e8892b] mb-1">{t('journey.s1.text5')}</div>
               <h4 className="text-sm font-bold mb-2">{t('journey.s1.heading2')}</h4>
               <p className="text-xs text-white/80 leading-relaxed">{t('journey.s1.text6')}</p>
             </div>
 
-            <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-xs">
+            <div className="rounded-2xl bg-white/10 p-5">
               <div className="text-xs font-bold text-[#e8892b] mb-1">{t('journey.s1.text7')}</div>
               <h4 className="text-sm font-bold mb-2">{t('journey.s1.heading3')}</h4>
               <p className="text-xs text-white/80 leading-relaxed">{t('journey.s1.text8')}</p>

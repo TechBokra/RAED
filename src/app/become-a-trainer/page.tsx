@@ -29,10 +29,12 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default async function BecomeATrainerPage() {
-  const t = await getSiteTexts();
   const supportEmail = getSupportEmail();
-  const settings = await getPlatformSettings();
-  const applicationsOpen = await isFeatureEnabled('trainers.applications_open');
+  const [t, settings, applicationsOpen] = await Promise.all([
+    getSiteTexts(),
+    getPlatformSettings(),
+    isFeatureEnabled('trainers.applications_open'),
+  ]);
 
   const criteriaList = [
     {

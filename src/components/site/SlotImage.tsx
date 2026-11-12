@@ -70,9 +70,13 @@ export async function SlotImage({
           aria-hidden="true"
           className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${TONES[tone]} text-white`}
         >
-          <span className="absolute -top-8 -right-8 h-40 w-40 rounded-full bg-raed-orange/30 blur-2xl" />
-          <span className="absolute -bottom-10 -left-6 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
-          <span className="relative [&>svg]:h-14 [&>svg]:w-14 [&>svg]:opacity-90 sm:[&>svg]:h-16 sm:[&>svg]:w-16">
+          <span className="absolute -top-8 -right-8 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(232,137,43,0.38),transparent_70%)]" />
+          <span className="absolute -bottom-10 -left-6 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.14),transparent_70%)]" />
+          {/* نقاط خفيفة وحلقتان متحدتا المركز: عمق بصري بلا صورة ولا وزن إضافي */}
+          <span className="absolute inset-0 opacity-[0.14] [background-image:radial-gradient(circle,#fff_1px,transparent_1.5px)] [background-size:18px_18px]" />
+          <span className="absolute h-44 w-44 rounded-full border border-white/10" />
+          <span className="absolute h-28 w-28 rounded-full border border-white/15" />
+          <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/25 [&>svg]:h-9 [&>svg]:w-9 sm:h-24 sm:w-24 sm:[&>svg]:h-11 sm:[&>svg]:w-11">
             {fallback}
           </span>
         </div>

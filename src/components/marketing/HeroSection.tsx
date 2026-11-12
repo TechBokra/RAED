@@ -14,8 +14,8 @@ const HIGHLIGHTS = [
 export function HeroSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
   return (
     <section className="relative overflow-hidden pt-12 pb-14 sm:pt-20 sm:pb-20">
-      <div className="pointer-events-none absolute top-1/4 right-5 -z-10 h-72 w-72 rounded-full bg-raed-orange/10 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-10 left-5 -z-10 h-80 w-80 rounded-full bg-raed-green/10 blur-3xl" />
+      <div className="pointer-events-none absolute top-1/4 right-5 -z-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(232,137,43,0.16),transparent_68%)]" />
+      <div className="pointer-events-none absolute bottom-10 left-5 -z-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(15,61,46,0.12),transparent_68%)]" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
@@ -25,7 +25,7 @@ export function HeroSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
               <span className="text-xs font-semibold sm:text-sm">{t('home.hero.badge')}</span>
             </div>
 
-            <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {t('home.hero.title')}{' '}
               <span className="text-raed-orange-deep">{t('home.hero.title-accent')}</span>
             </h1>
@@ -37,7 +37,7 @@ export function HeroSection({ t = DEFAULT_TEXTS }: { t?: Texts }) {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-7 py-3.5 text-sm font-bold text-raed-green shadow-md transition-all hover:-translate-y-0.5 hover:bg-raed-orange/90 hover:shadow-lg"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-7 py-3.5 text-sm font-bold text-raed-green shadow-md transition-all hover:-translate-y-0.5 hover:bg-raed-orange/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
               >
                 <span>{t('home.hero.cta-primary')}</span>
                 <ArrowLeft className="h-4 w-4" />

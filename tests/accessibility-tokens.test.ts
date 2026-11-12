@@ -97,4 +97,11 @@ describe('لا رجوع لأزواج ألوان ضعيفة التباين في �
   it('وتوثيق السبب: orange-deep على الأبيض يبلغ 4.5 فأكثر', () => {
     expect(contrast(token('raed-orange-deep'), WHITE)).toBeGreaterThanOrEqual(4.5);
   });
+
+  it('على الأخضر الداكن (التذييل): البرتقالي الأساسي يمرّ، و orange-deep لا يمرّ فلا يُستعمل هناك', () => {
+    expect(contrast(token('raed-orange'), token('raed-green'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(token('raed-orange-deep'), token('raed-green'))).toBeLessThan(4.5);
+    const footer = readFileSync(join(process.cwd(), 'src/components/site/Footer.tsx'), 'utf8');
+    expect(footer).not.toContain('text-raed-orange-deep');
+  });
 });

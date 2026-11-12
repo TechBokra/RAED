@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { formatNumber } from '@/lib/format';
 import { normalizePhone, PHONE_ERROR } from '@/lib/phone';
 
 /**
@@ -95,12 +96,10 @@ export function parsePlatformSettings(
 
 // ── نصوص المدد بالعربية الصحيحة (مفرد/مثنى/جمع) ─────────────────────
 
-const arNumber = new Intl.NumberFormat('ar-EG');
-
 function counted(n: number, one: string, two: string, few: string, many: string): string {
   if (n === 1) return one;
   if (n === 2) return two;
-  return `${arNumber.format(n)} ${n <= 10 ? few : many}`;
+  return `${formatNumber(n)} ${n <= 10 ? few : many}`;
 }
 
 export const days = (n: number) => counted(n, 'يوم واحد', 'يومين', 'أيام', 'يومًا');
