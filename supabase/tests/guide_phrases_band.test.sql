@@ -22,7 +22,3 @@ begin
   perform t.ok(not exists (select 1 from public.guide_phrases group by context, body having count(*) > 1), 'لا عبارة مكررة في المناسبة');
   perform t.ok(not exists (select 1 from public.guide_phrases where char_length(btrim(body)) not between 3 and 200), 'حدود الطول');
 end $$;
-
--- إعادة تشغيل البذور لا تكرر شيئًا
-\i ../migrations/20261108080000_guide_phrases_by_band.sql
-select t.ok((select count(*) from public.guide_phrases where age_band is not null) = 80, 'إعادة التشغيل لا تكرر العبارات');

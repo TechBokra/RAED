@@ -13,7 +13,7 @@ describe('ميثاق المدرب', () => {
       .filter((f) => f.endsWith('.sql'))
       .sort()
       .map((f) => readFileSync(join(dir, f), 'utf8'))
-      .filter((sql) => /function public\.current_charter_version\(\)/.test(sql))
+      .filter((sql) => /function public\.current_charter_version\(\)/i.test(sql))
       .at(-1);
     expect(latest).toContain(`select '${CHARTER_VERSION}'::text`);
   });
