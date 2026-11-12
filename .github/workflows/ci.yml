@@ -25,6 +25,18 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bunx next build
       - run: CHROME_PATH="$(which google-chrome)" bunx playwright test
+  lighthouse:
+    # ميزانية الأداء والإتاحة على بناء الإنتاج (الصفحات العامة الرئيسية).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx next build
+      - run: |
+          bunx next start -p 3400 &
+          npx --yes wait-on http://localhost:3400 --timeout 60000
+          CHROME_PATH="$(which google-chrome)" LH_BASE_URL=http://localhost:3400 node scripts/lighthouse-check.mjs
   db:
     # اختبارات قاعدة البيانات (RLS والمُشغِّلات والدوال) على Postgres حقيقي.
     runs-on: ubuntu-latest

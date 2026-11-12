@@ -69,7 +69,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['**/*.test.ts', 'tests/**/*.ts', 'src/lib/log.ts'],
+    files: ['**/*.test.ts', 'tests/**/*.ts', 'src/lib/log.ts', 'scripts/**/*.mjs'],
     rules: { 'no-console': 'off' },
   },
 ]);

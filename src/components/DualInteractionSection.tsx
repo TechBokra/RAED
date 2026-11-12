@@ -83,7 +83,7 @@ export function DualInteractionSection({ texts }: { texts: TextBag }) {
                 {t('dual.s1.heading1')}
               </h3>
 
-              <div className="mt-4 flex items-center gap-3 text-xs sm:text-sm font-semibold text-[#e8892b] bg-[#e8892b]/10 p-3 rounded-xl">
+              <div className="mt-4 flex items-center gap-3 text-xs sm:text-sm font-semibold text-raed-orange-deep bg-[#e8892b]/10 p-3 rounded-xl">
                 <span>{t('dual.s1.label3')}</span>
                 <span>•</span>
                 <span>{t('dual.s1.label4')}</span>
@@ -129,7 +129,7 @@ export function DualInteractionSection({ texts }: { texts: TextBag }) {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e8892b] text-white">
                   <Sparkles className="h-6 w-6" />
                 </div>
-                <span className="rounded-full bg-[#e8892b]/15 px-3 py-1 text-xs font-bold text-[#e8892b]">
+                <span className="rounded-full bg-[#e8892b]/15 px-3 py-1 text-xs font-bold text-raed-orange-deep">
                   {t('dual.s1.label11')}
                 </span>
               </div>
@@ -173,7 +173,7 @@ export function DualInteractionSection({ texts }: { texts: TextBag }) {
 
             <div className="mt-8 pt-4 border-t border-[#0f3d2e]/10 text-xs text-[#0f3d2e]/70 flex items-center justify-between">
               <span>{t('dual.s1.label18')}</span>
-              <span className="font-bold text-[#e8892b]">{t('dual.s1.label19')}</span>
+              <span className="font-bold text-raed-orange-deep">{t('dual.s1.label19')}</span>
             </div>
           </div>
         </div>
@@ -182,7 +182,7 @@ export function DualInteractionSection({ texts }: { texts: TextBag }) {
         <div className="mt-14 rounded-3xl border border-[#0f3d2e]/15 bg-linear-to-b from-[#faf8f5] to-white p-6 sm:p-10 shadow-lg">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#0f3d2e]/10">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#e8892b] mb-1">
+              <div className="flex items-center gap-2 text-xs font-bold text-raed-orange-deep mb-1">
                 <Gamepad2 className="h-4 w-4" />
                 <span>{t('dual.s1.label20')}</span>
               </div>
@@ -197,7 +197,7 @@ export function DualInteractionSection({ texts }: { texts: TextBag }) {
                 <Trophy className="h-4 w-4 text-[#e8892b]" />
                 <span>
                   {t('dual.s1.label21')}{' '}
-                  <strong className="text-[#e8892b] font-black">{points}</strong>{' '}
+                  <strong className="text-raed-orange-deep font-black">{points}</strong>{' '}
                   {t('dual.s1.label22')}
                 </span>
               </div>
@@ -208,7 +208,7 @@ export function DualInteractionSection({ texts }: { texts: TextBag }) {
 
           <div className="mt-6">
             <div className="rounded-2xl bg-white p-5 border border-[#0f3d2e]/10 shadow-xs mb-6">
-              <span className="inline-block rounded-md bg-[#e8892b]/15 px-2.5 py-0.5 text-xs font-bold text-[#e8892b] mb-2">
+              <span className="inline-block rounded-md bg-[#e8892b]/15 px-2.5 py-0.5 text-xs font-bold text-raed-orange-deep mb-2">
                 {scenario.title}
               </span>
               <p className="text-sm sm:text-base font-semibold text-[#0f3d2e] leading-relaxed">
