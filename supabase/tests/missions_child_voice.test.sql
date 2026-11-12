@@ -4,8 +4,8 @@
 \i ../seed/curriculum_psych_social_6_9.sql
 \i ../seed/curriculum_6-9_extension.sql
 
--- المهاجرة نفّذت قبل البذرة فلم تُدرج شيئًا؛ نعيد تنفيذ نصها بعد البذرة كما يحدث على قاعدة فيها منهج.
-\i ../migrations/20261108040000_missions_child_voice_6_9.sql
+-- البذرة تُشغَّل بعد بذور المنهج؛ ثم نعيد تشغيلها للتأكد أنها لا تكرر شيئًا.
+\i ../seed/missions_child_voice_6_9.sql
 
 select t.ok((select count(*) from public.engagement_items where kind = 'mission' and status = 'published') = 3, 'ثلاثة نصوص بديلة منشورة');
 select t.ok((select string_agg(ps.position::text, ',' order by ps.position)
@@ -13,6 +13,6 @@ select t.ok((select string_agg(ps.position::text, ',' order by ps.position)
 select t.ok((select count(*) from public.engagement_items where body like 'اطلب من الطفل%') = 0, 'لا نص يخاطب ولي الأمر');
 select t.ok((select count(*) from public.program_sessions where applied_challenge like 'اطلب من الطفل%') = 3, 'نص المنهج المعتمد لم يتغير');
 
-\i ../migrations/20261108040000_missions_child_voice_6_9.sql
+\i ../seed/missions_child_voice_6_9.sql
 select t.ok((select count(*) from public.engagement_items) = 3, 'إعادة التشغيل لا تكرر');
 \echo ok - missions_child_voice
