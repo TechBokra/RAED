@@ -76,7 +76,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
               <input type="hidden" name="sessionId" value={view.id} />
               <button
                 type="submit"
-                className="w-full rounded-xl bg-raed-orange px-4 py-3 font-bold text-white hover:bg-raed-orange-hover"
+                className="w-full rounded-xl bg-raed-orange px-4 py-3 font-bold text-raed-green hover:bg-raed-orange/90"
               >
                 {view.role === 'instructor' ? 'بدء الجلسة' : 'انضمام للجلسة'}
               </button>
@@ -96,7 +96,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
         ) : null}
 
         <p className="text-sm">
-          <Link href={home} className="font-bold text-raed-orange hover:underline">
+          <Link href={home} className="font-bold text-raed-orange-deep hover:underline">
             رجوع للوحتي
           </Link>
         </p>

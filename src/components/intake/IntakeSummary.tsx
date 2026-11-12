@@ -39,7 +39,9 @@ export function IntakeSummary({ assessment }: { assessment: IntakeSummaryData | 
       {assessment.concerns ? <p className="text-sm">التحديات: {assessment.concerns}</p> : null}
       {assessment.strengths ? <p className="text-sm">يتميز بـ: {assessment.strengths}</p> : null}
       <details className="text-sm">
-        <summary className="cursor-pointer font-semibold text-raed-orange">كل الإجابات</summary>
+        <summary className="cursor-pointer font-semibold text-raed-orange-deep">
+          كل الإجابات
+        </summary>
         <ul className="mt-2 space-y-1">
           {INTAKE_DOMAINS.flatMap((d) =>
             PARENT_ITEMS.filter((p) => p.domain === d).map((p) => (

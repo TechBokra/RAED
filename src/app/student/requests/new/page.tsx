@@ -26,7 +26,7 @@ function Missing({ href, label }: { href: string; label: string }) {
   return (
     <div className="space-y-3">
       <EmptyState>هذا الاختيار غير متاح الآن أو لا يناسب عمرك.</EmptyState>
-      <Link href={href} className="text-sm font-bold text-raed-orange hover:underline">
+      <Link href={href} className="text-sm font-bold text-raed-orange-deep hover:underline">
         {label}
       </Link>
     </div>
@@ -104,7 +104,7 @@ export default async function NewRequestPage({ searchParams }: Props) {
         targetId={summary.targetId}
       />
       <p className="text-sm">
-        <Link href="/student/requests" className="font-bold text-raed-orange hover:underline">
+        <Link href="/student/requests" className="font-bold text-raed-orange-deep hover:underline">
           طلباتي
         </Link>
       </p>

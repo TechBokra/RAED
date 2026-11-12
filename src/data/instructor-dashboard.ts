@@ -13,6 +13,9 @@ export type InstructorSession = {
   id: string;
   position: number;
   title: string;
+  /** هدف الجلسة الرئيسي ونشاطها الأساسي من المنهج المعتمد (فارغان إن لم يُحدَّدا). */
+  goal: string;
+  activity: string;
   scheduledAt: string;
   status: Database['public']['Enums']['session_status'];
   /** الاسم الأول فقط: لا نعرض الاسم الكامل للمدرب (تقليل بيانات الطفل). */
@@ -33,7 +36,7 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
   const { data, error } = await supabase
     .from('sessions')
     .select(
-      'id, position, status, scheduled_at, enrollment_id, program_sessions(title), enrollments(child_id, child_profiles(full_name, birth_date)), session_reports(id)',
+      'id, position, status, scheduled_at, enrollment_id, program_sessions(title, main_goal, core_activity), enrollments(child_id, child_profiles(full_name, birth_date)), session_reports(id)',
     )
     .not('scheduled_at', 'is', null)
     .neq('status', 'cancelled')
@@ -50,6 +53,8 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
         id: s.id,
         position: s.position,
         title: s.program_sessions?.title ?? '',
+        goal: s.program_sessions?.main_goal ?? '',
+        activity: s.program_sessions?.core_activity ?? '',
         scheduledAt: s.scheduled_at,
         status: s.status,
         childFirstName: firstName(fullName),
@@ -62,10 +67,6 @@ export async function getInstructorSessions(): Promise<InstructorSession[] | nul
       },
     ];
   });
-}
-
-function needsReport(s: InstructorSession, now: number = Date.now()): boolean {
-  return OPEN.includes(s.status) && !s.hasReport && new Date(s.scheduledAt).getTime() <= now;
 }
 
 export async function getSessionForReport(id: string): Promise<InstructorSession | null> {
@@ -85,15 +86,6 @@ export function cancelMode(
   const left = new Date(s.scheduledAt).getTime() - now;
   if (left <= 0) return null;
   return left >= 24 * 60 * 60 * 1000 ? 'notice' : 'late';
-}
-
-/** تقسيم الجلسات: تقارير مطلوبة (مضى موعدها بلا تقرير) والقادمة. الوقت يُؤخذ هنا لا في المكوّن. */
-export function partitionSessions(sessions: InstructorSession[], now: number = Date.now()) {
-  const pendingReports = sessions.filter((s) => needsReport(s, now));
-  const upcoming = sessions.filter(
-    (s) => new Date(s.scheduledAt).getTime() > now && !pendingReports.includes(s),
-  );
-  return { pendingReports, upcoming };
 }
 
 /** جدول توافري الأسبوعي. RLS تحصره في صفي (instructors_select_own). */

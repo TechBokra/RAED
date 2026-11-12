@@ -35,7 +35,10 @@ export default async function GuardianSessionPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <p className="text-sm">
-        <Link href="/account/sessions" className="font-semibold text-raed-orange hover:underline">
+        <Link
+          href="/account/sessions"
+          className="font-semibold text-raed-orange-deep hover:underline"
+        >
           ← كل الجلسات
         </Link>
       </p>

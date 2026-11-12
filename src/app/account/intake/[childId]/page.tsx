@@ -55,7 +55,7 @@ export default async function ChildIntakePage({
                   href={intro.meetingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-raed-orange hover:underline"
+                  className="font-bold text-raed-orange-deep hover:underline"
                 >
                   رابط الجلسة
                 </a>

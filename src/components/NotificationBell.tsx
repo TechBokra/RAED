@@ -15,7 +15,7 @@ export async function NotificationBell() {
       {unread > 0 ? (
         <span
           aria-hidden="true"
-          className="ms-1 inline-flex min-w-5 items-center justify-center rounded-full bg-raed-orange px-1.5 text-xs font-bold tabular-nums text-white"
+          className="ms-1 inline-flex min-w-5 items-center justify-center rounded-full bg-raed-orange px-1.5 text-xs font-bold tabular-nums text-raed-green"
         >
           {unread > 99 ? '99+' : unread}
         </span>

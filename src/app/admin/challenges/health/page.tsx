@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: 'صحة مخزون التحديات |
 
 const LEVEL_STYLE = {
   full: 'bg-raed-green/10 text-raed-green',
-  partial: 'bg-raed-orange/15 text-raed-orange-hover',
+  partial: 'bg-raed-orange/15 text-raed-orange-deep',
   none: 'bg-red-50 text-red-700',
 } as const;
 const LEVEL_LABEL = { full: 'مغطّاة', partial: 'تغطية جزئية', none: 'بلا تغطية' } as const;

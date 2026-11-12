@@ -99,7 +99,7 @@ function SessionCard({
         <p className="font-bold">{title}</p>
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-            left === 0 ? 'bg-raed-orange text-white' : 'bg-raed-sand'
+            left === 0 ? 'bg-raed-orange text-raed-green' : 'bg-raed-sand'
           }`}
         >
           {left === 0 ? 'اكتملت المقاعد' : `متبقٍ ${left} من ${s.capacity}`}

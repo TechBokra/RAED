@@ -1,5 +1,8 @@
 import { CheckCircle2, Send, Sparkles } from 'lucide-react';
 
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+
 import type { ChallengeOption } from './types';
 
 export interface DailyChallengeCardProps {
@@ -32,10 +35,7 @@ export function DailyChallengeCard({
 
   if (!hasContent) {
     return (
-      <section
-        aria-labelledby={`${idPrefix}-heading`}
-        className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-      >
+      <Card labelledBy={`${idPrefix}-heading`}>
         <div className="flex flex-col items-center justify-center text-center py-6">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-raed-sand/50 text-raed-green/70">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
@@ -45,15 +45,12 @@ export function DailyChallengeCard({
           </h2>
           <p className="mt-2 text-sm text-raed-green/70">لا تحدي اليوم بعد</p>
         </div>
-      </section>
+      </Card>
     );
   }
 
   return (
-    <section
-      aria-labelledby={`${idPrefix}-heading`}
-      className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-    >
+    <Card labelledBy={`${idPrefix}-heading`}>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-raed-green/10 pb-4">
         <div>
           <h2 id={`${idPrefix}-heading`} className="text-lg font-bold text-raed-green">
@@ -169,17 +166,14 @@ export function DailyChallengeCard({
             </div>
           ) : (
             <div className="pt-2 flex justify-end">
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-orange px-6 py-3 text-sm font-bold text-white shadow-xs transition-all hover:bg-raed-orange-hover focus:outline-none focus:ring-2 focus:ring-raed-orange/40"
-              >
+              <Button type="submit">
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>إرسال الإجابة</span>
-              </button>
+              </Button>
             </div>
           )}
         </form>
       </div>
-    </section>
+    </Card>
   );
 }

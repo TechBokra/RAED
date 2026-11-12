@@ -41,7 +41,7 @@ export default async function FinancePage() {
           كل قيمة مالية هنا تُعدَّل من اللوحة دون تعديل في الكود، وتنعكس فورًا على نموذج الاشتراك
           وصفحات الدفع والمؤشرات.
         </p>
-        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-raed-orange">
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-raed-orange-deep">
           <li>
             <Link href="/admin/plans" className="hover:underline">
               أسعار الخطط

@@ -1,5 +1,6 @@
 import { Award, Lock } from 'lucide-react';
 
+import { Card } from '@/components/ui/Card';
 import { formatCairoShortDate } from '@/lib/format';
 
 import type { BadgeItem } from './types';
@@ -11,10 +12,7 @@ export interface BadgeGalleryProps {
 export function BadgeGallery({ badges }: BadgeGalleryProps) {
   if (!badges || badges.length === 0) {
     return (
-      <section
-        aria-labelledby="badge-gallery-heading"
-        className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-      >
+      <Card labelledBy="badge-gallery-heading">
         <div className="flex flex-col items-center justify-center text-center py-6">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-raed-sand/50 text-raed-green/70">
             <Award className="h-6 w-6" aria-hidden="true" />
@@ -24,15 +22,12 @@ export function BadgeGallery({ badges }: BadgeGalleryProps) {
           </h2>
           <p className="mt-2 text-sm text-raed-green/70">لا شارات بعد</p>
         </div>
-      </section>
+      </Card>
     );
   }
 
   return (
-    <section
-      aria-labelledby="badge-gallery-heading"
-      className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-    >
+    <Card labelledBy="badge-gallery-heading">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-raed-green/10 pb-4">
         <div>
           <h2 id="badge-gallery-heading" className="text-lg font-bold text-raed-green">
@@ -69,7 +64,7 @@ export function BadgeGallery({ badges }: BadgeGalleryProps) {
                   <div
                     className={`flex h-10 w-10 items-center justify-center rounded-xl ${
                       isEarned
-                        ? 'bg-raed-orange text-white shadow-xs'
+                        ? 'bg-raed-orange text-raed-green shadow-xs'
                         : 'bg-raed-green/10 text-raed-green/70'
                     }`}
                   >
@@ -111,6 +106,6 @@ export function BadgeGallery({ badges }: BadgeGalleryProps) {
           );
         })}
       </div>
-    </section>
+    </Card>
   );
 }

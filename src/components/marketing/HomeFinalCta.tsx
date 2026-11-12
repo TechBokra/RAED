@@ -14,7 +14,7 @@ export function HomeFinalCta({ t = DEFAULT_TEXTS }: { t?: Texts }) {
           <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Link
               href="/signup"
-              className="rounded-xl bg-raed-orange px-7 py-3 text-sm font-bold text-white transition hover:bg-raed-orange-hover"
+              className="rounded-xl bg-raed-orange px-7 py-3 text-sm font-bold text-raed-green transition hover:bg-raed-orange/90"
             >
               {t('home.cta.primary')}
             </Link>

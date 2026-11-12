@@ -80,7 +80,10 @@ function BookForm({
       {needsChildButNone ? (
         <p className="text-sm text-raed-green/80">
           أضف ابنك أولًا من{' '}
-          <Link href="/account/children/new" className="font-bold text-raed-orange hover:underline">
+          <Link
+            href="/account/children/new"
+            className="font-bold text-raed-orange-deep hover:underline"
+          >
             هنا
           </Link>{' '}
           ثم عد للحجز.
@@ -154,7 +157,7 @@ function SessionRow({
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="rounded-lg bg-raed-orange px-4 py-1.5 text-xs font-bold text-white transition hover:bg-raed-orange-hover"
+              className="rounded-lg bg-raed-orange px-4 py-1.5 text-xs font-bold text-raed-green transition hover:bg-raed-orange/90"
             >
               احجز مقعدًا
             </button>
@@ -162,7 +165,7 @@ function SessionRow({
         ) : viewer.kind === 'student' ? (
           <Link
             href={`/student/requests/new?kind=workshop&session=${session.id}`}
-            className="rounded-lg bg-raed-orange px-4 py-1.5 text-xs font-bold text-white transition hover:bg-raed-orange-hover"
+            className="rounded-lg bg-raed-orange px-4 py-1.5 text-xs font-bold text-raed-green transition hover:bg-raed-orange/90"
           >
             اطلبها من ولي أمرك
           </Link>
@@ -171,7 +174,7 @@ function SessionRow({
         ) : (
           <Link
             href={`/login?next=${encodeURIComponent('/workshops')}`}
-            className="text-xs font-bold text-raed-orange hover:underline"
+            className="text-xs font-bold text-raed-orange-deep hover:underline"
           >
             سجّل الدخول كولي أمر للحجز
           </Link>

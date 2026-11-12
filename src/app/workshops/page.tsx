@@ -60,7 +60,7 @@ export default async function WorkshopsPage() {
               </p>
               <Link
                 href="/pricing"
-                className="mt-6 inline-block rounded-xl bg-raed-orange px-6 py-3 text-sm font-bold text-white transition hover:bg-raed-orange-hover"
+                className="mt-6 inline-block rounded-xl bg-raed-orange px-6 py-3 text-sm font-bold text-raed-green transition hover:bg-raed-orange/90"
               >
                 عرض الباقات
               </Link>

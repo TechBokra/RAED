@@ -105,7 +105,7 @@ export default async function BecomeATrainerPage() {
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-raed-green">
               {t('trainer.s1.h11')}{' '}
-              <span className="text-raed-orange">{t('trainer.s1.label2')}</span>
+              <span className="text-raed-orange-deep">{t('trainer.s1.label2')}</span>
             </h1>
 
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-raed-green/85 max-w-2xl mx-auto">
@@ -186,7 +186,7 @@ export default async function BecomeATrainerPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-2xl font-black text-raed-orange">{stg.num}</span>
+                      <span className="text-2xl font-black text-raed-orange-deep">{stg.num}</span>
                       <span className="rounded-md bg-raed-cream px-2 py-0.5 text-[10px] font-bold text-raed-green border border-raed-green/10">
                         {stg.status}
                       </span>
@@ -231,7 +231,7 @@ export default async function BecomeATrainerPage() {
                       <li>
                         {t('trainer.s4.item1')}{' '}
                         <a
-                          className="inline-block py-1 font-bold text-raed-orange underline"
+                          className="inline-block py-1 font-bold text-raed-orange-deep underline"
                           dir="ltr"
                           target="_blank"
                           rel="noopener noreferrer"
@@ -248,7 +248,7 @@ export default async function BecomeATrainerPage() {
                       <li>
                         {t('trainer.s4.item2')}{' '}
                         <a
-                          className="break-all font-bold text-raed-orange underline"
+                          className="break-all font-bold text-raed-orange-deep underline"
                           href={`mailto:${supportEmail}`}
                         >
                           {supportEmail}

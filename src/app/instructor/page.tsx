@@ -1,11 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { TodaySessionCard } from '@/components/dashboard/instructor';
+import { LinkButton } from '@/components/ui/Button';
 import { EmptyState, LoadError } from '@/components/ui/PageStates';
-import { getInstructorSessions, partitionSessions } from '@/data/instructor-dashboard';
-import { formatCairoDateTime } from '@/lib/format';
+import { getInstructorSessions } from '@/data/instructor-dashboard';
+import { formatCairoDateTime, formatCairoWeekdayDate } from '@/lib/format';
+import { planDay } from '@/lib/instructor/day';
 
-export const metadata: Metadata = { title: 'لوحة المدرب | رائد' };
+export const metadata: Metadata = { title: 'يومي | رائد' };
+
+const NAV = [
+  { href: '/instructor/reports', label: 'التقارير الأسبوعية' },
+  { href: '/instructor/path', label: 'مسار اعتمادي' },
+  { href: '/instructor/profile', label: 'ملفي العام' },
+  { href: '/instructor/availability', label: 'أوقاتي المتاحة' },
+  { href: '/instructor/messages', label: 'الرسائل' },
+  { href: '/instructor/intro', label: 'الجلسات التعريفية' },
+] as const;
 
 export default async function InstructorHome() {
   const sessions = await getInstructorSessions();
@@ -14,55 +26,21 @@ export default async function InstructorHome() {
     return <LoadError what="جلساتك" />;
   }
 
-  const { pendingReports, upcoming } = partitionSessions(sessions);
+  const now = new Date();
+  const { pendingReports, today, later } = planDay(sessions, now);
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">جلساتي</h1>
-        <Link
-          href="/instructor/reports"
-          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
-        >
-          التقارير الأسبوعية
-        </Link>
-        <Link
-          href="/instructor/path"
-          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
-        >
-          مسار اعتمادي
-        </Link>
-        <Link
-          href="/instructor/profile"
-          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
-        >
-          ملفي العام
-        </Link>
-        <Link
-          href="/instructor/availability"
-          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
-        >
-          أوقاتي المتاحة
-        </Link>
-        <Link
-          href="/instructor/messages"
-          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
-        >
-          الرسائل
-        </Link>
-        <Link
-          href="/instructor/intro"
-          className="rounded-xl border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
-        >
-          الجلسات التعريفية
-        </Link>
-      </div>
+      <header className="space-y-1">
+        <h1 className="text-2xl font-bold">يومي</h1>
+        <p className="text-sm text-raed-green/70">{formatCairoWeekdayDate(now.toISOString())}</p>
+      </header>
 
-      <section aria-label="تقارير مطلوبة" className="space-y-3">
-        <h2 className="text-lg font-bold">تقارير مطلوبة</h2>
-        {pendingReports.length === 0 ? (
-          <EmptyState align="start">لا تقارير مطلوبة الآن.</EmptyState>
-        ) : (
+      {pendingReports.length > 0 ? (
+        <section aria-labelledby="reports-title" className="space-y-3">
+          <h2 id="reports-title" className="text-lg font-bold">
+            تقارير تنتظرك ({pendingReports.length.toLocaleString('ar-EG')})
+          </h2>
           <ul className="space-y-3">
             {pendingReports.map((s) => (
               <li
@@ -76,25 +54,47 @@ export default async function InstructorHome() {
                   </p>
                   <p className="text-sm text-raed-green/70">{formatCairoDateTime(s.scheduledAt)}</p>
                 </div>
-                <Link
-                  href={`/instructor/sessions/${s.id}/report`}
-                  className="rounded-lg bg-raed-orange px-4 py-2 text-sm font-bold text-white hover:bg-raed-orange-hover"
-                >
-                  اكتب التقرير
-                </Link>
+                <LinkButton href={`/instructor/sessions/${s.id}/report`}>اكتب التقرير</LinkButton>
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="today-title" className="space-y-3">
+        <h2 id="today-title" className="text-lg font-bold">
+          جلسات اليوم
+        </h2>
+        {today.length === 0 ? (
+          <EmptyState align="start">لا جلسات متبقية اليوم.</EmptyState>
+        ) : (
+          <div className="space-y-4">
+            {today.map((s) => (
+              <TodaySessionCard
+                key={s.id}
+                id={s.id}
+                childFirstName={s.childFirstName}
+                childAge={s.childAge}
+                position={s.position}
+                title={s.title}
+                goal={s.goal}
+                activity={s.activity}
+                when={formatCairoDateTime(s.scheduledAt)}
+              />
+            ))}
+          </div>
         )}
       </section>
 
-      <section aria-label="الجلسات القادمة" className="space-y-3">
-        <h2 className="text-lg font-bold">الجلسات القادمة</h2>
-        {upcoming.length === 0 ? (
+      <section aria-labelledby="later-title" className="space-y-3">
+        <h2 id="later-title" className="text-lg font-bold">
+          القادمة
+        </h2>
+        {later.length === 0 ? (
           <EmptyState align="start">لا جلسات مجدولة بعد.</EmptyState>
         ) : (
           <ul className="space-y-3">
-            {upcoming.map((s) => (
+            {later.map((s) => (
               <li
                 key={s.id}
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4"
@@ -106,25 +106,31 @@ export default async function InstructorHome() {
                   </p>
                   <p className="text-sm text-raed-green/70">{formatCairoDateTime(s.scheduledAt)}</p>
                 </div>
-                <div className="flex gap-2">
-                  <Link
-                    href={`/session/${s.id}`}
-                    className="rounded-lg bg-raed-green px-4 py-2 text-sm font-semibold text-white hover:bg-raed-green-light"
-                  >
+                <div className="flex flex-wrap gap-2">
+                  <LinkButton href={`/instructor/sessions/${s.id}`} variant="secondary">
+                    تحضير / تغيير موعد
+                  </LinkButton>
+                  <LinkButton href={`/session/${s.id}`} variant="ink">
                     صفحة الجلسة
-                  </Link>
-                  <Link
-                    href={`/instructor/sessions/${s.id}`}
-                    className="rounded-lg border border-raed-green/30 px-4 py-2 text-sm font-semibold hover:bg-raed-sand/50"
-                  >
-                    تغيير موعد / بلاغ
-                  </Link>
+                  </LinkButton>
                 </div>
               </li>
             ))}
           </ul>
         )}
       </section>
+
+      <nav aria-label="أقسامي" className="flex flex-wrap gap-2 border-t border-raed-green/10 pt-6">
+        {NAV.map((n) => (
+          <Link
+            key={n.href}
+            href={n.href}
+            className="inline-flex min-h-11 items-center rounded-xl border border-raed-green/30 px-4 text-sm font-semibold hover:bg-raed-sand/50"
+          >
+            {n.label}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

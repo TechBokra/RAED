@@ -75,7 +75,7 @@ export default async function InstructorMessagesPage() {
                     <div className="flex items-center justify-between gap-3">
                       <p className="font-bold">{t.childName}</p>
                       {t.unread > 0 ? (
-                        <span className="rounded-full bg-raed-orange px-2 py-0.5 text-xs font-bold text-white">
+                        <span className="rounded-full bg-raed-orange px-2 py-0.5 text-xs font-bold text-raed-green">
                           {t.unread} جديدة
                         </span>
                       ) : null}

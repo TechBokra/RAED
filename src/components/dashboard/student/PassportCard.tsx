@@ -1,14 +1,13 @@
 import { Stamp } from 'lucide-react';
 
+import { Card } from '@/components/ui/Card';
+
 import type { PassportView } from './types';
 
 /** جواز رائد: أختام الجلسات (حضور ونشاط واحد على الأقل في أسبوعها) ومستوى بنسبة اكتمال الخطة. عرض صرف. */
 export function PassportCard({ passport }: { passport: PassportView | null }) {
   return (
-    <section
-      aria-labelledby="passport-heading"
-      className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-    >
+    <Card labelledBy="passport-heading">
       <div className="flex items-start gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-raed-green/10 text-raed-green">
           <Stamp className="h-6 w-6" aria-hidden="true" />
@@ -72,6 +71,6 @@ export function PassportCard({ passport }: { passport: PassportView | null }) {
       ) : (
         <p className="mt-5 text-sm text-raed-green/70">سيظهر جوازك بعد حضور أول جلسة.</p>
       )}
-    </section>
+    </Card>
   );
 }

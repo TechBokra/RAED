@@ -1,6 +1,7 @@
 import { Calendar, Clock, Video } from 'lucide-react';
-import Link from 'next/link';
 
+import { Button, LinkButton } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
 import { formatCairoWeekdayDateTime } from '@/lib/format';
 
 import type { StudentSessionData } from './types';
@@ -14,10 +15,7 @@ export interface NextSessionCardProps {
 export function NextSessionCard({ session, sessionHref }: NextSessionCardProps) {
   if (!session) {
     return (
-      <section
-        aria-labelledby="student-next-session-heading"
-        className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-      >
+      <Card labelledBy="student-next-session-heading">
         <div className="flex flex-col items-center justify-center text-center py-6">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-raed-sand/50 text-raed-green/70">
             <Calendar className="h-6 w-6" aria-hidden="true" />
@@ -27,17 +25,14 @@ export function NextSessionCard({ session, sessionHref }: NextSessionCardProps) 
           </h2>
           <p className="mt-2 text-sm text-raed-green/70">لا جلسات مجدولة بعد</p>
         </div>
-      </section>
+      </Card>
     );
   }
 
   const formattedDateTime = formatCairoWeekdayDateTime(session.scheduledAt) || session.scheduledAt;
 
   return (
-    <section
-      aria-labelledby="student-next-session-heading"
-      className="rounded-2xl border border-raed-green/10 bg-white p-6 shadow-xs md:p-8"
-    >
+    <Card labelledBy="student-next-session-heading">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-raed-green/10 pb-4">
         <div>
           <h2 id="student-next-session-heading" className="text-lg font-bold text-raed-green">
@@ -71,26 +66,17 @@ export function NextSessionCard({ session, sessionHref }: NextSessionCardProps) 
 
         {/* زر الانضمام معطّل دائمًا بنص صريح ومفهوم */}
         {sessionHref ? (
-          <Link
-            href={sessionHref}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-raed-green-light"
-          >
+          <LinkButton href={sessionHref} variant="ink">
             <Video className="h-4 w-4" aria-hidden="true" />
             <span>صفحة الجلسة</span>
-          </Link>
+          </LinkButton>
         ) : (
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="الغرفة تُفتح قبل الموعد"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-raed-green/40 px-5 py-2.5 text-sm font-semibold text-white cursor-not-allowed shadow-none"
-          >
+          <Button variant="ink" disabled aria-disabled="true" title="الغرفة تُفتح قبل الموعد">
             <Video className="h-4 w-4" aria-hidden="true" />
             <span>الغرفة تُفتح قبل الموعد</span>
-          </button>
+          </Button>
         )}
       </div>
-    </section>
+    </Card>
   );
 }

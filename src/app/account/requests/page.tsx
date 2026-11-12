@@ -32,7 +32,7 @@ function NextStep({ r }: { r: GuardianRequest }) {
     return (
       <Link
         href={`/account/enroll?child=${r.childId}&plan=${r.planId}`}
-        className="inline-block rounded-xl bg-raed-orange px-4 py-2 text-sm font-bold text-white transition hover:bg-raed-orange-hover"
+        className="inline-block rounded-xl bg-raed-orange px-4 py-2 text-sm font-bold text-raed-green transition hover:bg-raed-orange/90"
       >
         أكمل الاشتراك والدفع
       </Link>

@@ -53,8 +53,8 @@ export function WeeklyReportCard({ report }: WeeklyReportCardProps) {
                 </>
               ) : (
                 <>
-                  <XCircle className="h-4 w-4 text-raed-orange" aria-hidden="true" />
-                  <span className="text-raed-orange">لم يحضر</span>
+                  <XCircle className="h-4 w-4 text-raed-orange-deep" aria-hidden="true" />
+                  <span className="text-raed-orange-deep">لم يحضر</span>
                 </>
               )}
             </span>

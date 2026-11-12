@@ -219,7 +219,7 @@ export default async function EnrollmentPage({ params, searchParams }: Props) {
       ) : null}
 
       <p className="text-sm">
-        <Link href="/account" className="font-bold text-raed-orange hover:underline">
+        <Link href="/account" className="font-bold text-raed-orange-deep hover:underline">
           رجوع للوحة
         </Link>
       </p>

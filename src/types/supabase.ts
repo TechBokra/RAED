@@ -2335,6 +2335,32 @@ export type Database = {
           },
         ];
       };
+      referral_codes: {
+        Row: {
+          code: string;
+          created_at: string;
+          guardian_id: string;
+        };
+        Insert: {
+          code: string;
+          created_at?: string;
+          guardian_id: string;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          guardian_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'referral_codes_guardian_id_fkey';
+            columns: ['guardian_id'];
+            isOneToOne: true;
+            referencedRelation: 'user_profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       session_change_requests: {
         Row: {
           admin_note: string | null;
@@ -2838,6 +2864,48 @@ export type Database = {
             columns: ['program_session_id'];
             isOneToOne: false;
             referencedRelation: 'program_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      signup_attributions: {
+        Row: {
+          campaign: string | null;
+          created_at: string;
+          medium: string | null;
+          referral_code: string | null;
+          source: string | null;
+          user_id: string;
+        };
+        Insert: {
+          campaign?: string | null;
+          created_at?: string;
+          medium?: string | null;
+          referral_code?: string | null;
+          source?: string | null;
+          user_id: string;
+        };
+        Update: {
+          campaign?: string | null;
+          created_at?: string;
+          medium?: string | null;
+          referral_code?: string | null;
+          source?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'signup_attributions_referral_code_fkey';
+            columns: ['referral_code'];
+            isOneToOne: false;
+            referencedRelation: 'referral_codes';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'signup_attributions_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'user_profiles';
             referencedColumns: ['id'];
           },
         ];
@@ -3545,6 +3613,7 @@ export type Database = {
         Args: { p_value: Json };
         Returns: undefined;
       };
+      admin_signup_sources: { Args: { p_days?: number }; Returns: Json };
       admin_unlink_member: {
         Args: { p_member: string; p_reason: string };
         Returns: undefined;
@@ -3578,6 +3647,7 @@ export type Database = {
         Args: { p_enrollment: string; p_instructor: string };
         Returns: undefined;
       };
+      attr_clean: { Args: { p: string }; Returns: string };
       audit_recording_event: {
         Args: { p_action: string; p_recording: string; p_session: string };
         Returns: undefined;
@@ -3742,6 +3812,7 @@ export type Database = {
       };
       my_child_ids: { Args: never; Returns: string[] };
       my_enrollment_ids: { Args: never; Returns: string[] };
+      my_referral_summary: { Args: never; Returns: Json };
       my_instructor_id: { Args: never; Returns: string };
       notify_staff: {
         Args: {

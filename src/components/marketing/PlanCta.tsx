@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useOfferingViewer } from '@/lib/offerings/viewer-client';
 
 const BASE =
-  'block w-full rounded-xl bg-raed-orange px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-raed-orange-hover';
+  'block w-full rounded-xl bg-raed-orange px-5 py-3 text-center text-sm font-bold text-raed-green transition hover:bg-raed-orange/90';
 
 /**
  * زر الباقة بحسب من يشاهد: الزائر للتسجيل، وولي الأمر لإكمال الاشتراك لابنه مباشرة،

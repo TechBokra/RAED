@@ -29,7 +29,7 @@ export default async function StudentCoachMessagePage() {
           href="/student"
           className="text-sm font-semibold text-raed-orange-deep hover:underline"
         >
-          ← لوحتي
+          ← اليوم
         </Link>
         <h1 className="mt-2 text-2xl font-bold">رسالتي من المدرب</h1>
       </div>
@@ -40,7 +40,7 @@ export default async function StudentCoachMessagePage() {
           className="rounded-3xl border border-raed-orange/30 bg-white p-6 sm:p-8"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-raed-orange/15 text-raed-orange">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-raed-orange/15 text-raed-orange-deep">
               <MessageCircleHeart className="h-6 w-6" aria-hidden="true" />
             </div>
             <p className="text-sm text-raed-green/70">أسبوع {formatDayMonth(latest.weekStart)}</p>

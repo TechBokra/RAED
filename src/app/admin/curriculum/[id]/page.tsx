@@ -28,7 +28,10 @@ export default async function CurriculumSessionPage({ params }: Props) {
   return (
     <article className="space-y-6">
       <p className="text-sm">
-        <Link href="/admin/curriculum" className="font-semibold text-raed-orange hover:underline">
+        <Link
+          href="/admin/curriculum"
+          className="font-semibold text-raed-orange-deep hover:underline"
+        >
           ← كل الجلسات
         </Link>
       </p>

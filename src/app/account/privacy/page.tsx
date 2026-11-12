@@ -87,7 +87,7 @@ export default async function PrivacyPage() {
       </section>
 
       <p className="text-sm">
-        <Link href="/account" className="font-bold text-raed-orange hover:underline">
+        <Link href="/account" className="font-bold text-raed-orange-deep hover:underline">
           رجوع للوحة
         </Link>
       </p>

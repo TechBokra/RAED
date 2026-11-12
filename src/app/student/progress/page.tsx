@@ -24,7 +24,7 @@ export default async function StudentProgressPage() {
           href="/student"
           className="text-sm font-semibold text-raed-orange-deep hover:underline"
         >
-          ← لوحتي
+          ← اليوم
         </Link>
         <h1 className="mt-2 text-2xl font-bold">تقدّمي يا {child.fullName.split(' ')[0]}</h1>
         <p className="mt-1 text-sm text-raed-green/70">كل خطوة تخطوها هنا تُحسب لك. واصل!</p>

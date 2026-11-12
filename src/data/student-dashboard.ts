@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { type AgeBand, ageBandFor } from '@/lib/age';
 import { cairoToday } from '@/lib/cairo-time';
 import { createServerSupabase } from '@/lib/supabase/server';
 
@@ -14,6 +15,8 @@ export type StudentBadge = {
 export type StudentDashboard = {
   childId: string;
   childName: string;
+  /** الفئة العمرية لاختيار ثيم الواجهة؛ null إن خرج العمر عن الفئات. */
+  ageBand: AgeBand | null;
   points: number;
   badges: StudentBadge[];
   challenge: {
@@ -38,7 +41,7 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
 
   const { data: child, error: childErr } = await supabase
     .from('child_profiles')
-    .select('id, full_name')
+    .select('id, full_name, birth_date')
     .maybeSingle();
   if (childErr || !child) return null;
 
@@ -110,6 +113,7 @@ export async function getStudentDashboard(): Promise<StudentDashboard | null> {
   return {
     childId: child.id,
     childName: child.full_name,
+    ageBand: ageBandFor(child.birth_date, cairoToday()),
     points: typeof pointsRes.data === 'number' ? pointsRes.data : 0,
     badges,
     challenge:

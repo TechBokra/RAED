@@ -71,7 +71,7 @@ export default async function PricingPage() {
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Link
                   href="/signup"
-                  className="rounded-xl bg-raed-orange px-6 py-3 text-sm font-bold text-white transition hover:bg-raed-orange-hover"
+                  className="rounded-xl bg-raed-orange px-6 py-3 text-sm font-bold text-raed-green transition hover:bg-raed-orange/90"
                 >
                   إنشاء حساب ولي أمر
                 </Link>
@@ -127,7 +127,7 @@ export default async function PricingPage() {
             <ul className="mt-5 space-y-4">
               {INCLUDED.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-start gap-3 text-sm leading-relaxed">
-                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-raed-orange" />
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-raed-orange-deep" />
                   <span>{text}</span>
                 </li>
               ))}
@@ -135,7 +135,7 @@ export default async function PricingPage() {
           </div>
           <div>
             <h2 className="flex items-center gap-2 text-xl font-extrabold">
-              <CreditCard className="h-5 w-5 text-raed-orange" />
+              <CreditCard className="h-5 w-5 text-raed-orange-deep" />
               كيف يتم الدفع؟
             </h2>
             <ol className="mt-5 list-decimal space-y-3 ps-5 text-sm leading-relaxed marker:font-bold marker:text-raed-orange">

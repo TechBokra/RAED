@@ -63,7 +63,7 @@ export default async function GuardianSessionsPage() {
   return (
     <div className="space-y-8">
       <p className="text-sm">
-        <Link href="/account" className="font-semibold text-raed-orange hover:underline">
+        <Link href="/account" className="font-semibold text-raed-orange-deep hover:underline">
           ← لوحتي
         </Link>
       </p>

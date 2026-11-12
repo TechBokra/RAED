@@ -24,7 +24,7 @@ export default async function NotificationsPage() {
         <p className="text-sm">
           <Link
             href={homePathForRole(profile.role)}
-            className="font-semibold text-raed-orange hover:underline"
+            className="font-semibold text-raed-orange-deep hover:underline"
           >
             ← رجوع للوحتي
           </Link>
@@ -68,7 +68,7 @@ export default async function NotificationsPage() {
                 <p className="text-sm">{n.message}</p>
                 <div className="flex flex-wrap gap-3 text-sm">
                   {n.link ? (
-                    <Link href={n.link} className="font-bold text-raed-orange hover:underline">
+                    <Link href={n.link} className="font-bold text-raed-orange-deep hover:underline">
                       فتح
                     </Link>
                   ) : null}

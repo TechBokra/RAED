@@ -53,7 +53,7 @@ export type StudentNavOptions = {
 
 export function studentNavItems(o: StudentNavOptions): DashNavItem[] {
   const items: DashNavItem[] = [
-    { href: '/student', label: 'لوحتي' },
+    { href: '/student', label: 'اليوم' },
     { href: '/student/progress', label: 'تقدّمي' },
   ];
   if (o.coachMessagesOpen) items.push({ href: '/student/message', label: 'رسالة المدرب' });

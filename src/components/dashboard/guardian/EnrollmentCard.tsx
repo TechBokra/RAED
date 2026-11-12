@@ -72,7 +72,9 @@ export function EnrollmentCard({ enrollment }: EnrollmentCardProps) {
           </div>
         </div>
         <div className="text-start sm:text-end">
-          <span className="text-2xl font-bold tabular-nums text-raed-orange">{percentage}%</span>
+          <span className="text-2xl font-bold tabular-nums text-raed-orange-deep">
+            {percentage}%
+          </span>
         </div>
       </div>
 

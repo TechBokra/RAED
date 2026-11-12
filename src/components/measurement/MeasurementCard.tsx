@@ -17,7 +17,7 @@ export async function MeasurementCard({ enrollmentId }: { enrollmentId: string }
       href={`/measurement/${enrollmentId}`}
       className="flex items-center gap-3 rounded-2xl border border-raed-orange/40 bg-raed-orange-light p-4 font-bold transition hover:border-raed-orange"
     >
-      <ClipboardList className="h-6 w-6 text-raed-orange" aria-hidden="true" />
+      <ClipboardList className="h-6 w-6 text-raed-orange-deep" aria-hidden="true" />
       <span>
         {POINT_LABELS[due.point]}: أسئلة قصيرة بانتظارك
         <span className="block text-sm font-normal text-raed-green/80">

@@ -29,12 +29,12 @@ export function OfferingInterestSlot({ offeringId }: { offeringId: string }) {
     <p className="text-sm">
       <Link
         href={`/login?next=${encodeURIComponent('/workshops')}`}
-        className="font-bold text-raed-orange hover:underline"
+        className="font-bold text-raed-orange-deep hover:underline"
       >
         سجّل الدخول
       </Link>{' '}
       كولي أمر لتسجيل اهتمامك، أو{' '}
-      <Link href="/signup" className="font-bold text-raed-orange hover:underline">
+      <Link href="/signup" className="font-bold text-raed-orange-deep hover:underline">
         أنشئ حسابًا
       </Link>
       .

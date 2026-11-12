@@ -297,14 +297,18 @@ export function JoinRequestForm({ action }: { action: FormAction }) {
           />
           <span>
             أقرّ بصحة البيانات أعلاه، وأوافق على معالجتها لأغراض مراجعة طلبي وفق{' '}
-            <a href="/privacy" target="_blank" className="font-bold text-raed-orange underline">
+            <a
+              href="/privacy"
+              target="_blank"
+              className="font-bold text-raed-orange-deep underline"
+            >
               سياسة الخصوصية
             </a>{' '}
             والتزم بقواعد{' '}
             <a
               href="/child-protection"
               target="_blank"
-              className="font-bold text-raed-orange underline"
+              className="font-bold text-raed-orange-deep underline"
             >
               حماية الطفل
             </a>

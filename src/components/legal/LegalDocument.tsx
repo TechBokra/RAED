@@ -99,7 +99,7 @@ export function LegalDocument({
           {doc.sections.map((s, i) => (
             <section key={s.id} id={s.id} className="scroll-mt-24 space-y-3">
               <h2 className="text-xl font-extrabold sm:text-2xl">
-                <span className="me-2 text-raed-orange tabular-nums">
+                <span className="me-2 text-raed-orange-deep tabular-nums">
                   {new Intl.NumberFormat('ar-EG').format(i + 1)}.
                 </span>
                 {s.heading}
@@ -128,7 +128,7 @@ export function LegalDocument({
                       target="_blank"
                       rel="noopener noreferrer"
                       dir="ltr"
-                      className="inline-block py-1 font-bold text-raed-orange hover:underline"
+                      className="inline-block py-1 font-bold text-raed-orange-deep hover:underline"
                     >
                       {formatInternational(policy.whatsapp)}
                     </a>
@@ -139,7 +139,7 @@ export function LegalDocument({
                     البريد:{' '}
                     <a
                       href={`mailto:${supportEmail}`}
-                      className="break-all font-bold text-raed-orange hover:underline"
+                      className="break-all font-bold text-raed-orange-deep hover:underline"
                     >
                       {supportEmail}
                     </a>
@@ -160,7 +160,7 @@ export function LegalDocument({
                 <li key={s}>
                   <Link
                     href={`/${s}`}
-                    className="inline-block py-1.5 font-semibold text-raed-orange hover:underline"
+                    className="inline-block py-1.5 font-semibold text-raed-orange-deep hover:underline"
                   >
                     {LEGAL_DOCS[s].title}
                   </Link>

@@ -123,7 +123,7 @@ export default async function ChildrenPage() {
       {flags['members.signup_open'] && !independent ? (
         <p className="text-sm text-raed-green/80">
           ابنك سجّل حسابه بنفسه؟{' '}
-          <Link href="/account/link" className="font-bold text-raed-orange hover:underline">
+          <Link href="/account/link" className="font-bold text-raed-orange-deep hover:underline">
             اربط حسابه بكود
           </Link>
           .
