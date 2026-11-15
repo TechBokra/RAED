@@ -3693,6 +3693,7 @@ export type Database = {
         Args: { p_child?: string; p_note?: string; p_offering: string };
         Returns: string;
       };
+      feature_on: { Args: { p_key: string }; Returns: boolean };
       generate_enrollment_sessions: {
         Args: { p_enrollment: string };
         Returns: number;

@@ -216,8 +216,33 @@ export async function setUserSuspendedAction(
     return fail(UNEXPECTED_ERROR);
   }
   if (data.length === 0) return fail('لا تملك صلاحية تعديل هذا الحساب.');
+
+  // الإيقاف في ملف المستخدم يغلق القاعدة (RLS)؛ والحظر في Auth يمنع الدخول وتجديد الجلسة (تدقيق 15 نوفمبر، ك-1).
+  // التوكن الحالي يعيش حتى انتهاء مدته القصيرة، والقاعدة ترفضه في هذه الأثناء.
+  const admin = createAdminSupabase();
+  if (!admin) {
+    log.warn('suspend: no service key, auth ban skipped');
+    revalidatePath('/admin/users');
+    return ok({
+      message: parsed.data.suspend
+        ? 'أُوقف الحساب في المنصة، لكن تعذّر حظر دخوله (مفتاح الخادم غير مضبوط).'
+        : 'فُعِّل الحساب.',
+    });
+  }
+  const ban = await admin.auth.admin.updateUserById(parsed.data.userId, {
+    ban_duration: parsed.data.suspend ? '876000h' : 'none',
+  });
+  if (ban.error) {
+    log.error('suspend: auth ban failed', { status: ban.error.status });
+    revalidatePath('/admin/users');
+    return ok({
+      message: parsed.data.suspend
+        ? 'أُوقف الحساب في المنصة، لكن تعذّر حظر دخوله. أعد المحاولة.'
+        : 'فُعِّل الحساب في المنصة، لكن تعذّر رفع حظر الدخول. أعد المحاولة.',
+    });
+  }
   revalidatePath('/admin/users');
-  return ok({ message: parsed.data.suspend ? 'أُوقف الحساب.' : 'فُعِّل الحساب.' });
+  return ok({ message: parsed.data.suspend ? 'أُوقف الحساب ومُنع دخوله.' : 'فُعِّل الحساب.' });
 }
 
 /** سر جديد لأي حساب (ينسى صاحبه سره). يظهر مرة واحدة. الأدوار الإدارية للمدير العام فقط. */

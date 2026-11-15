@@ -25,6 +25,8 @@ export async function joinSessionAction(formData: FormData): Promise<void> {
 
   const view = await getSessionJoinView(sessionId);
   if (!view) redirect('/');
+  // جلسة ملغاة أو غير مجدولة لا تُفتح غرفتها ولو كانت نافذتها الزمنية قائمة (تدقيق 15 نوفمبر، ك-6).
+  if (view.status === 'cancelled' || view.status === 'unscheduled') redirect(`${back}?e=window`);
   if (view.window.state !== 'open') redirect(`${back}?e=window`);
 
   // التسجيل: الإعداد مفتوح ووافق ولي الأمر. الغرفة تُهيّأ عند إنشائها، والتذكرة تبدأه للمدرب فقط.

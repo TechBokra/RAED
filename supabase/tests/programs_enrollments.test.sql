@@ -119,9 +119,16 @@ select t.denied($q$ update public.enrollments set status = 'awaiting_verificatio
 update public.enrollments
    set preferred_slot = '{"day": 2, "time": "17:00"}'::jsonb
  where id = '00000000-0000-0000-0000-0000000a0001';
+select t.denied($q$ update public.enrollments
+   set payment_method = 'instapay', receipt_path = 'receipts/test.jpg', status = 'awaiting_verification'
+ where id = '00000000-0000-0000-0000-0000000a0001' $q$,
+  'الإيصال لا يُسجَّل بتعديل مباشر من ولي الأمر (يمر عبر submit_payment_receipt فقط)');
+-- المسار الصحيح (الدالة تتحقق من المسار ووجود الملف) يُختبر في payment_receipts.test.sql؛ هنا نثبّت الحالة من الخادم.
+select t.as_service();
 update public.enrollments
    set payment_method = 'instapay', receipt_path = 'receipts/test.jpg', status = 'awaiting_verification'
  where id = '00000000-0000-0000-0000-0000000a0001';
+select t.as_user('00000000-0000-0000-0000-0000000e0001');
 select t.ok((select status from public.enrollments where id = '00000000-0000-0000-0000-0000000a0001') = 'awaiting_verification',
   'رفع الإيصال ينقل إلى بانتظار التأكيد');
 select t.ok((select count(*) from public.sessions) = 0, 'لا جلسات قبل تأكيد الدفع');
@@ -133,6 +140,7 @@ select t.ok((select count(*) from public.enrollments) = 0, 'ولي أمر آخر
 -- ── إداري بلا صلاحية لا يؤكد ─────────────────────────────────
 select t.as_user('00000000-0000-0000-0000-0000000e0006');
 update public.enrollments set status = 'active' where id = '00000000-0000-0000-0000-0000000a0001';
+select t.as_service();
 select t.ok((select status from public.enrollments where id = '00000000-0000-0000-0000-0000000a0001') = 'awaiting_verification',
   'إداري بلا canConfirmPayments لا يفعّل (لا صفوف متأثرة)');
 

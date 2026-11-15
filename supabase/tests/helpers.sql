@@ -41,3 +41,10 @@ begin
   raise exception 'FAIL: % (نُفّذ ولم يُرفض)', msg;
 end $$;
 
+
+-- مفاتيح الإطلاق مفتوحة كلها في الاختبارات (القاعدة تفرضها منذ 20261115)؛ اختبار الإغلاق يغلق ما يختبره بنفسه.
+insert into public.site_settings (key, value, is_public)
+values ('features.flags',
+        '{"signup.open": true, "members.signup_open": true, "enrollment.open": true, "trainers.applications_open": true, "messages.coach": true, "messages.parent_trainer": true, "requests.student_open": true}'::jsonb,
+        true)
+on conflict (key) do nothing;

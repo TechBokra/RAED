@@ -21,3 +21,7 @@ supabase/.temp/
 # Playwright
 /test-results/
 /playwright-report/
+
+# بايثون (سكربتات توليد البذور)
+__pycache__/
+*.pyc

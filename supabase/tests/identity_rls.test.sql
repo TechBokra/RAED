@@ -105,10 +105,12 @@ select t.ok((select count(*) from public.child_profiles) = 0, 'الزائر لا
 
 -- ── إداري بلا صلاحية ─────────────────────────────────────────
 select t.as_user('00000000-0000-0000-0000-0000000000d1');
-select t.ok((select count(*) from public.user_profiles) = 5, 'الإداري يرى كل الملفات');
+select t.ok((select count(*) from public.user_profiles) = 1, 'مشرف بلا أي صلاحية يرى ملفه فقط (تدقيق 15 نوفمبر، م-1)');
 update public.user_profiles set role = 'super_admin' where id = '00000000-0000-0000-0000-0000000000a1';
+select t.as_service();
 select t.ok((select role from public.user_profiles where id = '00000000-0000-0000-0000-0000000000a1') = 'guardian',
   'إداري بلا canManageUsers لا يغيّر الأدوار (الدور لم يتغير)');
+select t.as_user('00000000-0000-0000-0000-0000000000d1');
 select t.ok((select count(*) from public.audit_logs) = 0, 'قراءة التدقيق تحتاج canViewReports (لا صفوف)');
 
 -- ── مدير عام ────────────────────────────────────────────────
