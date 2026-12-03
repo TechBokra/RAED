@@ -111,13 +111,13 @@ export default async function ContentImportPage() {
           العمل اليومي أن تعمل من صفحة كل نوع على حدة.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <a className={smallSecondaryButton} href={link('all', 'template')}>
+          <a className={smallSecondaryButton} href={link('all', 'template')} download>
             قالب كل الأنواع
           </a>
-          <a className={smallSecondaryButton} href={link('all', 'current')}>
+          <a className={smallSecondaryButton} href={link('all', 'current')} download>
             المحتوى الحالي كله
           </a>
-          <a className={smallSecondaryButton} href={AUTHORING_HREF}>
+          <a className={smallSecondaryButton} href={AUTHORING_HREF} download>
             قالب تأليف التحديات الاحتياطية (مع الناقص لكل جلسة)
           </a>
         </div>

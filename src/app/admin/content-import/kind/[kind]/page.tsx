@@ -114,10 +114,10 @@ export default async function ContentKindPage({ params }: { params: Promise<{ ki
           الخطوة ٣.
         </p>
         <div className="flex flex-wrap gap-2">
-          <a className={smallSecondaryButton} href={download(kind.id, 'template', 'xlsx')}>
+          <a className={smallSecondaryButton} href={download(kind.id, 'template', 'xlsx')} download>
             نموذج Excel
           </a>
-          <a className={smallSecondaryButton} href={download(kind.id, 'template', 'csv')}>
+          <a className={smallSecondaryButton} href={download(kind.id, 'template', 'csv')} download>
             نموذج CSV
           </a>
         </div>
@@ -167,10 +167,10 @@ export default async function ContentKindPage({ params }: { params: Promise<{ ki
           بالملفات). نزّله قبل أي تعديل كبير فهو نسختك الاحتياطية.
         </p>
         <div className="flex flex-wrap gap-2">
-          <a className={smallSecondaryButton} href={download(kind.id, 'current', 'xlsx')}>
+          <a className={smallSecondaryButton} href={download(kind.id, 'current', 'xlsx')} download>
             المحتوى الحالي Excel
           </a>
-          <a className={smallSecondaryButton} href={download(kind.id, 'current', 'csv')}>
+          <a className={smallSecondaryButton} href={download(kind.id, 'current', 'csv')} download>
             المحتوى الحالي CSV
           </a>
         </div>

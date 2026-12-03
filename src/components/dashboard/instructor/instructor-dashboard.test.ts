@@ -2,7 +2,9 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { JoinSessionButton, SessionReportForm, SessionsList } from './index';
+import { JoinSessionButton } from './JoinSessionButton';
+import { SessionReportForm } from './SessionReportForm';
+import { SessionsList } from './SessionsList';
 
 describe('JoinSessionButton', () => {
   it('يعرض زر معطّل بشكل دائم مع نص صريح «الغرفة تُفتح قبل الموعد»', () => {
