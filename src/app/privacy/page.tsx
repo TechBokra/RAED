@@ -10,6 +10,7 @@ const doc = LEGAL_DOCS['privacy'];
 export const metadata: Metadata = {
   title: `${doc.title} | رائد`,
   description: doc.summary,
+  robots: { index: false },
 };
 
 // صفحة ساكنة تُجدَّد كل خمس دقائق وفورًا عند حفظ الإعدادات (وسم settings في lib/public-cache.ts).
